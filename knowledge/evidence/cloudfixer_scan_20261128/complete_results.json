@@ -1,0 +1,182 @@
+{
+  "run_id": "20261128-153613_cloudfixer-scan-five-s5-seed0",
+  "dataset": "ScanObjectNN-C main_split",
+  "panel": "15 corruptions at severity 5, plus clean evaluated separately",
+  "seed": 0,
+  "n_objects": 581,
+  "method": "plain CloudFixer, vote 1, 30 Adamax steps",
+  "batch_size": 4,
+  "gpu": "NVIDIA L4, 23034 MiB",
+  "source_commit": "2ca32fc723ff9dcf3b0df8063b19230bb60fd8f6",
+  "upstream_cloudfixer": "f043e24414fcf4165fdc892abff21215c9989141",
+  "fixed_delivery_sha256": "3f02147750a6e20e57c2c91d180caaacdd57591984252f1c60611095fc2fd1c6",
+  "model_files": {
+    "checkpoints/3deformrs_curvenet_scanobjectnn_better.t7": "470725f49015908c9ec8c4ab6cf27d827ce021ab7d91b638bfe416c0d9649085",
+    "checkpoints/pointnext_scanobjectnn.pth": "5b51fe01381c65889f268c85a1a52fa37f00941c874cf228e39dcc881a85e52a",
+    "checkpoints/svwa_dgcnn_scanobjectnn.pth": "7816a3ccf915406c5cc613883d8deb187d78e8f505df925d83cdcb8ac1343bfe",
+    "checkpoints/fine_scanobjectnn-epoch.146-step.52332-val_acc.0.8747.ckpt": "705f5b7254e2b5ff6d6413041f4faf18a1f3ed3292f6e7a7198c79d8f1a9e24f",
+    "checkpoints/diffusion_model_transformer_modelnet40.npy": "b64841d022e08b1a89f58dd9b16d9023e00be52fbca3dca735d5798362bb5a5a",
+    "checkpoints/scanobject_jt.pth": "53f6c2e46d3c982c9c144a9c822acf5852ef626e2e3124ec0d165c64b9535dac"
+  },
+  "all15": {
+    "point2vec": {
+      "correct": {
+        "source_raw": 4998,
+        "source_cf_frame": 4998,
+        "cloudfixer_plain": 4939
+      },
+      "delta_pp_vs_raw": -0.6769936890418818,
+      "changed_corruptions": {
+        "improved": 5,
+        "unchanged": 0,
+        "worse": 10
+      }
+    },
+    "pointmae": {
+      "correct": {
+        "source_raw": 2970,
+        "source_cf_frame": 2916,
+        "cloudfixer_plain": 3520
+      },
+      "delta_pp_vs_raw": 6.310958118187034,
+      "changed_corruptions": {
+        "improved": 11,
+        "unchanged": 1,
+        "worse": 3
+      }
+    },
+    "dgcnn": {
+      "correct": {
+        "source_raw": 2857,
+        "source_cf_frame": 3026,
+        "cloudfixer_plain": 3596
+      },
+      "delta_pp_vs_raw": 8.479632816982214,
+      "changed_corruptions": {
+        "improved": 12,
+        "unchanged": 0,
+        "worse": 3
+      }
+    },
+    "curvenet": {
+      "correct": {
+        "source_raw": 4538,
+        "source_cf_frame": 4539,
+        "cloudfixer_plain": 5129
+      },
+      "delta_pp_vs_raw": 6.781411359724613,
+      "changed_corruptions": {
+        "improved": 9,
+        "unchanged": 0,
+        "worse": 6
+      }
+    },
+    "pointnext": {
+      "correct": {
+        "source_raw": 4279,
+        "source_cf_frame": 4427,
+        "cloudfixer_plain": 4646
+      },
+      "delta_pp_vs_raw": 4.211130235226621,
+      "changed_corruptions": {
+        "improved": 11,
+        "unchanged": 0,
+        "worse": 4
+      }
+    }
+  },
+  "clean_correct": {
+    "point2vec": {
+      "source_raw": 518,
+      "source_cf_frame": 518,
+      "cloudfixer_plain": 440
+    },
+    "pointmae": {
+      "source_raw": 408,
+      "source_cf_frame": 309,
+      "cloudfixer_plain": 304
+    },
+    "dgcnn": {
+      "source_raw": 399,
+      "source_cf_frame": 323,
+      "cloudfixer_plain": 333
+    },
+    "curvenet": {
+      "source_raw": 450,
+      "source_cf_frame": 450,
+      "cloudfixer_plain": 446
+    },
+    "pointnext": {
+      "source_raw": 535,
+      "source_cf_frame": 464,
+      "cloudfixer_plain": 406
+    }
+  },
+  "verification": {
+    "run_id": "20261128-153613_cloudfixer-scan-five-s5-seed0",
+    "sha256": "844858ba5d0be41ae11d8f8f05f65e0c7d6f0247db60ea3cb08497f8203e895c",
+    "archive_bytes": 241353574,
+    "archive_entries": 23476,
+    "sealed_blocks": 11680,
+    "interim_csvs_read_back": 80,
+    "interim_rows_matched": 240,
+    "interim_csvs_in_final_zip": 80,
+    "checked_utc": "2026-11-28T23:06:21.429449+00:00",
+    "recount": {
+      "correct": {
+        "point2vec": {
+          "source_raw": 4998,
+          "source_cf_frame": 4998,
+          "cloudfixer_plain": 4939
+        },
+        "pointmae": {
+          "source_raw": 2970,
+          "source_cf_frame": 2916,
+          "cloudfixer_plain": 3520
+        },
+        "dgcnn": {
+          "source_raw": 2857,
+          "source_cf_frame": 3026,
+          "cloudfixer_plain": 3596
+        },
+        "curvenet": {
+          "source_raw": 4538,
+          "source_cf_frame": 4539,
+          "cloudfixer_plain": 5129
+        },
+        "pointnext": {
+          "source_raw": 4279,
+          "source_cf_frame": 4427,
+          "cloudfixer_plain": 4646
+        }
+      },
+      "predictions_per_head_method": 8715,
+      "clean_per_head_method": 581,
+      "corruption_rows": 225,
+      "clean_rows": 15,
+      "models": [
+        "point2vec",
+        "pointmae",
+        "dgcnn",
+        "curvenet",
+        "pointnext"
+      ],
+      "methods": [
+        "source_raw",
+        "source_cf_frame",
+        "cloudfixer_plain"
+      ]
+    }
+  },
+  "drive_archive_relative_path": "MyDrive/thesis/result/scanobjectnn_c/cloudfixer_plain/20261128-153613_cloudfixer-scan-five-s5-seed0.zip",
+  "session_close": {
+    "session": "tta-scan-cloudfixer-five-l4-20261128-r38",
+    "endpoint": "gpu-l4-s-ass1a0-1s3jlk5oj9tcf",
+    "action": "stopped_by_request",
+    "assignment_absent": true,
+    "archive_sha256": "844858ba5d0be41ae11d8f8f05f65e0c7d6f0247db60ea3cb08497f8203e895c",
+    "verified_utc": "2026-11-28T23:06:25.013286+00:00"
+  },
+  "allocated_runtime_hours": 6.878,
+  "cost_note": "Exact billed cost for this named runtime is not provided by the account-wide usage output."
+}

@@ -1,3 +1,5 @@
+**[Run] 2026-11-29 — ScanObjectNN-C üzerinde CloudFixer ve beş kaynak model.** 15 bozulmanın şiddet 5 taramasında kaynağa göre değişimler Point2Vec −0,68, Point-MAE +6,31, DGCNN +8,48, CurveNet +6,78 ve PointNeXt +4,21 puan. [Sonuçlar, checkpoint’ler ve arşiv](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).
+
 **[Run/Open] 2026-11-28 — Dört modelin severity 5 taraması A100’de başladı.** DGCNN, CurveNet, PointNeXt ve Point-MAE için ortak t50 PCA yörüngesi gerçek GPU’da doğrulandı. İlk A100 kesintisinden önce Uniform’da 29 blok Drive’dan indirildi ve 3.712 model kararı logitlerden doğrulandı. Kurtarma için 40 GB A100 r24 tahsis edildi. [Deney ve kurtarma kaydı](cloudfixer_surface_four_models_20261128.md).
 
 **[Paper/Code] 2026-11-28 — Yüzey onaylı PCA için atıflar ve özgünlük sınırı.** [Li vd. ile kod karşılaştırması, düzlemsellik formülünün kaynağı ve tezde kullanılabilecek ifade](cloudfixer_surface_attribution_20261128.md) · [BibTeX](papers/surface_pca_references_20261128.bib).

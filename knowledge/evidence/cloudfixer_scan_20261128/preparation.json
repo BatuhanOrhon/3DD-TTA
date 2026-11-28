@@ -1,0 +1,300 @@
+{
+  "status": "inputs_verified_gpu_not_allocated",
+  "observed_utc": "2026-11-28T13:23:54.093267+00:00",
+  "base": "b9261c483193f7578e268cad60938861512cf1a8",
+  "cli": "0.8.0",
+  "author_commit": "f043e24414fcf4165fdc892abff21215c9989141",
+  "fulltest_manifest_sha256": "fae1cd8010694045c23ebc902703a1f020282ab7da1a181b8928a6b4874df1fd",
+  "inputs_zip": "35509cfa7fa3750830991db5fca85a6eb9dc7b6d20073e5e87218bc9e43d81a4",
+  "weights": {
+    "checkpoints/3deformrs_curvenet_scanobjectnn_better.t7": {
+      "bytes": 8680161,
+      "sha256": "470725f49015908c9ec8c4ab6cf27d827ce021ab7d91b638bfe416c0d9649085"
+    },
+    "checkpoints/pointnext_scanobjectnn.pth": {
+      "bytes": 16491609,
+      "sha256": "5b51fe01381c65889f268c85a1a52fa37f00941c874cf228e39dcc881a85e52a"
+    },
+    "checkpoints/svwa_dgcnn_scanobjectnn.pth": {
+      "bytes": 21694533,
+      "sha256": "7816a3ccf915406c5cc613883d8deb187d78e8f505df925d83cdcb8ac1343bfe"
+    },
+    "checkpoints/fine_scanobjectnn-epoch.146-step.52332-val_acc.0.8747.ckpt": {
+      "bytes": 265486373,
+      "sha256": "705f5b7254e2b5ff6d6413041f4faf18a1f3ed3292f6e7a7198c79d8f1a9e24f"
+    },
+    "checkpoints/diffusion_model_transformer_modelnet40.npy": {
+      "bytes": 159801477,
+      "sha256": "b64841d022e08b1a89f58dd9b16d9023e00be52fbca3dca735d5798362bb5a5a"
+    },
+    "checkpoints/scanobject_jt.pth": {
+      "bytes": 351525407,
+      "sha256": "53f6c2e46d3c982c9c144a9c822acf5852ef626e2e3124ec0d165c64b9535dac"
+    }
+  },
+  "scan_data": {
+    "files": {
+      "data_background_5.npy": {
+        "bytes": 7495028,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "7ae596138cda587556767b02958f128e82de2190f72e6e743b669e8dda7b7b5c",
+        "shape": [
+          581,
+          1075,
+          3
+        ]
+      },
+      "data_cutout_5.npy": {
+        "bytes": 5047856,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "2faae957c18a6358fc662ed88012d5714d21917e3e539dd48e81014032e6c0ff",
+        "shape": [
+          581,
+          724,
+          3
+        ]
+      },
+      "data_density_5.npy": {
+        "bytes": 4524956,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "ff6d4a92525c4213145847f002348e8d758f5d45d3920c431ff99ba46f9a024d",
+        "shape": [
+          581,
+          649,
+          3
+        ]
+      },
+      "data_density_inc_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "d4207379dc86180eeffe852b28a86ec41ad8ce190ffbd2ba8f175e3f4cc0ded7",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_distortion_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "dec17492d0c8911e7c45b7df9df825addde2a096f766984fd1afebe1ff7e0738",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_distortion_rbf_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "93e2bb0b1ee63e21f58c1a18e25565736ca7fb2672e41db67e3972b3cd08ba53",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_distortion_rbf_inv_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "ca2b0c89ae1cfe01c78ec800e8a57af0f7ecd3b2c397ab08d2cc5ed24f8ff8b2",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_gaussian_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "b0e7b41640454205ca8bf9cedcd1c1c63d8555b4959d5fa8fca35ad2fdce5943",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_impulse_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "6c6fa51ff515c3666f03747e6196cd5e0b3c5ea3f269c73b7d70d5eaee85df36",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_lidar_5.npy": {
+        "bytes": 5354624,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "f1062bb1d725a25a6df6e5a56ece87c1e0bf6c5893827a163d27f26609694584",
+        "shape": [
+          581,
+          768,
+          3
+        ]
+      },
+      "data_occlusion_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "8432bbf2957a7f6eeead971bcf1d6f03814e51ad9b8d8224b9fa0d43914f03c6",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_original.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "5b54ed22bbb5061f13109883202b6701555bdb7e2427548882a1cf8d68889fd0",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_rotation_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "2c212684aff40d6ce51b4e98195658dd839f04d72505b7a053ffbf4c4aec3115",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_shear_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "11158fa4ae01a9cde8843cdbdf3e7c9b116a94b1f58ff2cd770471b1bae8b18c",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_uniform_5.npy": {
+        "bytes": 7139456,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "e471d4e63217946a4c73a73f0e51aad74ec3f4f5b7852c1a27c1c526fd98136c",
+        "shape": [
+          581,
+          1024,
+          3
+        ]
+      },
+      "data_upsampling_5.npy": {
+        "bytes": 14278784,
+        "dtype": "float32",
+        "finite": true,
+        "sha256": "f02134970ed7e26283ae7fdeb8979fa5fd93a061001bc1404190d41e4dcde56e",
+        "shape": [
+          581,
+          2048,
+          3
+        ]
+      },
+      "label.npy": {
+        "bytes": 4776,
+        "dtype": "int64",
+        "finite": true,
+        "sha256": "e54a388693c681ddc7e668827719f8145ae6301d6179e8a504930667677bcbc3",
+        "shape": [
+          581
+        ]
+      }
+    },
+    "n_examples": 581,
+    "provenance": "BFTT3D published 1024-point archive; all clean points exactly belong to matching official main_split H5 object; same label order; corruption seed identity to GSDTTA unknown",
+    "split": "main_split"
+  },
+  "point2vec": {
+    "release": "https://github.com/karimknaebel/point2vec/releases/tag/paper",
+    "classification_weight": [
+      15,
+      256
+    ],
+    "state_keys": 180,
+    "split": "main_split",
+    "perturbed": true,
+    "num_points": 2048,
+    "tokenizer_num_groups": 128
+  },
+  "allocations": [
+    {
+      "attempt": 1,
+      "session": "tta-cloudfixer-scan-s5-a100-20261128-r1",
+      "accelerator": "A100",
+      "high_ram": true,
+      "status": "Service Unavailable",
+      "log_sha256": "599f27a687a6bcb5e2e42b1d5fcbec00b59a050eb87721d2ea952033b47ace5a"
+    },
+    {
+      "attempt": 2,
+      "session": "tta-cloudfixer-scan-s5-a100-20261128-r2",
+      "accelerator": "A100",
+      "high_ram": false,
+      "status": "Service Unavailable",
+      "log_sha256": "5cd26a627e1593df743fe9d9e8a28c313205d08c0f9b91bfbcc25499cb28cf6a"
+    },
+    {
+      "attempt": 3,
+      "session": "tta-cloudfixer-scan-s5-a100-20261128-r3",
+      "accelerator": "A100",
+      "high_ram": true,
+      "status": "Service Unavailable",
+      "log_sha256": "b0afff0e632ab7b974843856bc1e39ef1ae6382f84d6a181f667e74141e1a831"
+    },
+    {
+      "attempt": 4,
+      "session": "tta-cloudfixer-scan-s5-a100-20261128-r4",
+      "accelerator": "A100",
+      "high_ram": false,
+      "status": "Service Unavailable",
+      "log_sha256": "de36b1dd5db51e7a31e3616d8074ea06091249f1da82930c6d46343894108043"
+    },
+    {
+      "attempt": 5,
+      "session": "tta-cloudfixer-scan-s5-a100-20261128-r5",
+      "accelerator": "A100",
+      "high_ram": true,
+      "status": "Service Unavailable",
+      "log_sha256": "e6e2a2dd7c73b49148468294cd2e96a03c233fe869337bc1208287b0edc80098"
+    },
+    {
+      "attempt": 6,
+      "session": "tta-cloudfixer-scan-s5-a100-20261128-r6",
+      "accelerator": "A100",
+      "high_ram": false,
+      "status": "Service Unavailable",
+      "log_sha256": "b52a80e3699d7093357f18f0d37e1930ea8645ff6a11d358dcc67361db295f7a"
+    },
+    {
+      "attempt": 7,
+      "session": "tta-cloudfixer-scan-s5-a100-20261128-r7",
+      "accelerator": "A100",
+      "high_ram": true,
+      "status": "Service Unavailable",
+      "log_sha256": "14f39e5314e300cf29e7de72d752a4e0345e115f25af383dcc4c3c2b3db6b6e6"
+    }
+  ],
+  "owned_active": false,
+  "other_session_count": 1,
+  "new_predictions": 0
+}

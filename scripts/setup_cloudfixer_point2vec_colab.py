@@ -23,6 +23,7 @@ AUTHOR = 'f043e24414fcf4165fdc892abff21215c9989141'
 # Canonical SHA of the name -> SHA256 map from the unmodified author git archive.
 AUTHOR_FILES = 'c02dbcf8282d7208101ba17886f5e50ebc259c29f209f84787df02dc32ac2e8a'
 CHECKPOINT = '6c1d4884bdfdb3ad42db660ab0d2b1a97deb9fd56d07b438d3179208f7693b4d'
+SCAN_CHECKPOINT = '705f5b7254e2b5ff6d6413041f4faf18a1f3ed3292f6e7a7198c79d8f1a9e24f'
 TORCH = ('torch==2.1.2+cu121', 'torchvision==0.16.2+cu121')
 PACKAGES = (
     'numpy==1.24.4', 'scipy==1.10.1', 'pandas==2.0.3', 'h5py==3.10.0',
@@ -51,19 +52,21 @@ def sha(path):
 def check_inputs(official, manifest, checkpoint):
     spec = json.loads(manifest.read_text())
     files = spec['official_files']
-    if spec['classifier_sha256'] != CHECKPOINT:
-        raise ValueError('Expected the Point2Vec ModelNet40 package manifest')
+    digest = spec['classifier_sha256']
+    sizes = {CHECKPOINT: 265563493, SCAN_CHECKPOINT: 265486373}
+    if digest not in sizes:
+        raise ValueError('Unknown Point2Vec checkpoint identity')
     if spec['author_commit'] != AUTHOR or hashlib.sha256(
             json.dumps(files, sort_keys=True).encode()).hexdigest() != AUTHOR_FILES:
         raise ValueError('Point2Vec requires the exact unpatched official source manifest')
     for name, expected in files.items():
         if sha(official / name) != expected:
             raise ValueError(f'Official source mismatch: {name}')
-    if checkpoint.stat().st_size != 265563493 or sha(checkpoint) != CHECKPOINT:
-        raise ValueError(f'Invalid official Point2Vec ModelNet40 checkpoint: {checkpoint}')
+    if checkpoint.stat().st_size != sizes[digest] or sha(checkpoint) != digest:
+        raise ValueError(f'Invalid official Point2Vec checkpoint: {checkpoint}')
 
 
-def canonical_toolchain():
+def canonical_toolchain(accelerator='A100'):
     receipt = json.loads((CONTENT / 'cli_setup_verification.json').read_text())
     if receipt['status'] != 'passed' or receipt['torch_cuda'] != '12.1':
         raise ValueError('Canonical ten-cell setup must pass first')
@@ -79,7 +82,7 @@ def canonical_toolchain():
         ['conda', 'run', '--no-capture-output', '-n', '3dd_tta_env', 'python', '-c', query],
         text=True))
     prefix = Path(prefix)
-    if gpu != receipt['gpu'] or 'A100' not in gpu or arch != '8.0':
+    if gpu != receipt['gpu'] or accelerator not in gpu or arch != {'A100':'8.0','L4':'8.9'}[accelerator]:
         raise ValueError(f'Unexpected canonical GPU: {gpu} (SM {arch})')
     for compiler in (cc, cxx):
         if not compiler or not Path(compiler).is_relative_to(prefix):
@@ -175,7 +178,7 @@ def native_extensions():
     return {relative.as_posix(): sha(binary)}
 
 
-def runtime_identity() -> dict:
+def runtime_identity(expected_checkpoint=CHECKPOINT) -> dict:
     """Recheck the live worker against setup and expose its build for exact cache recovery."""
     prefix = Path(sys.prefix)
     if prefix.name != ENV or sys.version_info[:3] != (3, 10, 14):
@@ -183,7 +186,7 @@ def runtime_identity() -> dict:
     receipt = json.loads((STATE / 'verified.complete').read_text())
     identity = receipt['identity']
     if (identity['python_prefix'] != str(prefix) or identity['script_sha256'] != sha(SCRIPT)
-            or identity['official'] != AUTHOR_FILES or receipt['classifier_sha256'] != CHECKPOINT):
+            or identity['official'] != AUTHOR_FILES or expected_checkpoint not in (CHECKPOINT, SCAN_CHECKPOINT) or receipt['classifier_sha256'] != expected_checkpoint):
         raise ValueError('Point2Vec setup receipt differs from current prefix, setup script or author inputs')
     freeze_sha = receipt['pip_freeze_sha256']
     if sha(STATE / 'pip-freeze.txt') != freeze_sha:
@@ -196,8 +199,30 @@ def runtime_identity() -> dict:
     if extensions != receipt['native_extensions']:
         raise ValueError('Loaded native extension SHA differs from verified Point2Vec setup receipt')
     return dict(python_prefix=str(prefix), script_sha256=identity['script_sha256'],
-                toolchain=identity['toolchain'], official=AUTHOR_FILES, classifier_sha256=CHECKPOINT,
+                toolchain=identity['toolchain'], official=AUTHOR_FILES, classifier_sha256=expected_checkpoint,
                 pip_freeze_sha256=freeze_sha, native_extensions=extensions, **packages)
+
+
+def load_scan_head(checkpoint):
+    import torch
+    from classifier.point2vec.models import Point2VecClassification
+
+    if sha(checkpoint) != SCAN_CHECKPOINT:
+        raise ValueError('Unexpected ScanObjectNN Point2Vec weights')
+    payload = torch.load(checkpoint, map_location='cpu', weights_only=True)
+    params = dict(payload['hyper_parameters'])
+    data = payload['datamodule_hyper_parameters']
+    weights = payload['state_dict']
+    if (data['split'] != 'main_split' or data['perturbed'] is not True
+            or params['tokenizer_num_groups'] != 128 or params['num_points'] != 2048
+            or tuple(weights['cls_head.8.weight'].shape) != (15, 256)):
+        raise ValueError('ScanObjectNN head or training protocol mismatch')
+    # The complete fine-tuned state is present. The historical pretraining path is private to training.
+    params['pretrained_ckpt_path'] = None
+    head = Point2VecClassification(**params)
+    head.setup(num_classes=15)
+    head.load_state_dict(weights, strict=True)
+    return head.cuda().eval().requires_grad_(False)
 
 
 def smoke(official, checkpoint):
@@ -220,23 +245,30 @@ def smoke(official, checkpoint):
         gradient, = torch.autograd.grad(loss, points)
         if not torch.isfinite(gradient).all() or not gradient.abs().any():
             raise RuntimeError('Native CUDA distance backward check failed')
-    head = Point2VecClassification().cuda()
-    head.setup()
-    weights = extract_model_checkpoint(str(checkpoint))
-    head.load_state_dict(weights, strict=True)
+    digest = sha(checkpoint)
+    if digest == SCAN_CHECKPOINT:
+        head = load_scan_head(checkpoint)
+        classes = 15
+    elif digest == CHECKPOINT:
+        head = Point2VecClassification().cuda()
+        head.setup()
+        head.load_state_dict(extract_model_checkpoint(str(checkpoint)), strict=True)
+        classes = 40
+    else:
+        raise ValueError('Unknown Point2Vec weights')
     with torch.inference_mode():
         logits = head.cuda().eval().requires_grad_(False)(points.detach())
-    if logits.shape != (1, 40) or not torch.isfinite(logits).all():
+    if logits.shape != (1, classes) or not torch.isfinite(logits).all():
         raise RuntimeError('Official classifier CUDA forward failed')
-    print(json.dumps(dict(gpu=torch.cuda.get_device_name(), state_keys=len(weights),
+    print(json.dumps(dict(gpu=torch.cuda.get_device_name(), state_keys=len(head.state_dict()),
                           native_pytorch3d=_C.__file__, logits_shape=list(logits.shape),
-                          classifier_sha256=CHECKPOINT)), flush=True)
+                          classifier_sha256=digest)), flush=True)
     return native_extensions()
 
 
-def install(official, manifest, checkpoint):
+def install(official, manifest, checkpoint, accelerator='A100'):
     check_inputs(official, manifest, checkpoint)
-    toolkit, cc, cxx, arch = canonical_toolchain()
+    toolkit, cc, cxx, arch = canonical_toolchain(accelerator)
     include, lib = cuda_paths(toolkit)
     environments = json.loads(subprocess.check_output(['conda', 'env', 'list', '--json'], text=True))
     matches = [Path(p) for p in environments['envs'] if Path(p).name == ENV]
@@ -273,7 +305,7 @@ def install(official, manifest, checkpoint):
                            '--official-root', str(official),
                            '--manifest', str(manifest), '--classifier-checkpoint', str(checkpoint)])
     receipt = json.loads(verified.read_text())
-    receipt.update(identity=json.loads(identity), classifier_sha256=CHECKPOINT)
+    receipt.update(identity=json.loads(identity), classifier_sha256=sha(checkpoint))
     verified.write_text(json.dumps(receipt, indent=2) + '\n')
     verified.replace(STATE / 'verified.complete')
     print('CF_POINT2VEC_SETUP_VERIFIED', flush=True)
@@ -284,6 +316,7 @@ def main():
     parser.add_argument('--official-root', type=Path, required=True)
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--classifier-checkpoint', type=Path, required=True)
+    parser.add_argument('--accelerator', choices=('A100','L4'), default='A100')
     parser.add_argument('--smoke', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--smoke-report', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -300,7 +333,7 @@ def main():
     with (STATE/'install.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         (STATE/'verified.complete').unlink(missing_ok=True)
-        install(official, manifest, checkpoint)
+        install(official, manifest, checkpoint, args.accelerator)
 
 
 if __name__ == '__main__':

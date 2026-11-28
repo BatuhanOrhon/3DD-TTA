@@ -1,0 +1,446 @@
+{
+  "stage": "archived_verified_and_session_closed",
+  "replaces_lost_session": "tta-scan-cloudfixer-five-l4-20261128-r12",
+  "session": "tta-scan-cloudfixer-five-l4-20261128-r38",
+  "endpoint": "gpu-l4-s-ass1a0-1s3jlk5oj9tcf",
+  "boot": "744d51e1-7827-4e86-a07b-72df4a9080ff",
+  "gpu": "NVIDIA L4, 23034 MiB",
+  "base_commit": "b9261c483193f7578e268cad60938861512cf1a8",
+  "research_commit": "2ca32fc723ff9dcf3b0df8063b19230bb60fd8f6",
+  "run_id": "20261128-153613_cloudfixer-scan-five-s5-seed0",
+  "started_utc": "2026-11-28T16:13:45.575199+00:00",
+  "campaign_deadline_utc": "2026-11-28T23:47:25.692238+00:00",
+  "delivery_sha256": "3f02147750a6e20e57c2c91d180caaacdd57591984252f1c60611095fc2fd1c6",
+  "recovery_allocation_attempts": [
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r13",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795877596.685212,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r14",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795877689.7590349,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r15",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795877783.653016,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r16",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795877876.748766,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r17",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795877970.3769238,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r18",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795878183.8334012,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r19",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795878398.0694358,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r20",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795878611.856282,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r21",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795878826.342931,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r22",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795879039.4724422,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r23",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795879252.446647,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r24",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795879466.4071832,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r25",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795879679.9029481,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r26",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795879894.462673,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r27",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795880108.046686,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r28",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795880321.653345,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r29",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795880535.252318,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r30",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795880748.896457,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r31",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795880962.4642591,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r32",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795881176.259667,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r33",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795881390.487833,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r34",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795881604.312157,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r35",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795881817.5736918,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r36",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795882031.124987,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r37",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795882244.903114,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r38",
+      "hardware": "L4",
+      "endpoint": "gpu-l4-s-ass1a0-1s3jlk5oj9tcf",
+      "issued": 1795882425.575199,
+      "status": "allocated"
+    }
+  ],
+  "balance_after_allocation": 913.22,
+  "account_combined_cu_per_hour": 10.49,
+  "active_assignments": 2,
+  "source_cpu_tests_passed": 154,
+  "subtests_passed": 11,
+  "completed_setup_cells": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "prompt_opened_utc": "2026-11-28T16:20:13Z",
+  "drive_renewal": {
+    "renewed_utc": "2026-11-28T17:11:03Z",
+    "same_endpoint": true,
+    "cli_exit_at_check": "pending"
+  },
+  "prepared_before_inference": {
+    "previous_research_commit": "ebc9fa5d7c18ac1081d80e853d9ed28e494a9e05",
+    "previous_delivery_sha256": "0936464311abc8076cd848e7b1d316c2aa97782a5e7400623b148fb78624c04c"
+  },
+  "checkpoint_schema": 2,
+  "host_backup": "result/scanobjectnn_c/cloudfixer_plain/verified_blocks/20261128-153613_cloudfixer-scan-five-s5-seed0",
+  "operator_archive_sha256": "6642beb47237d707a88f7efde902dabb8630896bcebfdc33a3bc022f1ab9d0c2",
+  "synthetic_recount": {
+    "fixture_only": true,
+    "checkpoint_blocks": 800,
+    "corruption_rows": 225,
+    "clean_rows": 15,
+    "overall_rows": 15,
+    "real_gpu_metrics": false
+  },
+  "drive_mount_readback": {
+    "receipt": {
+      "run_id": "20261128-153613_cloudfixer-scan-five-s5-seed0",
+      "boot_id": "744d51e1-7827-4e86-a07b-72df4a9080ff",
+      "verified_utc": "2026-11-28T17:35:01.196642+00:00",
+      "stage": "drive_mounted"
+    },
+    "sha256": "00c7fd5d20ddb037242becda1bb87951e920f155a76192cfc10fba75b3f6c54e",
+    "local_copy_verified": true,
+    "source_wheel_bytes": 5717
+  },
+  "setup_drive_readback": {
+    "file": "setup_744d51e1-7827-4e86-a07b-72df4a9080ff.json",
+    "sha256": "92606bd43f452d9b6f393e847edf47e73eabe4f27506e30e1333e9049e845bd6",
+    "torch": "2.1.2+cu121",
+    "torch_cuda": "12.1",
+    "gpu": "NVIDIA L4",
+    "status": "passed"
+  },
+  "verified_delivery_chunks": 140,
+  "scan_head_smoke": {
+    "file": "head_smoke.json",
+    "sha256": "da38f9c8a34d69a28fe73bed65bcf038e6f3a1c0b925b50661490b98db7631d6",
+    "shapes": {
+      "curvenet": [
+        2,
+        15
+      ],
+      "dgcnn": [
+        2,
+        15
+      ],
+      "pointmae": [
+        2,
+        15
+      ],
+      "pointnext": [
+        2,
+        15
+      ]
+    },
+    "states": {
+      "curvenet": "30c4d9194aca84009cca843d13de3e5e1334b9eb7bcaf49d8ad5a906a75b19b6",
+      "dgcnn": "95e50111a0118af398b8066900f11b01f997ce293151bdbd38ccec74df4c3524",
+      "pointmae": "fa16d1ff6ce236cd346aca49ef651ed14ae3c27f53395d509fcf26ea8bd562e1",
+      "pointnext": "eb1bc53f326ee281c48176dcb404779653143e6f0c25f80cb513650b389fb540"
+    }
+  },
+  "point2vec_setup_verified": true,
+  "calibration": {
+    "file": "profile.json",
+    "sha256": "e2e0876d7891e2bcfaf81ea7861c484b56f3a9df015f681f571e643ace5aca77",
+    "batch": 4,
+    "gpu": "NVIDIA L4",
+    "rows": [
+      {
+        "batch": 2,
+        "headroom": true,
+        "peak_bytes": 857763840,
+        "points_per_second": 0.7858100952732504
+      },
+      {
+        "batch": 4,
+        "headroom": true,
+        "peak_bytes": 1446223872,
+        "points_per_second": 0.7896315848644966
+      },
+      {
+        "batch": 8,
+        "headroom": true,
+        "peak_bytes": 2625240064,
+        "points_per_second": 0.7589094925349114
+      },
+      {
+        "batch": 16,
+        "headroom": true,
+        "peak_bytes": 4976984576,
+        "points_per_second": 0.7140344261424165
+      },
+      {
+        "batch": 32,
+        "headroom": true,
+        "peak_bytes": 9684668928,
+        "points_per_second": 0.7020751638378404
+      },
+      {
+        "batch": 64,
+        "headroom": true,
+        "peak_bytes": 19103706624,
+        "points_per_second": 0.7157526754199104
+      }
+    ]
+  },
+  "host_stream": {
+    "operator_archive_sha256": "d08efab80220c75a64afefa2d1df9ed10d9d86dc3ed9cb45ef29cbce3424585b",
+    "comparison": {
+      "byte_identical_blocks": 8,
+      "intervals_seconds": [
+        0.541,
+        0.53,
+        0.551,
+        0.544,
+        0.545,
+        0.534,
+        0.551
+      ],
+      "keys": [
+        "geo_original_0000",
+        "geo_original_0004",
+        "geo_original_0008",
+        "geo_original_0012",
+        "geo_original_0016",
+        "geo_original_0020",
+        "geo_original_0024",
+        "geo_original_0028"
+      ]
+    },
+    "previously_sealed": 67,
+    "guard": "Mac verifies bytes, ID, labels, logits and producer, durably seals, then authorizes the atomic per-block acknowledgement."
+  },
+  "drive_result_relative_path": "MyDrive/thesis/result/scanobjectnn_c/cloudfixer_plain/20261128-153613_cloudfixer-scan-five-s5-seed0",
+  "first_verified_clean_control": {
+    "backbone": "point2vec",
+    "total": 581,
+    "correct": {
+      "source_raw": 518,
+      "source_cf_frame": 518,
+      "cloudfixer_plain": 440
+    },
+    "drive_csv": "scores_point2vec_original.csv",
+    "sha256": "9356724a897d9e9b7ee3df0e7c5360af06d8824ac49cf607ac4794929fbf800a"
+  },
+  "first_verified_severity5_conditions": {
+    "uniform": {
+      "correct": {
+        "source_raw": 234,
+        "source_cf_frame": 234,
+        "cloudfixer_plain": 336
+      },
+      "total": 581,
+      "drive_csv": "scores_point2vec_uniform.csv",
+      "sha256": "b587795fb01543380ca179e7e5469166e1ddc0a44a5c18a0fc79a0850a51c053"
+    },
+    "gaussian": {
+      "correct": {
+        "source_raw": 197,
+        "source_cf_frame": 197,
+        "cloudfixer_plain": 323
+      },
+      "total": 581,
+      "drive_csv": "scores_point2vec_gaussian.csv",
+      "sha256": "33fe2a1b397965b3b589edd41a79520df141e5d549a190148efeb171fad86f96"
+    },
+    "background": {
+      "correct": {
+        "source_raw": 337,
+        "source_cf_frame": 337,
+        "cloudfixer_plain": 326
+      },
+      "total": 581,
+      "drive_csv": "scores_point2vec_background.csv",
+      "sha256": "bd37972eac41e229c99ffdefa45624b187f1b467e7fa6427bed7937f428586bc"
+    },
+    "impulse": {
+      "correct": {
+        "source_raw": 392,
+        "source_cf_frame": 392,
+        "cloudfixer_plain": 417
+      },
+      "total": 581,
+      "drive_csv": "scores_point2vec_impulse.csv",
+      "sha256": "94f31fcde39917ad759b7bc726fb9ccea778089b23dead93a3a85a45adae310f"
+    },
+    "upsampling": {
+      "correct": {
+        "source_raw": 243,
+        "source_cf_frame": 243,
+        "cloudfixer_plain": 388
+      },
+      "total": 581,
+      "drive_csv": "scores_point2vec_upsampling.csv",
+      "sha256": "ebdfef18faa8aa489f0c180651351d9b7caaefada44295202b57bc5bf81e1999"
+    }
+  },
+  "verified_geometry_blocks": 2336,
+  "point2vec_s5_all15": {
+    "total": 8715,
+    "correct": {
+      "source_raw": 4998,
+      "source_cf_frame": 4998,
+      "cloudfixer_plain": 4939
+    },
+    "elapsed_geometry_minutes": 160
+  },
+  "teardown_authorization": {
+    "instruction": "GPU koşular tamamlanınca Colab oturumunu kapat.",
+    "session": "tta-scan-cloudfixer-five-l4-20261128-r38",
+    "condition": "Five heads finished and requested Drive and local results verified",
+    "recorded_utc": "2026-11-28T21:20:11.188367+00:00",
+    "status": "fulfilled"
+  },
+  "teardown": {
+    "session": "tta-scan-cloudfixer-five-l4-20261128-r38",
+    "endpoint": "gpu-l4-s-ass1a0-1s3jlk5oj9tcf",
+    "action": "stopped_by_request",
+    "assignment_absent": true,
+    "archive_sha256": "844858ba5d0be41ae11d8f8f05f65e0c7d6f0247db60ea3cb08497f8203e895c",
+    "verified_utc": "2026-11-28T23:06:25.013286+00:00"
+  },
+  "final_evidence": "complete_results.json"
+}

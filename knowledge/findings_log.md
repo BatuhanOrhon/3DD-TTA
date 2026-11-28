@@ -10262,3 +10262,15 @@ Kayıt: [corruption ayrıntıları](cloudfixer_baseline_corruption_diagnostics_2
 [Paper/Code/Inference, 2026-11-28] 24 sağ-elli global PCA çerçevesi ve kimliğe yakınlık için Li vd. (ICCV 2021, §6.1 Eş. 5), yerel PCA normali için Hoppe vd. (1992, §3.2), düzlemsellik ağırlığının tam formülü için Weinmann vd. (2014, Tablo 1) kaynaklandırıldı. Git tarihinde açık ilham kaydı olan Straub vd. korunuyor. Katkı iddiası t50 önerisi, bozuk girdiden yüzey onayı ve sonraki SCD zincirine koşullu aktarımın birleşimine daraltıldı. Kaynak dalı research/surface-attribution-20261128, taban b9261c4. [Karşılaştırma, kanıt ve atıf metni](cloudfixer_surface_attribution_20261128.md)
 
 [Run, 2026-11-28 17.24 UTC] r24 üzerinden yapılan bağımsız Drive okumasıyla r3 kurtarma sınırı 928’den 1.024 Uniform nesnesine çıktı. Toplam 4.096 PM/t0 kaydı doğrulandı. [Kurtarılan bloklar ve SHA değerleri](evidence/cloudfixer_surface_four_20261128/r24_drive_recovery.json)
+
+### 2026-11-28 — ScanObjectNN-C için CloudFixer transferi
+
+[Code/Artifact/Open] Beş Scan sınıflandırıcısı ve temiz ModelNet40 XYZ prior dosyaları yerelde SHA-256 ile doğrulandı. Point2Vec resmî kaydı 15 sınıf, main_split/perturbed=True, son katman 15×256. Kabul edilmiş 581 nesnelik 17 Scan dosyası r9 manifestine eşlendi. Yeni GPU ölçümü tahsis ve yürütmeye bağlı. [Deney ve dosya kimlikleri](cloudfixer_scan_20261128.md).
+
+## 2026-11-28 — Scan CloudFixer kesinti ve kurtarma kontrolü
+
+[Code/Run/CPU] Sabit çıktı kimliğiyle her geometri ve her dondurulmuş model bloğu için Drive kaydı ve bağımsız host geri okuması eklendi. Kesinti, kayıp Drive kopyası ve bozuk içerik senaryoları sınandı. 154 test ile 11 alt test geçti. GPU doğruluk ölçümü hâlen bekliyor. [Yazma sırası, tekrar sayımı ve kurtarma komutu](cloudfixer_scan_20261128.md#drive-üzerinde-blok-bazında-devam).
+
+## 2026-11-29 — ScanObjectNN-C beş model için tamamlandı
+
+[Run] Şiddet 5 taramasında dört modelin genel doğruluğu arttı. En büyük artış DGCNN’de 739 ek doğru tahminle +8,48 puandı. Point2Vec 59 daha az doğru tahminle −0,68 puan değişti. Temiz kontrolde beş model de geriledi. 11.680 blok bağımsız olarak yeniden sayıldı. [Genel ve koşul bazında sonuçlar](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).

@@ -1,0 +1,111 @@
+{
+  "device": "CPU",
+  "runtime_code_commit": "075dc64",
+  "official_commit": "f043e24414fcf4165fdc892abff21215c9989141",
+  "input_archive_sha256": "35509cfa7fa3750830991db5fca85a6eb9dc7b6d20073e5e87218bc9e43d81a4",
+  "tested": "Per-object official scale(unit_std), rotate_pc, scale_to_unit_cube_torch and inverse x rotation vs direct scale_to_unit_cube_torch(raw)",
+  "tolerance": {
+    "absolute": 3e-05,
+    "relative": 3e-05
+  },
+  "conditions": {
+    "data_background_5.npy": {
+      "objects": 581,
+      "points": 1075,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_cutout_5.npy": {
+      "objects": 581,
+      "points": 724,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_density_5.npy": {
+      "objects": 581,
+      "points": 649,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_density_inc_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.980232238769531e-07,
+      "max_exact_duplicate_pairs": 116
+    },
+    "data_distortion_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.980232238769531e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_distortion_rbf_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_distortion_rbf_inv_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_gaussian_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 3.5762786865234375e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_impulse_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_lidar_5.npy": {
+      "objects": 581,
+      "points": 768,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": 665
+    },
+    "data_occlusion_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": 0
+    },
+    "data_original.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.980232238769531e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_rotation_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.980232238769531e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_shear_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_uniform_5.npy": {
+      "objects": 581,
+      "points": 1024,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    },
+    "data_upsampling_5.npy": {
+      "objects": 581,
+      "points": 2048,
+      "max_absolute_error": 2.384185791015625e-07,
+      "max_exact_duplicate_pairs": null
+    }
+  },
+  "objects_over_conditions": 9296,
+  "largest_absolute_difference": 3.5762786865234375e-07
+}

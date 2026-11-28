@@ -1,0 +1,16 @@
+backbone,method,correct,total,accuracy
+point2vec,source_raw,4998,8715,0.5734939759036145
+point2vec,source_cf_frame,4998,8715,0.5734939759036145
+point2vec,cloudfixer_plain,4939,8715,0.5667240390131957
+pointmae,source_raw,2970,8715,0.3407917383820998
+pointmae,source_cf_frame,2916,8715,0.33459552495697076
+pointmae,cloudfixer_plain,3520,8715,0.4039013195639702
+dgcnn,source_raw,2857,8715,0.32782558806655193
+dgcnn,source_cf_frame,3026,8715,0.3472174411933448
+dgcnn,cloudfixer_plain,3596,8715,0.41262191623637406
+curvenet,source_raw,4538,8715,0.5207114170969592
+curvenet,source_cf_frame,4539,8715,0.5208261617900172
+curvenet,cloudfixer_plain,5129,8715,0.5885255306942054
+pointnext,source_raw,4279,8715,0.49099254159495126
+pointnext,source_cf_frame,4427,8715,0.5079747561675273
+pointnext,cloudfixer_plain,4646,8715,0.5331038439472174

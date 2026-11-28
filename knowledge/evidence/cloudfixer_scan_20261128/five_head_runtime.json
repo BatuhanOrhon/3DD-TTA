@@ -1,0 +1,141 @@
+{
+  "stage": "unexpected_server_assignment_loss_during_transfer",
+  "updated_utc": "2026-11-28T14:29:04.686822+00:00",
+  "session": "tta-scan-cloudfixer-five-l4-20261128-r12",
+  "endpoint": "gpu-l4-s-ass1a0-1jvgiaxnn3qb6",
+  "boot": "b8679640-4bf5-45d0-b79f-43d96b76c4bf",
+  "gpu": "NVIDIA L4, 23034 MiB",
+  "allocation_request_utc": "2026-11-28T13:47:25.692238+00:00",
+  "allocation_deadline_utc": "2026-11-28T23:47:25.692238+00:00",
+  "account_balance_after_allocation": 925.86,
+  "account_combined_cu_per_hour": 13.32,
+  "active_assignments": 2,
+  "research_commit": "075dc64d47c26d2a8d928afccbc764889b56d0a1",
+  "base_commit": "b9261c483193f7578e268cad60938861512cf1a8",
+  "retry_history": [
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r1",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795872622.7439208,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r2",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795872661.7741508,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r3",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795872706.0899992,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r4",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795872755.3438962,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r5",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795872808.577099,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r6",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795872868.0654678,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r7",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795872931.0237172,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r8",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795873002.298374,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r9",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795873037.5249238,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r10",
+      "hardware": "L4",
+      "status": "Service Unavailable",
+      "observed": 1795873251.23798,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-a100-20261128-r11",
+      "hardware": "A100",
+      "status": "Service Unavailable",
+      "observed": 1795873464.98191,
+      "returncode": 1
+    },
+    {
+      "session": "tta-scan-cloudfixer-five-l4-20261128-r12",
+      "hardware": "L4",
+      "endpoint": "gpu-l4-s-ass1a0-1jvgiaxnn3qb6",
+      "issued": 1795873645.692238,
+      "status": "allocated"
+    }
+  ],
+  "completed_setup_cells": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "same_vm_conda_version": "26.3.2",
+  "drive_mount": "verified",
+  "result_root": "MyDrive/thesis/result/scanobjectnn_c/cloudfixer_plain/20261128-132944_cloudfixer-scan-five-s5-seed0",
+  "native_checks": [
+    "CUDA tensor sum",
+    "FPS",
+    "KNN",
+    "Chamfer identical input",
+    "EMD finite output"
+  ],
+  "environment": {
+    "python": "3.8.20 | packaged by conda-forge | (default, Sep 30 2024, 17:52:49) \n[GCC 13.3.0]",
+    "numpy": "1.21.2",
+    "torch": "2.1.2+cu121",
+    "torch_cuda": "12.1",
+    "gpu": "NVIDIA L4",
+    "gpu_memory_bytes": 23659151360
+  },
+  "setup_receipt_sha256": "f50d79982e2b2808c7422a250f70b83a268bef2a4c01f384bb40a575de914ab1",
+  "input_chunks_uploaded": 126,
+  "input_chunks_required": 139,
+  "research_started": false,
+  "account_at_loss": {
+    "balance": 921.61,
+    "rate": 0,
+    "assignments": 0
+  },
+  "observed_loss_utc": "2026-11-28T14:51:53Z"
+}
