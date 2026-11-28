@@ -1,0 +1,55 @@
+{
+  "utc": "2026-11-28T17:23:26.966629+00:00",
+  "hardware_session": "tta-surface-four-models-a100-20261128-r24",
+  "physical_mount": {
+    "utc": "2026-11-28T17:24:17.045250+00:00",
+    "physical_mount": true,
+    "wheel_bytes": 5717,
+    "boot_id": "4298ecff-2977-48a0-af98-58fd04577006",
+    "session": "tta-surface-four-models-a100-20261128-r24",
+    "endpoint": "gpu-a100-s-ass1c0-3jnsutx03bum7",
+    "official_drivemount_exit": 0
+  },
+  "campaign_sha256": "9875e07edbcf0bda46cc3e3cca3fe10fda60a27f10c84f1c23a359000e618417",
+  "uniform_profile_sha256": "f7aff2efbde2a3ab6c7699e2d67cb46b075a63211f7e5c569069720b97484d71",
+  "drive_path": "/content/drive/MyDrive/thesis/result/surface_four_models_20261128/campaign_fix1",
+  "source_block_count": 32,
+  "previous_host_verified_blocks": 29,
+  "new_verified_blocks": [
+    {
+      "start": 928,
+      "stop": 960,
+      "sha256": "57653d21edc5af311705d564e62cf432dcfd2f67374a7737ba986cca0ebcda2f",
+      "origin": "fresh read from r24 mounted Drive"
+    },
+    {
+      "start": 960,
+      "stop": 992,
+      "sha256": "87c1364c1a3005825c1cf14726a3e1f216a99529d1ff948611b17d2a32eec7fe",
+      "origin": "fresh read from r24 mounted Drive"
+    },
+    {
+      "start": 992,
+      "stop": 1024,
+      "sha256": "a58aee15f12f9a7ace1f975f345fd9c20032d7852ec259676c3370db57c617e3",
+      "origin": "fresh read from r24 mounted Drive"
+    }
+  ],
+  "unique_ids": 1024,
+  "per_model_records": 1024,
+  "model_object_records": 4096,
+  "host_recount_sha256": "c4121b60b57b748dfafac624e2cd3178456aa5014be9520a22ec296ddcd7a1ee",
+  "budget": {
+    "utc": "2026-11-28T17:21:15.956369+00:00",
+    "session": "tta-surface-four-models-a100-20261128-r24",
+    "last_independently_verified_geometries": 928,
+    "remaining_geometries": 36092,
+    "r3_measured_geometries_per_s": 1.0199,
+    "nominal_remaining_inference_h": 9.83,
+    "original_allocation_checkpoint_utc": "2026-11-29T03:12:38.033753+00:00",
+    "updated_stop_utc": "2026-11-29T06:12:38.033753+00:00",
+    "rate_cu_h": 8.16,
+    "maximum_session_cu_at_that_rate": 122.4,
+    "recovery": "SHA-verified blocks, independent local mirror, cross-device provenance; only the missing or damaged ranges are evaluated."
+  }
+}
