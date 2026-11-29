@@ -27,3 +27,28 @@
 [Run/Open, 15.20 UTC] r4–r23 tahsis istekleri hizmet hatası verdi. r24 standart A100, tek aktif atama olarak 15.12 UTC’de açıldı. A100-SXM4-40GB, 40.960 MiB ve 8,16 CU/saat. Aynı VM’de Conda restartı ve ilk iki hazırlık hücresi doğrulandı. Yeni VM için Drive onayı istendi. r3 ve r24 bellek kapasitesi farklı olduğu için ortak kimlikteki veri, model, nümerik ayarlar ve örnek girişleri ayrıca denetlenecek. Her blok hangi fiziksel A100’de hesaplandıysa o kampanya kimliği ve süreleriyle arşivlenecek. [Oturum kaydı](evidence/cloudfixer_surface_four_20261128/r24_assignment.json)
 
 [Run, 2026-11-28 17.24 UTC] r24 üzerinde fiziksel Drive mount ve 5.717 baytlık KNN wheel doğrulandı. Önceki kampanyanın Uniform klasöründe SHA dosyasıyla birlikte 32 blok bulundu. İlk 29 blok yerel ayna üzerinden, ID 928–1023 arasındaki üç ek blok r24 üzerinden doğrudan Drive’dan indirilerek doğrulandı. Aynı kampanya ve profil SHA değerleriyle PM ve t0 yeniden sayıldı. Kurtarma sınırı Uniform ID 0–1023, toplam 4.096 model kaydı. Yeni 40 GB GPU ile çıkarımdan önce dört bozulmanın eşdeğerliği denetlenecek. İzin beklemesi iki saati aştığı için ilk 12 saatlik kontrol korundu, son durma sınırı r24 tahsisinden 15 saat sonrasına alındı. 8,16 CU/saat üzerinden r24 için bu üst sınır 122,4 CU. [Drive ve kurtarma kanıtı](evidence/cloudfixer_surface_four_20261128/r24_drive_recovery.json)
+
+## Tam test sonucu
+
+[Run, 2026-11-29 04:44 UTC] Dört modelde 148.080 PM/t0 kaydı ve 1.170 kapalı blok doğrulandı. All-15 aday PM doğrulukları DGCNN %71,92, CurveNet %74,68, PointNeXt %75,56, Point-MAE %71,76.
+
+| Model | PM doğru/37.020 | PM (%) | PM−CF (yp) | PM−SCD PM (yp) | Rotation PM (%) | Rotation PM−CF (yp) |
+|---|---:|---:|---:|---:|---:|---:|
+| DGCNN | 26625 | 71,92 | +0,64 | +0,78 | 70,10 | -5,88 |
+| CurveNet | 27648 | 74,68 | -1,25 | +0,44 | 77,15 | -6,16 |
+| PointNeXt | 27974 | 75,56 | +0,55 | +1,29 | 62,07 | -0,93 |
+| Point-MAE | 26567 | 71,76 | Eksik referans | Eksik referans | 58,87 | Eksik referans |
+
+37.020 ortak geometrinin dört sınıflandırıcıyla toplam senkronize çıkarım süresi 36630,56 s, ortak geometri süresi 7016,45 s. Hız 1,01 nesne/s, p50/p95 980,81/1091,98 ms, en yüksek PyTorch bellek tahsisi 615,12 MiB. [Cihaz ve model bazında ölçüm](evidence/cloudfixer_surface_four_20261128/hardware_segments.csv).
+
+Point-MAE için tam tarihsel Background 1.270/2.468, aday PM 897/2.468. Aynı 128 ID × 15 bozulmada aday 1309/1.920, üç tarihsel CF tekrarının ortalaması %63,59 ve eşli fark +4,58 yüzde puanı. Tam all-15 CF farkı eksik referans olarak kalır. [128 ID karşılaştırması](evidence/cloudfixer_surface_four_20261128/pointmae_paired128.csv).
+
+[60 hücrede doğru/toplam, gerçek t0, kabul ve kaybeden bozulmalar](evidence/cloudfixer_surface_four_20261128/report.md) · [Makinece okunur bozulma tablosu](evidence/cloudfixer_surface_four_20261128/per_corruption.csv) · [Diğer 14 ve overall](evidence/cloudfixer_surface_four_20261128/summary.csv).
+
+Ham arşiv `MyDrive/thesis/result/surface_four_models_20261128/campaign_resume24/raw-bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968.zip`, SHA-256 `bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968`. Teslim paketi `MyDrive/thesis/result/surface_four_models_20261128/delivery/20261128-123912_pose_pca_surface_t50_seed0_delivery.zip`, SHA-256 `056472f3940855315f693781551eb2c4f5d7a5ee8379e49eaa1bb536159e18a7`. [Drive geri okuma kaydı](evidence/cloudfixer_surface_four_20261128/drive_delivery.json).
+
+Her yeni model seed 0 ile ölçüldü. Karşılaştırmalar aynı özgün ID ve etiketleri kullanır. Tarihsel CF ve SCD sonuçlarında batch ve RNG akışı farklıdır. Tez baseline’ı SCD + PM olarak kalır.
+
+Point-MAE Cutout için tarihsel koşunun tamamlanmış bloklarındaki 0–959 numaralı özgün nesneler ayrıca eşlendi. Bu 960 nesnede aday PM 783, gerçek t0 775, plain CF 700 doğru verdi. Eşli PM−CF farkı +8,65 yüzde puanı. [Eşleşen blokların doğrulama kaydı](evidence/cloudfixer_surface_four_20261128/pointmae_cutout_partial.json).
+
+[Ham ZIP](https://drive.google.com/open?id=1Mv1FWIT7QHz6sJVE9b6AUbnPhUElVE-C) · [Teslim ZIP](https://drive.google.com/open?id=local-31261)

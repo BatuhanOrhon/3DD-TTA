@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-29T04:44:21.316083+00:00",
+  "session": "tta-surface-four-models-a100-20261128-r24",
+  "endpoint": "gpu-a100-s-ass1c0-3jnsutx03bum7",
+  "raw_archive": "raw-bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968.zip",
+  "raw_archive_sha256": "bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968",
+  "raw_drive_path": "MyDrive/thesis/result/surface_four_models_20261128/campaign_resume24/raw-bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968.zip",
+  "delivery_drive_path": "MyDrive/thesis/result/surface_four_models_20261128/delivery/20261128-123912_pose_pca_surface_t50_seed0_delivery.zip",
+  "delivery_sha256": "056472f3940855315f693781551eb2c4f5d7a5ee8379e49eaa1bb536159e18a7",
+  "delivery_bytes": 697722,
+  "model_object_records": 148080,
+  "independently_verified_blocks": 1170,
+  "raw_drive_url": "https://drive.google.com/open?id=1Mv1FWIT7QHz6sJVE9b6AUbnPhUElVE-C",
+  "delivery_drive_url": "https://drive.google.com/open?id=local-31261"
+}

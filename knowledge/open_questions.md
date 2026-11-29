@@ -2,8 +2,8 @@
 
 - [x] DGCNN, CurveNet ve PointNeXt için 15 tam CF ve SCD referans hücresi model başına doğrulandı. Point-MAE için tam Background ve 128 özgün ID’lik eşli panel elde edildi.
 - [x] Dört donmuş modelde aynı geometrinin üç okuması GPU’da denetlendi. Üç stres koşulunda B1 seçildi. İlk Drive blokları ayrı CPU sayımını geçti.
-- [ ] 60 hücrenin her birinde 2.468 özgün ID, Rotation ve diğer 14 bozulma etkisi, ortak ve model başına süre, ham ZIP ve teslim paketinin Drive doğrulaması.
-- [ ] Yerel tarihsel Point-MAE all-15 plain CF referansı eksik. Eşli panel ve Background kendi paydalarıyla değerlendirilecek.
+- [x] 60 hücrenin her birinde 2.468 özgün ID doğrulandı. Rotation, diğer 14, ortak ve model başına süreler raporlandı. Ham ZIP ve teslim paketi Drive’dan geri okundu. [Tam deney ve tablolar](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu).
+- [ ] Yerel tarihsel Point-MAE all-15 plain CF referansı eksik. 128 ID’lik eşli panel, tam Background ve Cutout’un kapanmış 960 ID’si kendi paydalarıyla değerlendirildi. [Tam deney ve tablolar](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu).
 
 [Deney ve doğrulama kaydı](cloudfixer_surface_four_models_20261128.md)
 

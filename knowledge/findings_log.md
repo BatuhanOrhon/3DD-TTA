@@ -10274,3 +10274,5 @@ Kayıt: [corruption ayrıntıları](cloudfixer_baseline_corruption_diagnostics_2
 ## 2026-11-29 — ScanObjectNN-C beş model için tamamlandı
 
 [Run] Şiddet 5 taramasında dört modelin genel doğruluğu arttı. En büyük artış DGCNN’de 739 ek doğru tahminle +8,48 puandı. Point2Vec 59 daha az doğru tahminle −0,68 puan değişti. Temiz kontrolde beş model de geriledi. 11.680 blok bağımsız olarak yeniden sayıldı. [Genel ve koşul bazında sonuçlar](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).
+
+[Run, 2026-11-29 04:44 UTC] Dört modelde 148.080 PM/t0 kaydı ve 1.170 kapalı blok doğrulandı. All-15 aday PM doğrulukları DGCNN %71,92, CurveNet %74,68, PointNeXt %75,56, Point-MAE %71,76. [Tam deney ve tablolar](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu)
