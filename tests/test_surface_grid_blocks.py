@@ -199,3 +199,47 @@ def test_replacement_a100_can_resume_only_identical_science_and_native_parity(tm
     with pytest.raises(ValueError):
         register(parity)
     assert json.loads((tmp_path/"campaign.json").read_bytes())["runtime"]["checkpoint_sha256"]["prior"]=="a"*64
+
+
+def test_partial_joint_scores_survive_interruption_and_match_verified_blocks(tmp_path):
+    grid = manifest()
+    grid.update(corruptions=["rotation", "gaussian"], readouts=["late3", "terminal"],
+                pm_policies={"late3": {"temperature": 1., "weights": [1,1,1]},
+                             "terminal": {"temperature": 1., "weights": [1]}})
+    manifest_sha = sha(canonical(grid))
+    meta = dict(manifest_sha256=manifest_sha, labels=LABELS.tolist(),
+                probes={c["id"]: PROBES for c in grid["candidates"]})
+    worker.sealed(tmp_path / "campaign.json", canonical(meta))
+    attempt = "1"*32
+    worker.sealed(tmp_path / "attempts" / (attempt + ".runtime.json"),
+                  canonical(dict(attempt=attempt, science_sha256=sha(canonical(meta)))))
+    calls = []
+
+    def predict(runtime, condition, ids, config, seed):
+        calls.append((condition, ids))
+        if len(calls) == 3:
+            raise InterruptedError("VM lost after first condition")
+        result = sample(ids)
+        if condition == "rotation":
+            for i, label in enumerate(result["labels"]):
+                result["logits"][i, :, :, label] = 10
+        return result
+
+    args = dict(grid=grid, phase="development", shard=0, shards=1, selection=None,
+                selection_sha256=None, manifest_sha256=manifest_sha, campaign=meta,
+                runtime=None, predict=predict, measure=lambda f: (f(), 1., 1.), root=tmp_path, attempt=attempt)
+    with pytest.raises(InterruptedError):
+        worker.run_blocks(**args)
+    def progress(condition):
+        return json.loads(worker.checked(worker.disk_reader(tmp_path/"progress"/"baseline"), condition+".json"))
+    first = progress("rotation")
+    assert first["objects_per_model"] == 3 and not first["complete_candidate"]
+    assert first["correct_by_policy_model"]["late3"] == [3]*4
+    stats = worker.run_blocks(**args)
+    assert stats["reused"] == 2 and progress("rotation") == first
+    complete = progress("gaussian")
+    assert complete["complete_candidate"] and complete["objects_per_model"] == 6
+    assert complete["correct_by_policy_model"]["terminal"] == [3]*4
+    from scripts.analyze_surface_grid import score
+    all_scores = score(grid, manifest_sha, tmp_path, "development")
+    assert all_scores["baseline","terminal"].sum((0,1,2)).tolist() == complete["correct_by_policy_model"]["terminal"]

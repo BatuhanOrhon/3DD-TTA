@@ -57,13 +57,16 @@ def iter_units(grid: dict, phase: str, shard: int = 0, shards: int = 1, selectio
     else:
         raise ValueError("Validation requires a locked selection and development accepts none")
     assigned = [name for index, name in enumerate(names) if index % shards == shard and name in active]
-    # SurfaceRuntime keeps one complete corruption dataset in memory.
-    for condition in conditions:
-        for name in assigned:
-            for seed in seeds:
-                for start in range(0, len(ids), grid["block_size"]):
-                    yield dict(phase=phase, candidate=name, corruption=condition, seed=seed,
-                               offset=start, ids=ids[start:start + grid["block_size"]])
+    # Complete each joint candidate across all corruptions before moving to the next one.
+    if phase == "development" and "pm_policies" in grid:
+        pairs = ((condition, name) for name in assigned for condition in conditions)
+    else:
+        pairs = ((condition, name) for condition in conditions for name in assigned)
+    for condition, name in pairs:
+        for seed in seeds:
+            for start in range(0, len(ids), grid["block_size"]):
+                yield dict(phase=phase, candidate=name, corruption=condition, seed=seed,
+                           offset=start, ids=ids[start:start + grid["block_size"]])
 
 
 def receipt_path(unit: dict) -> Path:
@@ -183,11 +186,15 @@ def run_blocks(*, grid, phase, shard, shards, selection, selection_sha256, manif
         raise ValueError("Locked selection refers to a different grid manifest")
     configs = {c["id"]: c["config"] for c in grid["candidates"]}
     counts = dict(written=0, reused=0)
+    partial = phase == "development" and "pm_policies" in grid
+    if partial:
+        from scripts.analyze_surface_grid import readouts
+        correct = np.zeros((len(grid["readouts"]), len(MODELS)), dtype=np.int64)
     for unit in iter_units(grid, phase, shard, shards, selection):
         path = receipt_path(unit)
         metadata = dict(campaign=campaign, manifest_sha256=manifest_sha256, selection_sha256=selection_sha256)
         if (root / path).exists():
-            read_block(root, unit, **metadata)
+            result = read_block(root, unit, **metadata)
             counts["reused"] += 1
         else:
             result, wall, peak = measure(lambda: predict(runtime, unit["corruption"], unit["ids"],
@@ -195,6 +202,23 @@ def run_blocks(*, grid, phase, shard, shards, selection, selection_sha256, manif
             write_block(root, unit, result, attempt=attempt, wall_seconds=wall, peak_mib=peak, **metadata)
             counts["written"] += 1
             print("GRID_BLOCK_VERIFIED", str(path), counts, flush=True)
+        if partial:
+            conditions = grid["corruptions"]
+            condition = unit["corruption"]
+            if condition == conditions[0] and unit["offset"] == 0:
+                correct.fill(0)
+            predictions = readouts(result["logits"], grid["readouts"], grid["pm_policies"])
+            labels = np.asarray(result["labels"])[:, None]
+            for index, name in enumerate(grid["readouts"]):
+                correct[index] += (predictions[name] == labels).sum(axis=0)
+            if unit["offset"] + len(unit["ids"]) == len(grid["dev_ids"]):
+                covered = conditions[:conditions.index(condition) + 1]
+                record = dict(candidate=unit["candidate"], manifest_sha256=manifest_sha256,
+                              science_sha256=sha(canonical(campaign)), seed=unit["seed"], models=list(MODELS),
+                              conditions=covered, objects_per_model=len(grid["dev_ids"]) * len(covered),
+                              complete_candidate=covered == conditions,
+                              correct_by_policy_model=dict(zip(grid["readouts"], correct.tolist())))
+                sealed(root / "progress" / unit["candidate"] / (condition + ".json"), canonical(record))
     return counts
 
 
@@ -207,7 +231,9 @@ def source_archive(runtime, historical_manifest):
     names = set(expected) | {"scripts/run_surface_grid.py", "scripts/surface_grid_geometry.py", "cloudfixer_store.py",
                              "scripts/run_cloudfixer_surface_four.py", "research_artifacts.py",
                              "scripts/prepare_surface_grid.py", "scripts/analyze_surface_grid.py",
-                             "cfgs/cloudfixer_surface512.json"}
+                             "cfgs/cloudfixer_surface512.json", "scripts/prepare_surface_grid_joint.py",
+                             "scripts/analyze_surface_grid_weights.py", "scripts/analyze_cloudfixer_surface_four.py",
+                             "cfgs/surface_grid_20261129.json"}
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as out:
         for key in sorted(names):

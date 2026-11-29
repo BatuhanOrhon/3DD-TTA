@@ -31,21 +31,43 @@ def save_table(path, rows):
     MountStore(path.parent).put(path.name, buffer.getvalue().encode())
 
 
-def readouts(logits, names):
+LEGACY_PM = {
+    "late3": {"temperature": 1.0, "weights": [1, 1, 1]},
+    "late2": {"temperature": 1.0, "weights": [1, 1]},
+    "late4": {"temperature": 1.0, "weights": [1, 1, 1, 1]},
+    "late3_terminal2": {"temperature": 1.0, "weights": [1, 1, 2]},
+}
+
+
+def readouts(logits, names, policies=None):
+    """Apply temperature per probe, then average the native suffix's class probabilities."""
     logits = np.asarray(logits, dtype=np.float64)
     if logits.ndim != 4 or logits.shape[-1] != 40 or not np.isfinite(logits).all():
         raise ValueError("Invalid per-object/head/probe/class logits")
-    probs = np.exp(logits - logits.max(-1, keepdims=True))
-    probs /= probs.sum(-1, keepdims=True)
+    centered = logits - logits.max(-1, keepdims=True)
+    definitions = LEGACY_PM if policies is None else policies
+    by_temperature = {}
     out = {}
-    for key in names:
-        n = {"late3": 3, "late2": 2, "late4": 4, "late3_terminal2": 3}[key]
-        if probs.shape[2] < n:
-            raise ValueError("Insufficient late probes")
-        values = probs[:, :, -n:].sum(axis=2)
-        if key == "late3_terminal2":
-            values += probs[:, :, -1]
-        out[key] = values.argmax(axis=-1)
+    for name in names:
+        policy = definitions[name]
+        weights = policy["weights"]
+        temperature = policy["temperature"]
+        if (not np.isfinite(temperature) or temperature <= 0 or not weights
+                or any(type(w) is not int or w < 0 for w in weights) or not any(weights)):
+            raise ValueError("Invalid probability readout parameters")
+        if len(weights) > centered.shape[2]:
+            raise ValueError("Insufficient native probes for " + name)
+        if temperature not in by_temperature:
+            probs = np.exp(centered / temperature)
+            probs /= probs.sum(-1, keepdims=True)
+            by_temperature[temperature] = probs
+        probs = by_temperature[temperature]
+        if all(w == 1 for w in weights):
+            values = probs[:, :, -len(weights):].sum(axis=2)
+        else:
+            # A normalized weighted average and its positive multiple have the same argmax.
+            values = sum(w * probs[:, :, j - len(weights)] for j, w in enumerate(weights) if w)
+        out[name] = values.argmax(axis=-1)
     return out
 
 
@@ -56,7 +78,8 @@ def archived_dev(grid, archive):
         raise ValueError("Unexpected baseline source archive")
     counts = {}
     id_labels = {}
-    names = [k for k in grid["readouts"] if k != "late4"]
+    policies = grid.get("pm_policies", LEGACY_PM)
+    names = [k for k in grid["readouts"] if len(policies[k]["weights"]) <= 3]
     accepted = {}
     with zipfile.ZipFile(archive) as z:
         for cond in grid["corruptions"]:
@@ -77,7 +100,7 @@ def archived_dev(grid, archive):
                     included.extend(ids[use].tolist())
                     logits = np.stack([a[h + "_logits"][use] for h in grid["models"]], axis=1)
                     known = np.stack([a[h + "_pm"][use] for h in grid["models"]], axis=1)
-                    predictions = readouts(logits, names)
+                    predictions = readouts(logits, names, policies)
                     if not np.array_equal(predictions["late3"], known):
                         raise ValueError("Archived PM mismatch")
                     accepted[cond] += int(a["accepted"][use].sum())
@@ -110,6 +133,10 @@ def score(grid, grid_sha, store, phase, selection=None, selection_sha=None):
     conds = grid["corruptions"] if phase == "development" else grid["validation_corruptions"]
     ids = grid["dev_ids"] if phase == "development" else grid["validation_ids"]
     seeds = [grid["development_seed"]] if phase == "development" else grid["validation_seeds"]
+    locked_pairs = None
+    if phase == "validation" and "pm_policies" in grid:
+        winner = selection["winner"]
+        locked_pairs = {("baseline", "late3"), (winner["id"], winner["readout"])}
     scores = {}
     labels = {}
     for unit in iter_units(grid, phase, selection=selection):
@@ -121,7 +148,10 @@ def score(grid, grid_sha, store, phase, selection=None, selection_sha=None):
         for i, y in zip(a["ids"], a["labels"]):
             if int(y) != labels.setdefault(int(i), int(y)):
                 raise ValueError("Inconsistent label for original ID")
-        pred = readouts(a["logits"], grid["readouts"])
+        names = grid["readouts"] if locked_pairs is None else [
+            name for name in grid["readouts"] if (unit["candidate"], name) in locked_pairs
+        ]
+        pred = readouts(a["logits"], names, grid.get("pm_policies"))
         si = seeds.index(unit["seed"])
         ci = conds.index(unit["corruption"])
         for name, values in pred.items():
@@ -136,7 +166,8 @@ def score(grid, grid_sha, store, phase, selection=None, selection_sha=None):
                 raise ValueError("Invalid block coverage")
             dest[si, ci, sl] = values == a["labels"][:, None]
     required = [c["id"] for c in grid["candidates"]] if selection is None else selection["candidate_ids"]
-    if set(scores) != {(k, n) for k in required for n in grid["readouts"]} or any(
+    expected = locked_pairs or {(k, n) for k in required for n in grid["readouts"]}
+    if set(scores) != expected or any(
         np.any(v < 0) for v in scores.values()
     ):
         raise ValueError("Incomplete candidate/seed/condition/ID/model coverage")

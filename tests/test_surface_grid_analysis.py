@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 
 from scripts.analyze_surface_grid import choose, evaluate, readouts, save_json, main
 from scripts.prepare_surface_grid import ROOT, make_manifest
@@ -46,7 +47,8 @@ def test_winner_and_holdout_use_probabilities_and_separate_seed_objects(tmp_path
         raise AssertionError("Existing selection changed")
 
 
-def test_analysis_from_durable_blocks(tmp_path, monkeypatch):
+@pytest.mark.parametrize("joint", [False, True])
+def test_analysis_from_durable_blocks(tmp_path, monkeypatch, joint):
     from cloudfixer_store import canonical, sha
     from scripts import run_surface_grid as worker
     import sys
@@ -59,6 +61,10 @@ def test_analysis_from_durable_blocks(tmp_path, monkeypatch):
         corruptions=["rotation"],
         candidates=grid["candidates"][:2],
     )
+    if joint:
+        from scripts.analyze_surface_grid import LEGACY_PM
+        grid["pm_policies"] = dict(LEGACY_PM, weighted={"temperature": 1.5, "weights": [5, 4, 1]})
+        grid["readouts"] = list(grid["pm_policies"])
     raw = canonical(grid)
     manifest = tmp_path / "grid.json"
     manifest.write_bytes(raw)
@@ -116,3 +122,23 @@ def test_analysis_from_durable_blocks(tmp_path, monkeypatch):
     assert all(
         (tmp_path / name).is_file() for name in ["development.csv", "summary.csv", "per_corruption.csv"]
     )
+
+
+def test_joint_readout_temperatures_and_suffix_agree_with_independent_average():
+    rng = np.random.default_rng(6)
+    logits = rng.normal(size=(8, 4, 5, 40)).astype(np.float32) * 3
+    policies = {
+        "p1": {"temperature": 0.75, "weights": [0, 4, 1]},
+        "p2": {"temperature": 1.5, "weights": [1, 0, 3, 2, 1]},
+        "late3": {"temperature": 1.0, "weights": [1, 1, 1]},
+    }
+    result = readouts(logits, policies, policies)
+    for key, policy in policies.items():
+        weights = policy["weights"]
+        raw = logits[:, :, -len(weights):].astype(np.float64) / policy["temperature"]
+        probs = np.exp(raw - raw.max(axis=-1, keepdims=True))
+        expected = np.average(probs / probs.sum(axis=-1, keepdims=True), axis=2, weights=weights)
+        np.testing.assert_array_equal(result[key], expected.argmax(-1))
+    np.testing.assert_array_equal(result["late3"], readouts(logits, ["late3"])["late3"])
+    with pytest.raises(ValueError):
+        readouts(logits, ["bad"], {"bad": {"temperature": 0, "weights": [1]}})
