@@ -10276,3 +10276,5 @@ Kayıt: [corruption ayrıntıları](cloudfixer_baseline_corruption_diagnostics_2
 [Run] Şiddet 5 taramasında dört modelin genel doğruluğu arttı. En büyük artış DGCNN’de 739 ek doğru tahminle +8,48 puandı. Point2Vec 59 daha az doğru tahminle −0,68 puan değişti. Temiz kontrolde beş model de geriledi. 11.680 blok bağımsız olarak yeniden sayıldı. [Genel ve koşul bazında sonuçlar](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).
 
 [Run, 2026-11-29 04:44 UTC] Dört modelde 148.080 PM/t0 kaydı ve 1.170 kapalı blok doğrulandı. All-15 aday PM doğrulukları DGCNN %71,92, CurveNet %74,68, PointNeXt %75,56, Point-MAE %71,76. [Tam deney ve tablolar](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu)
+
+[Run] 2026-11-29T04:46:41.321401+00:00 tarihinde r24 Drive yazmaları tamamlandı ve bu işe ait tta-surface-four-models-a100-20261128-r24 sunucu envanterinden kaldırıldı. Dört modelin doğrulanmış sonuçları daha önce 8bc5b395c7ba ile yayımlandı. [Kapanış kaydı](evidence/cloudfixer_surface_four_20261128/closure.json).

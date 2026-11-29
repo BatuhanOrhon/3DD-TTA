@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-29T04:46:41.321401+00:00",
+  "stop_issued_utc": "2026-11-29T04:46:38.344963+00:00",
+  "session": "tta-surface-four-models-a100-20261128-r24",
+  "endpoint": "gpu-a100-s-ass1c0-3jnsutx03bum7",
+  "server_confirmed_absent": true,
+  "remaining_assignments": 1,
+  "usage_before": "Current balance: 795.32 compute units\nUsage rate: 8.16/hr\nActive assignments: 1",
+  "usage_after": "Current balance: 795.32 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+  "drive_flush_verified": true,
+  "results_commit": "8bc5b395c7ba74c855417e33ae1ed71fdb9234a9"
+}
