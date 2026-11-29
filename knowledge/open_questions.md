@@ -3265,3 +3265,5 @@ Availability is a dated filename inventory, not weight/training-log validation.
 - [Answered, 2026-11-29] ModelNet40 XYZ difüzyon ağırlığıyla plain CloudFixer’ın ScanObjectNN-C şiddet 5 etkisi beş modelde ölçüldü. Dört model iyileşti, Point2Vec 0,68 puan geriledi. [Beş modelin tam test sonucu](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).
 
 [Open, 2026-11-29] 32 geometri ve dört geç PM okumasında geliştirme kazananı, seçimden ayrılmış 96 nesnede tüm 15 bozulmada ve iki seed'de mevcut baseline'ın dört model ortalamasını yükseltiyor mu? Eşli nesne bootstrap aralığı ve model/bozulma bazında zararlar raporlanacak. [Kayıtlı arama ve erken sonuçlar](surface_grid_pilot_20261129.md)
+
+[Answered, 2026-11-29] Sabit t50 geometrisinde 67 PM ağırlığı arasından seçilen 0,50/0,40/0,10, ayrı 128 nesnede eşit geç üçlünün 0,26 puan gerisinde kaldı. [Arşivde ağırlık seçimi ve bağımsız nesne paneli](surface_grid_pilot_20261129.md#sabit-geometride-ek-pm-ağırlık-taraması)

@@ -51,3 +51,15 @@ Aynı 64 nesnede t50 PCA Rotation'da 31, LiDAR'da 4, Cutout'ta 2, Density'de 1 k
 ## Sabit geometride ek PM ağırlık taraması
 
 [Design, arşivden yeni ağırlıklar ölçülmeden önce] Aynı t50 geometri için t20/t10/t0 sınıf olasılıkları üzerinde 0,1 aralıklı, negatif olmayan ve toplamı bir olan 66 ağırlık üçlüsü ile eşit üçlü (1/3, 1/3, 1/3) taranır. Geliştirme nesneleri, altı bozulma ve dört modelin eşit ağırlıklı hedefi ana deneyle aynıdır. Eşit doğru sayısında eşit üçlüye Öklid mesafesi en küçük olan, mesafe de eşitse t20 ve ardından t10 ağırlığı en küçük olan kazanır. Kazanan dosyaya mühürlendikten sonra doğrulama için ana deneyin seçim ve doğrulama nesneleri ile önceki PCA pilot nesneleri çıkarılır. Kalan ID'ler `SHA256(surface-grid-weights-holdout-20261129:<ID>)` ile sıralanır ve ilk 128 alınır. Bu nesnelerin 15 bozulmasında arşivde bulunan seed 0 ile kazanan ve mevcut eşit üçlü eşli ölçülür. Bu bölüm ana geometri taramasının dört PM seçeneğini veya ayrık 96 nesnesini değiştirmez.
+
+[Run/Decision] 67 üçlü arasında tek geliştirme kazananı **t20/t10/t0 = 0,50 / 0,40 / 0,10** oldu. Eşit PM 978/1.536 (%63,67), kazanan 986/1.536 (%64,19), fark +0,52 yüzde puan. Ağırlıklar sabitlendikten sonra 128 ayrık nesnede tüm 15 bozulma ve dört modelde 7.680 karar değerlendirildi. Eşit PM 5.752/7.680 (%74,90), aday 5.732/7.680 (%74,64), fark −0,26 puan. Nesne bazında eşli bootstrap %95 aralığı [−0,48, −0,05] puan. Aday 23 yanlışı düzeltti, 43 doğruyu bozdu. Bu sabit geometri ve seed 0 pilotuna göre baseline'da eşit geç üçlü PM korunuyor. Bu bulgu yeni geometrilerin sıralamasını belirlemez.
+
+| Model | Eşit geç üçlü PM | 0,50 / 0,40 / 0,10 | Fark (puan) |
+|---|---:|---:|---:|
+| DGCNN | %72,66 | %72,66 | 0,00 |
+| CurveNet | %75,57 | %75,26 | −0,31 |
+| PointNeXt | %76,77 | %76,51 | −0,26 |
+| Point-MAE | %74,58 | %74,11 | −0,47 |
+| Dördünün ortalaması | %74,90 | %74,64 | −0,26 |
+
+Her model için payda 128 × 15 = 1.920. [Geliştirme sıralaması](evidence/surface_grid_20261129/weight_ranking.csv) · [Sabitlenen ayar ve ayrı ID listesi](evidence/surface_grid_20261129/weight_selection.json) · [Doğrulamanın tüm model ve bozulma sayımları](evidence/surface_grid_20261129/weight_validation.json).
