@@ -1,0 +1,39 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "ids": [
+    3,
+    89,
+    131,
+    135,
+    255,
+    259,
+    267,
+    365
+  ],
+  "logits_shape": [
+    8,
+    4,
+    5,
+    40
+  ],
+  "native_acceptance": [
+    true,
+    false
+  ],
+  "native_exact": true,
+  "payload_bytes": 27880,
+  "payload_sha256": "3ea468194162da19c8dc3e84a3cb8bda57f5c9354fef5b95be5da87d44e4bf2d",
+  "probe_indices": [
+    40,
+    30,
+    20,
+    10,
+    0
+  ],
+  "relative_path": "blocks/development/baseline/rotation/seed-0/0000.json",
+  "run_attempt": "c4b195bfde73431494fd2b98a02ff6eb",
+  "science_sha256": "efa3fcd20664781423151ee4967c2c162ab722ec766b434275e27eca20b24ad2",
+  "session": "tta-surface-grid-a100-20261129-r48",
+  "status": "Drive independent first-block readback passed",
+  "wall_seconds": 12.242412491999858
+}
