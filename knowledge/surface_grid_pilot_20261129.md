@@ -63,3 +63,7 @@ Aynı 64 nesnede t50 PCA Rotation'da 31, LiDAR'da 4, Cutout'ta 2, Density'de 1 k
 | Dördünün ortalaması | %74,90 | %74,64 | −0,26 |
 
 Her model için payda 128 × 15 = 1.920. [Geliştirme sıralaması](evidence/surface_grid_20261129/weight_ranking.csv) · [Sabitlenen ayar ve ayrı ID listesi](evidence/surface_grid_20261129/weight_selection.json) · [Doğrulamanın tüm model ve bozulma sayımları](evidence/surface_grid_20261129/weight_validation.json).
+
+[Run/Operator, 17:03 UTC] İlk 30 A100 isteği yüksek ve standart RAM seçeneklerinde `Service Unavailable` döndürdü. Colab sunucu envanterinde aktif oturum yoktu, kullanım 0,00 CU/saat, bakiye 795,32 CU idi. Yeni 32 geometri için kabul edilmiş blok sayısı sıfırdı. Yerel tahsis işlemi ayrık `screen` içinde izlemeye devam ediyor. VM alındığında Terminal üzerinden Drive onayı açılır. Hazırlık doğrulanınca yerel izleyici geliştirme shard'larını, seçim kilidini ve doğrulamayı sırayla yürütür. `result/preparation/surface_grid_20261129/allocations.jsonl`, `operator_screen.log` ve `supervisor_state/` canlı durum kayıtlarıdır.
+
+[Integration] Bilimsel kod, kayıtlı konfigürasyon, CPU sonuçları, testler ve araştırma notları `origin/thesis-integration` üzerinde `fe7a599906c8ef0825679a594d520d83c177b3f3` sürümünde. Ek PM testi dahil 230 hedefli test geçti. Geçici Colab kurulum araçları, ham veri ve ağırlıklar çalışma dizininde tutuldu.
