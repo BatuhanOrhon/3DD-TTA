@@ -3263,3 +3263,5 @@ Availability is a dated filename inventory, not weight/training-log validation.
 [Open, 2026-11-28] Aynı nesne, seed ve sabit t50 PCA önerisiyle ham gözlem/t50 normalleri ve vetosuz kontrol nasıl ayrışır? Aynı kabul edilmiş R, yalnız sınıflandırma çıktısına uygulanınca zincir içi geri beslemenin sağladığı kazanç korunur mu? [Kanıtın sınırı ve ayırt edici deneyler](cloudfixer_surface_attribution_20261128.md)
 
 - [Answered, 2026-11-29] ModelNet40 XYZ difüzyon ağırlığıyla plain CloudFixer’ın ScanObjectNN-C şiddet 5 etkisi beş modelde ölçüldü. Dört model iyileşti, Point2Vec 0,68 puan geriledi. [Beş modelin tam test sonucu](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).
+
+[Open, 2026-11-29] 32 geometri ve dört geç PM okumasında geliştirme kazananı, seçimden ayrılmış 96 nesnede tüm 15 bozulmada ve iki seed'de mevcut baseline'ın dört model ortalamasını yükseltiyor mu? Eşli nesne bootstrap aralığı ve model/bozulma bazında zararlar raporlanacak. [Kayıtlı arama ve erken sonuçlar](surface_grid_pilot_20261129.md)

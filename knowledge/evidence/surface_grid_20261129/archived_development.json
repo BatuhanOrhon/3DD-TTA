@@ -1,0 +1,146 @@
+{
+  "accuracy_pct": {
+    "late2": 63.346354166666664,
+    "late3": 63.671875,
+    "late3_terminal2": 63.411458333333336
+  },
+  "correct": {
+    "late2": 973,
+    "late3": 978,
+    "late3_terminal2": 974
+  },
+  "correct_by_corruption_model": {
+    "late2": {
+      "background": [
+        25,
+        10,
+        37,
+        17
+      ],
+      "cutout": [
+        43,
+        53,
+        52,
+        51
+      ],
+      "density": [
+        40,
+        53,
+        54,
+        53
+      ],
+      "gaussian": [
+        53,
+        55,
+        55,
+        53
+      ],
+      "lidar": [
+        21,
+        20,
+        22,
+        22
+      ],
+      "rotation": [
+        45,
+        50,
+        46,
+        43
+      ]
+    },
+    "late3": {
+      "background": [
+        25,
+        10,
+        38,
+        18
+      ],
+      "cutout": [
+        44,
+        51,
+        51,
+        51
+      ],
+      "density": [
+        42,
+        53,
+        54,
+        54
+      ],
+      "gaussian": [
+        55,
+        55,
+        56,
+        53
+      ],
+      "lidar": [
+        21,
+        19,
+        22,
+        21
+      ],
+      "rotation": [
+        47,
+        51,
+        44,
+        43
+      ]
+    },
+    "late3_terminal2": {
+      "background": [
+        25,
+        10,
+        38,
+        17
+      ],
+      "cutout": [
+        44,
+        51,
+        52,
+        51
+      ],
+      "density": [
+        41,
+        53,
+        54,
+        53
+      ],
+      "gaussian": [
+        52,
+        55,
+        55,
+        53
+      ],
+      "lidar": [
+        21,
+        20,
+        22,
+        22
+      ],
+      "rotation": [
+        46,
+        52,
+        44,
+        43
+      ]
+    }
+  },
+  "manifest_sha256": "8e20cf691eccc21f0189ae1c183cab27575d564ad6aedcf32940a89a25c8a230",
+  "models": [
+    "dgcnn",
+    "curvenet",
+    "pointnext",
+    "pointmae"
+  ],
+  "n_decisions": 1536,
+  "pose_accepted_by_corruption": {
+    "background": 0,
+    "cutout": 2,
+    "density": 1,
+    "gaussian": 0,
+    "lidar": 4,
+    "rotation": 31
+  },
+  "scope": "development only; frozen baseline geometry; historical seed 0 logits",
+  "source_sha256": "bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968"
+}

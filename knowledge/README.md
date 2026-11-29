@@ -1,3 +1,5 @@
+**[Run/Open, 29 Kasım 2026] Güncel baseline için dört-modelli parametre pilotu.** Önceden kayıtlı 64 geliştirme nesnesi ve altı bozulmada mevcut geç üçlü PM arşivden %63,67. Yeni geometriler ve ayrık 96 nesnede doğrulama için A100 tahsisi istendi. [Parametreler, ilk sayımlar ve kurtarma protokolü](surface_grid_pilot_20261129.md)
+
 **[User report/Decision, 29 Kasım 2026] Güncel tez baseline’ı `pose_pca_surface_t50` + geç PM.** Önceki SCD + PM’ye göre tam Rotation kazancı Point2Vec’te +16,90, DGCNN’de +11,95, CurveNet’te +5,15, PointNeXt’te +17,87 puan. Point-MAE için eşli panel ve kısmi tarihsel kapsam ayrı raporlandı. [Güncel baseline, beş modelin sonuçları ve çalıştırma komutları](current_baseline.md) · [Dört modelin bozulma bazında 60 sonucu](evidence/cloudfixer_surface_four_20261128/report.md)
 
 **[Run] 2026-11-29 — ScanObjectNN-C üzerinde CloudFixer ve beş kaynak model.** 15 bozulmanın şiddet 5 taramasında kaynağa göre değişimler Point2Vec −0,68, Point-MAE +6,31, DGCNN +8,48, CurveNet +6,78 ve PointNeXt +4,21 puan. [Sonuçlar, checkpoint’ler ve arşiv](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).

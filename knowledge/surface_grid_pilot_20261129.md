@@ -1,0 +1,50 @@
+# Yüzey onaylı XYZ pilot parametre taraması — 29 Kasım 2026
+
+[User decision] Amaç, ModelNet40-C'de DGCNN, CurveNet, PointNeXt ve Point-MAE top-1 doğruluklarının eşit ağırlıklı ortalamasını yükselten ortak ayarı bulmak. Kullanıcı pilot taramayı, gerekirse ikinci A100'ü ve Drive'a artımlı yazmayı istedi. Başlangıç ortak dalı 8b6fbc126c5fb2fead86134cd881a045f9fa5f92. Model ve veri kimlikleri önceki [dört model koşusundaki](cloudfixer_surface_four_models_20261128.md) ile aynı. XYZ prior b64841d0, dört sınıflandırıcı e9eb118c / 1288beba / 4c9c6dea / 507e0bbf.
+
+[Design] Şiddet 5. Geliştirmede Rotation, Background, Gaussian, Density, Cutout ve LiDAR kullanılır. Nesne ID'leri etiketlerden, tahminlerden ve başarı durumundan bağımsız olarak belirlenir. 64 geliştirme ve bunlardan ayrık 96 doğrulama nesnesi, önceki özel PCA/surface pilot ID'leri hariç. Dört modelin her biri aynı nesne ve aynı geometriyi görür. Geliştirme seed 0, doğrulama seed 0 ve 1. B1. Eşit nesne sayılarıyla önce her model ve bozulmanın doğruluğu, sonra bunların eşit ortalaması. Tek bir global ayar seçilir. Geliştirme pilotunun optimumu ve tüm veri kümesinin optimumu farklı iddialardır. ModelNet40 test ailesi önceki çalışmalarda kullanıldı.
+
+Önceden belirlenen arama, merkezde mevcut baseline, tek etken kontrolleri ve dengeli iki seviyeli kesirli faktöriyel taramayı içerir. N, K, proksimal SCD gücü ve kırpma oranı, PCA zamanı, açı sınırları, özdeğer aralığı, iki yarının toleransı, yüzey merkez/komşu sayısı ve onay eşiği denenir. Her adayın beş son okuması (dört ara + terminal) arşivlenir. İkili/üçlü/dörtlü geç olasılık ortalaması ve terminale iki ağırlık veren geç üçlü ortalama aynı logitlerden hesaplanır. Baseline için birincil okuma son üç eşit ağırlıktır. En yüksek geliştirme doğru sayısı kazanır. Eşitlikte baseline geometrisi, ardından daha az ters adım, sonra manifest sırası; okuma sırası geç üçlü, ikili, dörtlü, ağırlıklı üçlü. Kazanan ve baseline, ayrık 96 nesnede tüm 15 bozulmada iki seed ile eşli karşılaştırılır. Aynı geometri kazanırsa tek arşivden iki okuma hesaplanır. Sonuçlar model, bozulma ve seed başına verilir. Fark için özgün nesne üzerinden eşli bootstrap. Varsayılan baseline bilimsel karar sonrasına kadar korunur.
+
+| Ayarlanabilir parametre | Mevcut değer | Pilot değerleri |
+|---|---:|---|
+| Ters difüzyon adımları N | 8 | 6, 8, 12 |
+| Başlangıç zaman indeksi K | 80 | 60, 80, 100 |
+| SCD proksimal gücü τ | 0,10 | 0,05, 0,10, 0,20 |
+| SCD'de tutulan oran | 0,95 | 0,90, 0,95, 0,98 |
+| PCA adımının K içindeki konumu | 0,625 → t50 | 0,50, 0,625, 0,75. En yakın yerel zaman adımı kullanılır. |
+| En küçük PCA açısı | 5° | 3°, 5°, 8° |
+| En büyük PCA açısı | 30° | 22°, 30° |
+| En küçük özdeğer aralığı | 0,05 | 0,025, 0,05, 0,08 |
+| İki yarının açı toleransı | 10° | 6°, 10°, 14° |
+| Yüzey yama merkezi sayısı | 256 | 128, 256, 384 |
+| Merkez başına komşu sayısı | 16 | 12, 16, 24 |
+| Yüzey onayı için en düşük skor farkı | 0,015 | 0,008, 0,015, 0,025 |
+
+Toplam 32 geometri, bir merkez, 12 tek etken kontrolü, ikili kombinasyonları dengeli kapsayan 16 koşul ve üç hedefli etkileşimden oluşur. Aynı olasılık ortalaması dört kaynak modele uygulanır. [Tüm parametre kombinasyonları ve nesne ID'leri](../cfgs/surface_grid_20261129.json)
+
+[Planned] Görev dalı experiment/surface-grid-pilot-20261129. Sahip olunan ilk oturum ailesi tta-surface-grid-a100-20261129-rN. Önceki B1 dört-model süresi yaklaşık 1,01 nesne/s, burada beş okuma vardır. En çok 32 × 64 × 6 = 12.288 geliştirme yörüngesi, ardından en çok 2 × 96 × 15 × 2 = 5.760 doğrulama yörüngesi. Kurulum ve yazmalarla tahmini toplam 6–11 A100 saat, tarihsel 6,73–10,99 CU/saat ile yaklaşık 40–121 CU. Toplam 12 aktif A100-saat operasyonel sınırı (yaklaşık 81–132 CU); gerçek hız smoke ile güncellenecek. İlk GPU'nun ölçülen kalan geliştirme süresi 6 saati aşarsa, ikinci A100'ün kurulum maliyeti dahil zaman kazancı pozitifse ve toplam bütçeye sığıyorsa ayrı aday shard'ları kullanılabilir. Her çalıştırma öncesinde tam manifest ve çalışacak kaynakların hashleri kaydedilir.
+
+[Recovery] Yeni VM başına on hücreli kanonik kurulum, cell1 sonrası aynı VM doğrulaması, Drive izni, native CUDA/veri/checkpoint doğrulaması ve eski sampler ile B1 eşlik testi uygulanır. Her sekiz özgün ID'de Drive'a ham logit, ID, etiket, seed, konfigürasyon ve SHA-256 kayıt edilir. Ayrık shard'lar aynı birimi yazmaz. Yeni VM yalnızca doğrulanmış kayıtları atlar. Farklı kaynak/veri kimliği, kalıcı SHA uyuşmazlığı, sayısal sorun veya baseline eşlik kaybında bilimsel çalışma durur. Oturum kapanırsa aynı manifest ve kalıcı sonuç klasörüyle yeni A100'de sürdürülür. Kapatma kullanıcının ayrı iznine bağlıdır.
+
+Yerel hazırlık result/preparation/surface_grid_20261129/. Drive MyDrive/thesis/result/surface_grid_20261129/. İşçi python -m scripts.run_surface_grid, tarama manifesti cfgs/surface_grid_20261129.json. Başlangıçta Colab CLI 0.8.0, sıfır aktif tahsis, bakiye 795,32 CU. İlk A100 bilimsel sonuçları ve gerçek süre bekleniyor.
+
+## Arşivden ölçülen başlangıç
+
+[Run, 29 Kasım] Tarihsel dört-model ham arşiv SHA-256 `bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968`. Blok SHA değerleri ve geç üçlü PM'nin arşivlenmiş kararları bire bir doğrulandı. Aşağıdaki kapsam 64 geliştirme nesnesi × 6 bozulma × 4 model, şiddet 5, seed 0. Arşiv üç logit içerdiği için geç dörtlü PM yeni koşuda ölçülür.
+
+| Geç olasılık ortalaması | Doğru / 1.536 | Dört modelin ortalaması |
+|---|---:|---:|
+| Son üç, eşit | 978 | %63,67 |
+| Son iki, eşit | 973 | %63,35 |
+| Son üç, terminalin ağırlığı iki | 974 | %63,41 |
+
+Aynı 64 nesnede t50 PCA Rotation'da 31, LiDAR'da 4, Cutout'ta 2, Density'de 1 kez kabul edildi. Gaussian ve Background'da hiç kabul edilmedi. Altı bozulma eşit ağırlıklı. [Model ve bozulma bazında tam sayımlar](evidence/surface_grid_20261129/archived_development.json).
+
+## Tekrar çalıştırma ve doğrulama
+
+[Code] Bilimsel kod `15a569905ee663da0c4fa166808f87a98cd3629a`. 28 dosyalık dağıtım ZIP SHA-256 `83421af8b4c215c00e3b1f7baa6f3b8959a1b5f882118d9e2392454ba8c72d3c`. Manifest SHA-256 `8e20cf691eccc21f0189ae1c183cab27575d564ad6aedcf32940a89a25c8a230`. Model yükleyicisi, XYZ sampler, yüzey normali ve PCA referans kodu tarihsel dört-model kaynağıyla aynı. 229 hedefli CPU testi geçti. İki shard'ın toplam 1.536 geliştirme bloğu üzerinde çakışmadığı, blok yazımında kesintiden sonra devam, kaynak/nesne/seed değişikliğinin reddi ve sentetik logitlerden seçim ile doğrulamaya kadar tüm yol test edildi.
+
+İki geliştirme işçisi kullanıldığında `--shards 2 --shard 0` ve `--shards 2 --shard 1` ayrı oturumlara atanır. Tek A100'de de aynı iki iş ardışık yürür. Her sekiz nesne fiziksel Drive bağlama yolunda `MyDrive/thesis/result/surface_grid_20261129/campaign/blocks/` altına ve denetim kayıtlarına yazılır. Aynı kaynak ve manifestle yeniden başlatılan işçi, bozuk veya farklı blokları kabul etmez. Tüm adaylar bitince `analysis/selection.json` sabitlenir. Doğrulama `analysis/summary.csv`, `analysis/per_corruption.csv` ve `analysis/validation_results.json` üretir. A100 çalışma sınırı bilimsel süreçleri kapsar. Sonrasında açık tutulan VM'nin Colab tüketimi ayrı izlenir.
+
+[Operator/Open] İlk A100 tahsis isteği 16:13 UTC'de gönderildi. İlk sekiz deneme `Service Unavailable` döndürdü. Bu sekiz denemede VM tahsisi veya yeni geometri sonucu oluşmadı. Başarısız tahsis kayıtları `result/preparation/surface_grid_20261129/allocations.jsonl` içinde.
