@@ -1,0 +1,208 @@
+{
+  "attempt": "c4b195bfde73431494fd2b98a02ff6eb",
+  "baseline_full_development": {
+    "by_model": [
+      234,
+      239,
+      265,
+      240
+    ],
+    "correct": 978,
+    "decisions": 1536
+  },
+  "by_corruption": {
+    "background": {
+      "baseline_by_model": [
+        25,
+        10,
+        38,
+        18
+      ],
+      "baseline_correct": 91,
+      "decisions": 256,
+      "delta_pp": -7.8125,
+      "harms": 25,
+      "k60_by_model": [
+        17,
+        6,
+        37,
+        11
+      ],
+      "k60_correct": 71,
+      "n_objects_conditions": 64,
+      "repairs": 5
+    },
+    "cutout": {
+      "baseline_by_model": [
+        44,
+        51,
+        51,
+        51
+      ],
+      "baseline_correct": 197,
+      "decisions": 256,
+      "delta_pp": 1.5625,
+      "harms": 6,
+      "k60_by_model": [
+        47,
+        53,
+        51,
+        50
+      ],
+      "k60_correct": 201,
+      "n_objects_conditions": 64,
+      "repairs": 10
+    },
+    "density": {
+      "baseline_by_model": [
+        42,
+        53,
+        54,
+        54
+      ],
+      "baseline_correct": 203,
+      "decisions": 256,
+      "delta_pp": 0.390625,
+      "harms": 9,
+      "k60_by_model": [
+        41,
+        52,
+        57,
+        54
+      ],
+      "k60_correct": 204,
+      "n_objects_conditions": 64,
+      "repairs": 10
+    },
+    "gaussian": {
+      "baseline_by_model": [
+        55,
+        55,
+        56,
+        53
+      ],
+      "baseline_correct": 219,
+      "decisions": 256,
+      "delta_pp": 0.390625,
+      "harms": 4,
+      "k60_by_model": [
+        55,
+        56,
+        55,
+        54
+      ],
+      "k60_correct": 220,
+      "n_objects_conditions": 64,
+      "repairs": 5
+    },
+    "lidar": {
+      "baseline_by_model": [
+        19,
+        15,
+        19,
+        17
+      ],
+      "baseline_correct": 70,
+      "decisions": 224,
+      "delta_pp": 0.44642857142856984,
+      "harms": 4,
+      "k60_by_model": [
+        19,
+        15,
+        18,
+        19
+      ],
+      "k60_correct": 71,
+      "n_objects_conditions": 56,
+      "repairs": 5
+    },
+    "rotation": {
+      "baseline_by_model": [
+        47,
+        51,
+        44,
+        43
+      ],
+      "baseline_correct": 185,
+      "decisions": 256,
+      "delta_pp": 2.34375,
+      "harms": 5,
+      "k60_by_model": [
+        50,
+        52,
+        45,
+        44
+      ],
+      "k60_correct": 191,
+      "n_objects_conditions": 64,
+      "repairs": 11
+    }
+  },
+  "common_subset": {
+    "baseline_by_model": [
+      232,
+      235,
+      262,
+      236
+    ],
+    "baseline_correct": 965,
+    "decisions": 1504,
+    "delta_pp": -0.465425531914887,
+    "harms": 53,
+    "k60_by_model": [
+      229,
+      234,
+      263,
+      232
+    ],
+    "k60_correct": 958,
+    "n_objects_conditions": 376,
+    "repairs": 46
+  },
+  "configs": {
+    "baseline": {
+      "half_disagreement": 10.0,
+      "max_angle": 30.0,
+      "min_angle": 5.0,
+      "min_gap": 0.05,
+      "min_margin": 0.015,
+      "normal_centers": 256,
+      "normal_neighbors": 16,
+      "pose_index": 50,
+      "retained": 0.95,
+      "start": 80,
+      "steps": 8,
+      "tau": 0.1
+    },
+    "only_start": {
+      "half_disagreement": 10.0,
+      "max_angle": 30.0,
+      "min_angle": 5.0,
+      "min_gap": 0.05,
+      "min_margin": 0.015,
+      "normal_centers": 256,
+      "normal_neighbors": 16,
+      "pose_index": 38,
+      "retained": 0.95,
+      "start": 60,
+      "steps": 8,
+      "tau": 0.1
+    }
+  },
+  "heads": [
+    "dgcnn",
+    "curvenet",
+    "pointnext",
+    "pointmae"
+  ],
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "receipt_index_sha256": "0ac9eefbd54de5c7de95009e1e3d584b7c766943476495cdc833bf9f86a9f01f",
+  "science_sha256": "efa3fcd20664781423151ee4967c2c162ab722ec766b434275e27eca20b24ad2",
+  "scope": "recovered development prefix; equal late3, seed0, equal four-head weighting; no winner selected",
+  "seconds_per_trajectory": 1.5397122912315742,
+  "session": "tta-surface-grid-a100-20261129-r48",
+  "verified_blocks": {
+    "baseline": 48,
+    "only_start": 47
+  }
+}
