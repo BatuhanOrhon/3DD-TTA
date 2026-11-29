@@ -1,0 +1,360 @@
+{
+  "baseline_correct_by_corruption": [
+    185,
+    91,
+    219,
+    203,
+    197,
+    83
+  ],
+  "block_index_sha256": "0a348e5ada6801c278a0327a1e3656bcfdaeca6ac6f6e8e9474f5fb8664e84e2",
+  "campaign_sha256": "efa3fcd20664781423151ee4967c2c162ab722ec766b434275e27eca20b24ad2",
+  "corruptions": [
+    "rotation",
+    "background",
+    "gaussian",
+    "density",
+    "cutout",
+    "lidar"
+  ],
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "models": [
+    "dgcnn",
+    "curvenet",
+    "pointnext",
+    "pointmae"
+  ],
+  "n_decisions_per_geometry": 1536,
+  "n_raw_blocks": 624,
+  "policies_per_geometry": 204,
+  "rows": {
+    "baseline": {
+      "best_correct": 987,
+      "best_pm": "late4",
+      "by_model": [
+        234,
+        239,
+        265,
+        240
+      ],
+      "changed_config": {},
+      "delta_by_corruption": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_pp": 0.0,
+      "fixed_correct": 978,
+      "harms": 0,
+      "repairs": 0
+    },
+    "only_half_disagreement": {
+      "best_correct": 977,
+      "best_pm": "late4",
+      "by_model": [
+        233,
+        238,
+        261,
+        236
+      ],
+      "changed_config": {
+        "half_disagreement": 6.0
+      },
+      "delta_by_corruption": [
+        -10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_pp": -0.6510416666666666,
+      "fixed_correct": 968,
+      "harms": 10,
+      "repairs": 0
+    },
+    "only_max_angle": {
+      "best_correct": 951,
+      "best_pm": "late4",
+      "by_model": [
+        227,
+        236,
+        254,
+        226
+      ],
+      "changed_config": {
+        "max_angle": 22.0
+      },
+      "delta_by_corruption": [
+        -36,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "delta_pp": -2.2786458333333335,
+      "fixed_correct": 943,
+      "harms": 36,
+      "repairs": 1
+    },
+    "only_min_angle": {
+      "best_correct": 987,
+      "best_pm": "late4",
+      "by_model": [
+        234,
+        239,
+        265,
+        240
+      ],
+      "changed_config": {
+        "min_angle": 3.0
+      },
+      "delta_by_corruption": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_pp": 0.0,
+      "fixed_correct": 978,
+      "harms": 0,
+      "repairs": 0
+    },
+    "only_min_gap": {
+      "best_correct": 989,
+      "best_pm": "late4",
+      "by_model": [
+        235,
+        239,
+        266,
+        241
+      ],
+      "changed_config": {
+        "min_gap": 0.025
+      },
+      "delta_by_corruption": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_pp": 0.1953125,
+      "fixed_correct": 981,
+      "harms": 0,
+      "repairs": 3
+    },
+    "only_min_margin": {
+      "best_correct": 988,
+      "best_pm": "late5_T1p5",
+      "by_model": [
+        234,
+        239,
+        264,
+        240
+      ],
+      "changed_config": {
+        "min_margin": 0.008
+      },
+      "delta_by_corruption": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "delta_pp": -0.06510416666666667,
+      "fixed_correct": 977,
+      "harms": 1,
+      "repairs": 0
+    },
+    "only_normal_centers": {
+      "best_correct": 987,
+      "best_pm": "late4",
+      "by_model": [
+        234,
+        239,
+        265,
+        240
+      ],
+      "changed_config": {
+        "normal_centers": 128
+      },
+      "delta_by_corruption": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_pp": 0.0,
+      "fixed_correct": 978,
+      "harms": 0,
+      "repairs": 0
+    },
+    "only_normal_neighbors": {
+      "best_correct": 987,
+      "best_pm": "late4",
+      "by_model": [
+        234,
+        239,
+        265,
+        240
+      ],
+      "changed_config": {
+        "normal_neighbors": 12
+      },
+      "delta_by_corruption": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta_pp": 0.0,
+      "fixed_correct": 978,
+      "harms": 0,
+      "repairs": 0
+    },
+    "only_pose_fraction": {
+      "best_correct": 986,
+      "best_pm": "late4",
+      "by_model": [
+        234,
+        240,
+        263,
+        240
+      ],
+      "changed_config": {
+        "pose_index": 40
+      },
+      "delta_by_corruption": [
+        -2,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "delta_pp": -0.06510416666666667,
+      "fixed_correct": 977,
+      "harms": 2,
+      "repairs": 1
+    },
+    "only_retained": {
+      "best_correct": 984,
+      "best_pm": "late3_w2_1_7_T0p75",
+      "by_model": [
+        222,
+        241,
+        265,
+        247
+      ],
+      "changed_config": {
+        "retained": 0.9
+      },
+      "delta_by_corruption": [
+        -1,
+        0,
+        -2,
+        -2,
+        3,
+        -1
+      ],
+      "delta_pp": -0.1953125,
+      "fixed_correct": 975,
+      "harms": 28,
+      "repairs": 25
+    },
+    "only_start": {
+      "best_correct": 977,
+      "best_pm": "late3_w5_4_1",
+      "by_model": [
+        231,
+        237,
+        266,
+        235
+      ],
+      "changed_config": {
+        "pose_index": 38,
+        "start": 60
+      },
+      "delta_by_corruption": [
+        6,
+        -20,
+        1,
+        1,
+        4,
+        -1
+      ],
+      "delta_pp": -0.5859375,
+      "fixed_correct": 969,
+      "harms": 55,
+      "repairs": 46
+    },
+    "only_steps": {
+      "best_correct": 993,
+      "best_pm": "late3_w4_1_5",
+      "by_model": [
+        235,
+        245,
+        263,
+        249
+      ],
+      "changed_config": {
+        "pose_index": 53,
+        "steps": 6
+      },
+      "delta_by_corruption": [
+        3,
+        3,
+        2,
+        -3,
+        3,
+        6
+      ],
+      "delta_pp": 0.9114583333333334,
+      "fixed_correct": 992,
+      "harms": 18,
+      "repairs": 32
+    },
+    "only_tau": {
+      "best_correct": 986,
+      "best_pm": "late3_w0_0_10",
+      "by_model": [
+        232,
+        238,
+        258,
+        245
+      ],
+      "changed_config": {
+        "tau": 0.05
+      },
+      "delta_by_corruption": [
+        -3,
+        -2,
+        -2,
+        -4,
+        2,
+        4
+      ],
+      "delta_pp": -0.3255208333333333,
+      "fixed_correct": 973,
+      "harms": 32,
+      "repairs": 27
+    }
+  },
+  "scope": "Development only, 12 predeclared one-factor controls against the baseline; changing N or K also changes native pose/PM times",
+  "seed": 0,
+  "verified_counts": 10608
+}

@@ -118,3 +118,25 @@ Dört satırda tutulan oran 0,95. Son sütundaki PM'lerde sıcaklık 1. Aynı ge
 [Run/Recovery] r74 üstünde ilk 95 blok için 224 dosya Drive'dan doğrulandı. Yerel kopyaya göre eksik sekiz LiDAR nesnesi de Drive'da bulundu. Böylece yukarıdaki K60 karşılaştırması altı bozulmada 384 eşli örneğin tümünü kapsıyor. 46 karar düzeldi, 55 karar bozuldu. Rotation +6, Background −20, Gaussian +1, Density +1, Cutout +4 ve LiDAR −1 doğru. N6 ve K60 sonuçları geliştirme paneline aittir.
 
 [Run, 20:20 UTC] İki A100 farklı adayları çalıştırıyor. r89 (80 GB, saatte 10,99 CU), r74 (40 GB, saatte 8,16 CU) ile aynı baseline eşlik testini geçti. r89, iki işçiden alınan 159 blok ve 17 ara sayımın 368 dosyasını doğruladı. Önceki r48 koşusundan kendi işine ait 102 bloğu (816 nesne–geometri–bozulma) geçerli bulup atladı. Tutulan oran deneyindeki ilk eksik Rotation bloğunu 48. konumdan yazdı. N8/K80/t50'de yalnız SCD gücünü 0,10'dan 0,05'e indirince eşit üçlü PM 5 doğru kaybetti (−0,33 puan). Yerel canlı CSV, her geometrinin altıncı bozulması doğrulandıkça 12 geometri parametresini, dört model sonucunu ve 204 kural içindeki en yüksek geliştirme puanını içerir. Dosya yolu `result/modelnet40_c/surface_grid_joint_20261129/gelistirme_ara_sonuclari.csv`. [r89 devam kaydı ve ham SHA](evidence/surface_grid_20261129/r89_first_resumed_block.json) · [SCD gücü 0,05 için 204 PM sonucu](evidence/surface_grid_20261129/tau005_development_progress.json)
+
+## On iki parametre için tek değişkenli kontroller
+
+[Run, 29 Kasım 21:12 UTC] Baseline ve on iki tek değişkenli kontrolün 624 ham bloğu yeniden okundu. Her geometri için 384 nesne–bozulma çifti, dört model ve 1.536 karar var. 204 PM × dört model × 13 geometri için 10.608 doğru sayısı Drive'ın tam geometri kaydıyla eşleşti. Tablodaki farklar, onarımlar ve kayıplar mevcut baseline ve aynı eşit geç üçlü PM ile kıyaslanır. Son sütun her satırda 204 PM'nin en yüksek doğru sayısıdır.
+
+| Kontrol | Sabit PM doğru / 1.536 | Fark (puan) | Onarım | Kayıp | Rotation doğru farkı / 256 | En iyi PM doğru / 1.536 |
+|---|---:|---:|---:|---:|---:|---:|
+| Mevcut XYZ N8/K80/t50 | 978 | 0,00 | 0 | 0 | 0 | 987 |
+| Ters adım sayısı 8 → 6 (PCA t53) | 992 | +0,91 | 32 | 18 | +3 | 993 |
+| Başlangıç K80 → K60 (PCA t38) | 969 | −0,59 | 46 | 55 | +6 | 977 |
+| SCD gücü 0,10 → 0,05 | 973 | −0,33 | 27 | 32 | −3 | 986 |
+| SCD tutulan oran 0,95 → 0,90 | 975 | −0,20 | 25 | 28 | −1 | 984 |
+| N8/K80 üzerinde PCA t50 → t40 | 977 | −0,07 | 1 | 2 | −2 | 986 |
+| En küçük açı 5° → 3° | 978 | 0,00 | 0 | 0 | 0 | 987 |
+| En büyük açı 30° → 22° | 943 | −2,28 | 1 | 36 | −36 | 951 |
+| En küçük özdeğer aralığı 0,05 → 0,025 | 981 | +0,20 | 3 | 0 | +3 | 989 |
+| İki yarı arasındaki açı toleransı 10° → 6° | 968 | −0,65 | 0 | 10 | −10 | 977 |
+| Yüzey merkezi sayısı 256 → 128 | 978 | 0,00 | 0 | 0 | 0 | 987 |
+| Merkez başına komşu sayısı 16 → 12 | 978 | 0,00 | 0 | 0 | 0 | 987 |
+| Yüzey onay marjı 0,015 → 0,008 | 977 | −0,07 | 0 | 1 | 0 | 988 |
+
+N8/K80'de maksimum açı sınırını daraltınca Rotation'daki 36 kayıp, LiDAR'da bir onarım görüldü. Özdeğer eşiğini gevşetmek Rotation'da üç kararı düzeltti. Merkez ve komşu sayısını ayrı ayrı azaltmak ve alt açı sınırını gevşetmek, bu panelde sabit PM'nin hiçbir doğru/yanlış kararını değiştirmedi. N6/K80'in altı bozulmadaki net doğru farkları Rotation +3, Background +3, Gaussian +2, Density −3, Cutout +3 ve LiDAR +6. Her etki, burada sabit tutulan diğer parametrelerin değerlerine bağlıdır. [Bozulma farkları, model sayımları ve ham blok dizininin SHA-256 değeri](evidence/surface_grid_20261129/development_single_factor_recount.json)
