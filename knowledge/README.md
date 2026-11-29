@@ -1,3 +1,5 @@
+**[User report/Decision, 29 Kasım 2026] Güncel tez baseline’ı `pose_pca_surface_t50` + geç PM.** Önceki SCD + PM’ye göre tam Rotation kazancı Point2Vec’te +16,90, DGCNN’de +11,95, CurveNet’te +5,15, PointNeXt’te +17,87 puan. Point-MAE için eşli panel ve kısmi tarihsel kapsam ayrı raporlandı. [Güncel baseline, beş modelin sonuçları ve çalıştırma komutları](current_baseline.md) · [Dört modelin bozulma bazında 60 sonucu](evidence/cloudfixer_surface_four_20261128/report.md)
+
 **[Run] 2026-11-29 — ScanObjectNN-C üzerinde CloudFixer ve beş kaynak model.** 15 bozulmanın şiddet 5 taramasında kaynağa göre değişimler Point2Vec −0,68, Point-MAE +6,31, DGCNN +8,48, CurveNet +6,78 ve PointNeXt +4,21 puan. [Sonuçlar, checkpoint’ler ve arşiv](cloudfixer_scan_20261128.md#beş-modelin-tam-test-sonucu).
 
 **[Run] 2026-11-29 — Dört modelde yüzey onaylı t50 PCA tam testi.** Dört modelde 148.080 PM/t0 kaydı ve 1.170 kapalı blok doğrulandı. All-15 aday PM doğrulukları DGCNN %71,92, CurveNet %74,68, PointNeXt %75,56, Point-MAE %71,76. [Tam deney ve tablolar](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu).

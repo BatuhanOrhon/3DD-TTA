@@ -1,5 +1,7 @@
 # Point2Vec ile tam ModelNet40-C, yüzey onaylı t50 PCA
 
+[User report/Decision, 29 Kasım 2026] Aşağıdaki kararlar 24 Kasım Point2Vec çalışmasına aittir. Dört ek sınıflandırıcıdaki tam sonuçların ardından kullanıcı yüzey onaylı adayı yeni tez baseline’ı seçti. [Güncel karar](current_baseline.md) · [Dört sınıflandırıcının bulguları](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu)
+
 [User report/Decision, 24 Kasım 2026] Kullanıcı, 512 nesnelik kararın ardından yöntemi tüm test nesnelerinde ayrıca ölçmeyi istedi. Önceki pilotta her bozulmayı koruma ölçütü geçilmedi. Bu yeni tanımlayıcı tam değerlendirme eski kararı değiştirmez ve baseline seçimi yapmaz.
 
 [Code/Open] ModelNet40-C severity 5, yazarın tüm 2.468 test ID’si × 15 bozulma = 37.020 karar, clean hariç, seed 2, B1. Point2Vec SHA 6c1d4884…, XYZ prior b64841d0…, donmuş N8/K80 SCD + geç üçlü PM, t50 yüzey onaylı PCA. Adayın bilimsel kaynağı f44dc30, doğrulanan kaynak paketi a05b3f378f17… ve doğrulama arşivi a273d78157fa… . Aynı ID/bozulma/seed/RNG, etiket, SHA ve ayarlar doğrulandıktan sonra 512×15=7.680 önceki sonuç kullanılır. Kalan 29.340 aday GPU’da hesaplanır. Önceki iki farklı seed ve seed 0 keşif çalışmaları kapsam dışında. Tarihsel tam baseline ve CloudFixer tablolarıyla her bozulmada PM ve terminal karşılaştırılır. Eski referanslarla rastgele çekim sırası farklıdır. İlk 512 ve kalan 1.956 nesne ayrı da raporlanır.

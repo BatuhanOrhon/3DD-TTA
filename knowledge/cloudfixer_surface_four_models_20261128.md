@@ -47,10 +47,27 @@ Point-MAE için tam tarihsel Background 1.270/2.468, aday PM 897/2.468. Aynı 12
 
 Ham arşiv `MyDrive/thesis/result/surface_four_models_20261128/campaign_resume24/raw-bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968.zip`, SHA-256 `bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968`. Teslim paketi `MyDrive/thesis/result/surface_four_models_20261128/delivery/20261128-123912_pose_pca_surface_t50_seed0_delivery.zip`, SHA-256 `056472f3940855315f693781551eb2c4f5d7a5ee8379e49eaa1bb536159e18a7`. [Drive geri okuma kaydı](evidence/cloudfixer_surface_four_20261128/drive_delivery.json).
 
-Her yeni model seed 0 ile ölçüldü. Karşılaştırmalar aynı özgün ID ve etiketleri kullanır. Tarihsel CF ve SCD sonuçlarında batch ve RNG akışı farklıdır. Tez baseline’ı SCD + PM olarak kalır.
+Her yeni model seed 0 ile ölçüldü. Karşılaştırmalar aynı özgün ID ve etiketleri kullanır. Tarihsel CF ve SCD sonuçlarında batch ve RNG akışı farklıdır. Bu deneydeki “baseline PM” sütunu, ölçüm sırasında kullanılan önceki SCD + PM yöntemidir.
 
 Point-MAE Cutout için tarihsel koşunun tamamlanmış bloklarındaki 0–959 numaralı özgün nesneler ayrıca eşlendi. Bu 960 nesnede aday PM 783, gerçek t0 775, plain CF 700 doğru verdi. Eşli PM−CF farkı +8,65 yüzde puanı. [Eşleşen blokların doğrulama kaydı](evidence/cloudfixer_surface_four_20261128/pointmae_cutout_partial.json).
 
 [Ham ZIP](https://drive.google.com/open?id=1Mv1FWIT7QHz6sJVE9b6AUbnPhUElVE-C) · [Teslim ZIP](https://drive.google.com/open?id=1ubNxQtVZfAgAw2mMmzo7mdF6rowZKTDS)
 
 [Run] 2026-11-29T04:46:41.321401+00:00 tarihinde r24 Drive yazmaları tamamlandı ve bu işe ait tta-surface-four-models-a100-20261128-r24 sunucu envanterinden kaldırıldı. Dört modelin doğrulanmış sonuçları daha önce 8bc5b395c7ba ile yayımlandı. [Kapanış kaydı](evidence/cloudfixer_surface_four_20261128/closure.json).
+
+## Rotation kazancı ve yeni baseline kararı — 29 Kasım 2026
+
+[User report/Decision] Kullanıcı tam testlerin ardından `pose_pca_surface_t50` + geç PM’yi yeni tez baseline’ı seçti. Arşiv ve CSV’lerdeki `pm` alanı bugünkü baseline sonucunu, `baseline_pm` alanı önceki SCD + PM karşılaştırmasını gösterir. [Güncel yöntem ve komutlar](current_baseline.md)
+
+[Run] Rotation’da her model için 2.468, kalan 14 bozulmada 34.552 karar vardır. Aşağıdaki farkların birimi yüzde puandır.
+
+| Model | Rotation PM doğru / 2.468 | Rotation PM − SCD PM | Rotation PM − plain CF | Diğer 14 PM − SCD PM | Diğer 14 PM − plain CF |
+|---|---:|---:|---:|---:|---:|
+| DGCNN | 1.730 | +11,95 | −5,88 | −0,02 | +1,11 |
+| CurveNet | 1.904 | +5,15 | −6,16 | +0,10 | −0,90 |
+| PointNeXt | 1.532 | +17,87 | −0,93 | +0,10 | +0,65 |
+| Point-MAE | 1.453 | Tam referans eksik | Tam referans eksik | Tam referans eksik | Tam referans eksik |
+
+[Inference] Point2Vec’te önceki SCD + PM’ye karşı ölçülen Rotation kazanımı (+16,90 puan), tam SCD referansı olan üç ek sınıflandırıcıda da görüldü. Bu üç modelin diğer 14 bozulma üzerindeki net değişimi −6, +36 ve +35 doğrudur. Plain CloudFixer aynı üç modelin Rotation sonuçlarında öndedir. Background’da dört modelin tamamı plain CF’ye göre geriledi. DGCNN −11,39, CurveNet −18,92, PointNeXt −10,82 ve Point-MAE −15,11 puan. Point-MAE’nin eşli 128 Rotation nesnesinde yeni baseline 76, CF tekrarları 66, 66 ve 67 doğru verdi. [Bozulma sayımları](evidence/cloudfixer_surface_four_20261128/per_corruption.csv) · [Toplamlar](evidence/cloudfixer_surface_four_20261128/summary.csv) · [Eşli panel](evidence/cloudfixer_surface_four_20261128/pointmae_paired128.csv)
+
+[Run] Dönüş 37.020 ortak geometrinin 1.443’ünde (%3,90) kabul edildi. Bunların 916’sı Rotation’da (916/2.468, %37,12), 527’si diğer 14 bozulmadaydı (527/34.552, %1,53). İlk A100’den kaydedilmiş 32 blokta 1.024 özgün Uniform örneği korundu. İkinci A100, dört bozulmada girdi, yörünge ve sınıflandırıcı kontrolleri eşleştikten sonra kalan 1.138 bloğu üretti. Bütün bloklar ve son arşiv Drive’dan tekrar okundu. [Cihazlar arası eşdeğerlik](evidence/cloudfixer_surface_four_20261128/resume_parity.json) · [Cihaz bazında süre ve sayımlar](evidence/cloudfixer_surface_four_20261128/hardware_segments.csv)

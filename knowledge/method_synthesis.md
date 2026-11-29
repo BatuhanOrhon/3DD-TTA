@@ -1,3 +1,7 @@
+## 2026-11-29 — yüzey onaylı t50 PCA + geç PM
+
+[User report/Decision/Inference] Yeni çalışma referansı, donmuş XYZ diffusion zincirinde tek bir t50 poz önerisini gözlemin yerel yüzeyleriyle doğrular. Rotation’da önceki SCD + PM’ye göre artış, karşılaştırılabilir dört modelin tamamında görüldü. Background ve CurveNet’in plain CloudFixer karşısındaki genel kaybı, geometri politikasının sınırlarını gösteriyor. [Yöntem sözleşmesi](current_baseline.md) · [Model ve bozulma bazında değerlendirme](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu)
+
 ## 2026-11-12 — denoiser family and source-training confounds
 
 

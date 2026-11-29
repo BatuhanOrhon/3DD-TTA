@@ -1,5 +1,7 @@
 # Yeni agent için görev — Yüzey onaylı PCA ve dört source model
 
+[Run/Decision, 29 Kasım 2026] Bu görev tamamlandı. Aşağıdaki talimatlardaki SCD + PM, deneyin özgün karşılaştırma yöntemidir. Kullanıcı sonuçlar teslim edildikten sonra yüzey onaylı t50 PCA + geç PM’yi yeni çalışma baseline’ı seçti. [Tam sonuçlar](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu) · [Güncel çalıştırma sözleşmesi](current_baseline.md)
+
 Yeni bir Colab A100 oturumu aç. 3DD-TTA projesinin sabit `pose_pca_surface_t50` adayını **DGCNN, CurveNet, PointNeXt ve Point-MAE** ile ModelNet40-C test setinin tamamında çalıştır. Her modeli aynı source modelle daha önce hesapladığımız orijinal plain CloudFixer (vote1) ile karşılaştır. Asıl sorum, Point2Vec’teki Rotation kazancının diğer sınıflandırıcılara taşınıp taşınmadığı ve bunun diğer 14 bozulmaya, genel doğruluğa ve süreye etkisi. Çalışmayı sonuçları doğrulayıp teslim edene kadar takip et.
 
 ## Başlarken

@@ -1,5 +1,8 @@
 # Repository Map
 
+## Current baseline entrypoint — 2026-11-29
+
+[Code] `run_baseline.py` dispatches `calibrate`, `run`, `finalize` and `verify` to `scripts/run_cloudfixer_surface_four.py`. The frozen heads use `scripts/cloudfixer_surface_four_runtime.py`, the surface gate in `cloudfixer_rotation.py` and the updates in `cloudfixer_diffusion.py`. Point2Vec uses `scripts/run_cloudfixer_rotation.py --phase pose_pca_surface_t50` for a fresh baseline and `feedback_surface_full` for the archived pilot-reuse protocol. Historical 3DD-TTA flag-based commands and the LION profiles retain their dedicated implementations. [Current settings and evidence](current_baseline.md)
 
 ## 2026-11-21 — A/B baseline decision and geometry questions
 
@@ -25,7 +28,7 @@ limits remain under their dated protocols. Older A-running statements describe
 historical checkpoints: A/B are complete, no pending runtime task.
 
 
-## Current baseline entrypoint — 2026-11-08
+## Historical LION entrypoint — 2026-11-08
 
 [Code/Decision] `scripts/eval_chamfer_baseline.py` defaults to
 `lion_proximal_pm_n8_v1` / `3dd_proximal_pm_baseline`: all-corruptionN8,

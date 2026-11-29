@@ -1,6 +1,10 @@
 # Experiment and Reproducibility Protocol
 
-## Current operational baseline — 2026-11-08
+## Current operational baseline — 2026-11-29
+
+[User report/Decision/Code] Use `pose_pca_surface_t50` with late PM for new thesis comparisons. Report PM and actual t0 separately, with correct counts and denominators. Report Rotation, the other 14 corruptions and all 15. Match original IDs, severity, checkpoint and preprocessing. Identify the seed and batch schedule on both sides. For the four-head run, count surface acceptance and shared geometry time once per object–corruption pair. Keep plain CloudFixer and the prior SCD + PM separately identified. [Fixed settings, dataset coverage and commands](current_baseline.md)
+
+## Historical operational baseline — 2026-11-08
 
 [User decision/Code/Run/Open] New thesis comparisons use
 [`lion_proximal_pm_n8_v1`](current_baseline.md): existing cheap latentXYZ

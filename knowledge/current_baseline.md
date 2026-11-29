@@ -1,4 +1,49 @@
-# Current thesis operational baseline — 2026-11-21
+# Güncel tez baseline’ı — 29 Kasım 2026
+
+[User report/Decision] Yeni tez karşılaştırmalarında **`pose_pca_surface_t50` + geç Probability Mean (PM)** kullanılacak. Önceki `cloudfixer_xyz_proximal_pm_n8_k80_late_v1` yüzey dönüşünün katkısını ölçen tarihsel SCD + PM kontrolüdür. Yazarın plain CloudFixer (vote1) sonucu ayrıca raporlanır. Seçim, aynı dondurulmuş sınıflandırıcı üzerinde, aynı bozulma ve özgün örnek kimlikleriyle karşılaştırma yapılmasını gerektirir.
+
+[Code] Dondurulmuş CloudFixer XYZ prior ile K80’den sekiz ters güncelleme yapılır. Proximal SCD gücü τ=0,1 ve iki yönde tutulan oran %95’tir. t50 temiz tahmininden tek bir PCA dönüşü önerilir. Özdeğer aralığı, 5°–30° açı ve iki yarının yön tutarlılığı kontrollerinden geçen öneriyi ham girdinin yerel yüzey normalleri de desteklerse dönüş yörüngeye uygulanır. Onay çıkmazsa örnek SCD yörüngesinde devam eder. Her dondurulmuş model için t20 ve t10’daki SCD öncesi temiz tahminler ile gerçek terminal t0 ayrı ayrı sınıflandırılır. Üç softmax olasılığının float64 eşit ortalamasında en yüksek olasılıklı sınıf birincil karardır. Gerçek t0 sınıfı ikincil ölçümdür. [Sayısal örnek ve yüzey eşikleri](cloudfixer_surface_walkthrough_20261128.md) · [Uygulama](../cloudfixer_rotation.py)
+
+### Tam testte ölçülen doğruluk
+
+[Run] ModelNet40-C şiddet 5, 15 bozulma × 2.468 nesne. Her satırın paydası 37.020’dir. Clean örnekler dışarıda tutuldu. Son iki sütun aynı modelin tarihsel referansına göre yüzde puan farkıdır.
+
+| Model | Seed | PM doğru | PM (%) | Gerçek t0 (%) | PM − önceki SCD + PM | PM − plain CloudFixer |
+|---|---:|---:|---:|---:|---:|---:|
+| DGCNN | 0 | 26.625 | 71,92 | 71,49 | +0,78 | +0,64 |
+| CurveNet | 0 | 27.648 | 74,68 | 74,36 | +0,44 | −1,25 |
+| PointNeXt | 0 | 27.974 | 75,56 | 75,21 | +1,29 | +0,55 |
+| Point-MAE | 0 | 26.567 | 71,76 | 70,87 | Tam referans eksik | Tam referans eksik |
+| Point2Vec | 2 | 28.261 | 76,34 | 76,00 | +1,39 | −0,90 |
+
+Dört model 37.020 ortak geometriyi kullandı. Point2Vec ayrı çalıştırıldı. Tarihsel CF ve SCD ile batch ve rastgele çekim sırası farklıdır. Tam testler model başına bir seed içerir. ScanObjectNN-C için bu yüzey yönteminin tam test ölçümü açıktır. [Dört modelin 15’er satırı, çalışma süreleri ve eşli Point-MAE karşılaştırmaları](evidence/cloudfixer_surface_four_20261128/report.md) · [Point2Vec sayımları](evidence/surfacefull_20261124/full_comparison.json)
+
+### Çalıştırma ve doğrulama
+
+Ana giriş `python run_baseline.py`. `run` dört modelin kalibrasyonunu ve taramasını yürütür. Ölçülen A100 koşularında B1 seçildi. Aşağıdaki komut hazırlanmış Colab ortamında doğrulanmış manifest, ağırlıklar ve bağlı Drive kullanır. `DEADLINE_EPOCH` koşunun mutlak Unix bitiş sınırıdır. Aynı koşuyu sürdürmek için aynı `STORE` kullanılır. Koşucu kapanmış 32 nesnelik blokları (her bozulmada son blok 4 nesne) kimlik, SHA ve içerik bakımından doğrular.
+
+```bash
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+SETUP=/content/surface_four_setup
+STORE=/content/drive/MyDrive/thesis/result/surface_baseline_seed0
+python run_baseline.py run --store "$STORE" --deadline-epoch "${DEADLINE_EPOCH:?}" \
+  --manifest "$SETUP/package/manifest.json" --asset-root "$SETUP/assets" \
+  --official-root "$SETUP/official" --dataset-root /content/3DD-TTA/data/modelnet40_c \
+  --diffusion "$SETUP/official/checkpoints/diffusion_model_transformer_modelnet40.npy" \
+  --classifier "$SETUP/pointMAE_modelnet40.pth"
+python run_baseline.py finalize --store "$STORE"
+python run_baseline.py verify --archive "${RAW_ZIP:?}"
+```
+
+`RAW_ZIP`, `finalize` çıktısındaki ham ZIP’in yoludur. CPU’da yeniden saymak için aynı adlı `.zip.sha256` dosyasını yanında tutun. Farklı A100’e aktarılan bloklar için kaynak kampanya ve eşdeğerlik kaydı `run --resume-from … --parity-receipt …` ile verilir. [Dört modelin Drive teslim paketi](https://drive.google.com/open?id=1ubNxQtVZfAgAw2mMmzo7mdF6rowZKTDS) · [Ham ZIP](https://drive.google.com/open?id=1Mv1FWIT7QHz6sJVE9b6AUbnPhUElVE-C) · [SHA-256 ve Drive yolları](evidence/cloudfixer_surface_four_20261128/drive_delivery.json)
+
+Point2Vec ile yeni bir baseline koşusu için, Point2Vec ortamında `scripts/run_cloudfixer_rotation.py` kullanılır. Önce `--phase feedback_surface_smoke`, sonra aynı manifest ve Drive klasöründe ayrı bir çıktı diziniyle `--phase pose_pca_surface_t50` çalıştırılır. İki komutun da gerekli yolları `--manifest`, `--output` ve `--drive-folder` seçenekleridir. Bu giriş aynı tek yüzey kolunu, seed 2 ve B1 ile 37.020 kararın tamamına uygular. Kesintide kendi kapanmış bloklarından devam eder.
+
+Yukarıdaki tarihsel Point2Vec ölçümü, `--phase feedback_surface_full --surface-pilot PILOT.zip` yoluyla alınmıştı. Birebir tekrar için o koşunun sabitlenmiş ModelNet ortamı, kaynak paketi/manifesti ve doğrulanmış 512 nesnelik pilot ZIP’i kullanılır. Pilotun 7.680 kayıtlı kararı geri alındı, 29.340 yeni karar ölçüldü. [Çalıştırma sürümü, kaynak paketi ve tam sonuç](cloudfixer_surfacefull_gpu_20261124.md) · [Pilot ZIP kimliği](evidence/surfacefull_20261124/pilot_reuse.json)
+
+[Code/Run] Baseline seçim kodu `56897d2`. Dört modelin kaynak dosyaları ölçülen kampanyanın SHA değerleriyle eşleşti. Yeni komutların yönlendirmesi, Point2Vec’in pilotsuz tam koşu yolu ve tarihsel komutlar CPU’da test edildi. [Yazılım testleri ve iki ham arşivin doğrulaması](evidence/cloudfixer_surface_four_20261128/baseline_promotion_checks.json)
+
+## Tarihsel CloudFixer XYZ baseline’ı — 21 Kasım 2026
 
 [User report/Decision/Run/Code] Yeni yöntem geliştirmesinin ana referansı
 **CloudFixer XYZ diffusion + proximal N8/K80/τ=.1/retained=.95 + eşit geç PM

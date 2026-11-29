@@ -22,17 +22,19 @@ We propose a training-free, online 3D TTA method called **3DD-TTA** (3D Denoisin
 
 ## Thesis fork: current baseline
 
-The thesis baseline is **Chamfer + Probability Mean**, profile
-`chamfer_pm_n8_v1`: normal8/Background35 reverse steps, eta=.003,
-gamma=.03, lambda=.95, batch32, original decoder style and raw LION/EMA off.
-Average probabilities equally at clean2/4/6+terminal8 (Background:
-clean9/18/27+terminal35). Use **`scripts/eval_chamfer_baseline.py`** for
-ModelNet40-C or ScanObjectNN-C with the selected frozen source heads.
-Its standard CSV reports probability mean; terminal predictions are retained.
-See the [baseline contract and commands](knowledge/current_baseline.md) and
-[accepted transfer results and limits](knowledge/chamfer_depth_transfer_results_20261031.md).
-This is the fork's operational baseline, supported on140objects/three seeds;
-the original implementation and paper result tables below remain comparators.
+The thesis baseline is **`pose_pca_surface_t50` with late Probability Mean**.
+It uses the frozen CloudFixer XYZ prior, eight proximal SCD updates and one
+surface-confirmed PCA rotation proposal at t50. The primary prediction averages
+class probabilities at t20, t10 and the actual terminal t0.
+
+Use `python run_baseline.py --help` for the calibrated four-head ModelNet40-C
+runner. `run_baseline.py verify --archive` recounts a saved archive on CPU.
+The full tests cover DGCNN, CurveNet, PointNeXt and Point-MAE at seed 0,
+and Point2Vec in a separate seed-2 run. Historical 3DD-TTA commands are available
+under `python run_baseline.py legacy --help`.
+[Baseline settings and reproducible commands](knowledge/current_baseline.md) ·
+[Four-head results by corruption](knowledge/evidence/cloudfixer_surface_four_20261128/report.md) ·
+[Point2Vec results](knowledge/cloudfixer_surfacefull_gpu_20261124.md#tam-test-sonucu)
 
 ## Google Colab setup
 

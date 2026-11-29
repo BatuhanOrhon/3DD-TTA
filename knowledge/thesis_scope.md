@@ -1,3 +1,7 @@
+## 29 Kasım 2026 — yeni karşılaştırmaların referansı
+
+[User report/Decision] Tez yönteminin yeni referansı yüzey onaylı t50 PCA + geç PM’dir. ModelNet40-C üzerinde beş donmuş sınıflandırıcının tam sonuçları vardır. Diğer veri kümelerine ve seed’lere genelleme açık bir araştırma sorusudur. [Kapsam, sonuçlar ve tarihsel kontroller](current_baseline.md)
+
 ## 2026-11-08 — operational promotion and future readout/terminal tests
 
 [User decision/Open] Use [proximal N8+PM](current_baseline.md) as the new thesis

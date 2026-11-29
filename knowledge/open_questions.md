@@ -1,5 +1,7 @@
 ## 2026-11-28 — Yüzey onaylı t50 PCA dört modele taşınıyor mu?
 
+- [x] 29 Kasım’da kullanıcı yüzey onaylı t50 PCA + geç PM’yi yeni tez baseline’ı olarak seçti. [Karar, yöntem ve çalıştırma](current_baseline.md)
+- [ ] Tam ModelNet40-C karşılaştırmasında ek bağımsız seed’ler ve ScanObjectNN-C’de aynı yüzey politikasının tam taraması açık. Rotation kazancı ve Background kaybı bu koşullarda yeniden ölçülebilir.
 - [x] DGCNN, CurveNet ve PointNeXt için 15 tam CF ve SCD referans hücresi model başına doğrulandı. Point-MAE için tam Background ve 128 özgün ID’lik eşli panel elde edildi.
 - [x] Dört donmuş modelde aynı geometrinin üç okuması GPU’da denetlendi. Üç stres koşulunda B1 seçildi. İlk Drive blokları ayrı CPU sayımını geçti.
 - [x] 60 hücrenin her birinde 2.468 özgün ID doğrulandı. Rotation, diğer 14, ortak ve model başına süreler raporlandı. Ham ZIP ve teslim paketi Drive’dan geri okundu. [Tam deney ve tablolar](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu).

@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-29",
+  "baseline": "pose_pca_surface_t50",
+  "readout": "equal mean of per-probe softmax probabilities at t20, t10 and true terminal t0",
+  "code_commit": "56897d22f032dc47fabe9ab62cc947788fb50b98",
+  "base_commit": "0ddc0fa5936f1f79f21c489eeb074e8e754b3808",
+  "host": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "torch": "2.15.0",
+    "pytest": "9.2.0"
+  },
+  "archives": {
+    "four_heads": {
+      "raw_sha256": "bf77bc366e00e3aa0b6ec03cfaa9f3f49b0d577653507368e5bf57276e822968",
+      "geometry_blocks": 1170,
+      "model_object_corruption_records": 148080,
+      "per_corruption_rows_checked": 60,
+      "all15_and_other14_rows_checked": 8
+    },
+    "point2vec": {
+      "raw_sha256": "8fdd16417fca413a83d4fcd869c1e8b54c8d1352ef02baf27dbb4b49899a29e3",
+      "geometry_blocks": 9255,
+      "model_object_corruption_records": 37020,
+      "reused_from_pilot": 7680,
+      "pm_correct": 28261,
+      "terminal_correct": 28135,
+      "accepted": 1433
+    }
+  },
+  "tests": {
+    "focused_command": "python -m pytest -q tests/test_cloudfixer_surface_four_blocks.py tests/test_cloudfixer_surface_four_runtime.py tests/test_cloudfixer_surface_four_analysis.py tests/test_cloudfixer_rotation.py tests/test_cloudfixer_background.py tests/test_proximal_baseline.py tests/test_gsd_protocol.py tests/test_gsd_launcher.py tests/test_shared_trajectory_decoder_control.py",
+    "focused_passed": 125,
+    "focused_subtests_passed": 34,
+    "full_command": "python -m pytest -q --tb=short tests",
+    "full_result": "12 failed, 1111 passed, 71 skipped, 7 warnings, 1 error, 566 subtests passed in 51.98s",
+    "clean_base_result": "14 failed, 1100 passed, 71 skipped, 8 warnings, 1 error, 565 subtests passed in 52.47s",
+    "failures_and_errors_reproduced_on_base": [
+      "ERROR tests/test_cloudfixer_dense_runtime.py::test_runtime_dense_trace_classifies_after_transport_and_preserves_canonical_logits",
+      "FAILED tests/test_cloudfixer_hypotheses.py::test_failed_asset_check_records_failed_execution",
+      "FAILED tests/test_cloudfixer_hypotheses.py::test_native_identity_tracks_exact_loaded_elf_bytes",
+      "FAILED tests/test_cloudfixer_point2vec.py::test_author_entrypoint_checks_original_geometry_rng_and_saved_logits",
+      "FAILED tests/test_cloudfixer_preparation.py::test_overlay_manifest_binds_actual_sampler_worker_and_copied_author_sources",
+      "FAILED tests/test_cloudfixer_preparation.py::test_packaged_worker_runs_without_any_other_repository_on_pythonpath",
+      "FAILED tests/test_cloudfixer_store.py::test_process_deadline_actually_stops_a_stalled_operation",
+      "FAILED tests/test_gsd_protocol.py::GSDProtocolTests::test_old_methods_parse_and_config_match_pinned_baseline",
+      "FAILED tests/test_multibackbone_pointmae_parity.py::ParityPreparationTests::test_legacy_numpy_metadata_load_requires_exact_hash_before_unpickling",
+      "FAILED tests/test_proximal_baseline.py::test_worker_loads_policy_source_before_shared_source_freeze",
+      "FAILED tests/test_scdh_spectralz.py::FreshProcessTests::test_worker_imports_observer_before_runtime_source_freeze",
+      "FAILED tests/test_trajectory_sampling.py::SamplingTests::test_analyzer_requires_baseline_model_data_and_spec_identities",
+      "FAILED tests/test_trajectory_sampling.py::SamplingTests::test_saved_paired_trace_preserves_a_logits_rng_and_passes_cpu_analysis"
+    ],
+    "only_on_clean_base": [
+      "FAILED tests/test_multibackbone_native_bootstrap.py::NativeBootstrapTests::test_exact_bindings_reuse_audited_modules_without_calling_original_jit",
+      "SUBFAILED(target='header') tests/test_multibackbone_native_bootstrap.py::NativeBootstrapTests::test_tampered_binary_header_or_audit_rejects_before_any_native_import"
+    ]
+  },
+  "new_gpu_runs": 0
+}
