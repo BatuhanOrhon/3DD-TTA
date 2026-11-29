@@ -1,4 +1,4 @@
-"""Colab smoke runner for the original 3DD-TTA path, with auditable artifacts."""
+"""Thesis baseline CLI and historical 3DD-TTA experiment runner."""
 from __future__ import annotations
 
 import argparse
@@ -841,7 +841,7 @@ def run_worker(directory: str) -> None:
 
 
 def parse_arguments(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Historical 3DD-TTA experiment runner")
     parser.add_argument("--batch_size", type=int, default=40)
     parser.add_argument("--pointmae_config", default="./cfgs/tta_modelnet.yaml")
     parser.add_argument("--pointmae_ckpt", default="./pointnet_ckpts/modelnet_jt.pth")
@@ -1127,7 +1127,18 @@ def build_config(args: argparse.Namespace) -> dict:
 
 
 def main() -> int:
-    args = parse_arguments()
+    argv = sys.argv[1:]
+    if argv[:1] == ["legacy"]:
+        argv = argv[1:]
+    elif not argv or argv[0] in ("-h", "--help") or not argv[0].startswith("-"):
+        from scripts import run_cloudfixer_surface_four as surface
+
+        if not argv or argv[0] in ("-h", "--help"):
+            print(f"Thesis baseline {surface.protocol()['method']} with late Probability Mean.")
+            print("Use 'run_baseline.py legacy --help' for historical 3DD-TTA options.\n")
+        surface.main(argv or ["--help"])
+        return 0
+    args = parse_arguments(argv)
     if Path.cwd().resolve() != REPO:
         raise SystemExit("Run from the repository root so baseline relative configs resolve correctly.")
     config = build_config(args)

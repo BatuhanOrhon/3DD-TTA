@@ -17,7 +17,7 @@ CONFIG = json.loads((ROOT / 'cfgs/cloudfixer_surface512.json').read_text())
 def summarize(root, derived):
     config, records = read_records(root)
     phase = config['phase']
-    paired = phase != 'feedback_surface_full'
+    paired = phase not in ('feedback_surface_full', ARM)
     ids, seeds, conditions = (config[k] for k in ('ids', 'seeds', 'conditions'))
     if phase == 'feedback_surface512':
         assert ids == CONFIG['ids'] and seeds == [0, 1, 2] and len(conditions) == 16
@@ -30,7 +30,8 @@ def summarize(root, derived):
                       all15=[c for c in conditions if c != 'clean'])
     table, differences = [], []
     if not paired:
-        assert sum('reused_from' in row for row in records.values()) == 512 * 15
+        expected_reuse = 512 * 15 if phase == 'feedback_surface_full' else 0
+        assert sum('reused_from' in row for row in records.values()) == expected_reuse
     for group, members in groups.items():
         rows = [records[c, s, i] for i in ids for c in members for s in seeds]
         cand = [r['arms'][ARM] for r in rows]
@@ -38,12 +39,19 @@ def summarize(root, derived):
         term = sum(np.argmax(a['logits'][-1]) == r['label'] for a, r in zip(cand, rows))
         accepted = [a['diagnostics']['updates'][0]['reason'] == 'accepted' for a in cand]
         assert all(a['diagnostics']['denoiser_calls'] == 9 and a['diagnostics']['classifier_calls'] == 3 for a in cand)
-        measure = [r for r in rows if r['id'] in timing]
-        ms = [r['arms'][ARM]['seconds'] * 1000 for r in measure]
-        p50, p95 = np.quantile(ms, [.5, .95])
+        measure = [r for r in rows if r['id'] in timing and (paired or 'reused_from' not in r)]
+        measured_arms = [r['arms'][ARM] for r in measure]
+        ms = [a['seconds'] * 1000 for a in measured_arms if a.get('batch_size', 1) == 1]
+        p50, p95 = np.quantile(ms, [.5, .95]) if ms else ('', '')
+        batch_seconds = sum(a['batch_seconds'] for r,a in zip(measure, measured_arms)
+                            if r['id'] == a.get('batch_first'))
+        scored_seconds = sum(ms)/1000 + batch_seconds
         row = dict(group=group, n=len(rows), candidate=int(right.sum()), pm_pct=100*right.mean(),
                    terminal=int(term), accepted=sum(accepted), timing_n=len(ms), p50_ms=p50, p95_ms=p95,
-                   peak_mib=max(a['peak_mib'] for a in cand))
+                   peak_mib=max(r['arms'][ARM]['peak_mib'] for r in measure))
+        if not paired:
+            row.update(fresh_objects=len(measure), batch_inference_seconds=scored_seconds,
+                       fresh_objects_per_inference_second=len(measure)/scored_seconds)
         if paired:
             base = [r['arms']['identity'] for r in rows]
             before = np.array([b['prediction'] == r['label'] for r,b in zip(rows,base)])

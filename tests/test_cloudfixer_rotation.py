@@ -1,6 +1,7 @@
 """CPU contracts for the experimental rotation policies."""
 import math
 
+import pytest
 import torch
 
 from test_cloudfixer_diffusion import ConstantEpsilon
@@ -294,3 +295,107 @@ def test_surface_phase_cohorts_and_full_gate():
     c, ids, seeds, params = phase_scope('feedback_surface_full', {}, {'pass': True})
     assert len(c) == 15 and 'clean' not in c and len(set(ids)) == 2468
     assert seeds == [2] and list(params) == [SURFACE_ARM]
+    assert phase_scope(SURFACE_ARM, {}, {}) == (c, ids, seeds, params)
+
+
+def test_requested_full_scope_keeps_pilot_decision_and_uses_same_candidate():
+    import pytest
+    from scripts.run_cloudfixer_rotation import SURFACE_PILOT_SHA, phase_scope
+    decision = {'pass': False, 'requested_full_from_sha256': SURFACE_PILOT_SHA}
+    assert phase_scope('feedback_surface_full', {}, decision) == phase_scope('feedback_surface_full', {}, {'pass': True})
+    assert decision['pass'] is False
+    with pytest.raises(ValueError):
+        phase_scope('feedback_surface_full', {}, dict(decision, requested_full_from_sha256='wrong'))
+
+
+def test_fresh_point2vec_baseline_report_counts_all_ids_without_pilot(tmp_path, monkeypatch):
+    import csv
+    from scripts import analyze_cloudfixer_surface as report
+    from scripts.run_cloudfixer_rotation import SURFACE_ARM, phase_scope
+
+    conditions, ids, seeds, _ = phase_scope(SURFACE_ARM, {}, {})
+    config = dict(phase=SURFACE_ARM, ids=ids, seeds=seeds, conditions=conditions)
+    arm = dict(prediction=0, logits=[[1., 0.]] * 3, seconds=.1, peak_mib=1,
+               diagnostics=dict(denoiser_calls=9, classifier_calls=3, updates=[dict(reason='unstable')]))
+    rows = {(c, 2, i): dict(id=i, label=0, arms={SURFACE_ARM: arm}) for c in conditions for i in ids}
+    monkeypatch.setattr(report, 'read_records', lambda root: (config, rows))
+    report.summarize(tmp_path, tmp_path/'derived')
+    with (tmp_path/'summary.csv').open() as stream:
+        all15 = next(row for row in csv.DictReader(stream) if row['group'] == 'all15')
+    assert all15['n'] == all15['candidate'] == all15['fresh_objects'] == '37020'
+    assert all15['accepted'] == '0'
+
+
+def test_surface_batch_preserves_object_rng_and_classifier_draws_with_reordering():
+    from scripts.run_cloudfixer_rotation import surface_batch_outputs
+    from cloudfixer_rotation import SURFACE_ARM, rotation_policy
+
+    x = cloud()
+    idx = torch.arange(x.shape[1])[None]
+    mask = torch.ones_like(idx, dtype=torch.bool)
+    items = [(78, x, mask, idx), (17, x.flip(1), mask, idx)]
+
+    def head(points):
+        return points.mean(1) + torch.rand(3)
+
+    original = torch.get_rng_state()
+    outputs = surface_batch_outputs(ConstantEpsilon(), head, items[::-1])
+    for row, (seed, xyz, valid, indices) in zip(outputs, items[::-1]):
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(seed)
+            expected = rotation_policy(ConstantEpsilon(), head, xyz, valid, indices, SURFACE_ARM)
+        torch.testing.assert_close(torch.tensor(row['logits'], dtype=xyz.dtype), expected.logits[0])
+        assert row['prediction'] == int(expected.probabilities.argmax())
+        assert row['diagnostics']['updates'][0]['reason'] == expected.diagnostics['updates'][0]['reason']
+    assert torch.equal(original, torch.get_rng_state())
+
+
+@pytest.mark.parametrize('phase,size,oom', [('feedback_surface_full',1,False),('feedback_surface_full',4,False),
+                                           ('feedback_surface_full',4,True),('pose_pca_surface_t50',1,False)])
+def test_full_surface_scores_first_missing_block(tmp_path, monkeypatch, phase, size, oom):
+    import io
+    import json
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+    import numpy as np
+    import pytest
+    from cloudfixer_store import MountStore, canonical, sha
+    from scripts import run_cloudfixer_rotation as job
+
+    class FirstBlockScored(Exception):
+        pass
+
+    args = SimpleNamespace(phase=phase, output=tmp_path/'run', surface_pilot=phase=='feedback_surface_full')
+    args.output.mkdir()
+    (args.output/'config.json').write_text('{}')
+    environment = {}
+    signature = sha(canonical(environment))
+    store = MountStore(tmp_path/'drive')
+    store.put('smoke_'+signature+'.json', canonical({'runtime':signature}))
+    monkeypatch.setattr(job, 'init_runtime', lambda *_: (None,None,None,None,[0,1],environment))
+    monkeypatch.setattr(job, 'surface_pilot_rows', lambda *_: ({}, {'background':{}}))
+    monkeypatch.setattr(job, 'phase_scope', lambda *_: (['background'],[0,1],[2],{job.SURFACE_ARM:{}}))
+    monkeypatch.setattr(job, 'dataset_for', lambda *_: None)
+    monkeypatch.setattr(job, 'item', lambda _,i,seed,label: (seed*100003+i, None, None, None))
+    monkeypatch.setattr(job, 'calibrate_surface', lambda *_: {'size':size})
+
+    def measured_batch(model, head, padded):
+        if oom:
+            raise RuntimeError('CUDA out of memory')
+        assert len(padded) == size
+        return [{'prediction':0} for _ in padded]
+
+    monkeypatch.setattr(job, 'surface_batch_outputs', measured_batch)
+    monkeypatch.setattr(job, 'timed', lambda run: (run(),0.1,1.0))
+    monkeypatch.setattr(job, 'run_arm', lambda *_,rng: ({'prediction':0},None))
+
+    def first_block(cache, unit, cached, score, validate):
+        with np.load(io.BytesIO(score()), allow_pickle=False) as payload:
+            rows = json.loads(payload['records'].tobytes())
+        assert [(r['id'],r['rng']) for r in rows] == [(0,200006),(1,200007)]
+        assert all(r['arms'][job.SURFACE_ARM].get('batch_size',1)==(1 if oom else size) for r in rows)
+        raise FirstBlockScored()
+
+    monkeypatch.setattr(job, 'restore_or_score', first_block)
+    with pytest.raises(FirstBlockScored):
+        job.evaluate(args, {'classifier':{'class_order':[]}}, store, SimpleNamespace(operation=lambda _:nullcontext()))

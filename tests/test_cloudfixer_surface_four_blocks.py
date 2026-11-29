@@ -1,10 +1,35 @@
 import io
+import sys
 import zipfile
 
 import numpy as np
 import pytest
 
 from scripts import run_cloudfixer_surface_four as runner
+
+
+def test_thesis_baseline_routes_to_measured_runner(monkeypatch):
+    import run_baseline
+
+    calls = []
+    monkeypatch.setattr(run_baseline, "parse_arguments", lambda *args: pytest.fail("selected historical runner"))
+    monkeypatch.setattr(runner, "main", calls.append)
+    for args in ([], ["run", "--store", "/example"], ["verify", "--archive", "raw.zip"]):
+        monkeypatch.setattr(sys, "argv", ["run_baseline.py", *args])
+        assert run_baseline.main() == 0
+    assert calls == [["--help"], ["run", "--store", "/example"], ["verify", "--archive", "raw.zip"]]
+    assert runner.protocol()["method"] == "pose_pca_surface_t50"
+
+
+@pytest.mark.parametrize("prefix", [[], ["legacy"]])
+def test_historical_baseline_cli_still_accepts_original_flags(monkeypatch, capsys, prefix):
+    import run_baseline
+
+    monkeypatch.setattr(sys, "argv", ["run_baseline.py", *prefix, "--method", "3dd_original", "--help"])
+    with pytest.raises(SystemExit) as exit_status:
+        run_baseline.main()
+    assert exit_status.value.code == 0
+    assert "--method" in capsys.readouterr().out
 
 
 class Runtime:

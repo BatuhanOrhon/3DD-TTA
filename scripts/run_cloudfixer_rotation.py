@@ -2,6 +2,7 @@
 """Run registered, resumable CloudFixer XYZ rotation comparisons on one CUDA GPU."""
 import argparse
 import io
+import itertools
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import shlex
 import sys
 import time
 import traceback
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -30,6 +32,7 @@ from scripts.run_cloudfixer_transfer import file_hash, verify_runtime_files
 from scripts.setup_cloudfixer_point2vec_colab import runtime_identity
 
 
+SURFACE_PILOT_SHA = 'a273d78157fa9e45a2aa841c541ae8cfc4929b9d3c345aea3283ee3379bab807'
 REGISTRY = json.loads((ROOT / 'cfgs/cloudfixer_rotation_pilot.json').read_text())
 SPECTRAL_REGISTRY = json.loads((ROOT / 'cfgs/cloudfixer_spectral_rotation_pilot.json').read_text())
 SCD_REGISTRY = json.loads((ROOT / 'cfgs/cloudfixer_scd_rotation_pilot.json').read_text())
@@ -37,7 +40,7 @@ BG_REGISTRY = json.loads((ROOT / 'cfgs/cloudfixer_background_pilot.json').read_t
 FOLLOW_REGISTRY = json.loads((ROOT / 'cfgs/cloudfixer_background_followup.json').read_text())
 OUTPUT_REGISTRY = json.loads((ROOT / 'cfgs/cloudfixer_output_rotation.json').read_text())
 OUTPUT_PHASES = ('feedback_smoke', 'feedback_focus', 'feedback_other', 'feedback_all15_smoke', 'feedback_all15')
-SURFACE_PHASES = ('feedback_surface_smoke', 'feedback_surface512', 'feedback_surface_full')
+SURFACE_PHASES = ('feedback_surface_smoke', 'feedback_surface512', 'feedback_surface_full', SURFACE_ARM)
 SURFACE_CONFIG = json.loads((ROOT / 'cfgs/cloudfixer_surface512.json').read_text())
 SURFACE_SMOKE = json.loads((ROOT / 'cfgs/cloudfixer_surface_smoke.json').read_text())
 FOLLOW_PHASES = ('background_follow_smoke', 'background_follow_focus', 'background_follow_scd', 'background_follow_other')
@@ -156,6 +159,120 @@ def run_arm(model, head, xyz, mask, indices, arm, params, *, rng, noise_rotation
     return row, result
 
 
+@torch.no_grad()
+def surface_batch_outputs(model, head, items):
+    from cloudfixer_diffusion import sample
+    from cloudfixer_rotation import OutputPose
+    from scripts.run_cloudfixer_point2vec import deterministic_proximal
+
+    x = torch.cat([item[1] for item in items])
+    mask = torch.cat([item[2] for item in items])
+    devices = [x.device.index] if x.is_cuda else []
+    noise, seeds, poses = [], [], []
+    with deterministic_proximal(), torch.random.fork_rng(devices=devices):
+        for rng, xyz, valid, indices in items:
+            torch.manual_seed(rng)
+            noise.append(torch.randn_like(xyz))
+            seeds.append(torch.randint(2**31, (501,), device='cpu').tolist())
+            poses.append(OutputPose(xyz, valid, indices, SURFACE_ARM))
+
+        def update(index, clean, reference):
+            if index != 50:
+                return None
+            changes = [pose.update(index, clean[j:j+1], reference[j:j+1]) for j, pose in enumerate(poses)]
+            if all(change is None for change in changes):
+                return None
+            eye = torch.eye(3, dtype=x.dtype, device=x.device)
+            return torch.stack([eye if change is None else change for change in changes])
+
+        clouds, meta = sample(model, x, mask, torch.cat(noise), output_rotation=update, **POLICIES['proximal_pm'])
+        assert meta['denoiser_calls'] == 9 and meta['candidate_indices'] == [20, 10, 0]
+        results = []
+        for j, pose in enumerate(poses):
+            logits = []
+            for cloud, index in zip(clouds[j], meta['candidate_indices']):
+                torch.random.default_generator.manual_seed(seeds[j][index])
+                if x.is_cuda:
+                    torch.cuda.manual_seed(seeds[j][index])
+                logits.append(head(cloud[None].contiguous())[0])
+            logits = torch.stack(logits)
+            if not torch.isfinite(logits).all():
+                raise FloatingPointError('Nonfinite batched surface logits')
+            pm = logits.double().softmax(-1).mean(0)
+            results.append(dict(prediction=int(pm.argmax()), confidence=float(pm.max()), probabilities=pm.tolist(),
+                                logits=logits.tolist(), pose=pose.pose.tolist(), graph_builds=0,
+                                diagnostics=dict(denoiser_calls=9, classifier_calls=3, updates=pose.updates)))
+    return results
+
+
+def surface_equivalent(candidate, reference):
+    lhs, rhs = np.asarray(candidate['logits']), np.asarray(reference['logits'])
+    return (candidate['prediction'] == reference['prediction']
+            and np.array_equal(lhs.argmax(1), rhs.argmax(1))
+            and candidate['diagnostics']['updates'][0]['reason'] == reference['diagnostics']['updates'][0]['reason']
+            and np.allclose(candidate['pose'], reference['pose'], atol=1e-4, rtol=1e-4)
+            and np.allclose(lhs, rhs, atol=1e-4, rtol=1e-4))
+
+
+def calibrate_surface(model, head, dataset, labels, seed, pilot_rows):
+    # Profile real accepted and rejected examples, without using correctness to choose a size.
+    ids = list(pilot_rows)
+    accepted = [i for i in ids if pilot_rows[i]['arms'][SURFACE_ARM]['diagnostics']['updates'][0]['reason'] == 'accepted']
+    ids = list(dict.fromkeys(accepted[:2] + ids))[:8]
+    examples = [item(dataset, i, seed, int(labels[i])) for i in ids]
+    torch.cuda.empty_cache()
+    free, total = torch.cuda.mem_get_info()
+    _, xyz, valid, indices = examples[0]
+    run_arm(model, head, xyz, valid, indices, SURFACE_ARM, {}, rng=examples[0][0])
+    started = time.perf_counter()
+    ref = [run_arm(model, head, *obj[1:], SURFACE_ARM, {}, rng=obj[0])[0] for obj in examples]
+    single_seconds = time.perf_counter() - started
+    trials = [dict(size=1, equivalent=True, peak_mib=max(r['peak_mib'] for r in ref),
+                   objects_per_second=len(ref)/single_seconds)]
+    fastest = trials[0]
+    for size in (2, 4, 8, 16, 32, 64, 128, 256):
+        groups = [list(itertools.islice(itertools.cycle(examples), j, j+size))
+                  for j in range(0, max(size,len(examples)), size)]
+        try:
+            surface_batch_outputs(model, head, groups[0])
+            seconds = []
+            peaks = []
+            differences = []
+            max_logit_error = 0.
+            for _ in range(2):
+                for j, group in enumerate(groups):
+                    actual, elapsed, peak = timed(lambda: surface_batch_outputs(model, head, group))
+                    peaks.append(peak)
+                    seconds.append(elapsed)
+                    for k, row in enumerate(actual):
+                        sample_index = (j*size+k) % len(ref)
+                        base = ref[sample_index]
+                        max_logit_error = max(max_logit_error, float(np.abs(np.subtract(row['logits'], base['logits'])).max()))
+                        if not surface_equivalent(row, base):
+                            differences.append(ids[sample_index])
+            spare = torch.cuda.mem_get_info()[0]
+            equivalent = not differences
+            trial = dict(size=size, equivalent=equivalent, mismatch_ids=sorted(set(differences)),
+                         max_abs_logit_error=max_logit_error, peak_mib=max(peaks), free_after_bytes=spare,
+                         objects_per_second=size*len(seconds)/sum(seconds))
+        except RuntimeError as exc:
+            if 'out of memory' not in str(exc).lower():
+                raise
+            trials.append(dict(size=size, out_of_memory=True))
+            break
+        trials.append(trial)
+        if equivalent and spare >= max(2*2**30, total//10) and trial['objects_per_second'] > fastest['objects_per_second']:
+            fastest = trial
+        if spare < max(2*2**30, total//10):
+            break
+        # Three consecutive parity failures exhaust the small-batch implementation path.
+        if len(trials) >= 4 and all(not t['equivalent'] for t in trials[-3:]):
+            break
+    torch.cuda.empty_cache()
+    return dict(ids=ids, points_per_object=xyz.shape[1], free_bytes=free, total_bytes=total,
+                size=fastest['size'], trials=trials)
+
+
 def check_identity(model, head, xyz, mask, indices, rng):
     with torch.random.fork_rng(devices=[xyz.device.index]):
         torch.manual_seed(rng)
@@ -223,9 +340,10 @@ def phase_scope(phase, freeze, decision):
         arms = dict.fromkeys(('identity', SURFACE_ARM), {})
         if phase == 'feedback_surface_smoke':
             return tuple(dict.fromkeys(r['condition'] for r in SURFACE_SMOKE)), list(dict.fromkeys(r['id'] for r in SURFACE_SMOKE)), [0], arms
-        if phase == 'feedback_surface_full':
-            if not decision['pass']:
-                raise ValueError('Full evaluation requires a passing surface512 decision')
+        if phase in ('feedback_surface_full', SURFACE_ARM):
+            if (phase == 'feedback_surface_full' and not decision['pass']
+                    and decision.get('requested_full_from_sha256') != SURFACE_PILOT_SHA):
+                raise ValueError('Full evaluation requires a passing surface512 decision or the requested descriptive run')
             return CONDITIONS[1:], list(range(2468)), [SURFACE_CONFIG['full_seed']], {SURFACE_ARM: {}}
         return CONDITIONS, SURFACE_CONFIG['ids'], SURFACE_CONFIG['seeds'], arms
     if phase in ('feedback_all15_smoke', 'feedback_all15'):
@@ -315,6 +433,49 @@ def unpack(data, unit, labels, expected_arms=None):
     return rows
 
 
+def surface_pilot_rows(path, spec, labels):
+    """Recover the seed-2 candidate rows for the explicitly requested full evaluation."""
+    if file_hash(path) != SURFACE_PILOT_SHA:
+        raise ValueError('Unexpected surface512 pilot archive')
+    run = path.stem
+    with zipfile.ZipFile(path) as archive:
+        prior = json.loads(archive.read(run + '/config.json'))
+        decision = json.loads(archive.read(run + '_derived/decision.json'))
+        if (prior['phase'] != 'feedback_surface512' or prior['execution_status'] != 'complete'
+                or prior['campaign'] != decision['campaign'] or prior['ids'] != SURFACE_CONFIG['ids']):
+            raise ValueError('Pilot coverage or campaign changed')
+        # Two launch/coverage scripts changed since the pilot. All model, data and policy sources must match.
+        def inference_identity(manifest):
+            unchanged = {k:v for k,v in manifest.items() if k not in ('source_commit', 'source_status', 'overlay_files')}
+            unchanged['overlay_files'] = {k:v for k,v in manifest['overlay_files'].items()
+                if k not in ('scripts/run_cloudfixer_rotation.py', 'scripts/operate_cloudfixer_rotation_colab.py',
+                             'scripts/analyze_cloudfixer_surface.py')}
+            return unchanged
+        if inference_identity(spec) != inference_identity(prior['spec']):
+            raise ValueError('Pilot and full inference manifests differ')
+        by_condition = {c:{} for c in CORRUPTIONS}
+        seed = SURFACE_CONFIG['full_seed']
+        for block in range(1, prior['blocks'] + 1):
+            raw = f'{run}/raw/block_{block:04d}'
+            receipt = json.loads(archive.read(raw + '.json'))
+            unit = receipt['unit']
+            cond = unit['condition']
+            if cond == 'clean' or unit['seed'] != seed:
+                continue
+            data = archive.read(raw + '.npz')
+            if unit['campaign'] != prior['campaign'] or sha(data) != receipt['sha256'] or len(data) != receipt['bytes']:
+                raise ValueError('Unverified pilot block')
+            for row in unpack(data, unit, labels, ('identity', SURFACE_ARM)):
+                ident = row['id']
+                if ident in by_condition[cond] or row['rng'] != seed * 100_003 + ident:
+                    raise ValueError('Unexpected pilot ID or RNG')
+                by_condition[cond][ident] = dict(row, arms={SURFACE_ARM: row['arms'][SURFACE_ARM]},
+                    timing_order=[SURFACE_ARM], reused_from=prior['campaign'])
+        if any(set(rows) != set(prior['ids']) for rows in by_condition.values()):
+            raise ValueError('Incomplete pilot reuse coverage')
+    return dict(decision, requested_full_from_sha256=SURFACE_PILOT_SHA), by_condition
+
+
 @torch.no_grad()
 def audit_start_noise(store, model, head, batch, rng, arm, params, condition, signature):
     from unittest.mock import patch
@@ -371,7 +532,9 @@ def evaluate(args, spec, store, budget):
     root = args.output / 'raw'
     root.mkdir()
     (args.output / 'environment.txt').write_text(json.dumps(environment, indent=2) + '\n')
-    store.put('execution.json', canonical(dict(spec=spec, registry=REGISTRY)))
+    execution = canonical(dict(spec=spec, registry=REGISTRY))
+    execution_key = 'execution_' + sha(execution) + '.json' if args.phase == 'feedback_surface_full' else 'execution.json'
+    store.put(execution_key, execution)
     bg = args.phase.startswith('background') or args.phase in (*OUTPUT_PHASES, *SURFACE_PHASES)
     is_smoke = args.phase in ('feedback_surface_smoke', 'feedback_all15_smoke', 'feedback_smoke', 'background_follow_smoke', 'background_smoke', 'smoke', 'spectral_smoke', 'scd_smoke')
     smoke_key = f'smoke_{signature}.json' if bg else 'smoke_ready.json'
@@ -379,8 +542,12 @@ def evaluate(args, spec, store, budget):
         raise ValueError('Smoke verification does not match the live environment')
     freeze = json.loads(store.get('search_lock.json')) if args.phase in ('validation', 'full') else {}
     decision = json.loads(store.get('validation_decision.json')) if args.phase == 'full' else {}
+    archived_rows = {}
     if args.phase == 'feedback_surface_full':
-        decision = json.loads(store.get('surface512_decision.json'))
+        if args.surface_pilot:
+            decision, archived_rows = surface_pilot_rows(args.surface_pilot, spec, labels)
+        else:
+            decision = json.loads(store.get('surface512_decision.json'))
     if args.phase == 'feedback_other':
         decision = json.loads(store.get('feedback_decision.json'))
     conditions, ids, seeds, params = phase_scope(args.phase, freeze, decision)
@@ -411,7 +578,9 @@ def evaluate(args, spec, store, budget):
     active_condition = None
     previous_condition = None
     carried = {}
-    if args.phase == 'feedback_surface_full':
+    batch_size = 1
+    prefetched = {}
+    if args.phase == 'feedback_surface_full' and not archived_rows:
         validation_campaign = decision['campaign']
         validation_store = MountStore(store.folder / ('feedback_surface512_' + validation_campaign[:16]))
         validation_protocol = json.loads(store.get('protocol_' + validation_campaign + '.json'))
@@ -448,7 +617,9 @@ def evaluate(args, spec, store, budget):
                             raise ValueError('Cross-runtime smoke replay differs for ' + name)
                     else:
                         store.put(name, canonical(golden))
-        if args.phase == 'feedback_surface_full' and cond != previous_condition and not already_scored:
+        if archived_rows:
+            carried = archived_rows[cond]
+        elif args.phase == 'feedback_surface_full' and cond != previous_condition and not already_scored:
             carried = {}
             previous_condition = cond
             pilot_ids = SURFACE_CONFIG['ids']
@@ -463,14 +634,53 @@ def evaluate(args, spec, store, budget):
                                             timing_order=[SURFACE_ARM], reused_from=validation_campaign)
             if len(carried) != len(pilot_ids):
                 raise ValueError('Incomplete seed-matched validation records')
+        if archived_rows and cond != previous_condition and not already_scored:
+            assert not prefetched
+            previous_condition = cond
+            with budget.operation(600):
+                profile = calibrate_surface(model, head, dataset, labels, seed, carried)
+            batch_size = profile['size']
+            profile_name = 'batch_' + cond + '.json'
+            (args.output / profile_name).write_bytes(canonical(profile))
+            store.put(args.output.name + '_' + profile_name, canonical(profile))
+            config.setdefault('batch_profiles', {})[cond] = profile
+            print('SURFACE_BATCH_SELECTED', cond, batch_size, canonical(profile).decode(), flush=True)
+            remaining_ids = (i for u in slots if u['condition'] == cond and u['seed'] == seed
+                             and block_name(u) not in cached for i in u['ids'] if i not in carried)
         with budget.operation(180 if bg else 1200):
             def score_block():
+                nonlocal batch_size
                 found = []
                 for ident in unit['ids']:
                     if ident in carried:
                         found.append(carried[ident])
                         continue
                     label = int(labels[ident])
+                    if archived_rows and batch_size > 1:
+                        if not prefetched:
+                            chunk = list(itertools.islice(remaining_ids, batch_size))
+                            assert chunk and chunk[0] == ident
+                            objects = [item(dataset, i, seed, int(labels[i])) for i in chunk]
+                            padded = objects + [objects[-1]] * (batch_size-len(objects))
+                            try:
+                                scores, elapsed, peak = timed(lambda: surface_batch_outputs(model, head, padded))
+                            except RuntimeError as exc:
+                                if 'out of memory' not in str(exc).lower():
+                                    raise
+                                batch_size = 1
+                                print('SURFACE_BATCH_OOM_FALLBACK_B1', cond, ident, flush=True)
+                            else:
+                                for i, score in zip(chunk, scores):
+                                    score.update(batch_size=batch_size, batch_real=len(chunk), batch_first=chunk[0],
+                                                 batch_seconds=elapsed, peak_mib=peak)
+                                    prefetched[i] = score
+                            if batch_size == 1:
+                                torch.cuda.empty_cache()
+                        if ident in prefetched:
+                            found.append(dict(condition=cond, seed=seed, id=ident, label=label,
+                                              arms={SURFACE_ARM: prefetched.pop(ident)}, timing_order=[SURFACE_ARM],
+                                              rng=seed*100_003+ident, runtime_sha256=signature))
+                            continue
                     rng, *batch = item(dataset, ident, seed, label)
                     order = list(arms)
                     offset = rng % len(order)
@@ -581,7 +791,10 @@ def main():
         ('diffusion', '/content/CloudFixer/checkpoints/diffusion_model_transformer_modelnet40.npy'),
     ):
         parser.add_argument(f'--{arg}', type=Path, default=Path(default))
+    parser.add_argument('--surface-pilot', type=Path, help='Verified pilot ZIP for the requested descriptive full test')
     args = parser.parse_args()
+    if args.surface_pilot and args.phase != 'feedback_surface_full':
+        parser.error('--surface-pilot applies only to the candidate-only full phase')
     if not Path('/content/drive').is_mount() or Path('/content/drive/MyDrive/thesis') not in args.drive_folder.parents:
         raise ValueError('Owned CloudFixer rotation Drive mount is required')
     for name in ('output', 'manifest', 'official_root', 'dataset_root', 'classifier', 'diffusion'):
@@ -610,14 +823,15 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / 'command.txt').write_text(shlex.join(sys.argv) + '\n')
     (args.output / 'notes.md').write_text(
-        'Frozen Point2Vec + CloudFixer XYZ. Gradient-free rotation pilot, B1. '
+        'Frozen Point2Vec + CloudFixer XYZ. The full surface run profiles denoiser batch size on each condition. '
         'GPU component values are CUDA-event ms. Wall time is synchronized; peak allocated memory is MiB. '
         'Registry ID-addressed draws and author pre-processing. See the source registration for selection and coverage.\n')
     path = args.output / 'config.json'
     path.write_bytes(canonical(dict(run_id=args.output.name, phase=args.phase, spec=spec, execution_status='running')))
     store = MountStore(args.drive_folder)
     if args.phase in SURFACE_PHASES:
-        scope, cap = 'surface', 3600 * SURFACE_CONFIG['duration_hours']
+        hours = 10 if args.surface_pilot else SURFACE_CONFIG['duration_hours']
+        scope, cap = 'surface', 3600 * hours
     elif args.phase.startswith('feedback_all15'):
         scope, cap = 'feedback', 4*3600
     elif args.phase in OUTPUT_PHASES:
