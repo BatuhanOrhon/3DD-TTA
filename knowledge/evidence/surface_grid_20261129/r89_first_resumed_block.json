@@ -1,0 +1,37 @@
+{
+  "baseline_parity_sha256": "25acaa8ee84782219fb92f6c0abb4339ff103bfa6a2a32c90b6e802be3f00874",
+  "campaign_sha256": "efa3fcd20664781423151ee4967c2c162ab722ec766b434275e27eca20b24ad2",
+  "candidate": "only_retained",
+  "compute_seconds": 12.169985014999838,
+  "corruption": "rotation",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "ids": [
+    1796,
+    1802,
+    1878,
+    1937,
+    2090,
+    2091,
+    2198,
+    2262
+  ],
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "offset": 48,
+  "operation": "dev0",
+  "operation_attempt": "2af8e481902f4e9eb5ee05572e1ea3a8",
+  "restored_bundle_sha256": "bc26404864f56bd5e231730d16416415fd5ed1f6e3ad1f1f58f45fa89dd65328",
+  "reused": 102,
+  "runtime_sha256": "4d6ad38b939e828399c6244c9d64364fec98f292bb86cb4bee5b80153968f434",
+  "scientific_attempt": "5c3ff87094894fe8a02b79028ea35e55",
+  "scientific_stdout": "operations/dev0/2af8e481902f4e9eb5ee05572e1ea3a8/00-dev0/stdout.log",
+  "session": "tta-surface-grid-a100-20261129-r89",
+  "sha256": "f89fcddd404d594916344c3a9bef8b8c363c5b19c970d8102027bbc0a35e5da5",
+  "shape": [
+    8,
+    4,
+    5,
+    40
+  ],
+  "source_sha256": "75bc8882ffe1a3bd2ca6832e37b841d8b5d9b319c72250bb2b8b3052f7f67e4c",
+  "written": 1
+}

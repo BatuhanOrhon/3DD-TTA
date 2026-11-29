@@ -1,0 +1,53 @@
+{
+  "all_204_rules_matched_durable_progress": true,
+  "baseline_by_condition": [
+    185,
+    91,
+    219,
+    203,
+    197,
+    83
+  ],
+  "baseline_by_model": [
+    234,
+    239,
+    265,
+    240
+  ],
+  "baseline_correct": 978,
+  "conditions": [
+    "rotation",
+    "background",
+    "gaussian",
+    "density",
+    "cutout",
+    "lidar"
+  ],
+  "delta_pp": -0.5859375,
+  "harms": 55,
+  "k60_by_condition": [
+    191,
+    71,
+    220,
+    204,
+    201,
+    82
+  ],
+  "k60_by_model": [
+    231,
+    237,
+    266,
+    235
+  ],
+  "k60_correct": 969,
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "models": [
+    "dgcnn",
+    "curvenet",
+    "pointnext",
+    "pointmae"
+  ],
+  "repairs": 46,
+  "scope": "Development only; first two completed geometries, matched equal late3, seed0",
+  "total": 1536
+}
