@@ -1,5 +1,6 @@
 from collections import Counter
 from fractions import Fraction
+from functools import reduce
 from hashlib import sha256
 from itertools import product
 import json
@@ -61,6 +62,6 @@ def test_pm_grid_covers_the_simplex_windows_temperatures_and_tie_order_exactly_o
     for rule in policies.values():
         w, t = rule['weights'], rule['temperature']
         assert 1 <= len(w) <= 5 and w[0] > 0 and all(type(x) is int and x >= 0 for x in w)
-        assert math.gcd(*w) == 1
+        assert reduce(math.gcd, w, 0) == 1
         actual.append(specification(w,t))
     assert Counter(actual) == Counter({key:1 for key in expected})

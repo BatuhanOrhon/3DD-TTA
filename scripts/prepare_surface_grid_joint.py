@@ -1,4 +1,5 @@
 """Emit the registered joint geometry and probability-mean grid as JSON."""
+from functools import reduce
 from hashlib import sha256
 from itertools import dropwhile, product
 import json
@@ -14,7 +15,7 @@ def pm_policies():
                (1, 1, 2): 'late3_terminal2', (1, 1, 1, 1, 1): 'late5'}
     for weights in weight_grid():
         suffix = tuple(dropwhile(lambda w: w == 0, weights))
-        divisor = gcd(*suffix)
+        divisor = reduce(gcd, suffix, 0)
         ratio = tuple(w // divisor for w in suffix)
         windows.setdefault(ratio, 'late3_w' + '_'.join(map(str, weights)))
 
