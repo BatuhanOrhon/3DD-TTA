@@ -1,5 +1,7 @@
 # Yüzey onaylı XYZ pilot parametre taraması — 29 Kasım 2026
 
+**Güncel GPU deneyi 54 geometri ve geometri başına 204 PM kuralı kullanır.** [Ortak taramanın kapsamı, maliyeti ve ara kayıtları](#ortak-scd-pca-ve-pm-taraması) aşağıdadır. İlk 32 geometri ve sabit geometrideki 67 ağırlık deneyi, çalışmanın önceki aşamalarıdır.
+
 [User decision] Amaç, ModelNet40-C'de DGCNN, CurveNet, PointNeXt ve Point-MAE top-1 doğruluklarının eşit ağırlıklı ortalamasını yükselten ortak ayarı bulmak. Kullanıcı pilot taramayı, gerekirse ikinci A100'ü ve Drive'a artımlı yazmayı istedi. Başlangıç ortak dalı 8b6fbc126c5fb2fead86134cd881a045f9fa5f92. Model ve veri kimlikleri önceki [dört model koşusundaki](cloudfixer_surface_four_models_20261128.md) ile aynı. XYZ prior b64841d0, dört sınıflandırıcı e9eb118c / 1288beba / 4c9c6dea / 507e0bbf.
 
 [Design] Şiddet 5. Geliştirmede Rotation, Background, Gaussian, Density, Cutout ve LiDAR kullanılır. Nesne ID'leri etiketlerden, tahminlerden ve başarı durumundan bağımsız olarak belirlenir. 64 geliştirme ve bunlardan ayrık 96 doğrulama nesnesi, önceki özel PCA/surface pilot ID'leri hariç. Dört modelin her biri aynı nesne ve aynı geometriyi görür. Geliştirme seed 0, doğrulama seed 0 ve 1. B1. Eşit nesne sayılarıyla önce her model ve bozulmanın doğruluğu, sonra bunların eşit ortalaması. Tek bir global ayar seçilir. Geliştirme pilotunun optimumu ve tüm veri kümesinin optimumu farklı iddialardır. ModelNet40 test ailesi önceki çalışmalarda kullanıldı.
@@ -67,3 +69,21 @@ Her model için payda 128 × 15 = 1.920. [Geliştirme sıralaması](evidence/sur
 [Run/Operator, 17:03 UTC] İlk 30 A100 isteği yüksek ve standart RAM seçeneklerinde `Service Unavailable` döndürdü. Colab sunucu envanterinde aktif oturum yoktu, kullanım 0,00 CU/saat, bakiye 795,32 CU idi. Yeni 32 geometri için kabul edilmiş blok sayısı sıfırdı. Yerel tahsis işlemi ayrık `screen` içinde izlemeye devam ediyor. VM alındığında Terminal üzerinden Drive onayı açılır. Hazırlık doğrulanınca yerel izleyici geliştirme shard'larını, seçim kilidini ve doğrulamayı sırayla yürütür. `result/preparation/surface_grid_20261129/allocations.jsonl`, `operator_screen.log` ve `supervisor_state/` canlı durum kayıtlarıdır.
 
 [Integration] Bilimsel kod, kayıtlı konfigürasyon, CPU sonuçları, testler ve araştırma notları `origin/thesis-integration` üzerinde `fe7a599906c8ef0825679a594d520d83c177b3f3` sürümünde. Ek PM testi dahil 230 hedefli test geçti. Geçici Colab kurulum araçları, ham veri ve ağırlıklar çalışma dizininde tutuldu.
+
+## Ortak SCD, PCA ve PM taraması
+
+[User decision/Code] Kullanıcı 29 Kasım'da PM ile birlikte gradient-free SCD ve yüzey onaylı PCA parametrelerinin ortak puanlanmasını ve uzun taramanın oturumlara bölünebilmesini belirtti. İlk GPU bilimsel bloğundan önce ortak manifest kaydedildi. İlk planın 32 geometrisinin her biri dört PM kuralıyla eşleşiyordu. Arşivdeki 67 ağırlık deneyi tek geometriye aitti.
+
+| Parametre grubu | Ortak taramanın kapsamı |
+|---|---|
+| Gradient-free SCD | τ = 0,05 / 0,10 / 0,20; iki yönde tutulan eşleşme oranı = 0,90 / 0,95 / 0,98. N = 6 / 8 / 12 ve başlangıç K = 60 / 80 / 100 önceki tasarımda kapsanır. |
+| PCA | N8/K80'de t40, t50, t60 × üç τ × üç tutma oranı tam 27 hücre. Diğer koşullarda yerel zamanlar t30, t38, t45, t53, t75 ve t83'ü de kapsar. Açı alt/üst sınırları, özdeğer aralığı, iki yarının uyumu, yüzey merkezi ve komşu sayıları ile onay marjı ilk tasarımdaki değerlerle değişir. |
+| PM | Her geometride son 1–5 yerel okuma, son üç için 0,1 aralıklı üçlü ağırlıklar, eşit ve terminali iki ağırlıklı okumalar. Softmax sıcaklığı 0,75 / 1 / 1,5. Tek okumanın argmax kararı sıcaklıkla değişmediği için eşdeğer kurallar bir kez sayılır. |
+
+İlk 32 geometriyle 27 kontrollü hücrenin beşi ortaktır. Böylece 54 ayrı geometri × 204 ayrı PM = 11.016 geometri–okuma çifti değerlendirilir. 204 PM, her bozulmuş nesne ve geometri için hesaplanan tek yörüngenin beş okumasını paylaşır. Adaylar arasından geliştirme verisinde en yüksek dört-model ortalamasını seçmek, 11.016 denemenin getirdiği seçim yanlılığına açıktır. Ayrık 96 nesnenin 15 bozulması ve seed 0/1 üzerinde yalnızca kilitlenmiş aday ve baseline puanlanır. Asıl karşılaştırma bu paneldeki eşli fark ve nesne bazlı güven aralığıdır.
+
+[Code/Recovery] Bir geometri altı bozulmanın tümünde bitirildikten sonra işçi sıradaki geometriye geçer. Ham blok sekiz nesnede bir Drive'daki kampanyaya yazılır. Adayın tamamlanan her bozulması için `campaign/progress/<aday>/<bozulma>.json` ve SHA-256 kaydı yazılır. Bu dosya kapsanan bozulmaları, model başına paydayı, 204 PM'nin dört modelde birikimli doğru sayılarını ve adayın tamamlanma durumunu bildirir. Kısmi sayımlar, aynı bozulma kapsamına göre karşılaştırılır. Kesinti sonrası doğrulanmış bloklar tekrar kullanılarak aynı ara sonuçlar üretilir. Tam geliştirme bitince tek aday ve okuma kilitlenir.
+
+[Operator] r48, 17:38:52 UTC'de standart A100-SXM4-40GB olarak tahsis edildi. Hızı 8,16 CU/saat, Drive bağlama ve aynı VM'de Conda yeniden bağlantısı doğrulandı. Kurulum sırasında bilimsel kaynak yenilendi. Tahmini iş yükü 20.736 geliştirme yörüngesi ve en çok 5.760 doğrulama yörüngesidir. Önceki ölçümlere göre kurulum ve puanlama dahil yaklaşık 9–16 A100 saati, r48 tarifesiyle yaklaşık 73–131 CU. İlk çalışma dilimi için 12 saat sınırı korunur. Daha uzun bir işte kalan bloklar sonraki çalışma diliminde aynı bilimsel kimlikle devam edebilir. Durdurma süresi bilimsel işçiyi sınırlar; açık bırakılan VM ayrıca tüketim yapabilir.
+
+[Code/Verification] Manifest SHA-256 `21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c`; bilimsel sürüm `5553304b49547f532fe2d4cf5ceb87f6476f6346`; dağıtım ZIP SHA-256 `75bc8882ffe1a3bd2ca6832e37b841d8b5d9b319c72250bb2b8b3052f7f67e4c`. Hedefli 235 CPU testi geçti. Arşivdeki geç üçlü PM'nin geliştirme sayımı öncekiyle aynı 978/1.536 sonucu verdi. [54 geometri, 204 ağırlık ve sıcaklık kuralı, nesne ID'leri](../cfgs/surface_grid_joint_20261129.json)
