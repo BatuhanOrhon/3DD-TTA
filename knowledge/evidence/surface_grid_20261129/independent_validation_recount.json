@@ -1,0 +1,34 @@
+{
+  "baseline_correct": 7977,
+  "baseline_pct": 69.24479166666667,
+  "by_model_pp": {
+    "curvenet": -0.7638888888888888,
+    "dgcnn": -0.3125,
+    "pointmae": 0.6597222222222222,
+    "pointnext": -1.1111111111111112
+  },
+  "by_seed_pp": {
+    "0": -0.6770833333333334,
+    "1": -0.08680555555555555
+  },
+  "delta_pp": -0.3819444444444444,
+  "evaluated_model_seed_conditions": 120,
+  "harms": 453,
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "n_conditions": 15,
+  "n_decisions": 11520,
+  "paired_object_bootstrap_ci95_pp": [
+    -1.1718749999999998,
+    0.390625
+  ],
+  "repairs": 409,
+  "selection_sha256": "7be7210f1c3fee1e442a110bfd221106232ffb1a9c89ecb3b72bf9419b96e580",
+  "validation_results_sha256": "1358d04f42d83f943da86bbaf227580f5c2c245bd52ab2f6ad2eec58ace729fc",
+  "verified_raw_blocks": 720,
+  "winner": {
+    "id": "factorial_02",
+    "readout": "late3"
+  },
+  "winner_correct": 7933,
+  "winner_pct": 68.86284722222223
+}

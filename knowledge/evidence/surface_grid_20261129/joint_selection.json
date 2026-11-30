@@ -1,0 +1,13 @@
+{
+  "candidate_ids": [
+    "baseline",
+    "factorial_02"
+  ],
+  "development_ranking_sha256": "ae3c25d830efd24ea3b3cd51770b36a029fc4c861039d91fe93d00aed0f96b5b",
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "schema": 1,
+  "winner": {
+    "id": "factorial_02",
+    "readout": "late3"
+  }
+}

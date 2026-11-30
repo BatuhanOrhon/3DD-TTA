@@ -1,3 +1,8 @@
+## 2026-11-30 — XYZ/SCD/PCA/PM taramasındaki gelişme bağımsız nesnelere taşındı mı?
+
+- [x] 54 geometri × 204 PM kuralı yeniden sayıldı. Kilitli N6/K100/t50 adayı ayrı 96 nesne, 15 bozulma ve iki seed'de N8/K80/t50'ye karşı −0,38 puan verdi. Mevcut baseline korundu. [Aday seçimi ve doğrulama](surface_grid_pilot_20261129.md#ayrık-doğrulama-ve-baseline-kararı)
+- [ ] Aynı iki geometrinin Background ve Rotation farklarının ScanObjectNN-C'ye ve dört-model hedefi dışındaki Point2Vec'e taşınabilirliği ölçülmedi.
+
 ## 2026-11-28 — Yüzey onaylı t50 PCA dört modele taşınıyor mu?
 
 - [x] 29 Kasım’da kullanıcı yüzey onaylı t50 PCA + geç PM’yi yeni tez baseline’ı olarak seçti. [Karar, yöntem ve çalıştırma](current_baseline.md)

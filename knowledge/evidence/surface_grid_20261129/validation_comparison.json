@@ -1,0 +1,209 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_unit": "original object ID across both seeds, 15 corruptions and four heads",
+  "by_corruption": {
+    "background": {
+      "baseline": 297,
+      "candidate": 391,
+      "delta_pp": 12.239583333333332,
+      "harms": 24,
+      "n": 768,
+      "repairs": 118
+    },
+    "cutout": {
+      "baseline": 570,
+      "candidate": 570,
+      "delta_pp": 0.0,
+      "harms": 38,
+      "n": 768,
+      "repairs": 38
+    },
+    "density": {
+      "baseline": 526,
+      "candidate": 519,
+      "delta_pp": -0.9114583333333334,
+      "harms": 45,
+      "n": 768,
+      "repairs": 38
+    },
+    "density_inc": {
+      "baseline": 625,
+      "candidate": 606,
+      "delta_pp": -2.473958333333333,
+      "harms": 35,
+      "n": 768,
+      "repairs": 16
+    },
+    "distortion": {
+      "baseline": 563,
+      "candidate": 551,
+      "delta_pp": -1.5625,
+      "harms": 31,
+      "n": 768,
+      "repairs": 19
+    },
+    "distortion_rbf": {
+      "baseline": 576,
+      "candidate": 579,
+      "delta_pp": 0.390625,
+      "harms": 26,
+      "n": 768,
+      "repairs": 29
+    },
+    "distortion_rbf_inv": {
+      "baseline": 605,
+      "candidate": 596,
+      "delta_pp": -1.171875,
+      "harms": 28,
+      "n": 768,
+      "repairs": 19
+    },
+    "gaussian": {
+      "baseline": 667,
+      "candidate": 676,
+      "delta_pp": 1.171875,
+      "harms": 9,
+      "n": 768,
+      "repairs": 18
+    },
+    "impulse": {
+      "baseline": 678,
+      "candidate": 671,
+      "delta_pp": -0.9114583333333334,
+      "harms": 16,
+      "n": 768,
+      "repairs": 9
+    },
+    "lidar": {
+      "baseline": 261,
+      "candidate": 258,
+      "delta_pp": -0.390625,
+      "harms": 23,
+      "n": 768,
+      "repairs": 20
+    },
+    "occlusion": {
+      "baseline": 245,
+      "candidate": 244,
+      "delta_pp": -0.13020833333333331,
+      "harms": 20,
+      "n": 768,
+      "repairs": 19
+    },
+    "rotation": {
+      "baseline": 492,
+      "candidate": 411,
+      "delta_pp": -10.546875,
+      "harms": 100,
+      "n": 768,
+      "repairs": 19
+    },
+    "shear": {
+      "baseline": 535,
+      "candidate": 533,
+      "delta_pp": -0.26041666666666663,
+      "harms": 31,
+      "n": 768,
+      "repairs": 29
+    },
+    "uniform": {
+      "baseline": 662,
+      "candidate": 658,
+      "delta_pp": -0.5208333333333333,
+      "harms": 16,
+      "n": 768,
+      "repairs": 12
+    },
+    "upsampling": {
+      "baseline": 675,
+      "candidate": 670,
+      "delta_pp": -0.6510416666666667,
+      "harms": 11,
+      "n": 768,
+      "repairs": 6
+    }
+  },
+  "ci95_pp": [
+    -1.1718749999999998,
+    0.390625
+  ],
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "original_ids": 96,
+  "overall": {
+    "baseline": 7977,
+    "candidate": 7933,
+    "delta_pp": -0.3819444444444444,
+    "harms": 453,
+    "n": 11520,
+    "repairs": 409
+  },
+  "per_model": {
+    "curvenet": {
+      "baseline": 2077,
+      "candidate": 2055,
+      "delta_pp": -0.7638888888888888,
+      "harms": 116,
+      "n": 2880,
+      "repairs": 94
+    },
+    "dgcnn": {
+      "baseline": 1937,
+      "candidate": 1928,
+      "delta_pp": -0.3125,
+      "harms": 123,
+      "n": 2880,
+      "repairs": 114
+    },
+    "pointmae": {
+      "baseline": 1903,
+      "candidate": 1922,
+      "delta_pp": 0.6597222222222222,
+      "harms": 102,
+      "n": 2880,
+      "repairs": 121
+    },
+    "pointnext": {
+      "baseline": 2060,
+      "candidate": 2028,
+      "delta_pp": -1.1111111111111112,
+      "harms": 112,
+      "n": 2880,
+      "repairs": 80
+    }
+  },
+  "per_seed": {
+    "0": {
+      "baseline": 4003,
+      "candidate": 3964,
+      "delta_pp": -0.6770833333333334,
+      "harms": 238,
+      "n": 5760,
+      "repairs": 199
+    },
+    "1": {
+      "baseline": 3974,
+      "candidate": 3969,
+      "delta_pp": -0.08680555555555555,
+      "harms": 215,
+      "n": 5760,
+      "repairs": 210
+    }
+  },
+  "selection_sha256": "7be7210f1c3fee1e442a110bfd221106232ffb1a9c89ecb3b72bf9419b96e580",
+  "synchronized_seconds_per_object": {
+    "baseline": {
+      "blocks": 360,
+      "mean": 1.5400003710965393,
+      "median_block_average": 1.5217984394998894
+    },
+    "factorial_02": {
+      "blocks": 360,
+      "mean": 1.500490230228479,
+      "median_block_average": 1.4818412274373713
+    }
+  },
+  "winner": {
+    "id": "factorial_02",
+    "readout": "late3"
+  }
+}

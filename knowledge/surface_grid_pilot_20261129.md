@@ -1,6 +1,6 @@
 # Yüzey onaylı XYZ pilot parametre taraması — 29 Kasım 2026
 
-**Güncel GPU deneyi 54 geometri ve geometri başına 204 PM kuralı kullanır.** [Ortak taramanın kapsamı, maliyeti ve ara kayıtları](#ortak-scd-pca-ve-pm-taraması) aşağıdadır. İlk 32 geometri ve sabit geometrideki 67 ağırlık deneyi, çalışmanın önceki aşamalarıdır.
+**54 geometri ve geometri başına 204 PM kuralı tarandı.** Ayrı 96 nesne, 15 bozulma ve iki seed'de mevcut N8/K80/t50 baseline %69,24, geliştirmede seçilen N6/K100/t50 %68,86 aldı. Eşli fark −0,38 puan (%95 GA −1,17 ile +0,39). [Ayrık doğrulamanın model ve bozulma tabloları](#ayrık-doğrulama-ve-baseline-kararı) · [11.016 ayarın sıralaması ve 27 kontrollü SCD/PCA hücresi](#tam-geliştirme-taraması).
 
 [User decision] Amaç, ModelNet40-C'de DGCNN, CurveNet, PointNeXt ve Point-MAE top-1 doğruluklarının eşit ağırlıklı ortalamasını yükselten ortak ayarı bulmak. Kullanıcı pilot taramayı, gerekirse ikinci A100'ü ve Drive'a artımlı yazmayı istedi. Başlangıç ortak dalı 8b6fbc126c5fb2fead86134cd881a045f9fa5f92. Model ve veri kimlikleri önceki [dört model koşusundaki](cloudfixer_surface_four_models_20261128.md) ile aynı. XYZ prior b64841d0, dört sınıflandırıcı e9eb118c / 1288beba / 4c9c6dea / 507e0bbf.
 
@@ -168,3 +168,37 @@ Her hücre, 1.536 kararda sırasıyla **eşit geç üçlü PM / aynı geometride
 | 0,20 | 0,98 | 967 / 977 | 967 / 978 | 966 / 976 |
 
 N8/K80 ile eşit geç üçlü PM en çok 980/1.536, geometriye göre seçilen PM en çok 993/1.536 doğru verdi. En iyi PM ile 993, SCD gücü 0,20 ve tutulan oran 0,95 olduğunda hem t40 hem t60'ta görüldü. Tüm ayarların en yüksek geliştirme puanı 997. Aynı dört modelin ham logitlerinden bağımsız sayım ile altı bozulmaya ait birikimli 264.384 model/kural sayısı ve 11.016 çiftin tam sıralaması doğrulandı. [Bağımsız yeniden sayım ve sıralamanın SHA-256 değeri](evidence/surface_grid_20261129/independent_development_recount.json)
+
+## Ayrık doğrulama ve baseline kararı
+
+[Run, 30 Kasım 03:05 UTC] Önceden kayıtlı hedef DGCNN, CurveNet, PointNeXt ve Point-MAE'nin eşit ağırlıklı ModelNet40-C doğruluğu. 64 geliştirme nesnesinden ayrık 96 nesnenin 15 bozulması (şiddet 5) ve seed 0/1 üzerinde, kayıtlı aday ve mevcut baseline aynı r89 A100'de karşılaştırıldı. Her model için 2.880, her bozulma için 768 ve toplam 11.520 eşli karar var. Resmî seçim kaydının SHA-256 değeri `7be7210f1c3fee1e442a110bfd221106232ffb1a9c89ecb3b72bf9419b96e580`. İki yöntem için 5.760 yörünge ve 720 ham blok tamamlandı.
+
+| Kaynak model | Baseline doğru | Aday doğru | Baseline (%) | Aday (%) | Fark (puan) | Onarım | Kayıp |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DGCNN | 1937 | 1928 | 67,26 | 66,94 | −0,31 | 114 | 123 |
+| CurveNet | 2077 | 2055 | 72,12 | 71,35 | −0,76 | 94 | 116 |
+| PointNeXt | 2060 | 2028 | 71,53 | 70,42 | −1,11 | 80 | 112 |
+| Point-MAE | 1903 | 1922 | 66,08 | 66,74 | +0,66 | 121 | 102 |
+| Dört modelin ortalaması | 7977 | 7933 | 69,24 | 68,86 | −0,38 | 409 | 453 |
+
+Adayın eşli farkı −0,38 puan, %95 güven aralığı −1,17 ile +0,39 puan. 10.000 bootstrap tekrarı özgün nesneler üzerinden yapıldı; bir nesnenin iki seed'i, 15 bozulması ve dört modeli birlikte örneklendi. Seed 0'da 4.003→3.964 doğru (−0,68 puan), seed 1'de 3.974→3.969 (−0,09 puan). 409 yanlış karar düzeldi, 453 doğru karar kaybedildi. N6 adayının dört başlık için blokta ölçülen, nesne başına ortalama senkron hesap süresi 1,500 s, N8 baseline'ınki 1,540 s idi. Süreye Drive'a kayıt dahil değildir.
+
+| Bozulma | Baseline doğru | Aday doğru | Baseline (%) | Aday (%) | Fark (puan) | Onarım | Kayıp |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| uniform | 662 | 658 | 86,20 | 85,68 | −0,52 | 12 | 16 |
+| gaussian | 667 | 676 | 86,85 | 88,02 | +1,17 | 18 | 9 |
+| background | 297 | 391 | 38,67 | 50,91 | +12,24 | 118 | 24 |
+| impulse | 678 | 671 | 88,28 | 87,37 | −0,91 | 9 | 16 |
+| upsampling | 675 | 670 | 87,89 | 87,24 | −0,65 | 6 | 11 |
+| distortion_rbf | 576 | 579 | 75,00 | 75,39 | +0,39 | 29 | 26 |
+| distortion_rbf_inv | 605 | 596 | 78,78 | 77,60 | −1,17 | 19 | 28 |
+| density | 526 | 519 | 68,49 | 67,58 | −0,91 | 38 | 45 |
+| density_inc | 625 | 606 | 81,38 | 78,91 | −2,47 | 16 | 35 |
+| shear | 535 | 533 | 69,66 | 69,40 | −0,26 | 29 | 31 |
+| rotation | 492 | 411 | 64,06 | 53,52 | −10,55 | 19 | 100 |
+| cutout | 570 | 570 | 74,22 | 74,22 | 0,00 | 38 | 38 |
+| distortion | 563 | 551 | 73,31 | 71,74 | −1,56 | 19 | 31 |
+| occlusion | 245 | 244 | 31,90 | 31,77 | −0,13 | 19 | 20 |
+| lidar | 261 | 258 | 33,98 | 33,59 | −0,39 | 20 | 23 |
+
+[Inference] Geliştirmede seçilen N6/K100/t50 ayarının +1,24 puanlık avantajı ayrık doğrulamada tekrarlanmadı. Background 297→391 doğru (+12,24 puan), Rotation 492→411 (−10,55 puan). Point-MAE'de +0,66 puan, diğer üç modelde düşüş görüldü. Dört-model hedefi ve bu güven aralığı, N8/K80/t50 + eşit geç üçlü PM baseline'ının değiştirilmesini desteklemiyor. Bu pilotun doğrulama kapsamı ModelNet40-C, şiddet 5 ve belirtilen dört modeldir. [Model, bozulma, seed, süre ve güven aralığının eşli sayımı](evidence/surface_grid_20261129/validation_comparison.json)
