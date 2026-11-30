@@ -19,6 +19,9 @@ from research_artifacts import CORRUPTIONS, corruption_row, summarize
 from scripts.run_cloudfixer_surface_four import checked, disk_reader, file_sha, sealed
 
 ARCHIVE_SHA = "8fdd16417fca413a83d4fcd869c1e8b54c8d1352ef02baf27dbb4b49899a29e3"
+COMPARISON_ARCHIVE_SHA = "b2f0685cb1f0c3e0a053dff6e19f71503e9b793ba2ed340ff1eb0c6f6081e42d"
+COMPARISON_PANEL_SHA = "64305cec5c05cd59ecd559e4b5f7d3e4ea63827a06f636a86020be6559fbafd4"
+COMPARATORS = ("plain_cloudfixer", "xyz_n8")
 HISTORICAL_RUN = "20261124-165747_feedback_surface_full"
 ARM = "pose_pca_surface_t50"
 SEED, OBJECTS = 2, 2468
@@ -167,30 +170,60 @@ def extract_reference(archive, out):
     return audit
 
 
-def verify_anchors(runtime, anchors_path):
-    """Run historical B1 inputs and check the archived native PM, probes and pose decisions."""
-    with np.load(anchors_path, allow_pickle=False) as f:
-        a = dict(f)
-    require(list(zip(a["corruption"], a["ids"])) == list(ANCHORS)
-            and np.array_equal(a["probe_indices"], [20, 10, 0]), "Wrong historical anchor set")
-    records = []
-    for i, (condition, ident) in enumerate(ANCHORS):
-        row = runtime.predict_one(runtime.prepare(condition, ident), "baseline")
-        logits = row["logits"]
-        require(np.shape(logits) == (3, 40) and np.shape(row["pose"]) == (3, 3)
-                and row["id"] == ident and row["label"] == a["labels"][i] and row["rng"] == a["rng"][i]
-                and np.array_equal(row["probe_indices"], a["probe_indices"])
-                and row["reason"] == a["reason"][i] and row["accepted"] == a["accepted"][i]
-                and int(pm(logits).argmax()) == a["predictions"][i]
-                and np.array_equal(logits.argmax(-1), a["logits"][i].argmax(-1))
-                and np.isclose(row["angle_degrees"], a["angle_degrees"][i], rtol=1e-4, atol=1e-4)
-                and np.allclose(row["pose"], a["pose"][i], rtol=1e-4, atol=1e-4)
-                and np.allclose(logits, a["logits"][i], rtol=1e-4, atol=1e-4),
-                f"Historical baseline parity failed at {condition}/{ident}")
-        records.append(dict(corruption=condition, id=ident, reason=str(row["reason"]),
-                            max_abs_logit_error=float(np.abs(logits - a["logits"][i]).max()),
-                            max_abs_pose_error=float(np.abs(row["pose"] - a["pose"][i]).max())))
-    return dict(n=len(records), anchors_sha256=file_sha(anchors_path), atol=1e-4, rtol=1e-4, objects=records)
+def extract_comparators(archive, reference_path, out):
+    """Verify archived first plain-CF logits and unposed XYZ N8 late PM by original ID."""
+    from scripts import analyze_cloudfixer_point2vec as historical
+
+    require(file_sha(archive) == COMPARISON_ARCHIVE_SHA, "Historical comparison ZIP digest differs")
+    with np.load(reference_path, allow_pickle=False) as ref:
+        labels = ref["labels"]
+    preds = np.full((2, len(CORRUPTIONS), OBJECTS), 255, dtype=np.uint8)
+    seconds = np.zeros((2, len(CORRUPTIONS)))
+    peak_mib = np.zeros_like(seconds)
+    pairs = ("cloudfixer", "proximal_pm")
+    cols = [historical.ARMS.index(k) for k in pairs]
+    with zipfile.ZipFile(archive) as z:
+        names = historical.members(z)
+        prefix = "20261120-184955_full/"
+        raw = prefix + "raw/"
+        config = json.loads(z.read(prefix + "config.json"))
+        env = json.loads(z.read(prefix + "environment.txt"))
+        campaign, label_sha = historical.validate_config(config, env)
+        label_bytes = io.BytesIO()
+        np.save(label_bytes, labels.astype(np.uint8).reshape(OBJECTS, 1))
+        require(sha(label_bytes.getvalue()) == label_sha, "Archived comparisons have different labels")
+        per = {(r["method"], r["corruption"]): r for r in csv.DictReader(
+            io.StringIO(z.read(prefix + "per_corruption.csv").decode()))}
+        used, snr = set(), {}
+        for ci, condition in enumerate(CORRUPTIONS):
+            order = json.loads(z.read(prefix + condition + "_order.json"))
+            previous = None
+            for unit in historical.units_for(order, condition, campaign):
+                data, paths = historical.read_receipt(z, raw, unit)
+                used.update(paths)
+                hits, elapsed, peak, _, previous = historical.recount_block(data, unit, labels, previous, snr)
+                ids = unit["ids"]
+                with np.load(io.BytesIO(data), allow_pickle=False) as x:
+                    for i, (arm, col) in enumerate(zip(pairs, cols)):
+                        pred = x["cloudfixer_logits"][:, 0].argmax(-1) if arm == "cloudfixer" else pm(x["proximal_pm_logits"]).argmax(-1)
+                        require(np.all(preds[i, ci, ids] == 255) and np.array_equal(pred == labels[ids], hits[:, col]),
+                                "Archive has a duplicate ID or different primary decision")
+                        preds[i, ci, ids] = pred
+                        seconds[i, ci] += elapsed[col]
+                        peak_mib[i, ci] = max(peak_mib[i, ci], peak[col])
+            for i, arm in enumerate(pairs):
+                row = per[arm, condition]
+                require(int(row["n_examples"]) == OBJECTS and int(row["n_correct"]) == (preds[i, ci] == labels).sum()
+                        and np.isclose(float(row["runtime_seconds"]), seconds[i, ci], rtol=1e-12)
+                        and np.isclose(float(row["peak_gpu_memory_mb"]), peak_mib[i, ci], rtol=1e-12),
+                        "Archived accuracy/timing table differs")
+        require(used == {n for n in names if n.startswith(raw)} and len(used) == 2340
+                and (preds < 40).all(), "Incomplete archived comparison panel")
+    path = out / "archived_comparators.npz"
+    seal_npz(path, archive_sha256=COMPARISON_ARCHIVE_SHA, seed=SEED, methods=np.asarray(COMPARATORS),
+             conditions=np.asarray(CORRUPTIONS), ids=np.arange(OBJECTS), labels=labels, predictions=preds,
+             seconds=seconds, peak_mib=peak_mib)
+    return dict(sha256=file_sha(path), correct=dict(zip(COMPARATORS, (preds == labels).sum((1, 2)).tolist())))
 
 
 def paired_statistics(labels, baseline, prediction, family):
@@ -218,25 +251,16 @@ def paired_statistics(labels, baseline, prediction, family):
                 three_primary_fwer95_low_pp=adjusted[0], three_primary_fwer95_high_pp=adjusted[1])
 
 
-def timing_statistics(elapsed, baseline, peaks):
-    require(elapsed.shape == baseline.shape == peaks.shape and elapsed.size and
-            np.isfinite(elapsed).all() and (elapsed > 0).all() and np.isfinite(peaks).all() and
-            (peaks > 0).all() and np.isfinite(baseline).all() and
-            ((baseline == -1) | (baseline > 0)).all(), "Invalid timing panel")
-    matched = baseline > 0
-    require(matched.any(), "No matched baseline times")
-    candidate_ms, baseline_ms = elapsed[matched], baseline[matched]
-    return dict(objects=elapsed.size, inference_seconds=elapsed.sum() / 1000,
-                inference_objects_per_second=1000 / elapsed.mean(), median_ms=np.median(elapsed),
-                p95_ms=np.percentile(elapsed, 95), peak_allocated_mib=peaks.max(),
-                matched_objects=len(candidate_ms), matched_candidate_median_ms=np.median(candidate_ms),
-                matched_baseline_median_ms=np.median(baseline_ms),
-                matched_candidate_p95_ms=np.percentile(candidate_ms, 95),
-                matched_baseline_p95_ms=np.percentile(baseline_ms, 95),
-                matched_candidate_objects_per_second=1000 / candidate_ms.mean(),
-                matched_baseline_objects_per_second=1000 / baseline_ms.mean(),
-                matched_speedup=baseline_ms.sum() / candidate_ms.sum(),
-                matched_latency_change_pct=100 * (candidate_ms.sum() / baseline_ms.sum() - 1))
+def timing_statistics(elapsed, peaks, archived_seconds):
+    require(elapsed.shape == peaks.shape and elapsed.size and np.isfinite(elapsed).all() and (elapsed > 0).all()
+            and np.isfinite(peaks).all() and (peaks > 0).all() and np.isfinite(archived_seconds)
+            and archived_seconds > 0, "Invalid timing panel")
+    seconds = elapsed.sum() / 1000
+    return dict(objects=elapsed.size, inference_seconds=seconds, inference_objects_per_second=1000 / elapsed.mean(),
+                median_ms=np.median(elapsed), p95_ms=np.percentile(elapsed, 95), peak_allocated_mib=peaks.max(),
+                archived_t50_seconds=archived_seconds, archived_t50_objects_per_second=elapsed.size / archived_seconds,
+                archived_t50_to_candidate_time_ratio=archived_seconds / seconds,
+                comparison_basis="full B1 timings from separate runs")
 
 
 def save_csv(path, rows):
@@ -248,27 +272,44 @@ def save_csv(path, rows):
 
 
 
-def canonical_tables(complete, base, labels, predictions, elapsed, peaks, history, campaign):
-    per_condition = []
-    summaries = []
-    methods = [("baseline", "late3", "baseline", None, None)]
+def archived_panels(complete, base, labels, reference_path, campaign):
+    read = disk_reader(reference_path.parent)
+    timing_bytes = checked(read, "reference_timing.json")
+    hist = json.loads(timing_bytes)
+    require(hist["archive_sha256"] == ARCHIVE_SHA and hist["reference_sha256"] == campaign["reference_sha256"]
+            and set(hist["per_condition"]) == set(CORRUPTIONS), "Historical B1 timings differ")
+    times = [hist["per_condition"][c] for c in complete]
+    require(all(t["objects"] == OBJECTS for t in times), "Historical B1 coverage differs")
+    panels = {"baseline": (base, np.asarray([t["seconds"] for t in times]),
+                           np.asarray([t["peak_mib"] for t in times]), "late3", "historical_B1_including_pilot")}
+    raw = checked(read, "archived_comparators.npz")
+    require(sha(raw) == COMPARISON_PANEL_SHA, "Unregistered archived comparator panel")
+    with np.load(io.BytesIO(raw), allow_pickle=False) as z:
+        require(str(z["archive_sha256"]) == COMPARISON_ARCHIVE_SHA and int(z["seed"]) == SEED
+                and z["methods"].tolist() == list(COMPARATORS) and z["conditions"].tolist() == list(CORRUPTIONS)
+                and np.array_equal(z["ids"], np.arange(OBJECTS)) and np.array_equal(z["labels"], labels)
+                and z["predictions"].shape == (2, len(CORRUPTIONS), OBJECTS) and z["predictions"].dtype == np.uint8
+                and (z["predictions"] < 40).all(), "Archived comparator identities/decisions differ")
+        idx = [CORRUPTIONS.index(c) for c in complete]
+        for k, name in enumerate(COMPARATORS):
+            panels[name] = (z["predictions"][k, idx], z["seconds"][k, idx], z["peak_mib"][k, idx],
+                            ("plain_first_logits", "late3")[k], "archived_20261120_B1")
+    return panels, sha(timing_bytes), sha(raw)
+
+
+def canonical_tables(complete, panels, labels, predictions, elapsed, peaks, campaign):
+    per_condition, summaries = [], []
+    methods = [(k, *data, "baseline" if k == "baseline" else "archived_comparator") for k, data in panels.items()]
     for ki, candidate in enumerate(CANDIDATES):
         for pi, readout in enumerate(POLICIES):
             role = "primary" if readout == campaign["primary"][candidate] else "secondary"
-            methods.append((candidate, readout, role, ki, pi))
-    for candidate, readout, role, ki, pi in methods:
+            methods.append((candidate, predictions[ki, pi], elapsed[ki].sum(axis=1) / 1000, peaks[ki].max(axis=1),
+                            readout, "live_B1_shared_within_geometry", role))
+    for candidate, pred, seconds, peak_mib, readout, basis, role in methods:
         rows = []
-        basis = "historical_B1_including_pilot" if ki is None else "live_B1_shared_within_geometry"
         for ci, condition in enumerate(complete):
-            if ki is None:
-                timing = history["per_condition"][condition]
-                require(timing["objects"] == OBJECTS, "Historical B1 timing coverage differs")
-                pred, seconds, memory = base[ci], timing["seconds"], timing["peak_mib"]
-            else:
-                pred = predictions[ki, pi, ci]
-                seconds, memory = elapsed[ki, ci].sum() / 1000, peaks[ki, ci].max()
-            row = corruption_row("p2v_candidates_20261130", SEED, condition, OBJECTS, int((pred == labels).sum()),
-                                 float(seconds), float(memory) * (2 ** 20 / 1e6), "complete",
+            row = corruption_row("p2v_candidates_20261130", SEED, condition, OBJECTS, int((pred[ci] == labels).sum()),
+                                 float(seconds[ci]), float(peak_mib[ci]) * (2 ** 20 / 1e6), "complete",
                                  method=candidate + "__" + readout)
             row.update(candidate=candidate, readout=readout, role=role, timing_basis=basis)
             rows.append(row)
@@ -287,11 +328,11 @@ def analyze(store, reference_path, out, partial=False):
     campaign_sha = sha(registration)
     camp = json.loads(registration)
     grid_path = ROOT / "cfgs/surface_grid_joint_20261129.json"
-    require(camp["schema"] == 1 and camp["dataset"] == "modelnet40_c" and camp["severity"] == 5
+    require(camp["schema"] == 2 and camp["baseline_execution"] == "archived_only" and camp["dataset"] == "modelnet40_c" and camp["severity"] == 5
             and camp["classifier"] == "point2vec" and camp["seed"] == SEED and camp["objects"] == OBJECTS
             and camp["batch_size"] == 1 and camp["block_size"] == worker.BLOCK_SIZE
             and camp["corruptions"] == list(CORRUPTIONS) and camp["candidates"] == list(CANDIDATES)
-            and camp["probes"] == worker.PROBES and camp["paired_timing_ids"] == sorted(worker.TIMING_IDS)
+            and camp["probes"] == worker.PROBES and camp["paired_timing_ids"] == []
             and camp["reference_sha256"] == file_sha(reference_path)
             and camp["baseline_archive_sha256"] == ARCHIVE_SHA and camp["grid_sha256"] == file_sha(grid_path),
             "Registration differs from the requested study")
@@ -309,9 +350,10 @@ def analyze(store, reference_path, out, partial=False):
     require(complete and (partial or complete == list(CORRUPTIONS)), "Awaiting signed corruption completions")
     base = np.stack([ref["predictions"][ref["conditions"].tolist().index(c)] for c in complete])
     labels = ref["labels"]
+    panels, timing_sha, comparators_sha = archived_panels(complete, base, labels, reference_path, camp)
     predictions = np.full((len(CANDIDATES), len(POLICIES), len(complete), OBJECTS), -1, dtype=np.int16)
     panel_shape = (len(CANDIDATES), len(complete), OBJECTS)
-    elapsed, baseline_time, peaks = (np.zeros(panel_shape) for _ in range(3))
+    elapsed, peaks = np.zeros(panel_shape), np.zeros(panel_shape)
     input_hashes = np.zeros((len(complete), OBJECTS), dtype="S64")
     attempt_counts = {}
     receipts = []
@@ -332,8 +374,8 @@ def analyze(store, reference_path, out, partial=False):
         predictions[ki, :, ci, s] = np.stack([pm(logits).argmax(-1),
                                                pm(logits, .75, (9, 1, 0)).argmax(-1),
                                                logits[:, -1].argmax(-1)])
-        elapsed[ki, ci, s], baseline_time[ki, ci, s], peaks[ki, ci, s] = (
-            a["elapsed_ms"], a["baseline_elapsed_ms"], a["peak_mib"])
+        require((a["baseline_elapsed_ms"] == -1).all(), "Baseline timing must be archival only")
+        elapsed[ki, ci, s], peaks[ki, ci, s] = a["elapsed_ms"], a["peak_mib"]
         attempt = str(a["attempt"].item())
         attempt_counts[attempt] = attempt_counts.get(attempt, 0) + 1
         path = worker.unit_path(store, c, k, start, stop)
@@ -351,8 +393,9 @@ def analyze(store, reference_path, out, partial=False):
     for attempt in attempt_counts:
         start_meta = json.loads(checked(read, "attempts/" + attempt + ".start.json"))
         require(start_meta["campaign_sha256"] == campaign_sha
-                and start_meta["parity"]["anchors_sha256"] == camp["anchors_sha256"]
-                and start_meta["parity"]["n"] == len(ANCHORS), "Attempt registration/anchor provenance differs")
+                and start_meta["archived_reference"] == dict(reference_sha256=camp["reference_sha256"],
+                                                            baseline_archive_sha256=ARCHIVE_SHA),
+                "Attempt archival reference provenance differs")
     excluded = set(grid["dev_ids"]) | set(grid["validation_ids"])
     require(len(excluded) == 160 and min(excluded) >= 0 and max(excluded) < OBJECTS,
             "Previous grid's 160 original IDs differ")
@@ -367,37 +410,39 @@ def analyze(store, reference_path, out, partial=False):
     for scope, indexes in scopes:
         for ki, k in enumerate(CANDIDATES):
             timings.append(dict(scope=scope, candidate=k, **timing_statistics(
-                elapsed[ki, indexes], baseline_time[ki, indexes], peaks[ki, indexes])))
+                elapsed[ki, indexes], peaks[ki, indexes], panels["baseline"][1][indexes].sum())))
             for pname, ids in cohorts.items():
                 for pi, policy in enumerate(POLICIES):
                     primary = camp["primary"][k] == policy
                     if pname != "all_original_ids" and not primary:
                         continue
                     selection = np.ix_(indexes, ids)
-                    accuracy.append(dict(scope=scope, cohort=pname, candidate=k, readout=policy, primary=primary,
-                                         **paired_statistics(labels[ids], base[selection],
-                                                             predictions[ki, pi][selection],
-                                                             primary and scope == "all15")))
+                    for ref_name, (ref_pred, *_) in panels.items():
+                        if ref_name != "baseline" and not primary:
+                            continue
+                        accuracy.append(dict(scope=scope, cohort=pname, candidate=k, readout=policy,
+                                             primary=primary, reference=ref_name,
+                                             **paired_statistics(labels[ids], ref_pred[selection],
+                                                                 predictions[ki, pi][selection],
+                                                                 primary and scope == "all15" and ref_name == "baseline")))
     if partial:
         out = out / "interim" / sha(canonical(complete))[:16]
-    history_raw = checked(disk_reader(reference_path.parent), "reference_timing.json")
-    history = json.loads(history_raw)
-    require(history["archive_sha256"] == ARCHIVE_SHA and history["reference_sha256"] == camp["reference_sha256"]
-            and set(history["per_condition"]) == set(CORRUPTIONS), "Historical B1 timings differ")
-    per_condition, summaries = canonical_tables(complete, base, labels, predictions, elapsed, peaks, history, camp)
+    per_condition, summaries = canonical_tables(complete, panels, labels, predictions, elapsed, peaks, camp)
     save_csv(out / "per_corruption.csv", per_condition)
     save_csv(out / "summary.csv", summaries)
     save_csv(out / "accuracy.csv", accuracy)
     save_csv(out / "timing.csv", timings)
     audit = dict(complete=full, campaign_sha256=campaign_sha, reference_sha256=camp["reference_sha256"],
-                 anchors_sha256=camp["anchors_sha256"], historical_archive_sha256=ARCHIVE_SHA,
+                 baseline_execution="archived_only", live_configurations=list(CANDIDATES), historical_archive_sha256=ARCHIVE_SHA,
+                 comparison_archive_sha256=COMPARISON_ARCHIVE_SHA, archived_comparators_sha256=comparators_sha,
+                 comparison_pairing="Original test ID, label and corruption. The 20261120 archive used its registered author RNG stream.",
                  conditions=complete, original_ids=OBJECTS, sensitivity_ids=OBJECTS - len(excluded),
                  verified_blocks=len(receipts), receipt_inventory_sha256=sha(canonical(receipts)),
                  attempts=attempt_counts, objects_per_candidate=base.size, policies=list(POLICIES),
                  bootstrap=dict(unit="original_id_paired_across_corruptions", draws=N_BOOTSTRAP,
                                 seed=BOOTSTRAP_SEED, interval="percentile", primary_family="Bonferroni across 3"),
-                 timing_definition="Inference-only B1 wall time; speedup is summed matched baseline / candidate.",
-                 reference_timing_sha256=sha(history_raw), summary_csv_sha256=file_sha(out / "summary.csv"),
+                 timing_definition="Live candidate B1 inference. The full timing reference comes from a separate historical run.",
+                 reference_timing_sha256=timing_sha, summary_csv_sha256=file_sha(out / "summary.csv"),
                  per_corruption_csv_sha256=file_sha(out / "per_corruption.csv"),
                  accuracy_csv_sha256=file_sha(out / "accuracy.csv"), timing_csv_sha256=file_sha(out / "timing.csv"))
     sealed(out / "audit.json", canonical(audit))
@@ -410,14 +455,22 @@ def main():
     extract = sub.add_parser("extract")
     extract.add_argument("--archive", required=True, type=Path)
     extract.add_argument("--out", required=True, type=Path)
+    comparators = sub.add_parser("extract-comparators")
+    comparators.add_argument("--archive", required=True, type=Path)
+    comparators.add_argument("--reference", required=True, type=Path)
+    comparators.add_argument("--out", required=True, type=Path)
     report = sub.add_parser("analyze")
     report.add_argument("--store", required=True, type=Path)
     report.add_argument("--reference", required=True, type=Path)
     report.add_argument("--out", required=True, type=Path)
     report.add_argument("--partial", action="store_true", help="Only score fully signed corruptions")
     args = parser.parse_args()
-    result = (extract_reference(args.archive, args.out) if args.action == "extract" else
-              analyze(args.store, args.reference, args.out, args.partial))
+    if args.action == "extract":
+        result = extract_reference(args.archive, args.out)
+    elif args.action == "extract-comparators":
+        result = extract_comparators(args.archive, args.reference, args.out)
+    else:
+        result = analyze(args.store, args.reference, args.out, args.partial)
     print(json.dumps(result, sort_keys=True))
 
 

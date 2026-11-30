@@ -19,7 +19,7 @@ def fixture(tmp_path):
                          probe_indices=run.PROBES[candidate], seconds=.2, peak_mib=778, rng=200006+i,
                          reason="unstable", accepted=False, angle_degrees=0, pose=np.eye(3),
                          input_sha256="e"*64, trajectory_sha256="f"*64))
-        times.append(250.0 if i in run.TIMING_IDS else -1.0)
+        times.append(-1.)
     sealed(tmp_path/"attempts"/(attempt+".start.json"), canonical(dict(campaign_sha256=camp)))
     return candidate, rows, times, camp, attempt
 
@@ -55,7 +55,6 @@ def test_full_panel_and_terminal_short_block():
     assert len(units) == len(set(units)) == 3510
     assert sum(t-s for _, _, s, t in units) == 111060
     assert units[-1][2:] == (2464, 2468)
-    assert len(run.TIMING_IDS) == 32
 
 
 def test_restart_between_candidate_publications_only_recomputes_missing_arms(tmp_path, monkeypatch):
@@ -64,7 +63,6 @@ def test_restart_between_candidate_publications_only_recomputes_missing_arms(tmp
     monkeypatch.setattr(run, "OBJECTS", 4)
     monkeypatch.setattr(run, "BLOCK_SIZE", 3)
     monkeypatch.setattr(run, "CORRUPTIONS", ("rotation",))
-    monkeypatch.setattr(run, "TIMING_IDS", {0, 3})
     camp, attempt = sha(b"recovery test"), "f" * 32
     sealed(tmp_path / "attempts" / (attempt + ".start.json"), canonical(dict(campaign_sha256=camp)))
     calls = Counter()
@@ -74,6 +72,7 @@ def test_restart_between_candidate_publications_only_recomputes_missing_arms(tmp
             return ident
 
         def predict_one(self, ident, name):
+            assert name in run.CANDIDATES, "An archived method must not be executed"
             calls[name, ident] += 1
             return dict(id=ident, label=0, logits=np.zeros((3, 40), np.float32),
                         probe_indices=run.PROBES.get(name, [20, 10, 0]), seconds=.1, peak_mib=512,

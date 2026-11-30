@@ -24,51 +24,14 @@ def test_paired_original_ids_and_decision_transitions():
         a.paired_statistics(labels[:-1], baseline, pred, False)
 
 
-def test_full_and_inference_matched_timing_are_distinct():
+def test_inference_timing_uses_only_archived_reference_seconds():
     times = np.array([[10., 40., 30.]])
-    result = a.timing_statistics(times, np.array([[20., -1., 60.]]), times * 10)
-    assert result["matched_speedup"] == 2
-    assert result["matched_latency_change_pct"] == -50
-    assert result["matched_objects"] == 2 and result["objects"] == 3
-    assert result["inference_objects_per_second"] == 37.5
-    with pytest.raises(ValueError, match="matched"):
-        a.timing_statistics(times, np.full(times.shape, -1), times * 10)
-
-
-def test_archived_anchor_numerics_and_decisions_are_checked(tmp_path):
-    path = tmp_path / "anchors.npz"
-    n = len(a.ANCHORS)
-    logits = np.random.default_rng(8).normal(size=(n, 3, 40)).astype(np.float32)
-    ids = np.asarray([i for _, i in a.ANCHORS])
-    a.seal_npz(path, corruption=[c for c, _ in a.ANCHORS], ids=ids, labels=np.zeros(n, int),
-               rng=200006 + ids, logits=logits, probe_indices=[20, 10, 0], pose=np.tile(np.eye(3), (n, 1, 1)),
-               reason=["unstable"] * n, accepted=np.zeros(n, bool), angle_degrees=np.zeros(n),
-               predictions=a.pm(logits).argmax(-1))
-
-    class Runtime:
-        error = None
-
-        def prepare(self, c, i):
-            return c, i
-
-        def predict_one(self, key, candidate):
-            assert candidate == "baseline"
-            i = a.ANCHORS.index(key)
-            row = dict(id=key[1], label=0, rng=200006 + key[1], logits=logits[i].copy(),
-                       probe_indices=[20, 10, 0], reason="unstable", accepted=False,
-                       angle_degrees=0., pose=np.eye(3))
-            if i == 0 and self.error == "logits":
-                row["logits"] += 0.01  # Same decisions, materially different native logits.
-            if i == 0 and self.error == "rng":
-                row["rng"] += 1
-            return row
-
-    runtime = Runtime()
-    assert a.verify_anchors(runtime, path)["n"] == n
-    for error in ("logits", "rng"):
-        runtime.error = error
-        with pytest.raises(ValueError, match="parity"):
-            a.verify_anchors(runtime, path)
+    result = a.timing_statistics(times, times * 10, .16)
+    assert result["archived_t50_to_candidate_time_ratio"] == 2
+    assert result["objects"] == 3 and result["inference_objects_per_second"] == 37.5
+    assert result["comparison_basis"] == "full B1 timings from separate runs"
+    with pytest.raises(ValueError, match="timing panel"):
+        a.timing_statistics(times, times * 10, -1.0)
 
 
 def test_complete_condition_recount_and_incomplete_panel_refusal(tmp_path, monkeypatch):
@@ -83,23 +46,28 @@ def test_complete_condition_recount_and_incomplete_panel_refusal(tmp_path, monke
     baseline = np.zeros((15, a.OBJECTS), dtype=np.uint8)
     baseline[:, 0] = 1
     a.seal_npz(ref, ids=np.arange(a.OBJECTS), labels=labels, conditions=a.CORRUPTIONS, predictions=baseline)
-    campaign = dict(schema=1, dataset="modelnet40_c", severity=5, classifier="point2vec", seed=2,
+    campaign = dict(schema=2, baseline_execution="archived_only", dataset="modelnet40_c", severity=5, classifier="point2vec", seed=2,
                     objects=a.OBJECTS, block_size=worker.BLOCK_SIZE, batch_size=1,
                     corruptions=list(a.CORRUPTIONS), candidates=list(candidates), probes=worker.PROBES,
-                    paired_timing_ids=sorted(worker.TIMING_IDS), reference_sha256=a.file_sha(ref),
-                    anchors_sha256="f"*64, baseline_archive_sha256=a.ARCHIVE_SHA, grid_sha256=a.file_sha(gridpath),
+                    paired_timing_ids=[], reference_sha256=a.file_sha(ref),
+                    baseline_archive_sha256=a.ARCHIVE_SHA, grid_sha256=a.file_sha(gridpath),
                     configs={v["id"]: v["config"] for v in grid["candidates"] if v["id"] in ("baseline", *candidates)},
                     policies={p: grid["pm_policies"][p] for p in a.POLICIES[:2]},
                     primary={k: a.POLICIES[int(k != candidates[0])] for k in candidates})
     history = dict(archive_sha256=a.ARCHIVE_SHA, reference_sha256=a.file_sha(ref),
                    per_condition={c: dict(objects=a.OBJECTS, seconds=700., peak_mib=525.) for c in a.CORRUPTIONS})
     sealed(ref.parent / "reference_timing.json", canonical(history))
+    a.seal_npz(ref.parent / "archived_comparators.npz", archive_sha256=a.COMPARISON_ARCHIVE_SHA, seed=2,
+               methods=np.asarray(a.COMPARATORS), conditions=np.asarray(a.CORRUPTIONS), ids=np.arange(a.OBJECTS),
+               labels=labels, predictions=np.stack([baseline, np.roll(baseline, 1, axis=1)]),
+               seconds=np.full((2, 15), 800.), peak_mib=np.full((2, 15), 550.))
+    monkeypatch.setattr(a, "COMPARISON_PANEL_SHA", a.file_sha(ref.parent / "archived_comparators.npz"))
     sealed(store / "campaign.json", canonical(campaign))
     camp = sha(canonical(campaign))
     attempt = "d"*32
     sealed(store / "attempts" / (attempt + ".start.json"), canonical(dict(campaign_sha256=camp,
-           parity=dict(anchors_sha256=campaign["anchors_sha256"], n=len(a.ANCHORS)))))
-    times = [250. if i in worker.TIMING_IDS else -1. for i in range(a.OBJECTS)]
+           archived_reference=dict(reference_sha256=campaign["reference_sha256"], baseline_archive_sha256=a.ARCHIVE_SHA))))
+    times = [-1.] * a.OBJECTS
     logits = np.zeros((3, 40), np.float32)
     logits[0, 1] = 2
     logits[1:, 0] = 2
@@ -119,7 +87,10 @@ def test_complete_condition_recount_and_incomplete_panel_refusal(tmp_path, monke
     assert got["conditions"] == ["rotation"] and not got["complete"] and got["verified_blocks"] == 3
     report = list(csv.DictReader(next(out.rglob("accuracy.csv")).read_text().splitlines()))
     panel = list(csv.DictReader(next(out.rglob("summary.csv")).read_text().splitlines()))
-    assert len(panel) == 10 and {r["status"] for r in panel} == {"partial"}
+    assert len(panel) == 12 and {r["status"] for r in panel} == {"partial"}
+    assert {r["reference"] for r in report} == {"baseline", "xyz_n8", "plain_cloudfixer"}
+    assert {r["candidate"] for r in panel if r["role"] == "archived_comparator"} == {"xyz_n8", "plain_cloudfixer"}
+    assert got["baseline_execution"] == "archived_only"
     baseline_row, = [r for r in panel if r["role"] == "baseline"]
     assert int(baseline_row["total_correct"]) == a.OBJECTS - 1 and float(baseline_row["total_runtime_seconds"]) == 700.
     assert {r["candidate_accuracy_pct"] for r in report if r["readout"] == a.POLICIES[1]} == {"0.0"}

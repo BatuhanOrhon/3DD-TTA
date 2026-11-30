@@ -23,15 +23,13 @@ from scripts.run_cloudfixer_surface_four import checked, disk_reader, file_sha, 
 CANDIDATES = ("only_steps", "joint_tau0p20_ret0p95_t40", "joint_tau0p20_ret0p95_t60")
 PROBES = {CANDIDATES[0]: [27, 13, 0], CANDIDATES[1]: [20, 10, 0], CANDIDATES[2]: [20, 10, 0]}
 OBJECTS, BLOCK_SIZE = 2468, 32
-TIMING_IDS = frozenset(int(v) for v in np.linspace(0, OBJECTS - 1, 32).round())
 GRID_SHA = "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c"
 ARCHIVE_SHA = "8fdd16417fca413a83d4fcd869c1e8b54c8d1352ef02baf27dbb4b49899a29e3"
 ALLOWED_REASONS = ("accepted", "unstable", "surface_support", "surface_veto")
 
 
-def registration(source_sha, reference_sha, anchors_sha, asset_manifest):
+def registration(source_sha, reference_sha, asset_manifest):
     if (reference_sha != "0fe5df494afe24796a15843c377ef266ff0947fcc23e9e3c690c315d5d773286"
-            or anchors_sha != "12e01e498e87ab546629714a4d7dc08552e5e1e9f7e113227234ba6dc2c6c7b6"
             or file_sha(asset_manifest) != "be2fa5aa47414af425d5196497d6d50925f35883076355c20d5181f25cd59f79"):
         raise ValueError("Historical Point2Vec reference or asset manifest differs")
     grid_path = ROOT / "cfgs/surface_grid_joint_20261129.json"
@@ -39,15 +37,15 @@ def registration(source_sha, reference_sha, anchors_sha, asset_manifest):
         raise ValueError("The registered development grid changed")
     grid = json.loads(grid_path.read_bytes())
     configs = {c["id"]: c["config"] for c in grid["candidates"] if c["id"] in ("baseline", *CANDIDATES)}
-    return dict(schema=1, dataset="modelnet40_c", severity=5, classifier="point2vec", seed=2,
+    return dict(schema=2, dataset="modelnet40_c", severity=5, classifier="point2vec", seed=2,
                 objects=OBJECTS, block_size=BLOCK_SIZE, corruptions=list(CORRUPTIONS),
                 candidates=list(CANDIDATES), configs=configs, probes=PROBES,
                 policies={k: grid["pm_policies"][k] for k in ("late3", "late3_w9_1_0_T0p75")},
                 primary={k: "late3" if k == CANDIDATES[0] else "late3_w9_1_0_T0p75" for k in CANDIDATES},
                 baseline="N8/K80/t50 late3", baseline_archive_sha256=ARCHIVE_SHA,
-                reference_sha256=reference_sha, anchors_sha256=anchors_sha,
+                reference_sha256=reference_sha, baseline_execution="archived_only",
                 asset_manifest_sha256=file_sha(asset_manifest), source_sha256=source_sha,
-                grid_sha256=GRID_SHA, paired_timing_ids=sorted(TIMING_IDS), batch_size=1)
+                grid_sha256=GRID_SHA, paired_timing_ids=[], batch_size=1)
 
 
 def unit_path(root, corruption, candidate, start, stop):
@@ -83,11 +81,9 @@ def validate_arrays(arrays, candidate, start, stop, campaign_sha):
         v = arrays[key]
         if v.shape != (n,) or not np.isfinite(v).all() or not (v > 0).all():
             raise ValueError("Invalid measurement: " + key)
-    matched = np.isin(ids, sorted(TIMING_IDS))
     timing = arrays["baseline_elapsed_ms"]
-    if (timing.shape != (n,) or not np.isfinite(timing).all() or not (timing[matched] > 0).all()
-            or not (timing[~matched] == -1).all()):
-        raise ValueError("Invalid matched baseline timings")
+    if timing.shape != (n,) or not (timing == -1).all():
+        raise ValueError("Baseline timing must come from the archive")
     flags, why, angle, pose = (arrays[k] for k in ("accepted", "reason", "angle_degrees", "pose"))
     if (flags.dtype != np.bool_ or flags.shape != (n,) or why.shape != (n,)
             or not np.isin(why, ALLOWED_REASONS).all() or not np.array_equal(flags, why == "accepted")
@@ -166,28 +162,18 @@ def run_blocks(root, runtime, reference, campaign_sha, attempt):
                     chunk[k] = read_block(root, condition, k, start, stop, campaign_sha)
                 else:
                     pending[k] = []
-            baseline_ms = []
             if pending:
                 for ident in range(start, stop):
                     prepared = runtime.prepare(condition, ident)
                     arms = list(pending)
-                    if ident in TIMING_IDS:
-                        arms.append("baseline")
                     shift = (ident + ci) % len(arms)
-                    elapsed = -1.0
                     for k in arms[shift:] + arms[:shift]:
                         row = runtime.predict_one(prepared, k)
                         if row["id"] != ident or row["label"] != reference["labels"][ident]:
                             raise ValueError("Inference ID or label differs from archived baseline")
-                        if k == "baseline":
-                            if int(readout_predictions(row["logits"])["late3"]) != baseline[ident]:
-                                raise ValueError(f"Live baseline parity failed: {condition}/{ident}")
-                            elapsed = 1000 * row["seconds"]
-                        else:
-                            pending[k].append(row)
-                    baseline_ms.append(elapsed)
+                        pending[k].append(row)
                 for k, rows in pending.items():
-                    chunk[k] = write_block(root, condition, k, start, stop, rows, baseline_ms, campaign_sha, attempt)
+                    chunk[k] = write_block(root, condition, k, start, stop, rows, [-1.] * len(rows), campaign_sha, attempt)
                 print("P2V_BLOCK_VERIFIED", condition, start, stop, sorted(pending), flush=True)
             for k, a in chunk.items():
                 if not np.array_equal(a["labels"], reference["labels"][start:stop]):
@@ -208,7 +194,7 @@ def run_blocks(root, runtime, reference, campaign_sha, attempt):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("store", "manifest", "dataset-root", "official-root", "classifier", "diffusion", "reference", "anchors"):
+    for name in ("store", "manifest", "dataset-root", "official-root", "classifier", "diffusion", "reference"):
         p.add_argument("--" + name, required=True, type=Path)
     p.add_argument("--session", required=True)
     p.add_argument("--source-sha256", required=True)
@@ -221,13 +207,12 @@ def main():
             or not re.fullmatch(r"[a-f0-9]{64}", args.source_sha256)):
         raise ValueError("Invalid source SHA or expired allocation")
     from scripts.point2vec_candidate_geometry import Point2VecCandidateRuntime
-    from scripts.analyze_point2vec_candidates import verify_anchors
     root = args.store
     attempt = uuid4().hex
     meta = root / "attempts" / attempt
     with owned_writer(root), hard_deadline(args.deadline_epoch - time.time()):
         runtime = Point2VecCandidateRuntime(args)
-        campaign = registration(args.source_sha256, file_sha(args.reference), file_sha(args.anchors), args.manifest)
+        campaign = registration(args.source_sha256, file_sha(args.reference), args.manifest)
         data = canonical(campaign)
         sealed(root / "campaign.json", data)
         with np.load(args.reference, allow_pickle=False) as ref:
@@ -237,11 +222,11 @@ def main():
                 set(reference["conditions"].tolist()) != set(CORRUPTIONS) or
                 reference["predictions"].shape != (len(CORRUPTIONS), OBJECTS)):
             raise ValueError("Historical reference does not match the runtime")
-        parity = verify_anchors(runtime, args.anchors)
+        archived_reference = dict(reference_sha256=campaign["reference_sha256"], baseline_archive_sha256=ARCHIVE_SHA)
         sealed(meta.with_suffix(".start.json"), canonical(dict(
             session=args.session, utc=datetime.now(timezone.utc).isoformat(), environment=runtime.identity,
-            campaign_sha256=sha(data), parity=parity, command=sys.argv, deadline_epoch=args.deadline_epoch)))
-        print("P2V_ANCHORS_VERIFIED", json.dumps(parity), flush=True)
+            campaign_sha256=sha(data), archived_reference=archived_reference, command=sys.argv, deadline_epoch=args.deadline_epoch)))
+        print("P2V_ARCHIVED_REFERENCE_VERIFIED", json.dumps(archived_reference), flush=True)
         try:
             run_blocks(root, runtime, reference, sha(data), attempt)
         finally:
