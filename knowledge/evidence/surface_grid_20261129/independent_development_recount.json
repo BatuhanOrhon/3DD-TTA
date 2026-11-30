@@ -1,0 +1,20 @@
+{
+  "baseline_late3": [
+    234,
+    239,
+    265,
+    240
+  ],
+  "counts_by_policy_model_sha256": "9e9639405c150728b88d89e689ef5520cbcfb7042c287e9fd3ccca205bbfaa43",
+  "cumulative_head_policy_counts": 264384,
+  "cumulative_receipts": 324,
+  "decisions_per_pair": 1536,
+  "development_ranking_sha256": "ae3c25d830efd24ea3b3cd51770b36a029fc4c861039d91fe93d00aed0f96b5b",
+  "four_head_counts": 44064,
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "method": "Each registered raw NPZ underwent read_block identity checks. Float64 max-centered softmax per temperature and numpy.average over the last native probes with declared weights, followed by per-head argmax, reproduced every integer cumulative count. Ranking ordering follows the registered tie keys.",
+  "registered_geometry_pm_pairs": 11016,
+  "science_sha256": "efa3fcd20664781423151ee4967c2c162ab722ec766b434275e27eca20b24ad2",
+  "verified_blocks": 2592,
+  "verified_object_trajectories": 20736
+}

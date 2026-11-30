@@ -1,0 +1,82 @@
+{
+  "baseline_by_corruption": [
+    185,
+    91,
+    219,
+    203,
+    197,
+    83
+  ],
+  "baseline_by_model": [
+    234,
+    239,
+    265,
+    240
+  ],
+  "baseline_correct": 978,
+  "corruptions": [
+    "rotation",
+    "background",
+    "gaussian",
+    "density",
+    "cutout",
+    "lidar"
+  ],
+  "decisions": 1536,
+  "delta_pp": 1.2369791666666667,
+  "harms": 58,
+  "manifest_sha256": "21920cc6aee304cd4a28f47978fc6218d3d18559c4483897d2041157c7df177c",
+  "maximum_by_geometry": {
+    "factorial_02": 3,
+    "factorial_07": 2
+  },
+  "maximum_correct": 997,
+  "models": [
+    "dgcnn",
+    "curvenet",
+    "pointnext",
+    "pointmae"
+  ],
+  "n_pairs": 11016,
+  "number_policies_at_maximum": 5,
+  "pm": {
+    "temperature": 1.0,
+    "weights": [
+      1,
+      1,
+      1
+    ]
+  },
+  "ranking_sha256": "ae3c25d830efd24ea3b3cd51770b36a029fc4c861039d91fe93d00aed0f96b5b",
+  "repairs": 77,
+  "winner_by_corruption": [
+    180,
+    115,
+    219,
+    199,
+    200,
+    84
+  ],
+  "winner_by_model": [
+    235,
+    250,
+    265,
+    247
+  ],
+  "winner_config": {
+    "half_disagreement": 6.0,
+    "max_angle": 30.0,
+    "min_angle": 8.0,
+    "min_gap": 0.025,
+    "min_margin": 0.008,
+    "normal_centers": 384,
+    "normal_neighbors": 24,
+    "pose_index": 50,
+    "retained": 0.9,
+    "start": 100,
+    "steps": 6,
+    "tau": 0.2
+  },
+  "winner_id": "factorial_02",
+  "winner_readout": "late3"
+}

@@ -144,3 +144,27 @@ N8/K80'de maksimum açı sınırını daraltınca Rotation'daki 36 kayıp, LiDAR
 [Run/Operator, 22:28 UTC] Geliştirme sırasında Drive'da sekiz nesnede bir ham blok, her bozulma sonunda 204 kuralın doğru sayısı ve tamamlanan geometri sayısı arttıkça Türkçe CSV saklanır. CSV dosyaları `MyDrive/thesis/result/surface_grid_20261129/gelistirme_ara_sonuclari/` içindedir. İsimler tamamlanan geometri sayısını, 54 hedefini ve içeriğin SHA-256 değerini taşır. 28 tam geometrili ilk CSV Drive'dan okunup yerel 7.372 baytla bire bir eşleştirildi. 39 sütunda adayın tüm ayarları, dört modelin eşit üçlü PM sonuçları ve geometri içindeki en iyi PM bulunur. [İlk okunabilir Drive tablosunun teslim kaydı](evidence/surface_grid_20261129/first_readable_drive_snapshot.json)
 
 [Estimate, 21:15–22:10 UTC] İki A100 aynı anda faturalandırılıyor. Ölçülen süre yaklaşık 12 saniye/sekiz nesne. 22:10 UTC'de 1.303/2.592 geliştirme bloğu bitmişti. Geliştirmenin 30 Kasım yaklaşık 00:26 UTC'de sona ermesi bekleniyor. Geometri değişirse kayıtlı tek-GPU eşli doğrulama yaklaşık 2,4–2,5 saat sürer. Bu sırada iki VM açık kalırsa kurulum, geliştirme, doğrulama, aktarım ve CPU kontrolü dahil toplam 16,8–17,6 A100-saat tahmin ediliyor. Geometri aynı kalırsa yaklaşık 14,4–15,1 A100-saat. Gerçek süre ve son ücret tahsis/kapanışa göre değişir.
+
+## Tam geliştirme taraması
+
+[Run, 30 Kasım] İki A100 2.592 bloğu bitirdi. 20.736 nesne–bozulma–geometri yörüngesinden yeniden hesaplanan 54 × 204 = 11.016 ayarın sıralamasında en yüksek doğruluk 997/1.536 (%64,91). İki geometride toplam beş PM kuralı bu puana ulaştı. Altı adımlı N6/K100/t50 ve kayıtlı ilk PM kuralı olan eşit geç üçlü, önceden belirlenen eşitlik sırasının ilk adayı. Güncel baseline 978/1.536 (%63,67). +19 doğru (+1,24 puan), 77 onarım ve 58 kayıp. Model başına doğru sayıları DGCNN 234→235, CurveNet 239→250, PointNeXt 265→265 ve Point-MAE 240→247. Rotation −5, Background +24, Gaussian 0, Density −4, Cutout +3 ve LiDAR +1. Her bozulmada 256, her modelde 384 karar var.
+
+Adayın SCD gücü 0,20, tutulan oranı 0,90 ve yerel PCA zamanı t50. Açı aralığı 8°–30°, en küçük özdeğer aralığı 0,025, iki yarının toleransı 6°, yüzeyde 384 merkez, merkez başına 24 komşu ve onay marjı 0,008. PM son üç okumanın eşit ağırlıklı olasılık ortalaması, sıcaklık 1. İkinci geometri N12/K100/t50 ve geç ikili PM ile aynı doğru sayısına ulaştı. Ardışık adım sayısı ve manifest sırası tek bir doğrulama adayı belirler. [Dört modelin eşli sonuçları](evidence/surface_grid_20261129/development_winner_matched.json) · [54 geometrinin tüm ayarları ve PM sonuçları](evidence/surface_grid_20261129/development_by_geometry.csv)
+
+### N8/K80 sabitken SCD gücü, tutulan oran ve PCA zamanı
+
+Her hücre, 1.536 kararda sırasıyla **eşit geç üçlü PM / aynı geometride en iyi PM** doğru sayısını verir. Bu 27 hücrede diğer PCA, SCD ve yüzey ayarları mevcut baseline ile aynıdır.
+
+| SCD gücü | Tutulan oran | PCA t40 | PCA t50 | PCA t60 |
+|---:|---:|---:|---:|---:|
+| 0,05 | 0,90 | 966 / 977 | 968 / 980 | 970 / 981 |
+| 0,05 | 0,95 | 971 / 982 | 973 / 986 | 973 / 985 |
+| 0,05 | 0,98 | 974 / 977 | 979 / 981 | 979 / 981 |
+| 0,10 | 0,90 | 973 / 982 | 975 / 984 | 975 / 985 |
+| 0,10 | 0,95 | 977 / 986 | 978 / 987 | 980 / 989 |
+| 0,10 | 0,98 | 974 / 986 | 973 / 981 | 976 / 983 |
+| 0,20 | 0,90 | 978 / 989 | 978 / 986 | 979 / 987 |
+| 0,20 | 0,95 | 980 / 993 | 980 / 992 | 980 / 993 |
+| 0,20 | 0,98 | 967 / 977 | 967 / 978 | 966 / 976 |
+
+N8/K80 ile eşit geç üçlü PM en çok 980/1.536, geometriye göre seçilen PM en çok 993/1.536 doğru verdi. En iyi PM ile 993, SCD gücü 0,20 ve tutulan oran 0,95 olduğunda hem t40 hem t60'ta görüldü. Tüm ayarların en yüksek geliştirme puanı 997. Aynı dört modelin ham logitlerinden bağımsız sayım ile altı bozulmaya ait birikimli 264.384 model/kural sayısı ve 11.016 çiftin tam sıralaması doğrulandı. [Bağımsız yeniden sayım ve sıralamanın SHA-256 değeri](evidence/surface_grid_20261129/independent_development_recount.json)
