@@ -24,3 +24,5 @@
 [Run/Open, 06:40 UTC] 23 başarısız A100 isteğinden sonra standart `tta-p2v-candidates-a100-20261130-r24` atandı. Uç nokta `gpu-a100-s-ass1c0-3g2o18xk53x7r`, fiziksel GPU A100-SXM4-40GB, edinim tarifesi 8,16 CU/saat. Donanım hücresi başarı işareti verdi. Kanonik hücre 1 aynı atamada gönderildi. On hücre, fiziksel Drive ve Point2Vec CUDA denetimleri bu kaydın zamanında devam ediyor.
 
 [Run/Open, 06:46 UTC] Conda yeniden başlatması sonrası ilk GPU boot kimliği eşleşti. Kanonik hücre 2 Python 3.8 ortamını doğruladı. Tek pip derleme hatası önceden ertelenen fastrlock oldu. Yerel Colab CLI 06:46:11 UTC’de gerçek Google Drive hesap onayı istemini gösterdi. Kanonik hücreler 3–10, fiziksel Drive denetimi ve Point2Vec çalıştırması bu onayı bekliyor.
+
+[Run/Open, 06:51 UTC] İlk resmî Drive CLI çağrısının yerel çıkış kodu 0 olsa da notebook `ValueError: mount failed` üretti. Gerçek mount kontrolü ve uzak dosya listesi `/content/drive` erişimini doğrulayamadı. Eski istem kayıtları korundu ve aynı r24 üzerinde resmî CLI ile ikinci onay sayfası 06:51:13 UTC’de açıldı. Kurulum denetleyicisi fiziksel mount ve KNN wheel doğrulamalarından sonra hücre 3’e geçecek.
