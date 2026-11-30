@@ -10308,3 +10308,5 @@ Kayıt: [corruption ayrıntıları](cloudfixer_baseline_corruption_diagnostics_2
 [Run/Inference, 30 Kasım 03:05 UTC] Ayrık 96 ModelNet40-C nesnesi, 15 bozulma, şiddet 5, iki seed ve dört kaynak modelde eski baseline 7.977/11.520, 11.016 ayardan seçilen N6/K100/t50 + eşit geç üçlü PM 7.933/11.520 doğru. Eşli fark −0,38 puan (%95 nesne bazlı bootstrap −1,17 ile +0,39). Background +94, Rotation −81, toplam 409 onarım ve 453 kayıp. Mevcut N8/K80/t50 baseline korundu. [Tam eşli doğrulama](surface_grid_pilot_20261129.md#ayrık-doğrulama-ve-baseline-kararı)
 
 [Run/Delivery, 30 Kasım 03:21 UTC] Ortak grid arşivi 3.312 ham blok ve 7.409 ZIP üyesiyle Drive'dan geri okundu. 89.944.845 bayt ve tam SHA-256 yerel dosyayla eşleşti. Yaklaşık 15,44 A100-saat; teslim anındaki bakiye farkı 147,00 CU. [Arşiv teslim kaydı ve kullanım](surface_grid_pilot_20261129.md#arşiv-kurtarma-ve-ölçülen-kullanım)
+
+[User report/Design, 30 Kasım] Kullanıcı üç adayı Point2Vec'te tam 2.468 × 15, şiddet 5 üzerinde yeni bir A100'de karşılaştırmayı istedi. Arşiv baseline seed 2 ve eşli B1 hız ölçümüyle çalışma açıldı. [Protokol](point2vec_full_candidates_20261130.md)

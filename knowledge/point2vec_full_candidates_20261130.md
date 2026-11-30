@@ -1,0 +1,18 @@
+# Point2Vec ile üç baseline adayının tam ModelNet40-C karşılaştırması
+
+[User report/Design, 30 Kasım 2026] Kullanıcı, N12'nin maliyetinden kaçınmak için üç adayın yeni Colab oturumunda Point2Vec üzerinde tam taramasını istedi. Hedef, aynı model ve nesnelerde mevcut yüzey onaylı XYZ N8/K80/t50 + eşit geç üçlü PM'ye karşı top-1 doğruluk değişimi ve B1 hızı. 2.468 özgün test kimliği, 15 bozulma, şiddet 5, seed 2. Bir ayar için payda 37.020. Önceki tam Point2Vec çalışması da bu protokolü kullanıyor. Yeni bilimsel koşunun başlangıç dalı `experiment/point2vec-full-candidates-20261130`, dayanağı `1be6ce520e02d1bbd91a14bde0f99fc5a6bb182a`.
+
+| Ölçüm | N / K | Gerçek PCA | SCD gücü / tutulan oran | Birincil PM (eskiden terminale) |
+|---|---|---|---|---|
+| Arşiv baseline | 8 / 80 | t50 | 0,10 / 0,95 | t20, t10, t0 eşit, T=1 |
+| Aday 1 | 6 / 80 | t53 | 0,10 / 0,95 | t27, t13, t0 eşit, T=1 |
+| Aday 2 | 8 / 80 | t40 | 0,20 / 0,95 | t20, t10, t0 üzerinde %90 / %10 / %0, T=0,75 |
+| Aday 3 | 8 / 80 | t60 | 0,20 / 0,95 | t20, t10, t0 üzerinde %90 / %10 / %0, T=0,75 |
+
+[Design] Üç yeni geometri toplam 111.060 yörünge. Diğer yüzey eşikleri mevcut baseline değerinde. İki N8 adayının eşit geç üçlü PM'si ve gerçek terminal t0 ikincil okumalardır. Her bozulmada 32 önceden belirlenmiş özgün ID üzerinde aynı VM ve aynı girdide baseline ile süre karşılaştırılır. Ayarların nesne başına yürütme sırası döner. 15 bozulmanın sonuçları, Rotation, kalan 14 bozulma ve toplam doğruluk; eşli onarım/kayıp sayıları ve özgün ID bazında bootstrap güven aralığı raporlanır. Dört-model pilotunda görülen 160 ID'yi dışarıda bırakan duyarlılık hesabı birincil 2.468 nesnelik sonuca eşlik eder. Tek Point2Vec seed'i için olumlu sonuç diğer kaynak modellerine otomatik aktarılmaz.
+
+[Code/Artifact] Mevcut tam testin arşiv SHA-256 değeri `8fdd16417fca413a83d4fcd869c1e8b54c8d1352ef02baf27dbb4b49899a29e3`. Aynı donmuş Point2Vec `6c1d4884…` ve XYZ prior `b64841d0…` kullanılacak. Örnek bazında eski tahminler ve ham referans logitleri geri sayılır, yeni VM'de sabit nesnelerle eşlik denetimi yapılır. Resmî noktaların sınıf/seed/ID kimlikleri, orijinal kaynak veya ağırlık özeti, eşlik, sonlu değerler veya Drive blok bütünlüğü uyuşmazsa ilgili yürütme durur. [Mevcut Point2Vec baseline](current_baseline.md) · [Adayların seçildiği dört-model taraması](surface_grid_pilot_20261129.md#tam-geliştirme-taraması)
+
+[Operator] Yeni bir A100; oturum ailesi `tta-p2v-candidates-a100-20261130-rN`. Başlangıç envanterinde sıfır oturum, 637,34 CU. Tarihsel gerçek Point2Vec B1 hızı 3,88 nesne/s; kurulum, smoke, kalibrasyon, yazım ve okuma dahil ön tahmin 9–18 A100-saat, yaklaşık 73–198 CU. Başlangıç çalışma sınırı 22 aktif A100-saat; ölçülen hızla güncellenir. Kanonik on hücreden ve gerçek Point2Vec ortamından sonra araştırma çalıştırıcısı başlar. Drive hedefi `MyDrive/thesis/result/p2v_candidates_20261130`. Tamamlanan 32'lik nesne bloklarının ham NPZ'si ve SHA'sı ile her bozulmanın ara doğru sayıları kaydedilir. Kesintiden sonra yalnız doğrulanmış bloklar kullanılır. Yerel hazırlık ve canlı işlem kayıtları `result/preparation/p2v_candidates_20261130/` altındadır.
+
+[Code/Verification] Geç üçlü PM'yi 9.255 tarihsel bloktaki ham logitlerden sayınca 28.261/37.020, yani %76,3398 elde edildi. Arşivdeki tahminlerle 37.020/37.020 uyum ve en fazla 5,56 × 10⁻¹⁶ olasılık farkı görüldü. Ham etiketler orijinal label.npy SHA-256’sını verdi. Kalıcı bloklar arasındaki kesilme ve eksik adaydan devam, altı ve sekiz adımlı yerel zamanların gerçekten kullanılması ve analiz tablosunun tam sentetik paneldeki sayımları CPU'da sınandı. Yeni A100 talebinde 06:15 UTC itibarıyla 11 kapasite reddi, 0 atanmış çalışma zamanı, 0 CU/saat. Bu kayıt aday doğruluğu içermez.
