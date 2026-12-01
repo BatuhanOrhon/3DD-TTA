@@ -95,3 +95,12 @@ Terminal’de kullanıcı onayı ve Enter bekleniyor. Fiziksel mount doğrulamas
 geçince yerel tek denetleyici hücre 3–10’u sırasıyla çalıştırıp mühürlü
 GPU paketini çalıştıracak. Bu kayıtta A100 kaynak-only ve bilimsel
 çıkarım henüz başlamadı.
+
+[Operator, 16:52 UTC] 20.125.132 baytlık mühürlü kaynak ve girdi paketi
+r25’e Colab CLI ile ulaştı. Önceki Drive istemi tamamlanmadı. Yalnız eski
+yerel istemci kapatıldı. Aynı VM boot ID ve fiziksel Drive mount yokluğu
+CLI’den doğrulandı. Colab’ın bu oturumdaki varsayılan mount süresi
+120 saniye. Aynı kurulu CLI’nin resmî hesap onayı akışında sağlayıcı
+`timeout_ms=600000` ile yeni istem açıldı. Kullanıcı son Terminal’de Enter
+verince fiziksel Drive doğrulaması geçerse setup ve bilimsel çalıştırıcı
+otomatik devam eder. r25 canlı tutuluyor.
