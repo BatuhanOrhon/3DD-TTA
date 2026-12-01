@@ -93,7 +93,7 @@ def shared_trajectory(model, items):
 
 
 @torch.no_grad()
-def score_clouds(forward, clouds, seeds):
+def score_clouds(forward, clouds, seeds, *, num_classes=40):
     rows = []
     with deterministic_proximal(), host_rng(), torch.random.fork_rng(devices=devices(clouds)):
         for i, cloud_views in enumerate(clouds):
@@ -106,8 +106,8 @@ def score_clouds(forward, clouds, seeds):
                 probes.append(forward(cloud[None].contiguous())[0])
             rows.append(torch.stack(probes))
         logits = torch.stack(rows)
-    if logits.shape != (len(clouds), 3, 40) or not torch.isfinite(logits).all():
-        raise ValueError('Expected finite 40-class logits at each readout')
+    if logits.shape != (len(clouds), 3, num_classes) or not torch.isfinite(logits).all():
+        raise ValueError(f'Expected finite {num_classes}-class logits at each readout')
     return logits
 
 
