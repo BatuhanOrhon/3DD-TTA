@@ -3284,3 +3284,9 @@ Availability is a dated filename inventory, not weight/training-log validation.
 [Answered, 2026-11-29] Sabit t50 geometrisinde 67 PM ağırlığı arasından seçilen 0,50/0,40/0,10, ayrı 128 nesnede eşit geç üçlünün 0,26 puan gerisinde kaldı. [Arşivde ağırlık seçimi ve bağımsız nesne paneli](surface_grid_pilot_20261129.md#sabit-geometride-ek-pm-ağırlık-taraması)
 
 [Open, 2026-11-29] Önceki 32 geometri × dört okuma sorusu, ortak taramada 54 geometri × 204 okuma olarak güncellendi. Dört model için seçimde kazanmış SCD, PCA zamanı ve PM ayarının etkisi ayrık 96 nesne ve iki seed ile ölçülecek. [Ortak tarama kaydı](surface_grid_pilot_20261129.md#ortak-scd-pca-ve-pm-taraması)
+
+[Open, 2026-12-01] ModelNet40-C’de Point-MAE için tam plain CF karşılaştırması
+14 bozulmada eksik. Point2Vec ve PointNeXt’in makale farklarında Rotation
+en büyük bileşen. Sabit varlıklarla ve makale koşullarına eşlenmiş kontrollü
+karşılaştırma hangi protokol farkının bu açığı açıkladığını belirleyebilir.
+[Tam test ve mevcut kanıtın sınırı](cloudfixer_paper_protocol_audit_20261115.md#2026-12-01--modelnet40-c-tam-testlerinde-makale-ve-güncel-baseline)

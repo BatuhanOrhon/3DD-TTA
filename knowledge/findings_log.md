@@ -10316,3 +10316,9 @@ Kayıt: [corruption ayrıntıları](cloudfixer_baseline_corruption_diagnostics_2
 
 
 [User report/Paper/Code/Open, 1 Aralık 2026] Kullanıcı t50 baseline’ını korudu ve sıradaki hedefi PointDA-10 ScanNet olarak belirledi. CloudFixer Tablo 5 her iki ScanNet hedef yönünde kaynağa özgü iki model kullanıyor. PointDA10 test yükleyicisinin XYZ normalizasyon yolu Ek G’deki genel tariften ayrılıyor. İki yön için eşleşen deney tasarımı kaydedildi. [Kaynaklar ve doğrulama adımları](cloudfixer_scannet_scanobjectnn_lion_provenance_20261122.md#6-pointda-10-scannet-hedefi-için-t50-protokolü)
+
+[Paper/Code/Run/Open, 2026-12-01] ModelNet40-C şiddet 5 tam plain CloudFixer
+arşivleri, ECCV makalesine göre Point2Vec’te −0,99 ve PointNeXt’te −0,73 puan
+veriyor. En büyük fark Rotation. Point-MAE tam CF ortalaması açık. Güncel
+yüzey onaylı PM, yerel plain CF’yi tam referansı bulunan dört modelin ikisinde
+geçiyor. [Kaynak commit, arşivler, protokol ve farklar](cloudfixer_paper_protocol_audit_20261115.md#2026-12-01--modelnet40-c-tam-testlerinde-makale-ve-güncel-baseline)

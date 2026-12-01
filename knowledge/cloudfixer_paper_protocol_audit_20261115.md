@@ -206,3 +206,55 @@ not an independently reproduced standalone paper baseline. Native CF combines
 four resumed A10040 epochs; saved bytes/RNG are preserved, but KNN backward
 optimizer bitwise parity/seed variability were not established. No full-test
 retuning occurred. [Full report and archive identities](cloudfixer_point2vec_full_results_20261120.md).
+
+## 2026-12-01 — ModelNet40-C tam testlerinde makale ve güncel baseline
+
+[Paper/Run/Code] Ortak araştırma kaydı `7be7d9f`, ModelNet40-C şiddet 5.
+Top-1 doğruluk, her bozulmada 2.468 özgün nesne. Yerel referans sabit
+`f043e244` kaynak kodundaki plain CloudFixer, tek adaptasyon ve donmuş
+sınıflandırıcıdır. Voting ve CloudFixer-O ayrı makale koşullarıdır.
+
+| Kaynak model | Yerel plain CloudFixer ort. (%) | Makale ort. (%) | Yerel − makale (yüzde puan) |
+|---|---:|---:|---:|
+| Point2Vec | 77,24 | 78,23 | −0,99 |
+| PointNeXt | 75,02 | 75,75 | −0,73 |
+| Point-MAE | — | 67,97 | — |
+| DGCNN | 71,28 | — | — |
+| CurveNet | 75,93 | — | — |
+
+Makale kaynakları [ana metin, Tablo 1](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04603.pdf#page=9)
+ve [ek, Tablo I2 ve I3](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04603-supp.pdf#page=7).
+Point2Vec’te iki ondalıkta 15 hücrenin yalnız Upsampling değeri eşleşir.
+PointNeXt’te 15 hücrenin tümü farklıdır. En büyük mutlak fark ikisinde de
+Rotation’dadır. Point2Vec %69,49’a karşı %81,04 (−11,55 puan), PointNeXt
+%63,01’e karşı %71,47 (−8,46 puan). Point-MAE’de doğrulanan tam Background
+koşusu %51,46, makalede %50,36. Kaynak modelin adaptasyonsuz doğruluğundaki
+%53,6899–%53,70 yakınlığı, plain CloudFixer uyumunu ölçmez.
+
+[Code/Open] Point2Vec seed 2, B1 ve yazarın karıştırılmış veri sırasını
+kullanır. Resmî giriş noktasıyla teknik eşlik kısa prefix üzerinde sınandı.
+Tam arşiv dört A100 oturumunda tamamlandı ve native KNN geri yayılımındaki
+sayısal değişkenlik kaydedildi. PointNeXt yerel head/ön işleme hattı, seed 0,
+B64 ve ayrı RNG düzeniyle çalıştı. Ek G’deki kosinüs düzenlileştirme ağırlığı
+ile yayımlanan kodun doğrusal ağırlığı arasındaki farkın doğruluğa etkisi
+ölçülmedi. Farkın nedeni açık. Nedensel bir açıklama, diğer etkenler sabitken
+ilgili değişkenin kontrollü olarak değiştirilmesini gerektirir.
+
+[Run] Güncel yüzey onaylı `pose_pca_surface_t50` + eşit geç PM, plain
+CloudFixer’a göre DGCNN +0,64, CurveNet −1,25, PointNeXt +0,55 ve Point2Vec
+−0,90 puan. Karşılaştırma tek seed ve farklı rastgele çekim akışlarıyla
+ölçülen iki yöntemin gözlenen sonuçlarını verir. Tam Point-MAE baseline
+%71,76. Plain CF kapsamı Background’da 2.468, Cutout’ta 960 nesne;
+ayrıca 15 bozulmanın her birinde 128 eşli pilot nesnesi ve üç CF tekrarı
+var. Tam all-15 Point-MAE kıyasını tamamlamak için, eksik 14 bozulmada
+yerel plain CF’nin doğrulanmış tam ID kapsamı gerekir.
+
+Ham sayımlar [dört model CSV’si](evidence/cloudfixer_surface_four_20261128/per_corruption.csv),
+[Point2Vec CSV’si](evidence/point2vec_candidates_20261130/per_corruption.csv)
+ve [Point2Vec tarihsel JSON’u](evidence/surfacefull_20261124/full_comparison.json)
+üzerinden karşılaştırıldı. Dört-model aday arşivi
+`result/modelnet40_c/surface_four_models_20261128/`, Point2Vec yüzey arşivi
+`result/modelnet40_c/surfacefull_20261124/`, tam plain CF arşivleri
+`result/modelnet40_c/cloudfixer_point2vec/20261120-184955_full.zip` ve
+`result/modelnet40_c/cloudfixer_multibackbone/3596befa489b/final_20261122T230335Z.zip`.
+Kayıtlı baseline seçimi için [güncel yöntem](current_baseline.md) esas alınır.
