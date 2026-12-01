@@ -10329,3 +10329,7 @@ Increase tamamlandı. Korunan özet CSV’de dört tam kapsam var. İkinci
 denemenin SHA doğrulamalı ham logitlerinden tam Background ve kısmi Cutout
 yeniden sayıldı. 37.020 tahminlik tam benchmark sonucu açık.
 [İki koşunun kapsamı](cloudfixer_paper_protocol_audit_20261115.md#point-maenin-kesintiye-uğrayan-iki-tam-taramasının-kapsamı)
+
+### 2026-12-01 — ScanObjectNN-C, CloudFixer düzeltmesi ve giriş ölçeği
+
+[Run/Code/Inference] `2ca32fc` ile üretilen 11.680 bloktan 255 satır tekrar sayıldı. Point2Vec'te ham ve dönüşüm kontrolü 8.715 sınıf kararında eşleşti. CloudFixer 943 yanlışı düzeltti, 1.002 doğruyu bozdu (−0,68 puan, nesne bazında %95 aralık −2,31 ile +0,92). Diğer dört model ham kaynağı geçti. Temiz Point-MAE kaybının 99/104'ü dönüşüm adımında görüldü. Önceki LION N8+PM dört modelde CloudFixer'ın 2,47–3,22 puan altında. Güncel t50 + geç PM için Scan tam sonucu açık. [Koşul ve model karşılaştırması, arşiv, sınırlar ve ayırt edici kontroller](cloudfixer_scan_20261128.md#1-aralık-2026--düşük-doğruluğun-nedenleri-ve-tez-baselineı)

@@ -1,0 +1,221 @@
+{
+  "raw_sha256": "844858ba5d0be41ae11d8f8f05f65e0c7d6f0247db60ea3cb08497f8203e895c",
+  "per_head": {
+    "point2vec": {
+      "all15_counts": [
+        4998,
+        4998,
+        4939
+      ],
+      "clean_counts": [
+        518,
+        518,
+        440
+      ],
+      "paired_object_bootstrap_95pp": [
+        -2.306,
+        0.918
+      ],
+      "fixed": 943,
+      "broken": 1002,
+      "frame_raw_prediction_disagreements_all15": 0,
+      "delta_counts": {
+        "original": -78,
+        "uniform": 102,
+        "gaussian": 126,
+        "background": -11,
+        "impulse": 25,
+        "upsampling": 145,
+        "distortion_rbf": -36,
+        "distortion_rbf_inv": -47,
+        "density": -71,
+        "density_inc": -110,
+        "shear": -72,
+        "rotation": 45,
+        "cutout": -69,
+        "distortion": -42,
+        "occlusion": -1,
+        "lidar": -43
+      }
+    },
+    "pointmae": {
+      "all15_counts": [
+        2970,
+        2916,
+        3520
+      ],
+      "clean_counts": [
+        408,
+        309,
+        304
+      ],
+      "paired_object_bootstrap_95pp": [
+        4.659,
+        7.975
+      ],
+      "fixed": 1202,
+      "broken": 652,
+      "frame_raw_prediction_disagreements_all15": 2039,
+      "delta_counts": {
+        "original": -104,
+        "uniform": 109,
+        "gaussian": 38,
+        "background": 24,
+        "impulse": 138,
+        "upsampling": 148,
+        "distortion_rbf": 73,
+        "distortion_rbf_inv": 89,
+        "density": -104,
+        "density_inc": -96,
+        "shear": 72,
+        "rotation": 83,
+        "cutout": -117,
+        "distortion": 86,
+        "occlusion": 7,
+        "lidar": 0
+      },
+      "older_lion_n8_pm_correct": 3305
+    },
+    "dgcnn": {
+      "all15_counts": [
+        2857,
+        3026,
+        3596
+      ],
+      "clean_counts": [
+        399,
+        323,
+        333
+      ],
+      "paired_object_bootstrap_95pp": [
+        6.804,
+        10.121
+      ],
+      "fixed": 1450,
+      "broken": 711,
+      "frame_raw_prediction_disagreements_all15": 2443,
+      "delta_counts": {
+        "original": -66,
+        "uniform": 114,
+        "gaussian": 85,
+        "background": 62,
+        "impulse": 178,
+        "upsampling": 126,
+        "distortion_rbf": 86,
+        "distortion_rbf_inv": 85,
+        "density": -75,
+        "density_inc": -58,
+        "shear": 58,
+        "rotation": 78,
+        "cutout": -93,
+        "distortion": 82,
+        "occlusion": 1,
+        "lidar": 10
+      },
+      "older_lion_n8_pm_correct": 3342
+    },
+    "curvenet": {
+      "all15_counts": [
+        4538,
+        4539,
+        5129
+      ],
+      "clean_counts": [
+        450,
+        450,
+        446
+      ],
+      "paired_object_bootstrap_95pp": [
+        5.622,
+        7.952
+      ],
+      "fixed": 1044,
+      "broken": 453,
+      "frame_raw_prediction_disagreements_all15": 1,
+      "delta_counts": {
+        "original": -4,
+        "uniform": 94,
+        "gaussian": 109,
+        "background": 52,
+        "impulse": 251,
+        "upsampling": 79,
+        "distortion_rbf": -7,
+        "distortion_rbf_inv": 14,
+        "density": -8,
+        "density_inc": -20,
+        "shear": -1,
+        "rotation": 36,
+        "cutout": -4,
+        "distortion": 2,
+        "occlusion": -7,
+        "lidar": 1
+      },
+      "older_lion_n8_pm_correct": 4906
+    },
+    "pointnext": {
+      "all15_counts": [
+        4279,
+        4427,
+        4646
+      ],
+      "clean_counts": [
+        535,
+        464,
+        406
+      ],
+      "paired_object_bootstrap_95pp": [
+        2.605,
+        5.852
+      ],
+      "fixed": 1263,
+      "broken": 896,
+      "frame_raw_prediction_disagreements_all15": 2002,
+      "delta_counts": {
+        "original": -129,
+        "uniform": 145,
+        "gaussian": 121,
+        "background": 74,
+        "impulse": 174,
+        "upsampling": 137,
+        "distortion_rbf": 21,
+        "distortion_rbf_inv": 39,
+        "density": -131,
+        "density_inc": -162,
+        "shear": 15,
+        "rotation": 48,
+        "cutout": -151,
+        "distortion": 33,
+        "occlusion": 5,
+        "lidar": -1
+      },
+      "older_lion_n8_pm_correct": 4365
+    }
+  },
+  "input_sha256": "35509cfa7fa3750830991db5fca85a6eb9dc7b6d20073e5e87218bc9e43d81a4",
+  "checked_counts": {
+    "model_and_data_files": 23,
+    "official_source_files": 4,
+    "blocks": 11680,
+    "corruption_and_clean_rows": 240,
+    "summary_rows": 15
+  },
+  "release_arrays_identical": 17,
+  "input_median_centered_radius": {
+    "data_background_5": 1.49956,
+    "data_cutout_5": 0.67778,
+    "data_density_5": 0.70457,
+    "data_density_inc_5": 0.70277,
+    "data_distortion_5": 1.33679,
+    "data_distortion_rbf_5": 1.31863,
+    "data_distortion_rbf_inv_5": 1.3224,
+    "data_gaussian_5": 0.71406,
+    "data_impulse_5": 1.29637,
+    "data_lidar_5": 1.38469,
+    "data_occlusion_5": 1.38894,
+    "data_original": 0.68316,
+    "data_rotation_5": 1.21507,
+    "data_shear_5": 1.35951,
+    "data_uniform_5": 1.30782,
+    "data_upsampling_5": 1.30839
+  }
+}

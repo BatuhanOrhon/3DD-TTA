@@ -3291,3 +3291,7 @@ tam kapsam bildiriyor. Point2Vec ve PointNeXt’in makale farklarında Rotation
 en büyük bileşen. Sabit varlıklarla ve makale koşullarına eşlenmiş kontrollü
 karşılaştırma hangi protokol farkının bu açığı açıkladığını belirleyebilir.
 [Tam test ve mevcut kanıtın sınırı](cloudfixer_paper_protocol_audit_20261115.md#2026-12-01--modelnet40-c-tam-testlerinde-makale-ve-güncel-baseline)
+
+### 2026-12-01 — ScanObjectNN-C giriş ölçeği ve güncel t50 karşılaştırması
+
+[Open] Temiz Point-MAE ve DGCNN’de dönüşüm kontrolünün kaybettiği doğrular, kayıtlı düzeltilmiş bulutlar ham nesnenin merkez ve yarıçapına geri taşındığında geri geliyor mu? Point2Vec’teki −0,68 puan birden fazla difüzyon seed’inde sürüyor mu? 581 × 15 şiddet 5 panelinde aynı sınıflandırıcılarla güncel yüzey onaylı t50 + geç PM'nin CloudFixer'a farkı henüz ölçülmedi. [Arşivden yeniden sayım ve ayırt edici kontroller](cloudfixer_scan_20261128.md#1-aralık-2026--düşük-doğruluğun-nedenleri-ve-tez-baselineı)
