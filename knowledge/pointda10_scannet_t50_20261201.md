@@ -104,3 +104,11 @@ CLI’den doğrulandı. Colab’ın bu oturumdaki varsayılan mount süresi
 `timeout_ms=600000` ile yeni istem açıldı. Kullanıcı son Terminal’de Enter
 verince fiziksel Drive doğrulaması geçerse setup ve bilimsel çalıştırıcı
 otomatik devam eder. r25 canlı tutuluyor.
+
+[Operator, 17:39 UTC] Kullanıcının isteğiyle r25 için yeni Drive onay istemi
+17:33:56 UTC’de açıldı. Onay 17:34:04 UTC’de Colab’a ulaştı ve mount
+17:34:21 UTC’de tamamlandı. Aynı boot ID’de `/content/drive` fiziksel mount’u
+ve KNN wheel erişimi CLI ile doğrulandı. İlk yerel kurulum istemcisi hücre 3
+tamamlanma işaretini kaydedemeden sona erdi. Boş günlük saklandı ve aynı VM’de
+hücre 3 tekrar çalıştırıldı. KNN wheel kopyası Drive’daki dosyayla eşleşti ve
+`POINTDA_SETUP_03_DONE` alındı. Hücre 4 aynı oturumda başlatıldı.
