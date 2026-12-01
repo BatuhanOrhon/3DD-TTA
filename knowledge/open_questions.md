@@ -3285,8 +3285,9 @@ Availability is a dated filename inventory, not weight/training-log validation.
 
 [Open, 2026-11-29] Önceki 32 geometri × dört okuma sorusu, ortak taramada 54 geometri × 204 okuma olarak güncellendi. Dört model için seçimde kazanmış SCD, PCA zamanı ve PM ayarının etkisi ayrık 96 nesne ve iki seed ile ölçülecek. [Ortak tarama kaydı](surface_grid_pilot_20261129.md#ortak-scd-pca-ve-pm-taraması)
 
-[Open, 2026-12-01] ModelNet40-C’de Point-MAE için tam plain CF karşılaştırması
-14 bozulmada eksik. Point2Vec ve PointNeXt’in makale farklarında Rotation
+[Open, 2026-12-01] ModelNet40-C’de Point-MAE için plain CF ham tahminlerinin
+tam ID kapsamı 14 bozulmada eksik. İlk koşunun ilerleme CSV’si dört bozulmada
+tam kapsam bildiriyor. Point2Vec ve PointNeXt’in makale farklarında Rotation
 en büyük bileşen. Sabit varlıklarla ve makale koşullarına eşlenmiş kontrollü
 karşılaştırma hangi protokol farkının bu açığı açıkladığını belirleyebilir.
 [Tam test ve mevcut kanıtın sınırı](cloudfixer_paper_protocol_audit_20261115.md#2026-12-01--modelnet40-c-tam-testlerinde-makale-ve-güncel-baseline)

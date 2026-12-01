@@ -244,10 +244,11 @@ ilgili değişkenin kontrollü olarak değiştirilmesini gerektirir.
 CloudFixer’a göre DGCNN +0,64, CurveNet −1,25, PointNeXt +0,55 ve Point2Vec
 −0,90 puan. Karşılaştırma tek seed ve farklı rastgele çekim akışlarıyla
 ölçülen iki yöntemin gözlenen sonuçlarını verir. Tam Point-MAE baseline
-%71,76. Plain CF kapsamı Background’da 2.468, Cutout’ta 960 nesne;
-ayrıca 15 bozulmanın her birinde 128 eşli pilot nesnesi ve üç CF tekrarı
-var. Tam all-15 Point-MAE kıyasını tamamlamak için, eksik 14 bozulmada
-yerel plain CF’nin doğrulanmış tam ID kapsamı gerekir.
+%71,76. Plain CF’nin ham logitlerinden Background’da 2.468, Cutout’ta
+960 nesne tekrar sayıldı. İlk koşunun özetinde üç ek tam bozulma ölçümü
+yer alıyor. Ayrıca 15 bozulmanın her birinde 128 eşli pilot nesnesi ve üç
+CF tekrarı var. Tam all-15 Point-MAE kıyasını tamamlamak için, eksik 14
+bozulmada yerel plain CF’nin doğrulanmış tam ID kapsamı gerekir.
 
 Ham sayımlar [dört model CSV’si](evidence/cloudfixer_surface_four_20261128/per_corruption.csv),
 [Point2Vec CSV’si](evidence/point2vec_candidates_20261130/per_corruption.csv)
@@ -258,3 +259,38 @@ ve [Point2Vec tarihsel JSON’u](evidence/surfacefull_20261124/full_comparison.j
 `result/modelnet40_c/cloudfixer_point2vec/20261120-184955_full.zip` ve
 `result/modelnet40_c/cloudfixer_multibackbone/3596befa489b/final_20261122T230335Z.zip`.
 Kayıtlı baseline seçimi için [güncel yöntem](current_baseline.md) esas alınır.
+
+
+### Point-MAE’nin kesintiye uğrayan iki tam taramasının kapsamı
+
+[Run/Artifact, 2026-12-01] Arşiv denetimi `cf4fad2` üzerinden başladı.
+İki yerel koşu ModelNet40-C şiddet 5, seed 0, batch 32 ve plain CloudFixer
+ile 37.020 karar hedefledi. İlk koşunun Contents API’den alınmış en son
+ilerleme CSV’sinde dört bozulma tamamlandı, beşinci bozulma kısmi kaldı.
+İlk dört satır birden fazla ilerleme anlık görüntüsünde aynı. İlk koşunun
+örnek bazlı tahmin ZIP’leri eldeki arşivde bulunmuyor. Aşağıdaki satırlar
+koşucunun bildirdiği toplu sayımlardır.
+
+| İlk koşu, r1 | Doğru / değerlendirilen | Doğruluk (%) | Kapsam |
+|---|---:|---:|---|
+| Background | 1.268 / 2.468 | 51,38 | Tam |
+| Cutout | 1.810 / 2.468 | 73,34 | Tam |
+| Density Decrease | 1.755 / 2.468 | 71,11 | Tam |
+| Density Increase | 1.955 / 2.468 | 79,21 | Tam |
+| Distortion | 1.301 / 1.888 | 68,91 | Kısmi |
+
+İlk koşu `20261110-195255_full_seed0` için özgün CSV
+`result/preparation/cloudfixer_full_20261110/remote_progress_20261110T203928.csv`
+altında. [CSV kopyası](evidence/cloudfixer_surface_four_20261128/pointmae_r1_remote_progress_20261110T203928.csv)
+
+İkinci koşu `20261110-222614_full_seed0` için yerel ZIP’lerin SHA/CRC,
+örnek ID, etiket ve logit denetimi Background 1.270/2.468 (%51,46) ve
+Cutout 700/960 (%72,92) değerlerini yeniden üretti. İlerleme CSV’sinde
+Cutout son olarak 888/1.216 (%73,03) görünüyor. İki Cutout kapsamı da kısmi.
+Arşiv `result/modelnet40_c/cloudfixer/20261110-222614_full_seed0/` altında.
+Üçüncü oturum Drive onayı aşamasında kaldı. Tüm 15 bozulma için 2.468
+ID/bozulma kapsayan, doğrulanmış tek koşu veya birleşik sonuç bulunamadı.
+Bu durum, eksik kapsamı tamamlayan doğrulanabilir tahmin arşivi bulunursa
+yeniden değerlendirilebilir.
+[İkinci koşu ilerleme CSV’si](evidence/cloudfixer_surface_four_20261128/pointmae_r2_latest_progress_20261110.csv) ·
+[Kasım sonundaki Drive envanteri](evidence/cloudfixer_surface_four_20261128/setup_and_drive_audit.json)

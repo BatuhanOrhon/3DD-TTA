@@ -10322,3 +10322,10 @@ arşivleri, ECCV makalesine göre Point2Vec’te −0,99 ve PointNeXt’te −0,
 veriyor. En büyük fark Rotation. Point-MAE tam CF ortalaması açık. Güncel
 yüzey onaylı PM, yerel plain CF’yi tam referansı bulunan dört modelin ikisinde
 geçiyor. [Kaynak commit, arşivler, protokol ve farklar](cloudfixer_paper_protocol_audit_20261115.md#2026-12-01--modelnet40-c-tam-testlerinde-makale-ve-güncel-baseline)
+
+[Run/Artifact/Open, 2026-12-01] Point-MAE ile plain CloudFixer’ın ilk ModelNet40-C
+tam tarama denemesinde Background, Cutout, Density Decrease ve Density
+Increase tamamlandı. Korunan özet CSV’de dört tam kapsam var. İkinci
+denemenin SHA doğrulamalı ham logitlerinden tam Background ve kısmi Cutout
+yeniden sayıldı. 37.020 tahminlik tam benchmark sonucu açık.
+[İki koşunun kapsamı](cloudfixer_paper_protocol_audit_20261115.md#point-maenin-kesintiye-uğrayan-iki-tam-taramasının-kapsamı)

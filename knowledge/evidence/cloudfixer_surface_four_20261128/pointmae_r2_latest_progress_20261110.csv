@@ -1,0 +1,3 @@
+run_id,method,seed,corruption,severity,n_examples,n_correct,accuracy,runtime_seconds,adaptation_seconds,status
+20261110-222614_full_seed0,cloudfixer,0,background,5,2468,1270,0.5145867098865479,652.3063991160034,642.7812366150056,complete
+20261110-222614_full_seed0,cloudfixer,0,cutout,5,1216,888,0.7302631578947368,192.5514020770015,188.7871984430003,partial
