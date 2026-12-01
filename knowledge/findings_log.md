@@ -10313,3 +10313,6 @@ Kayıt: [corruption ayrıntıları](cloudfixer_baseline_corruption_diagnostics_2
 
 
 [Run/Decision, 1 Aralık 12:18 UTC] Point2Vec ModelNet40-C tam testinde 15 × 2.468 örneğin her üç adayda tamamlandığı doğrulandı. N6/t53, tarihsel t50’ye göre yaklaşık %15 kısa B1 çıkarımında −0,42 puan verdi. Birincil N8/t40 ve t60 sırasıyla +0,06 ve +0,11 puan verdi. Aynı logitlerde ikincil t60 eşit PM en yüksek yeni sonucu verdi (%76,53, +0,19 puan, %95 GA −0,01 ile +0,40). Arşiv plain CloudFixer %77,24. Mevcut t50 baseline’ının korunması önerildi. 3.510 imzalı bloklu Drive arşivi ve yerel tekrar sayım eşleşti. [Tam tablo ve arşiv doğrulaması](point2vec_full_candidates_20261130.md#tam-test-sonucu)
+
+
+[User report/Paper/Code/Open, 1 Aralık 2026] Kullanıcı t50 baseline’ını korudu ve sıradaki hedefi PointDA-10 ScanNet olarak belirledi. CloudFixer Tablo 5 her iki ScanNet hedef yönünde kaynağa özgü iki model kullanıyor. PointDA10 test yükleyicisinin XYZ normalizasyon yolu Ek G’deki genel tariften ayrılıyor. İki yön için eşleşen deney tasarımı kaydedildi. [Kaynaklar ve doğrulama adımları](cloudfixer_scannet_scanobjectnn_lion_provenance_20261122.md#6-pointda-10-scannet-hedefi-için-t50-protokolü)

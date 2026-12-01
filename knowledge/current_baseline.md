@@ -4,6 +4,8 @@
 
 [Code] Dondurulmuş CloudFixer XYZ prior ile K80’den sekiz ters güncelleme yapılır. Proximal SCD gücü τ=0,1 ve iki yönde tutulan oran %95’tir. t50 temiz tahmininden tek bir PCA dönüşü önerilir. Özdeğer aralığı, 5°–30° açı ve iki yarının yön tutarlılığı kontrollerinden geçen öneriyi ham girdinin yerel yüzey normalleri de desteklerse dönüş yörüngeye uygulanır. Onay çıkmazsa örnek SCD yörüngesinde devam eder. Her dondurulmuş model için t20 ve t10’daki SCD öncesi temiz tahminler ile gerçek terminal t0 ayrı ayrı sınıflandırılır. Üç softmax olasılığının float64 eşit ortalamasında en yüksek olasılıklı sınıf birincil karardır. Gerçek t0 sınıfı ikincil ölçümdür. [Sayısal örnek ve yüzey eşikleri](cloudfixer_surface_walkthrough_20261128.md) · [Uygulama](../cloudfixer_rotation.py)
 
+[User report/Decision, 1 Aralık 2026] Kullanıcı t50 + eşit geç PM baseline’ını korudu. N8/K80/t60 + eşit PM aday statüsünde kaldı. Sıradaki transfer hedefi CloudFixer’ın PointDA-10 ScanNet test bölümüdür. [Aday sonuçları](point2vec_full_candidates_20261130.md#tam-test-sonucu) · [ScanNet protokolü](cloudfixer_scannet_scanobjectnn_lion_provenance_20261122.md#6-pointda-10-scannet-hedefi-için-t50-protokolü)
+
 ### Tam testte ölçülen doğruluk
 
 [Run] ModelNet40-C şiddet 5, 15 bozulma × 2.468 nesne. Her satırın paydası 37.020’dir. Clean örnekler dışarıda tutuldu. Son iki sütun aynı modelin tarihsel referansına göre yüzde puan farkıdır.
