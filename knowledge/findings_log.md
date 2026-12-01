@@ -10365,3 +10365,7 @@ Drive arşivinden iki kez sayıldı. PM tahminleri `plant` sınıfında yoğunla
 Kaynağa özgü prior’a yazar yükleyicisinin XYZ’si doğrudan verildi. Ek G’deki
 birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüsünde.
 [Sınıf recall’u, yayımlanmış referanslar, süreler ve arşiv](pointda10_scannet_t50_20261201.md#tam-test-sonucu)
+
+### 2026-12-01 21.16 UTC — Tam ScanObjectNN-C t50 karşılaştırması
+
+[Run] 581 × 15 × 5 panelinde güncel t50 + geç PM 18.677, plain CloudFixer 21.830 doğru verdi (−7,24 puan). Beş modelde fark −2,42 ile −10,61 puan arasında. Ham skorlar, etiketler ve 285 geometri bağlantısı üzerinden yerelde tekrar sayıldı. [Model tablosu ve doğrulanmış arşiv](scan_t50_five_20261201.md#tam-test-sonucu)
