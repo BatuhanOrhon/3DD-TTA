@@ -1,7 +1,8 @@
 ## 2026-12-01 — t50 baseline’ı doğal ScanNet alan kaymasına taşınıyor mu?
 
 - [x] CloudFixer Tablo 5’te ScanNet’in hedef olduğu iki PointDA-10 yönü ve kaynak ağırlık eşleri belirlendi.
-- [ ] Resmî `scannet/test_*.h5` kapsamı, kaynak DGCNN/prior hash’leri ve test koordinatları doğrulanacak. ModelNet → ScanNet ve ShapeNet → ScanNet tam t50/PM koşuları eşdeğer test manifestinde açık. [Protokol](cloudfixer_scannet_scanobjectnn_lion_provenance_20261122.md#6-pointda-10-scannet-hedefi-için-t50-protokolü)
+- [x] Resmî ScanNet 1.769 test ID’si, iki kaynak DGCNN/prior hash’leri, sınıf sırası ve hazırlanan XYZ/maske/ind manifesti doğrulandı.
+- [ ] ModelNet → ScanNet ve ShapeNet → ScanNet source-only, CUDA smoke, tam t50/PM ve Drive geri sayımı. [Yürütme kaydı](pointda10_scannet_t50_20261201.md)
 
 ## 2026-11-30 — Hangi hızlı aday Point2Vec tam testinde t50 baseline’ını geçiyor?
 

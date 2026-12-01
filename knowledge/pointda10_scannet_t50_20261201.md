@@ -46,10 +46,28 @@ Dört resmî checkpoint CPU’da strict yüklemeyi geçti. İki DGCNN 10 çıkı
 [Code/Run] Resmî arşiv `processed_test.pt` içermiyor. Yazar yükleyicisinin
 taze hazırlık dalı ilk bulutu kopya elemesinden sonra 2.048’den 861 noktaya
 indiriyor. Yoğun HDF5 dizisinin satırına 861×6 değer yazılırken yayımlanan kod
-yayınlama öncesi biçim hatası veriyor. Çalıştırıcı yalnız `load_scannet`
+ön işleme sırasında biçim hatası veriyor. Çalıştırıcı yalnız `load_scannet`
 sonucunu bulutların listesine çeviriyor. Yazarın aynı kopya eleme, eksen
 dönüşümü, FPS/dolgu, maske ve indeks kodu çalışıyor. Seed 2’den türetilen
 özgün-ID başına NumPy seed’i aynı işlenmiş girdiyi iki yönde ve kontrolde
 tekrar kullanmaya yarıyor. Test yoluna yeniden merkezleme veya ölçekleme
 eklenmedi. İlk A100 standart ve High-RAM istekleri hizmet kapasitesi
 hatası verdi. GPU bilimsel ölçümleri beklemede.
+
+
+[Code/Artifact, 16:12 UTC] 1.769 hazırlanmış girdinin tamamı doğrulandı.
+Manifest SHA-256 `19d899e600d52edd99350530044b90051dbaa3712649c6564d1a01078e32fd80`,
+hazır XYZ/maske/ind arşivi SHA-256
+`27924281bb7f086697eecc1781bd168369c13da8fe52aed9089745b8551a47c6`.
+718 bulut kopya dolgusu kullanıyor. En az 24 geçerli nokta var. Nesne
+başına eksen standart sapmalarının ortalaması 0,0162–1,1871.
+Colab’da bu tam cache yeniden okunup tüm örnek hash’leri doğrulanacak.
+Bilimsel kaynak `3edee07`, resmî kaynak `f043e244`. 20.125.132 baytlık
+kapalı kaynak/girdi paketi SHA-256
+`f1247c017d03af90c37010c5263e2e784c30211f4084fce6839ed5c2bad1ee16`.
+`result/preparation/pointda10_scannet_t50_20261201/deployment.json` kesin
+koşu kimliğini ve paketi belirtir. 43 hedefli CPU testi, sentetik
+yazma/geri okuma arşiv denetimi ve iki gerçek girdiyle (her yönde ID 0)
+CPU şekil/donmuş durum kontrolü geçti. CPU tanı denetimi yalnız DGCNN’in
+sabit CUDA indis yerleşimini geçici olarak CPU’ya yönlendirdi. GPU
+source-only, CUDA smoke ve doğruluk ölçümleri ayrı kabul adımlarıdır.
