@@ -71,3 +71,10 @@ yazma/geri okuma arşiv denetimi ve iki gerçek girdiyle (her yönde ID 0)
 CPU şekil/donmuş durum kontrolü geçti. CPU tanı denetimi yalnız DGCNN’in
 sabit CUDA indis yerleşimini geçici olarak CPU’ya yönlendirdi. GPU
 source-only, CUDA smoke ve doğruluk ölçümleri ayrı kabul adımlarıdır.
+
+[Run, CPU ön sayım] Aynı hazırlanmış 1.769 ID’de uyarlamasız DGCNN
+ModelNet kaynağında 937 doğru (%52,9678), ShapeNet kaynağında 795 doğru
+(%44,9406) verdi. Ham logitler, özgün ID, etiket ve girdi SHA-256 ile
+yeniden sayıldı. Bu yerel CPU tanısı, yazarın CUDA sabit konumunu geçici
+olarak CPU’ya yönlendirir. Deneyin A100 source-only denetimi ve GPU
+gecikmesi ayrı kalır. [CPU tekrar sayım özeti](evidence/pointda10_scannet_t50_20261201/cpu_source_diagnostic.json).

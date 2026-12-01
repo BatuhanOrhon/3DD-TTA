@@ -1,0 +1,108 @@
+{
+  "test_sha256": "19d899e600d52edd99350530044b90051dbaa3712649c6564d1a01078e32fd80",
+  "torch": "2.15.0",
+  "stats": {
+    "modelnet": {
+      "n": 1769,
+      "correct": 937,
+      "top1": 0.5296777840587903,
+      "state_sha256": "9e35526ca3badd33d2646f88902e6eab0ec3218a2822837212cd0b367f8dec1d",
+      "elapsed_cpu_s": 97.85150820808485,
+      "raw_sha256": "fd3672fd92fdc5837af95fe1172ab86b2ef3891d338f043f26f6ef3e28263e2e",
+      "per_class": {
+        "bathtub": {
+          "n": 26,
+          "correct": 15
+        },
+        "bed": {
+          "n": 85,
+          "correct": 32
+        },
+        "bookshelf": {
+          "n": 146,
+          "correct": 46
+        },
+        "cabinet": {
+          "n": 149,
+          "correct": 2
+        },
+        "chair": {
+          "n": 801,
+          "correct": 507
+        },
+        "lamp": {
+          "n": 41,
+          "correct": 20
+        },
+        "monitor": {
+          "n": 61,
+          "correct": 19
+        },
+        "plant": {
+          "n": 25,
+          "correct": 24
+        },
+        "sofa": {
+          "n": 134,
+          "correct": 60
+        },
+        "table": {
+          "n": 301,
+          "correct": 212
+        }
+      }
+    },
+    "shapenet": {
+      "n": 1769,
+      "correct": 795,
+      "top1": 0.4494064443188242,
+      "state_sha256": "d5cf8ab851085d7e2e0c9067cb00098dbc21b188e2a2787422fd7f08238f3a5d",
+      "elapsed_cpu_s": 96.17474466562271,
+      "raw_sha256": "3f5007c1f35a979de560d87e5fc5c35466cd90ea64119f0a049d47dd31646698",
+      "per_class": {
+        "bathtub": {
+          "n": 26,
+          "correct": 11
+        },
+        "bed": {
+          "n": 85,
+          "correct": 3
+        },
+        "bookshelf": {
+          "n": 146,
+          "correct": 41
+        },
+        "cabinet": {
+          "n": 149,
+          "correct": 1
+        },
+        "chair": {
+          "n": 801,
+          "correct": 505
+        },
+        "lamp": {
+          "n": 41,
+          "correct": 31
+        },
+        "monitor": {
+          "n": 61,
+          "correct": 36
+        },
+        "plant": {
+          "n": 25,
+          "correct": 8
+        },
+        "sofa": {
+          "n": 134,
+          "correct": 46
+        },
+        "table": {
+          "n": 301,
+          "correct": 113
+        }
+      }
+    }
+  },
+  "scope": "Local CPU diagnostic only; author DGCNN device literal replaced in memory. Not the A100 source or CUDA smoke.",
+  "source_script_sha256": "55181f2a321667f684553db9767b1abe4cfb4b1411616207059ab805a133c218"
+}
