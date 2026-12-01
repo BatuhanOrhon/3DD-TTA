@@ -1,0 +1,22 @@
+{
+  "modelnet": {
+    "head": "9e35526ca3badd33d2646f88902e6eab0ec3218a2822837212cd0b367f8dec1d",
+    "prior": "abbdfacc31c77a2f096067ab9e753a5ed314973a473051fffd83f9d1d05e84f0",
+    "classifier_out_features": 10,
+    "gamma": {
+      "mode": "author_ema_0.9999_fixed_point",
+      "ema_iterations": 2661,
+      "max_abs_native": 0.0007076263427734375
+    }
+  },
+  "shapenet": {
+    "head": "d5cf8ab851085d7e2e0c9067cb00098dbc21b188e2a2787422fd7f08238f3a5d",
+    "prior": "af6f1da9dcd4a991601b27381d4e058b50e9120310e87910a3675bf507795fa2",
+    "classifier_out_features": 10,
+    "gamma": {
+      "mode": "author_ema_0.9999_fixed_point",
+      "ema_iterations": 2661,
+      "max_abs_native": 0.0007076263427734375
+    }
+  }
+}

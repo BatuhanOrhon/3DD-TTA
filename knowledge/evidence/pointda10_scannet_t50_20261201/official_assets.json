@@ -1,0 +1,66 @@
+{
+  "class_order": [
+    "bathtub",
+    "bed",
+    "bookshelf",
+    "cabinet",
+    "chair",
+    "lamp",
+    "monitor",
+    "plant",
+    "sofa",
+    "table"
+  ],
+  "files": {
+    "PointDA_data.zip": {
+      "bytes": 761065337,
+      "drive_file_id": "1-LfJWL5geF9h0Z2QpdTL0n4lShy8wy2J",
+      "sha256": "35fc20ca7f6e3b8bdcd7d49c1ee6b22cf4837fb4f8547d63030a499f6609025a"
+    },
+    "dgcnn_modelnet_best_test.pth": {
+      "bytes": 7240768,
+      "drive_file_id": "1AFSqoVroZxim2CdPKXStY_dPfAUFNkBU",
+      "sha256": "522b6da90363c30011f0acb04468f64699e446170f8a7ab9e5fde5aae317d935"
+    },
+    "dgcnn_shapenet_best_test.pth": {
+      "bytes": 7240768,
+      "drive_file_id": "1WTGzcR_yaMj4S5rMdUvr4sftW4B2edye",
+      "sha256": "ed1d9e3b7a90c3b3a4081cbb777396f712377c43cdeea306d9f8ff37755caa72"
+    },
+    "diffusion_model_transformer_modelnet.npy": {
+      "bytes": 159801477,
+      "drive_file_id": "1BQrR98m_QIGP4fsP_D0z3L3X6-DFtRdl",
+      "sha256": "70508608aa2bd43548e8e87484fcd8710f5a1c1e06918730ae17556fb914ec09"
+    },
+    "diffusion_model_transformer_shapenet.npy": {
+      "bytes": 159801477,
+      "drive_file_id": "1x6Wx0mnNg6v37nV7r81xVD1jMqYONLq8",
+      "sha256": "b5062dc942ce56a9b3eebb11eeba059c823d4e2930f1efcf78dfdd7ec422a7e3"
+    }
+  },
+  "official_commit": "f043e24414fcf4165fdc892abff21215c9989141",
+  "supports": [
+    26,
+    85,
+    146,
+    149,
+    801,
+    41,
+    61,
+    25,
+    134,
+    301
+  ],
+  "test_files": {
+    "PointDA_data/scannet/test_0.h5": {
+      "bytes": 173908900,
+      "n": 1769,
+      "sha256": "d503df54a8a44037f58a618b41a2d0fa580cf816bbbe23a465360b36374f6bc0",
+      "shape": [
+        1769,
+        2048,
+        6
+      ]
+    }
+  }
+}
