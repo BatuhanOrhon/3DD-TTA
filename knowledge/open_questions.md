@@ -2,7 +2,7 @@
 
 - [x] CloudFixer Tablo 5’te ScanNet’in hedef olduğu iki PointDA-10 yönü ve kaynak ağırlık eşleri belirlendi.
 - [x] Resmî ScanNet 1.769 test ID’si, iki kaynak DGCNN/prior hash’leri, sınıf sırası ve hazırlanan XYZ/maske/ind manifesti doğrulandı.
-- [ ] ModelNet → ScanNet ve ShapeNet → ScanNet source-only, CUDA smoke, tam t50/PM ve Drive geri sayımı. [Yürütme kaydı](pointda10_scannet_t50_20261201.md)
+- [x] ModelNet → ScanNet ve ShapeNet → ScanNet source-only, CUDA smoke, tam t50/PM ve Drive geri sayımı. Yerel DGCNN %52,97/%44,88, PM %7,46/%6,11, t0 %7,97/%6,78. [Tam test sonucu](pointda10_scannet_t50_20261201.md#tam-test-sonucu)
 
 ## 2026-11-30 — Hangi hızlı aday Point2Vec tam testinde t50 baseline’ını geçiyor?
 

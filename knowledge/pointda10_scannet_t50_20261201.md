@@ -112,3 +112,101 @@ ve KNN wheel erişimi CLI ile doğrulandı. İlk yerel kurulum istemcisi hücre 
 tamamlanma işaretini kaydedemeden sona erdi. Boş günlük saklandı ve aynı VM’de
 hücre 3 tekrar çalıştırıldı. KNN wheel kopyası Drive’daki dosyayla eşleşti ve
 `POINTDA_SETUP_03_DONE` alındı. Hücre 4 aynı oturumda başlatıldı.
+
+[Operator/Run, 18:10 UTC] Kanonik 10 hücre ve gerçek CUDA/native denetimleri
+aynı A100’de geçti. Setup checkout `a458cd46`, Python 3.8.20,
+PyTorch 2.1.2+cu121, NumPy 1.21.2. 9.003 baytlık ortam makbuzu SHA-256
+`a2c47ba82520360a3c009ace88511f9f9c8cfffb1fbf19a311f5edb7ae70304f`.
+ModelNet kaynak kontrolü 937/1.769, ShapeNet 794/1.769 doğru verdi.
+CPU tanısına göre ShapeNet sayımı bir örnek değişti. Her kaynak için
+56 Drive bloğu kapandı. İlk CUDA smoke, kaynak paketine eklenmemiş
+`frame_check.py` içe aktarımında durdu. Aynı boot ve önceki işlemin sonu
+doğrulandı. Eksik dosya bilimsel commit `3edee07` üzerinden byte düzeyinde
+geri getirildi, SHA-256 `7b660cc5989040af9ad3010ea8198a63999fb5e5e0a62552b89cc763a0c5d4e9`.
+Kurtarma aynı koşu yapılandırmasını ve algoritma dosyalarını kullanır.
+Kaynak bloklarını yeniden doğrular ve yardımcı modülü Drive ve son arşive
+ekler.
+
+## Tam test sonucu
+
+[Run, 2026-12-01 18:23 UTC] Aynı A100’de seed 2 ve batch 1 ile her yön için
+1.769 nesne tamamlandı. İki yönde de ID 0, 884 ve 1768’in CUDA smoke
+tekrarları bit düzeyinde eşleşti. N8/K80, t50 yüzey onaylı PCA, SCD τ=0,10,
+tutulan oran 0,95 ve t20/t10/gerçek t0 eşit olasılık ortalaması kullanıldı.
+t60 aday statüsündedir.
+
+### Top-1 ve çıkarım süresi
+
+| Yön | Uyarlamasız DGCNN | t50 + geç PM | Gerçek terminal t0 | PM ort. / p50 / p95, ms/nesne | Uyarlamasız ort. / p50 / p95, ms/nesne |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ModelNet → ScanNet | %52,97 (937) | %7,46 (132) | %7,97 (141) | 196,72 / 193,72 / 213,74 | 4,63 / 4,39 / 4,77 |
+| ShapeNet → ScanNet | %44,88 (794) | %6,11 (108) | %6,78 (120) | 195,43 / 192,89 / 212,38 | 4,49 / 4,41 / 5,04 |
+
+Uyarlama sayacı CUDA senkronlu tek nesne yörüngesini ve üç DGCNN okumasını
+kapsar. PM, bu üç logitten raporlamada hesaplanır. Terminal t0, aynı
+yörüngenin son okumasıdır. Host→GPU girdi aktarımı, raporlama ve Drive I/O
+sayaç dışındadır. Adaptasyon süresi toplamı ModelNet için 348,00 sn ve
+ShapeNet için 345,71 sn. Uyarlamasız toplamlar 8,18 sn ve 7,94 sn.
+
+### Sınıf recall’u (%)
+
+| Sınıf | Test n | ModelNet DGCNN | ModelNet PM | ModelNet t0 | ShapeNet DGCNN | ShapeNet PM | ShapeNet t0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bathtub | 26 | 57,69 | 0,00 | 0,00 | 42,31 | 0,00 | 0,00 |
+| bed | 85 | 37,65 | 44,71 | 38,82 | 3,53 | 3,53 | 4,71 |
+| bookshelf | 146 | 31,51 | 0,00 | 0,00 | 28,08 | 0,00 | 2,05 |
+| cabinet | 149 | 1,34 | 0,00 | 0,00 | 0,67 | 0,67 | 0,00 |
+| chair | 801 | 63,30 | 0,00 | 0,00 | 62,92 | 0,62 | 1,62 |
+| lamp | 41 | 48,78 | 0,00 | 0,00 | 75,61 | 0,00 | 0,00 |
+| monitor | 61 | 31,15 | 0,00 | 0,00 | 59,02 | 0,00 | 0,00 |
+| plant | 25 | 96,00 | 100,00 | 100,00 | 32,00 | 100,00 | 100,00 |
+| sofa | 134 | 44,78 | 6,72 | 9,70 | 34,33 | 26,87 | 20,90 |
+| table | 301 | 70,43 | 19,93 | 23,26 | 37,54 | 12,62 | 15,61 |
+| **Makro recall** | **1.769** | **48,26** | **17,14** | **17,18** | **37,60** | **14,43** | **14,49** |
+
+[Doğru sayıları ve tam recall değerleri](evidence/pointda10_scannet_t50_20261201/per_class.csv) · [Top-1 özeti](evidence/pointda10_scannet_t50_20261201/summary.csv)
+
+### Yayımlanmış referanslar
+
+| Yön | Uyarlamasız | CloudFixer | CloudFixer + Voting K=3 |
+| --- | ---: | ---: | ---: |
+| ModelNet → ScanNet | %52,23 | %53,12 | %53,47 |
+| ShapeNet → ScanNet | %44,83 | %43,30 | %43,64 |
+
+[Paper] CloudFixer Tablo 5’teki uyarlamasız satır batch 64 ile raporlandı.
+CloudFixer’a ait doğrulanmış örnek tahminleri bulunmadığı için eşli fark
+yalnız yerel DGCNN kontrolünden çıkarıldı. [CloudFixer Tablo 5](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04603.pdf#page=11)
+
+### Eşli sonuç ve girdi sözleşmesi
+
+[Run/Inference] PM, aynı ID, etiket ve girdi hash’ine sahip uyarlamasız
+kontrolde ModelNet yönünde 16 hatayı düzeltti ve 821 doğruyu kaybetti
+(−45,51 yüzde puan). ShapeNet yönünde 57 hatayı düzeltti ve 743 doğruyu
+kaybetti (−38,78 puan). PM, `plant` etiketini sırasıyla 1.572 ve 1.369 kez
+seçti. Testte 25 gerçek `plant` nesnesi var. ModelNet’te t20/t10/t0 doğru
+sayıları 127/130/141, ShapeNet’te 95/110/120. t0’da da `plant` yoğunluğu
+görüldü (1.557 ve 1.309 tahmin). Yüzey onayı PCA dönüşümünü sırasıyla 93
+ve 86 nesnede kabul etti. Kilitli t50 protokolü bu doğal ScanNet kaymasında
+uyarlamasız DGCNN’in altında kaldı.
+
+[Code/Run] Önce yazarın yakın kopya elemesi, ScanNet X ekseninde −90°
+dönüşümü, 1.024 noktaya FPS/dolgu ve maske/indeksleri uygulanır. Her iki
+yön ve yerel kontrol aynı float32 XYZ arşivinden beslenir. Difüzyon
+`alpha * XYZ + sigma * noise` ile başlar. Bu yola ekstra merkezleme veya
+birim varyans ölçeği eklenmedi. Denoiser, yazarın `phi` çağrısı gibi tam
+1.024 noktalık diziyi görür. SCD ve yüzey onayı özgün maskeyi kullanır, PCA
+tekrarlı noktaları indeksleriyle eler. Sınıflandırıcı kendi `scale_to_unit_cube_torch`
+çağrısını hem uyarlamasız girdide hem dönüştürülmüş okumalarda uygular. Ek G
+difüzyon girdisi için birim varyans tarif eder. Girdi ölçeğinin bu sonuçtaki
+payı tek sabit koşudan ayrıştırılamıyor. [Yayımlanmış kod ve Ek G ayrıntıları](cloudfixer_scannet_scanobjectnn_lion_provenance_20261122.md#6-pointda-10-scannet-hedefi-için-t50-protokolü)
+
+### Arşiv doğrulaması
+
+[Artifact/Run] `20261201-161226_pointda10_scannet_t50_seed2.zip` Drive’dan
+Colab CLI ile yerel worktree’ye indirildi. 19.531.871 bayt, SHA-256
+`d3a85e90710c93e2a9d9a6f754da3feab2cbeb00205d8edd476a68321b147c85`.
+ZIP CRC, 224 blok makbuzu ve yükü, 1.769 hazır girdi hash’i, 7.076 kontrol ve
+adaptasyon nesne kaydı, smoke logitleri ve özetler doğrulandı. İkinci sayım
+özgün ID’ye göre ham logitlerden top-1, sınıf doğru sayıları ve eşli farkı
+yeniden üretti. Kaynak paketi, ortam, ilk smoke hatası ve geri getirilen
+PCA modülü arşive bağlandı. Runtime r25 canlı. [Arşiv makbuzu ve yollar](evidence/pointda10_scannet_t50_20261201/archive_receipt.json)

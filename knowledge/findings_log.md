@@ -10347,3 +10347,21 @@ Drive’daki hazır arşivin kopyalandığını gösteriyor. Point2Vec ve üç-h
 koşusunda kullanılan 15 şiddet-5 dizisi Zenodo üyeleriyle SHA-256 düzeyinde
 eşleşti. Point-MAE r2 koşu başlığı aynı 15 diziyi ve etiketi taşıyor.
 [Dosya kökeni, ön işleme ve kanıtlar](cloudfixer_paper_protocol_audit_20261115.md#test-dosyalarının-kaynağı-ve-çalışma-anındaki-ön-işleme)
+
+## 2026-12-01 18:23 UTC — PointDA-10 ScanNet tam t50 testi
+
+[Run/Code/Inference] A100 r25, bilimsel kaynak `3edee07` ve yazarın
+`f043e244` kodu ile tam 1.769 resmî ScanNet nesnesi iki yönde işlendi.
+Seed 2/B1, N8/K80, t50 yüzey onayı, SCD 0,10/0,95 ve t20/t10/t0 eşit PM.
+Yenilenen Drive onayı ve aynı boot’ta kanonik 10 hücre geçti. İlk smoke’un
+eksik modülü sabit commit’ten geri getirildi. 112 kaynak bloğu doğrulanarak
+tekrar kullanıldı ve iki CUDA smoke geçti. Tam arşiv 4 aktif A100 saatlik
+sınır içinde oluştu.
+
+ModelNet/ShapeNet yönlerinde uyarlamasız %52,97/%44,88, PM %7,46/%6,11,
+gerçek t0 %7,97/%6,78. Ortalama uyarlama 196,72/195,43 ms/nesne. Aynı
+girdilerde PM’nin net kaybı 805/686 doğru. 224 blok ve 7.076 nesne kaydı
+Drive arşivinden iki kez sayıldı. PM tahminleri `plant` sınıfında yoğunlaştı.
+Kaynağa özgü prior’a yazar yükleyicisinin XYZ’si doğrudan verildi. Ek G’deki
+birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüsünde.
+[Sınıf recall’u, yayımlanmış referanslar, süreler ve arşiv](pointda10_scannet_t50_20261201.md#tam-test-sonucu)

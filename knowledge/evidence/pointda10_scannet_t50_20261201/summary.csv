@@ -1,0 +1,7 @@
+run_id,dataset,direction,method,seed,n_examples,n_correct,accuracy,macro_recall,status
+20261201-161226_pointda10_scannet_t50_seed2,pointda10_scannet,modelnet,source,2,1769,937,0.5296777840587903,0.48262041973909026,complete
+20261201-161226_pointda10_scannet_t50_seed2,pointda10_scannet,modelnet,pm,2,1769,132,0.0746184284906727,0.1713558550806647,complete
+20261201-161226_pointda10_scannet_t50_seed2,pointda10_scannet,modelnet,terminal,2,1769,141,0.07970604861503675,0.1717808359025665,complete
+20261201-161226_pointda10_scannet_t50_seed2,pointda10_scannet,shapenet,source,2,1769,794,0.44884115319389484,0.3760078210957659,complete
+20261201-161226_pointda10_scannet_t50_seed2,pointda10_scannet,shapenet,pm,2,1769,108,0.06105144149236857,0.14431502878904554,complete
+20261201-161226_pointda10_scannet_t50_seed2,pointda10_scannet,shapenet,terminal,2,1769,120,0.06783493499152063,0.14489378848764078,complete

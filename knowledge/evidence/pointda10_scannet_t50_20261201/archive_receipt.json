@@ -1,0 +1,53 @@
+{
+  "boot_id": "0c906937-5264-48fe-98a4-0dd894f3eca1",
+  "bytes": 19531871,
+  "colab_cli": "0.8.0",
+  "drive_path": "MyDrive/thesis/result/pointda10_scannet_t50_20261201/20261201-161226_pointda10_scannet_t50_seed2.zip",
+  "embedded_surface_helper_sha256": "7b660cc5989040af9ad3010ea8198a63999fb5e5e0a62552b89cc763a0c5d4e9",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "local_path": "result/pointda10_scannet/pose_pca_surface_t50/20261201-161226_pointda10_scannet_t50_seed2.zip",
+  "measurements": {
+    "modelnet": {
+      "adapted_timing": {
+        "mean_ms": 196.72331503674633,
+        "p50_ms": 193.7163149996195,
+        "p95_ms": 213.73804819977522,
+        "total_s": 348.00354430000425
+      },
+      "paired_pm_vs_source": {
+        "harm": 821,
+        "repair": 16
+      },
+      "rotation_accepted": 93,
+      "source_total_s": 8.18221495198759
+    },
+    "shapenet": {
+      "adapted_timing": {
+        "mean_ms": 195.42901556360243,
+        "p50_ms": 192.8850379999858,
+        "p95_ms": 212.37915460023942,
+        "total_s": 345.7139285320127
+      },
+      "paired_pm_vs_source": {
+        "harm": 743,
+        "repair": 57
+      },
+      "rotation_accepted": 86,
+      "source_total_s": 7.943033442990782
+    }
+  },
+  "official_commit": "f043e24414fcf4165fdc892abff21215c9989141",
+  "run_id": "20261201-161226_pointda10_scannet_t50_seed2",
+  "session": "tta-pointda-scannet-t50-a100-20261201-r25",
+  "sha256": "d3a85e90710c93e2a9d9a6f754da3feab2cbeb00205d8edd476a68321b147c85",
+  "source_commit": "3edee079c88b876ac531561d5a329446473b1473",
+  "test_manifest_sha256": "19d899e600d52edd99350530044b90051dbaa3712649c6564d1a01078e32fd80",
+  "unit_counts": {
+    "modelnet_baseline": 56,
+    "modelnet_source": 56,
+    "shapenet_baseline": 56,
+    "shapenet_source": 56
+  },
+  "verification": "Colab Drive readback, colab download, local SHA-256 and CRC, full input and prediction recount plus independent original-ID count",
+  "verified_predictions": 7076
+}
