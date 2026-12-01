@@ -1,7 +1,7 @@
 ## 2026-11-30 — Hangi hızlı aday Point2Vec tam testinde t50 baseline’ını geçiyor?
 
 - [x] T50 + eşit geç üçlü PM referansı arşivdeki 37.020 karardan tekrar üretildi (28.261 doğru).
-- [ ] N6/K80/t53 eşit PM ile N8/K80/SCD 0,20/t40 ve t60 adaylarında tam doğruluk farkı, adaylar arasındaki A100 süre oranı ve önceki pilot nesnelerini çıkarınca farkın yönü. [Deney kaydı](point2vec_full_candidates_20261130.md)
+- [x] Tam eşli panelde N6/t53 −0,42 puan ve yaklaşık %15 kısa çıkarım süresi verdi. Ağırlıklı PM ile N8/t40 +0,06, N8/t60 +0,11 puan. Önceki 160 pilot nesnesi çıkarıldığında üç farkın yönü korundu. Eşit geç PM ile N8/t60 +0,19 puan (%95 GA −0,01 ile +0,40). [Deney kaydı](point2vec_full_candidates_20261130.md#tam-test-sonucu)
 
 ## 2026-11-30 — XYZ/SCD/PCA/PM taramasındaki gelişme bağımsız nesnelere taşındı mı?
 

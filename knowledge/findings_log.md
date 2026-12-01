@@ -10310,3 +10310,6 @@ Kayıt: [corruption ayrıntıları](cloudfixer_baseline_corruption_diagnostics_2
 [Run/Delivery, 30 Kasım 03:21 UTC] Ortak grid arşivi 3.312 ham blok ve 7.409 ZIP üyesiyle Drive'dan geri okundu. 89.944.845 bayt ve tam SHA-256 yerel dosyayla eşleşti. Yaklaşık 15,44 A100-saat; teslim anındaki bakiye farkı 147,00 CU. [Arşiv teslim kaydı ve kullanım](surface_grid_pilot_20261129.md#arşiv-kurtarma-ve-ölçülen-kullanım)
 
 [User report/Design, 30 Kasım] Kullanıcı üç adayı Point2Vec'te tam 2.468 × 15, şiddet 5 üzerinde yeni bir A100'de karşılaştırmayı istedi. Arşiv baseline seed 2 ve eşli B1 hız ölçümüyle çalışma açıldı. [Protokol](point2vec_full_candidates_20261130.md)
+
+
+[Run/Decision, 1 Aralık 12:18 UTC] Point2Vec ModelNet40-C tam testinde 15 × 2.468 örneğin her üç adayda tamamlandığı doğrulandı. N6/t53, tarihsel t50’ye göre yaklaşık %15 kısa B1 çıkarımında −0,42 puan verdi. Birincil N8/t40 ve t60 sırasıyla +0,06 ve +0,11 puan verdi. Aynı logitlerde ikincil t60 eşit PM en yüksek yeni sonucu verdi (%76,53, +0,19 puan, %95 GA −0,01 ile +0,40). Arşiv plain CloudFixer %77,24. Mevcut t50 baseline’ının korunması önerildi. 3.510 imzalı bloklu Drive arşivi ve yerel tekrar sayım eşleşti. [Tam tablo ve arşiv doğrulaması](point2vec_full_candidates_20261130.md#tam-test-sonucu)
