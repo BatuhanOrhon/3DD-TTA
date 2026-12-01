@@ -10340,3 +10340,10 @@ all-15/şiddet 5/seed 2/B1 için 37.020’şer kayıtlı yöntem süresi yeniden
 Ortalama t50 + geç PM 258,54 ms ve plain CloudFixer 783,73 ms. Ayrı A100
 oturumları ve yöntem zamanlayıcılarının sınırları kaydedildi.
 [Tek örnek süreleri ve arşivler](point2vec_full_candidates_20261130.md#mevcut-baseline-ve-plain-cloudfixer-için-tek-örnek-süreleri)
+
+
+[Run/Code, 2026-12-01] ModelNet40-C plain CF tam koşularının hazırlama günlükleri
+Drive’daki hazır arşivin kopyalandığını gösteriyor. Point2Vec ve üç-head
+koşusunda kullanılan 15 şiddet-5 dizisi Zenodo üyeleriyle SHA-256 düzeyinde
+eşleşti. Point-MAE r2 koşu başlığı aynı 15 diziyi ve etiketi taşıyor.
+[Dosya kökeni, ön işleme ve kanıtlar](cloudfixer_paper_protocol_audit_20261115.md#test-dosyalarının-kaynağı-ve-çalışma-anındaki-ön-işleme)

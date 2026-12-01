@@ -294,3 +294,27 @@ Bu durum, eksik kapsamı tamamlayan doğrulanabilir tahmin arşivi bulunursa
 yeniden değerlendirilebilir.
 [İkinci koşu ilerleme CSV’si](evidence/cloudfixer_surface_four_20261128/pointmae_r2_latest_progress_20261110.csv) ·
 [Kasım sonundaki Drive envanteri](evidence/cloudfixer_surface_four_20261128/setup_and_drive_audit.json)
+
+
+### Test dosyalarının kaynağı ve çalışma anındaki ön işleme
+
+[Run/Code, 2026-12-01] `799451d` üzerindeki yerel arşiv denetiminde
+Point2Vec ve DGCNN/CurveNet/PointNeXt plain CF hazırlama günlükleri,
+`MyDrive/thesis/dataset/modelnet40_c.zip` dosyasının Colab’a kopyalandığını
+gösterdi. Yazarların [CloudFixer README’si](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/README.md#datasets)
+aynı [hazır Zenodo yayımını](https://zenodo.org/records/6017834) kullanır.
+Eylül’de doğrulanan Zenodo üyeleriyle karşılaştırmada her iki tam koşunun
+15 şiddet-5 dizisi SHA-256 düzeyinde bire bir eşleşti. Aynı 15 dizi ve
+`label.npy` kimliği Point-MAE r2 koşu başlığında da doğrulandı.
+Koşularda bozulmalar hazır dizilerden okundu. Test anında kullanılan
+yazar `ModelNet40C` yükleyicisi, ayara göre nokta maskesi, normalizasyon ve
+eksen dönüşümünü uygular. Çoklu model koşusunda bu geometriyi yerel
+dondurulmuş head’lerin ön işleme ve sınıflandırması izler.
+
+Kanıtlar `result/modelnet40_c/provenance_report/provenance_report.json`,
+`result/preparation/cloudfixer_two_colab_20261118/a_recovery_r13/r13_canonical_execution.zip`
+içindeki `cell_09.log`, yukarıda bağlantısı verilen üç-head tam arşivindeki
+`source/manifest.json` ve `source/canonical_operational.zip` içindeki
+`cell_09_retry02.stdout.log`, Point2Vec tam arşivindeki
+`canonical_setup_receipt.json` ve Point-MAE r2 `header.zip` dosyasındadır.
+[Yerel karşılaştırma dosyalarının hash’leri](evidence/cloudfixer_surface_four_20261128/historical_reference_recount.json)
