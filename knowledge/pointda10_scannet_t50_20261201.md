@@ -78,3 +78,11 @@ ModelNet kaynağında 937 doğru (%52,9678), ShapeNet kaynağında 795 doğru
 yeniden sayıldı. Bu yerel CPU tanısı, yazarın CUDA sabit konumunu geçici
 olarak CPU’ya yönlendirir. Deneyin A100 source-only denetimi ve GPU
 gecikmesi ayrı kalır. [CPU tekrar sayım özeti](evidence/pointda10_scannet_t50_20261201/cpu_source_diagnostic.json).
+
+[Operator/Run, 16:40 UTC] 24 kapasite reddinden sonra standart
+`tta-pointda-scannet-t50-a100-20261201-r25` atandı. Uç nokta
+`gpu-a100-s-ass1b0-p5l5gzhncw8k`, A100-SXM4-40GB (40.960 MiB), hız 8,16 CU/saat.
+Kanonik hücre 1 tamamlandı ve Conda yeniden başlatmasından sonra aynı boot ID
+`0c906937-5264-48fe-98a4-0dd894f3eca1` doğrulandı. Hücre 2 sürüyor.
+Söz konusu kurulumun iş sahibi bu deney dalı ve worktree’dir. İşçi çıktı
+uçları yerel `result/preparation/pointda10_scannet_t50_20261201/setup/` altında.
