@@ -76,3 +76,25 @@
 [Run/Inference] Aynı t40 ve t60 logitlerinde ikincil eşit PM okuması 28.320 (%76,50) ve 28.333 (%76,53) doğru verdi. En yüksek aday olan t60 eşit PM, t50’ye göre +0,19 puan (düzeltmesiz %95 GA −0,01 ile +0,40) ve CloudFixer’a göre −0,71 puan. Rotation’da birincil t60 1.602/2.468 (%64,91), mevcut t50 1.603/2.468 (%64,95). B1 çıkarım süreleri N6 için 2,25 saat, iki N8 adayı için 2,69 saat, arşiv t50 için 2,66 saat ve arşiv CloudFixer için 8,06 saat. Arşiv süreleri ayrı GPU oturumlarından. N6 t50’nin arşiv süresine göre yaklaşık %15 kısa sürdü. Gözlenen doğruluk kaybı ve N8 artışlarındaki belirsizlik nedeniyle mevcut t50 baseline’ının korunması önerildi.
 
 [Artifact/Verification] Drive konumu `MyDrive/thesis/result/p2v_candidates_20261130/campaign/point2vec_full_candidates_ee9b4e1b1562020b3052d40ec4a713c3890f683a094cef9614a64e7d83fbfaa2.zip`. 72.185.058 bayt, SHA-256 `ee9b4e1b1562020b3052d40ec4a713c3890f683a094cef9614a64e7d83fbfaa2`. Yerel kopya `result/modelnet40_c/p2v_candidates_20261130/`. Kaynak paketi SHA-256 `c80ce64ae16ff4077b75f263838df96c82e4d17d377e5fc176d42d704ca7bfb1`. İlk yerel yeniden sayım adayların doğru tahmin sayılarını birebir üretti. NumPy sürümü bootstrap uçlarında fark yarattı. Colab ile aynı NumPy 1.24.4 sürümünde, ham bloklardan bağımsız yeniden üretilen dört CSV ve denetim JSON’u, Drive dosyalarıyla bayt düzeyinde eşleşti. [Denetim ve CSV özetleri](evidence/point2vec_candidates_20261130/audit.json)
+
+
+### Mevcut baseline ve plain CloudFixer için tek örnek süreleri
+
+[Run/Code, 2026-12-01] Ortak kayıt `9350e36` üzerinden, iki SHA-256 doğrulanmış
+arşivin ham sürelerinden Point2Vec ModelNet40-C şiddet 5, seed 2 ve batch 1
+ile yöntem başına 37.020 ölçüm tekrar sayıldı. Kayıtlı senkronize yöntem
+süreleri baseline için ortalama/medyan/p95 **258,54 / 248,75 / 352,91 ms**,
+plain CloudFixer için **783,73 / 753,86 / 1.171,98 ms**. Ortalama süre oranı
+3,03 ve gözlenen azalma %67,01. T50 zamanlayıcısı üç sınıflandırma okumasını
+ve olasılık ortalamasını kapsar. Plain CF zamanlayıcısı ilk sınıflandırıcı
+çıktısında durur. Girdi yükleme ve arşivleme bu yöntem sürelerine girmez.
+Referanslar farklı A100 oturumlarında ölçüldü.
+
+Ham arşivler `result/modelnet40_c/surfacefull_20261124/20261124-165747_feedback_surface_full.zip`
+ve `result/modelnet40_c/cloudfixer_point2vec/20261120-184955_full.zip`.
+İki toplam da [kayıtlı özet CSV](evidence/point2vec_candidates_20261130/summary.csv)
+ile eşleşti. Yalnız geometri için ayrı profillerde t50 B1 dört-head ortak
+yörüngesi **189,53 ms/nesne**, plain CF B64 üç-head ortak geometrisi
+**250,37 ms/nesne** (batch süresi/nesne) verdi. B64 değeri tek nesne
+gecikmesini ölçmez. [T50 bileşen ölçümleri](evidence/cloudfixer_surface_four_20261128/runtime.csv) ·
+[Plain CF bileşen ölçümleri](evidence/cloudfixer_multibackbone_20261122/a100_per_corruption.csv)

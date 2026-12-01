@@ -10333,3 +10333,10 @@ yeniden sayıldı. 37.020 tahminlik tam benchmark sonucu açık.
 ### 2026-12-01 — ScanObjectNN-C, CloudFixer düzeltmesi ve giriş ölçeği
 
 [Run/Code/Inference] `2ca32fc` ile üretilen 11.680 bloktan 255 satır tekrar sayıldı. Point2Vec'te ham ve dönüşüm kontrolü 8.715 sınıf kararında eşleşti. CloudFixer 943 yanlışı düzeltti, 1.002 doğruyu bozdu (−0,68 puan, nesne bazında %95 aralık −2,31 ile +0,92). Diğer dört model ham kaynağı geçti. Temiz Point-MAE kaybının 99/104'ü dönüşüm adımında görüldü. Önceki LION N8+PM dört modelde CloudFixer'ın 2,47–3,22 puan altında. Güncel t50 + geç PM için Scan tam sonucu açık. [Koşul ve model karşılaştırması, arşiv, sınırlar ve ayırt edici kontroller](cloudfixer_scan_20261128.md#1-aralık-2026--düşük-doğruluğun-nedenleri-ve-tez-baselineı)
+
+
+[Run/Code, 2026-12-01] İki SHA doğrulamalı Point2Vec arşivinde ModelNet40-C
+all-15/şiddet 5/seed 2/B1 için 37.020’şer kayıtlı yöntem süresi yeniden sayıldı.
+Ortalama t50 + geç PM 258,54 ms ve plain CloudFixer 783,73 ms. Ayrı A100
+oturumları ve yöntem zamanlayıcılarının sınırları kaydedildi.
+[Tek örnek süreleri ve arşivler](point2vec_full_candidates_20261130.md#mevcut-baseline-ve-plain-cloudfixer-için-tek-örnek-süreleri)
