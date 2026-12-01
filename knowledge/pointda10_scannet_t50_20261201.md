@@ -86,3 +86,12 @@ Kanonik hücre 1 tamamlandı ve Conda yeniden başlatmasından sonra aynı boot 
 `0c906937-5264-48fe-98a4-0dd894f3eca1` doğrulandı. Hücre 2 sürüyor.
 Söz konusu kurulumun iş sahibi bu deney dalı ve worktree’dir. İşçi çıktı
 uçları yerel `result/preparation/pointda10_scannet_t50_20261201/setup/` altında.
+
+[Operator, 16:47 UTC] Aynı r25 boot’unda hücre 2 Python 3.8 ortamını
+doğruladı. Yalnız bilinen fastrlock tekerlek derlemesi ertelendi. İlk
+Drive CLI istemi onay olayı oluşmadan 1 ile çıktı. Sunucu r25’i listelerken
+ikinci resmî CLI istemi gerçek Google Drive onay sayfasını açtı.
+Terminal’de kullanıcı onayı ve Enter bekleniyor. Fiziksel mount doğrulaması
+geçince yerel tek denetleyici hücre 3–10’u sırasıyla çalıştırıp mühürlü
+GPU paketini çalıştıracak. Bu kayıtta A100 kaynak-only ve bilimsel
+çıkarım henüz başlamadı.
