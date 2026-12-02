@@ -1,0 +1,260 @@
+{
+  "overall": {
+    "shapes": 8715,
+    "avg_cd": {
+      "input": 0.014362193832468312,
+      "input_next_object": 0.04975486819403313,
+      "cf": 0.01509834670196227,
+      "t20": 0.014269567452996434,
+      "t10": 0.014182398276891856,
+      "t0": 0.014199483194557497
+    },
+    "points_to_same_object_closer_than_next": 8106,
+    "objects_cf_closer_than_avg_t50": 3391,
+    "net_cf_correct_all": 3153,
+    "net_cf_correct_where_cf_closer": 1842,
+    "net_cf_correct_else": 1311
+  },
+  "conditions": {
+    "uniform": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.002546298039949816,
+        "input_next_object": 0.04209429499718334,
+        "cf": 0.0026589785305443947,
+        "t20": 0.0032741887961886635,
+        "t10": 0.0032310297597213595,
+        "t0": 0.0032114631982538343
+      },
+      "points_to_same_object_closer_than_next": 581,
+      "objects_cf_closer_than_avg_t50": 451,
+      "net_cf_correct_all": 251,
+      "net_cf_correct_where_cf_closer": 180,
+      "net_cf_correct_else": 71
+    },
+    "gaussian": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.0029597052321280897,
+        "input_next_object": 0.04168904888911799,
+        "cf": 0.002923846554578036,
+        "t20": 0.0035875451818060972,
+        "t10": 0.003542299006753394,
+        "t0": 0.003524899990812909
+      },
+      "points_to_same_object_closer_than_next": 581,
+      "objects_cf_closer_than_avg_t50": 448,
+      "net_cf_correct_all": 251,
+      "net_cf_correct_where_cf_closer": 192,
+      "net_cf_correct_else": 59
+    },
+    "background": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.02337024747287463,
+        "input_next_object": 0.033942569130353394,
+        "cf": 0.02180610924533595,
+        "t20": 0.0219746398448311,
+        "t10": 0.02195082447691126,
+        "t0": 0.021976712966987215
+      },
+      "points_to_same_object_closer_than_next": 433,
+      "objects_cf_closer_than_avg_t50": 306,
+      "net_cf_correct_all": 325,
+      "net_cf_correct_where_cf_closer": 214,
+      "net_cf_correct_else": 111
+    },
+    "impulse": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.004004891003831028,
+        "input_next_object": 0.038009642348577996,
+        "cf": 0.0022627239845135596,
+        "t20": 0.0029404366535896896,
+        "t10": 0.0028791381996678593,
+        "t0": 0.002827002506446933
+      },
+      "points_to_same_object_closer_than_next": 577,
+      "objects_cf_closer_than_avg_t50": 330,
+      "net_cf_correct_all": 417,
+      "net_cf_correct_where_cf_closer": 250,
+      "net_cf_correct_else": 167
+    },
+    "upsampling": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.0015822927591478784,
+        "input_next_object": 0.04158872769084884,
+        "cf": 0.0019483961073640413,
+        "t20": 0.0025662746051316344,
+        "t10": 0.002502020597487969,
+        "t0": 0.0024521935047586677
+      },
+      "points_to_same_object_closer_than_next": 581,
+      "objects_cf_closer_than_avg_t50": 397,
+      "net_cf_correct_all": 348,
+      "net_cf_correct_where_cf_closer": 222,
+      "net_cf_correct_else": 126
+    },
+    "distortion_rbf": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.0056618729480392834,
+        "input_next_object": 0.04939490780021249,
+        "cf": 0.006042867820725941,
+        "t20": 0.005938910340655102,
+        "t10": 0.005898649668893096,
+        "t0": 0.0059128855876595795
+      },
+      "points_to_same_object_closer_than_next": 580,
+      "objects_cf_closer_than_avg_t50": 206,
+      "net_cf_correct_all": 220,
+      "net_cf_correct_where_cf_closer": 83,
+      "net_cf_correct_else": 137
+    },
+    "distortion_rbf_inv": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.005169500318591183,
+        "input_next_object": 0.049500611775487785,
+        "cf": 0.005555718429572363,
+        "t20": 0.005498639298015444,
+        "t10": 0.0054550246291534205,
+        "t0": 0.005469573228967606
+      },
+      "points_to_same_object_closer_than_next": 580,
+      "objects_cf_closer_than_avg_t50": 226,
+      "net_cf_correct_all": 241,
+      "net_cf_correct_where_cf_closer": 113,
+      "net_cf_correct_else": 128
+    },
+    "density": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.004909651945949246,
+        "input_next_object": 0.051272820194679034,
+        "cf": 0.007075270872036768,
+        "t20": 0.005832606232660839,
+        "t10": 0.005748253499010904,
+        "t0": 0.005739096990119467
+      },
+      "points_to_same_object_closer_than_next": 581,
+      "objects_cf_closer_than_avg_t50": 52,
+      "net_cf_correct_all": 168,
+      "net_cf_correct_where_cf_closer": 22,
+      "net_cf_correct_else": 146
+    },
+    "density_inc": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.0026110207650529554,
+        "input_next_object": 0.050026041979303174,
+        "cf": 0.004325515082773909,
+        "t20": 0.0037554526561977236,
+        "t10": 0.0036587615881093142,
+        "t0": 0.003639817598720279
+      },
+      "points_to_same_object_closer_than_next": 580,
+      "objects_cf_closer_than_avg_t50": 63,
+      "net_cf_correct_all": 48,
+      "net_cf_correct_where_cf_closer": 14,
+      "net_cf_correct_else": 34
+    },
+    "shear": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.010838740972138829,
+        "input_next_object": 0.0506092235131692,
+        "cf": 0.01098571149128705,
+        "t20": 0.009146837289338275,
+        "t10": 0.009109187108648617,
+        "t0": 0.009135887098472153
+      },
+      "points_to_same_object_closer_than_next": 571,
+      "objects_cf_closer_than_avg_t50": 192,
+      "net_cf_correct_all": 166,
+      "net_cf_correct_where_cf_closer": 62,
+      "net_cf_correct_else": 104
+    },
+    "rotation": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.014902131505721328,
+        "input_next_object": 0.05286730189068923,
+        "cf": 0.01250226667842402,
+        "t20": 0.012243580483009041,
+        "t10": 0.01218823426244698,
+        "t0": 0.01224293880500468
+      },
+      "points_to_same_object_closer_than_next": 568,
+      "objects_cf_closer_than_avg_t50": 340,
+      "net_cf_correct_all": 389,
+      "net_cf_correct_where_cf_closer": 329,
+      "net_cf_correct_else": 60
+    },
+    "cutout": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.0038000848557340158,
+        "input_next_object": 0.05183711364421373,
+        "cf": 0.005188467881486714,
+        "t20": 0.0044121653723883485,
+        "t10": 0.0043295109379233145,
+        "t0": 0.0043179394943863815
+      },
+      "points_to_same_object_closer_than_next": 581,
+      "objects_cf_closer_than_avg_t50": 48,
+      "net_cf_correct_all": 64,
+      "net_cf_correct_where_cf_closer": 13,
+      "net_cf_correct_else": 51
+    },
+    "distortion": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.005862386673457715,
+        "input_next_object": 0.04935378698452797,
+        "cf": 0.0060445553451155135,
+        "t20": 0.005892142708895203,
+        "t10": 0.005855641898278052,
+        "t0": 0.005869204683954683
+      },
+      "points_to_same_object_closer_than_next": 577,
+      "objects_cf_closer_than_avg_t50": 226,
+      "net_cf_correct_all": 243,
+      "net_cf_correct_where_cf_closer": 137,
+      "net_cf_correct_else": 106
+    },
+    "occlusion": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.06120235272199555,
+        "input_next_object": 0.06959999252189332,
+        "cf": 0.06664111783537556,
+        "t20": 0.06162137464056313,
+        "t10": 0.06132865483333632,
+        "t0": 0.06146988481583848
+      },
+      "points_to_same_object_closer_than_next": 369,
+      "objects_cf_closer_than_avg_t50": 49,
+      "net_cf_correct_all": 29,
+      "net_cf_correct_where_cf_closer": 8,
+      "net_cf_correct_else": 21
+    },
+    "lidar": {
+      "shapes": 581,
+      "avg_cd": {
+        "input": 0.06601173027241247,
+        "input_next_object": 0.07453693955023818,
+        "cf": 0.07051365467030006,
+        "t20": 0.06535871769167625,
+        "t10": 0.06505874368703635,
+        "t0": 0.0652027474479796
+      },
+      "points_to_same_object_closer_than_next": 366,
+      "objects_cf_closer_than_avg_t50": 57,
+      "net_cf_correct_all": -7,
+      "net_cf_correct_where_cf_closer": 3,
+      "net_cf_correct_else": -10
+    }
+  }
+}
