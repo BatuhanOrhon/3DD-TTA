@@ -1,0 +1,367 @@
+{
+  "pointda_archive_sha256": "35fc20ca7f6e3b8bdcd7d49c1ee6b22cf4837fb4f8547d63030a499f6609025a",
+  "pointda_test_h5_sha256": "d503df54a8a44037f58a618b41a2d0fa580cf816bbbe23a465360b36374f6bc0",
+  "pointda_test_schema": {
+    "arrays": {
+      "data": [
+        [
+          1769,
+          2048,
+          6
+        ],
+        "float64"
+      ],
+      "label": [
+        [
+          1769
+        ],
+        "int32"
+      ]
+    },
+    "attribute_names": {
+      "root": [],
+      "data": [],
+      "label": []
+    }
+  },
+  "pointda_scan_members": [
+    "PointDA_data/scannet/.DS_Store",
+    "PointDA_data/scannet/test_0.h5",
+    "PointDA_data/scannet/test_files.txt",
+    "PointDA_data/scannet/train_0.h5",
+    "PointDA_data/scannet/train_1.h5",
+    "PointDA_data/scannet/train_2.h5",
+    "PointDA_data/scannet/train_files.txt"
+  ],
+  "pointda_test_filelist": [
+    "./test_0.h5"
+  ],
+  "pointda_train_h5_shapes": {
+    "PointDA_data/scannet/train_0.h5": [
+      2048,
+      2048,
+      6
+    ],
+    "PointDA_data/scannet/train_1.h5": [
+      2048,
+      2048,
+      6
+    ],
+    "PointDA_data/scannet/train_2.h5": [
+      2014,
+      2048,
+      6
+    ]
+  },
+  "pointda_test_counts": {
+    "bathtub": 26,
+    "bed": 85,
+    "bookshelf": 146,
+    "cabinet": 149,
+    "chair": 801,
+    "lamp": 41,
+    "monitor": 61,
+    "plant": 25,
+    "sofa": 134,
+    "table": 301
+  },
+  "scanobject_h5_sha256": "4465e207202fe9375e3c58d2e13bf44bddc1baa1fcb6b123b82f99e55353e22e",
+  "scanobject_h5_schema": {
+    "arrays": {
+      "data": [
+        [
+          581,
+          2048,
+          3
+        ],
+        "float32"
+      ],
+      "label": [
+        [
+          581
+        ],
+        "int32"
+      ],
+      "mask": [
+        [
+          581,
+          2048
+        ],
+        "int32"
+      ]
+    },
+    "attribute_names": {
+      "root": [],
+      "data": [],
+      "label": [],
+      "mask": []
+    }
+  },
+  "bftt_clean_sha256": "5b54ed22bbb5061f13109883202b6701555bdb7e2427548882a1cf8d68889fd0",
+  "bftt_label_sha256": "e54a388693c681ddc7e668827719f8145ae6301d6179e8a504930667677bcbc3",
+  "bftt_clean_shape": [
+    581,
+    1024,
+    3
+  ],
+  "pointda_test_train_scan_counts": [
+    312,
+    1201
+  ],
+  "scanobject_raw_list_train_test": [
+    2315,
+    587
+  ],
+  "raw_test_object_counts_by_origin": {
+    "PointDA test scan": 77,
+    "PointDA training scan": 300,
+    "SceneNN": 210
+  },
+  "raw_test_unique_scan_counts_by_origin": {
+    "PointDA test scan": 41,
+    "PointDA training scan": 171,
+    "SceneNN": 55
+  },
+  "h5_test_counts_bounds_conditional_on_documented_raw_subset": {
+    "PointDA test scan": [
+      76,
+      77
+    ],
+    "PointDA training scan": [
+      294,
+      300
+    ],
+    "SceneNN": [
+      204,
+      210
+    ]
+  },
+  "raw_and_h5_class_counts": {
+    "bag": {
+      "raw_test": 18,
+      "h5_test": 17,
+      "removed": 1,
+      "PointDA test scan": 0,
+      "PointDA training scan": 9,
+      "SceneNN": 9
+    },
+    "bin": {
+      "raw_test": 40,
+      "h5_test": 40,
+      "removed": 0,
+      "PointDA test scan": 14,
+      "PointDA training scan": 15,
+      "SceneNN": 11
+    },
+    "box": {
+      "raw_test": 33,
+      "h5_test": 28,
+      "removed": 5,
+      "PointDA test scan": 1,
+      "PointDA training scan": 8,
+      "SceneNN": 24
+    },
+    "cabinet": {
+      "raw_test": 75,
+      "h5_test": 75,
+      "removed": 0,
+      "PointDA test scan": 8,
+      "PointDA training scan": 50,
+      "SceneNN": 17
+    },
+    "chair": {
+      "raw_test": 78,
+      "h5_test": 78,
+      "removed": 0,
+      "PointDA test scan": 3,
+      "PointDA training scan": 25,
+      "SceneNN": 50
+    },
+    "desk": {
+      "raw_test": 30,
+      "h5_test": 30,
+      "removed": 0,
+      "PointDA test scan": 8,
+      "PointDA training scan": 13,
+      "SceneNN": 9
+    },
+    "display": {
+      "raw_test": 42,
+      "h5_test": 42,
+      "removed": 0,
+      "PointDA test scan": 2,
+      "PointDA training scan": 11,
+      "SceneNN": 29
+    },
+    "door": {
+      "raw_test": 42,
+      "h5_test": 42,
+      "removed": 0,
+      "PointDA test scan": 5,
+      "PointDA training scan": 24,
+      "SceneNN": 13
+    },
+    "shelf": {
+      "raw_test": 49,
+      "h5_test": 49,
+      "removed": 0,
+      "PointDA test scan": 6,
+      "PointDA training scan": 26,
+      "SceneNN": 17
+    },
+    "table": {
+      "raw_test": 54,
+      "h5_test": 54,
+      "removed": 0,
+      "PointDA test scan": 16,
+      "PointDA training scan": 20,
+      "SceneNN": 18
+    },
+    "bed": {
+      "raw_test": 22,
+      "h5_test": 22,
+      "removed": 0,
+      "PointDA test scan": 2,
+      "PointDA training scan": 17,
+      "SceneNN": 3
+    },
+    "pillow": {
+      "raw_test": 21,
+      "h5_test": 21,
+      "removed": 0,
+      "PointDA test scan": 3,
+      "PointDA training scan": 14,
+      "SceneNN": 4
+    },
+    "sink": {
+      "raw_test": 24,
+      "h5_test": 24,
+      "removed": 0,
+      "PointDA test scan": 1,
+      "PointDA training scan": 23,
+      "SceneNN": 0
+    },
+    "sofa": {
+      "raw_test": 42,
+      "h5_test": 42,
+      "removed": 0,
+      "PointDA test scan": 3,
+      "PointDA training scan": 33,
+      "SceneNN": 6
+    },
+    "toilet": {
+      "raw_test": 17,
+      "h5_test": 17,
+      "removed": 0,
+      "PointDA test scan": 5,
+      "PointDA training scan": 12,
+      "SceneNN": 0
+    }
+  },
+  "explicit_label_correspondences": {
+    "bed": "bed",
+    "shelf": "bookshelf",
+    "cabinet": "cabinet",
+    "chair": "chair",
+    "display": "monitor",
+    "sofa": "sofa",
+    "table": "table"
+  },
+  "same_test_scan_and_corresponding_class": 40,
+  "geometry": {
+    "parent_h5_comparison_pairs": 1027789,
+    "minimum_normalized_covariance_spectrum_l2": 0.00012007294224386214,
+    "nearest_pair_0based_solely_by_spectrum": [
+      412,
+      1037
+    ],
+    "pairs_with_spectrum_distance_at_most_1e-8": 0,
+    "pointda_test_objects_with_all_y_nonnegative": 1769,
+    "bftt_clean_objects_with_a_negative_y": 581,
+    "bftt_parent_max_rowwise_nearest_point_distance": 0.0,
+    "prior_run_prepared_shape": [
+      1769,
+      1024,
+      3
+    ],
+    "prior_run_prepared_sha256": "27924281bb7f086697eecc1781bd168369c13da8fe52aed9089745b8551a47c6",
+    "prepared_pointda_vs_bftt_released_arrays": {
+      "data_background_5": {
+        "points_per_object": 1075
+      },
+      "data_cutout_5": {
+        "points_per_object": 724
+      },
+      "data_density_5": {
+        "points_per_object": 649
+      },
+      "data_density_inc_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00011106487735142294,
+        "pairs_within_1e-8": 0
+      },
+      "data_distortion_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00010538217914367742,
+        "pairs_within_1e-8": 0
+      },
+      "data_distortion_rbf_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 1.1134897557312205e-05,
+        "pairs_within_1e-8": 0
+      },
+      "data_distortion_rbf_inv_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.0002503314049054778,
+        "pairs_within_1e-8": 0
+      },
+      "data_gaussian_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00014721697814311485,
+        "pairs_within_1e-8": 0
+      },
+      "data_impulse_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00011886379981221612,
+        "pairs_within_1e-8": 0
+      },
+      "data_lidar_5": {
+        "points_per_object": 768
+      },
+      "data_occlusion_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00035237687509313923,
+        "pairs_within_1e-8": 0
+      },
+      "data_original": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.0003255169902704617,
+        "pairs_within_1e-8": 0
+      },
+      "data_rotation_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00019617238771597268,
+        "pairs_within_1e-8": 0
+      },
+      "data_shear_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00019628933949011635,
+        "pairs_within_1e-8": 0
+      },
+      "data_uniform_5": {
+        "points_per_object": 1024,
+        "minimum_spectrum_distance_to_any_prepared_pointda_row": 0.00010285817201053258,
+        "pairs_within_1e-8": 0
+      },
+      "data_upsampling_5": {
+        "points_per_object": 2048
+      }
+    }
+  },
+  "manifest_source_sha256": {
+    "https://raw.githubusercontent.com/canqin001/PointDAN/5001b38cb5506b1c6b40ad1329c1d6f4fbbdd26d/data_extraction/ScanNet/benchmark/scannet_test.txt": "d75d4971c3fa7128c643695840e279042c212ef904fe933bd00cf9918c61b083",
+    "https://raw.githubusercontent.com/canqin001/PointDAN/5001b38cb5506b1c6b40ad1329c1d6f4fbbdd26d/data_extraction/ScanNet/benchmark/scannet_trainval.txt": "96acca299b7855f02824c496b19077904d80996e7ced1bb9f0dac98f7dd4d0c8",
+    "https://raw.githubusercontent.com/hkust-vgd/scanobjectnn/533e7e3bdca5a53825807136e5b9edd13f1cf34b/training_data/main_split.txt": "a50f7a37ac34370d7d1fab54dec7abd642326f5682fb68f39f75571b28485707",
+    "https://raw.githubusercontent.com/hkust-vgd/scanobjectnn/533e7e3bdca5a53825807136e5b9edd13f1cf34b/training_data/object_labels.txt": "ef607f42a5e8e7a71c04a07cc6ae5912ebfad10c12067cefa76a4485ec083678"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "run_id": "lion-scan-pm-20261202T101754Z",
+  "dataset": "scanobjectnn_c",
+  "split": "BFTT3D main_split",
+  "head": "pointmae",
+  "seed": 0,
+  "severity": 5,
+  "batch_size": 64,
+  "source_commit": "c123b31c5a3d6f82da7445f16ae20b79d8ff9a1a",
+  "source_package_sha256": "16a5312c81cf901c66bb3c078362ab89ad32d12051b162fc8f77aeec984e9f36",
+  "archive": {
+    "result_path": "result/scanobjectnn_c/lion_surface_pm/lion-scan-pm-20261202T101754Z/lion-scan-pm-20261202T101754Z.zip",
+    "drive_path": "/content/drive/MyDrive/thesis/result/scanobjectnn_c/lion_surface_pm/lion-scan-pm-20261202T101754Z.zip",
+    "sha256": "33f42d83015de283c7b72d149c8967efdffcb868ae49c707726a41086855ab7a",
+    "bytes": 4513703,
+    "members": 314,
+    "block_receipts": 150,
+    "paired_batch_state_hashes": 750,
+    "archive_crc_ok": true,
+    "verified_summary_rows": 4,
+    "verified_corruption_rows": 60,
+    "canonical_verifier": {
+      "python": "3.11.17",
+      "numpy": "2.4.6",
+      "csv_byte_match": true
+    },
+    "python313_cross_check": "Four counts and all 60 corruption rows match. Only old_t0 macro_accuracy decimal serialization differed at the last place."
+  },
+  "coverage": {
+    "original_ids": 581,
+    "corruptions": 15,
+    "per_arm": 8715
+  },
+  "correct": {
+    "old": 3278,
+    "new": 3173,
+    "old_t0": 3168,
+    "new_t0": 3158,
+    "source_raw": 2970
+  },
+  "accuracy_pct": {
+    "old": 37.61331,
+    "new": 36.408491,
+    "old_t0": 36.351119,
+    "new_t0": 36.236374,
+    "source_raw": 34.079174
+  },
+  "paired": {
+    "new_minus_old": {
+      "fixes": 134,
+      "breaks": 239,
+      "both_correct": 3039,
+      "both_wrong": 5303,
+      "delta_correct": -105,
+      "delta_pp": -1.204819,
+      "object_cluster_ci95_pp": [
+        -1.732645,
+        -0.688468
+      ]
+    },
+    "new_t0_minus_old_t0": {
+      "fixes": 150,
+      "breaks": 160,
+      "both_correct": 3008,
+      "both_wrong": 5397,
+      "delta_correct": -10,
+      "delta_pp": -0.114745,
+      "object_cluster_ci95_pp": [
+        -0.550775,
+        0.321285
+      ]
+    },
+    "old_minus_old_t0": {
+      "fixes": 204,
+      "breaks": 94,
+      "both_correct": 3074,
+      "both_wrong": 5343,
+      "delta_correct": 110,
+      "delta_pp": 1.262192,
+      "object_cluster_ci95_pp": [
+        0.791738,
+        1.744119
+      ]
+    },
+    "new_minus_new_t0": {
+      "fixes": 62,
+      "breaks": 47,
+      "both_correct": 3111,
+      "both_wrong": 5495,
+      "delta_correct": 15,
+      "delta_pp": 0.172117,
+      "object_cluster_ci95_pp": [
+        -0.057372,
+        0.401606
+      ]
+    },
+    "old_minus_source_raw": {
+      "fixes": 630,
+      "breaks": 322,
+      "both_correct": 2648,
+      "both_wrong": 5115,
+      "delta_correct": 308,
+      "delta_pp": 3.534137,
+      "object_cluster_ci95_pp": [
+        2.501434,
+        4.601262
+      ]
+    },
+    "new_minus_source_raw": {
+      "fixes": 515,
+      "breaks": 312,
+      "both_correct": 2658,
+      "both_wrong": 5230,
+      "delta_correct": 203,
+      "delta_pp": 2.329317,
+      "object_cluster_ci95_pp": [
+        1.376936,
+        3.339071
+      ]
+    }
+  },
+  "bootstrap": {
+    "unit": "original object ID; retain all 15 corruptions and all methods",
+    "replicates": 10000,
+    "numpy_default_rng_seed": 20261202,
+    "interval": "percentile 2.5 / 97.5",
+    "conditional_on_experiment_seed": 0
+  },
+  "pca_applied_by_angle_degrees": {
+    "rotated": {
+      "n": 690,
+      "fixes": 42,
+      "breaks": 46,
+      "both_correct": 243,
+      "both_wrong": 359
+    },
+    "unrotated": {
+      "n": 8025,
+      "fixes": 92,
+      "breaks": 193,
+      "both_correct": 2796,
+      "both_wrong": 4944
+    }
+  },
+  "old_native_pm_vs_float64_top1_disagreements": 0,
+  "raw_source_archive": {
+    "run_id": "20261128-153613_cloudfixer-scan-five-s5-seed0",
+    "result_path": "result/scanobjectnn_c/cloudfixer_plain/20261128-153613_cloudfixer-scan-five-s5-seed0.zip",
+    "sha256": "844858ba5d0be41ae11d8f8f05f65e0c7d6f0247db60ea3cb08497f8203e895c",
+    "source_method": "source_raw",
+    "model_state_sha256": "fa16d1ff6ce236cd346aca49ef651ed14ae3c27f53395d509fcf26ea8bd562e1",
+    "matching_scan_asset_hashes": 17,
+    "matching_classifier_checkpoint_and_config": true,
+    "raw_pointmae_blocks_checked": 2190,
+    "batch_size": 4
+  },
+  "historical_n8": {
+    "date": "2026-11-14",
+    "correct": 3305,
+    "n": 8715,
+    "accuracy_pct": 37.92312105565117,
+    "batch_size": 32,
+    "seed_policy": "fresh_worker_seed_v1"
+  },
+  "compute": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "shared_prepare_s": 87.803,
+    "old_s": 908.458,
+    "new_s": 1011.688,
+    "old_max_allocated_mib": 23457.142,
+    "new_max_allocated_mib": 23445.44,
+    "assignment_utc": "2026-12-02T09:28:23Z",
+    "local_archive_receipt_utc": "2026-12-02T10:55:59Z",
+    "assignment_to_receipt_minutes": 87.6,
+    "estimated_cu_at_8_16_per_hour": 11.9,
+    "billed_units_measured": false
+  }
+}

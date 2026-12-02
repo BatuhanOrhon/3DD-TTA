@@ -1,0 +1,35 @@
+# CloudFixer PointDA-10 ScanNet ile tezdeki ScanObjectNN-C girdilerinin kökeni
+
+**[Run] İki deney bazı ScanNet taramalarını paylaşıyor. 1 Aralık PointDA deneyine giren 1.769 bulutun hiçbiri, BFTT3D paketindeki 581 temiz buluttan veya bunların şiddet 5 bozulmalarından biriyle aynı nokta örneklemi değil.** Aynı gerçek nesnenin iki veri kümesinde farklı noktalardan örneklenmiş olabileceği açık. [Tekrar çalıştırılabilir denetim](audit.py) · [Sayısal sonuçlar ve girdilerin SHA-256 değerleri](audit.json)
+
+| | CloudFixer PointDA-10 ScanNet | Tezdeki BFTT3D ScanObjectNN-C |
+|---|---|---|
+| Kaynak | ScanNet'in etiketli nesneleri | ScanNet ve SceneNN'den seçilmiş ScanObjectNN ana bölmesinin OBJ_BG varyantı |
+| Test nesneleri ve sınıfları | 1.769, 10 sınıf. Eğitim H5 dosyalarında toplam 6.110 | 581, 15 sınıf. Tez testinde 15 bozulma × 581 = 8.715 karar/model, ayrıca temiz kontrol |
+| Yayımlanan temel veri | H5 nesnesi başına 2.048 XYZ+RGB noktası. Tüm H5'te yalnız `data` ve `label` | ScanObjectNN H5 içinde 2.048 XYZ noktası, etiket ve nesne/arka plan maskesi. BFTT3D temiz dosyasında nesne başına 1.024 XYZ noktası |
+| Deney girdisi | Yazar yükleyicisinden türetilmiş seed 2 ön işleminden sonra nesne başına 1.024 XYZ | Yayımlanan bozulma dizisinde türe göre nesne başına 649–2.048 nokta |
+
+[Paper/Code] PointDAN'ın Tablo 1'indeki on test sınıfının örnek sayısı, arşivden çıkan on sayıyla birebir eşleşti. Yazarların çıkarma betiği sahne segmentlerini orijinal ScanNet `objectId` ile topluyor. Nesne bulutunda yatay sınırlayıcı kutuyu merkezleyip yüksekliği tabandan ölçüyor. Sonraki betik 2.048 XYZ+RGB noktası örnekliyor. Ara `.pts` dosya adında sahne ve nesne kimlikleri var. H5'e dönüştürürken yazılan dosya listesi yalnız H5 parçalarının adlarını içeriyor. Yerel arşivdeki `test_files.txt` tek satırdan oluşuyor (`./test_0.h5`). CloudFixer'ın yayımlanmış ana girişinde `scannet` adı bu PointDA yükleyicisine gidiyor. Depoda ayrıca bir ScanObjectNN sınıfı bulunması, çalıştırılan `scannet` yolunu değiştirmiyor. [PointDAN §4 ve Tablo 1](https://proceedings.neurips.cc/paper_files/paper/2019/file/3341f6f048384ec73a7ba2e77d2db48b-Paper.pdf#page=7) · [PointDAN nesne çıkarımı](https://github.com/canqin001/PointDAN/blob/5001b38cb5506b1c6b40ad1329c1d6f4fbbdd26d/data_extraction/ScanNet/extract_scannet_objs_revised.py#L150-L226) · [H5 yazımı](https://github.com/canqin001/PointDAN/blob/5001b38cb5506b1c6b40ad1329c1d6f4fbbdd26d/data_extraction/ScanNet/prepare_scannet_cls_data_new10.py#L44-L74) · [CloudFixer giriş noktası](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/adapt.py#L384-L394)
+
+## Sahne ve sınıf eşleşmesi
+
+[Paper/Run] ScanObjectNN yazarları nesneleri ScanNet ve SceneNN sahnelerinden seçip etiketledi. Ana bölmenin yayımlanmış ham dosya listesinde 2.902 nesne var. Test işareti taşıyan 587 ham nesnenin 77'si PointDAN test listesinde yer alan 41 farklı ScanNet taramasından, 300'ü PointDAN eğitim listesinde yer alan 171 farklı taramadan, 210'u 55 SceneNN sahnesinden geliyor. Karşılaştırma her iki yazarın tam tarama adına (`sceneXXXX_YY`) dayanıyor. PointDAN'ın 312 test ve 1.201 eğitim taraması ayrık. [ScanObjectNN §3.2](https://openaccess.thecvf.com/content_ICCV_2019/papers/Uy_Revisiting_Point_Cloud_Classification_A_New_Benchmark_Dataset_and_Classification_ICCV_2019_paper.pdf#page=4) · [ScanObjectNN ana bölme](https://github.com/hkust-vgd/scanobjectnn/blob/533e7e3bdca5a53825807136e5b9edd13f1cf34b/training_data/main_split.txt) · [Nesne kimlikleri](https://github.com/hkust-vgd/scanobjectnn/blob/533e7e3bdca5a53825807136e5b9edd13f1cf34b/training_data/object_labels.txt) · [PointDAN test taramaları](https://github.com/canqin001/PointDAN/blob/5001b38cb5506b1c6b40ad1329c1d6f4fbbdd26d/data_extraction/ScanNet/benchmark/scannet_test.txt) · [Ortak taramalardaki isimler](shared_test_scans.csv)
+
+[Run/Inference] Ham listedeki 587 ile OBJ_BG H5'teki 581 arasındaki fark bir çanta ve beş kutu. Diğer 13 sınıfta ham test ve H5 sayıları eşit. Yazarların tarif ettiği ham ana bölmeden filtreleme koşulunda H5'teki **76–77** nesne PointDAN test listesinde yer alan tam taramalardan geliyor. Bu aralığın nedeni ortak taramalardaki 77 ham nesneden yalnız birinin kutu olması. Bu 77 adayın tam 40'ı iki görevin karşılık gelen yedi sınıfında ve bu sınıflarda H5 kaybı yok. Dağılım 16 masa, 8 dolap, 6 raf/kitaplık, 3 sandalye, 3 kanepe, 2 ekran/monitör ve 2 yatak. Bu 40, ortak sahne ve karşılık gelen sınıf sayısıdır. Aynı fiziksel nesneye veya aynı H5 satırına işaret eden bir sayım yapılamadı. H5'lerin hiçbirinde iki yayını birleştirecek sahne/nesne kimliği alanı yok. [ScanObjectNN H5 filtreleme ve maskeler](https://github.com/hkust-vgd/scanobjectnn/blob/533e7e3bdca5a53825807136e5b9edd13f1cf34b/README.md#L26-L39) · [Sınıflar ve sınırlar](audit.json)
+
+## Yayımlanan bulutlar ve koşuda kullanılmış girdiler
+
+[Run] BFTT3D'nin 581 temiz satırındaki 1.024 noktanın her biri aynı sıra ve etiketteki ScanObjectNN H5 satırında birebir bulundu. Tüm 581 × 1.024 eşleşmede en büyük en yakın nokta uzaklığı sıfır. Ham PointDA bulutlarının tamamının ikinci koordinatı taban merkezlemesine uygun olarak sıfır veya pozitif. 581 temiz BFTT3D bulutunun tamamında negatif ikinci koordinat var. [Önceki H5 doğrulaması](../../gsd_multibackbone_study_20261018.md) · [Bu denetim](audit.json)
+
+[Run] İki ham H5 arasında 581 × 1.769 = 1.027.789 adet 2.048 noktalı nesne çifti karşılaştırıldı. Her bulutun merkezlenmiş kovaryans matrisinin özdeğerleri toplamlarına bölünüp karşılaştırıldı. Aynı nokta çoklu kümesi yeniden sıralansa, ötelenip döndürülse, yansıtılsa veya tek katsayıyla ölçeklense bu üç oran sabit kalır. En yakın özdeğer vektörü çifti arasında Öklid uzaklığı 0,000120073 bulundu. Hiçbir çift 10⁻⁸ toleransında eşleşmedi. Bu yöntem ayrı ayrı örneklenen bulutları aynı nesne olarak teşhis edemez.
+
+[Run] 1 Aralık deneyinin indirilen ham ZIP'indeki `raw/inputs.npz` SHA-256 değeri aynı ZIP'in girdi manifestiyle eşleşti. Bu dosyadaki 1.769 hazır XYZ bulutu, BFTT3D'nin bir temiz ve on beş şiddet 5 dizisiyle karşılaştırıldı. Beş bozulmada nokta sayısı farklı. Temiz ve kalan on bozulmadaki 11.305.679 eşit uzunluklu çiftin hiçbiri 10⁻⁸ toleransını sağlamadı. Tüm koşullarda en küçük uzaklık 0,0000111349, yalnız temiz panelde 0,000325517. Bu, seçilmiş modelin özel ön işlemi öncesinde, PointDA koşusunun girdileri ile yayımlanan BFTT3D dizileri arasındaki karşılaştırmadır. Fiziksel nesne kimliği için PointDA satırından orijinal ScanNet sahne/nesne kimliğine bir eşleme ya da orijinal sahne üzerinden doğrulanmış eşleme gerekir. [PointDA deney arşivi](../../pointda10_scannet_t50_20261201.md) · [On altı koşulun sonuçları](audit.json)
+
+## Tekrar çalıştırma
+
+Python 3.11+ ile NumPy, SciPy ve h5py gerekir. Son argüman çıktı dizinidir. Betik dört küçük yayıncı listesini sabit Git commit'lerinden indirir ve içerik hash'lerini saklar.
+
+```sh
+python audit.py PointDA_data.zip main_split_test_objectdataset.h5 \
+    bftt3d_scanobjectnn_c.zip 20261201-161226_pointda10_scannet_t50_seed2.zip output
+```

@@ -1,0 +1,107 @@
+[
+  {
+    "condition": "uniform",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "gaussian",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "background",
+    "n": 581,
+    "points": 1075,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 624575
+  },
+  {
+    "condition": "impulse",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "upsampling",
+    "n": 581,
+    "points": 2048,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 1189888
+  },
+  {
+    "condition": "distortion_rbf",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "distortion_rbf_inv",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "density",
+    "n": 581,
+    "points": 649,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 377069
+  },
+  {
+    "condition": "density_inc",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 548655
+  },
+  {
+    "condition": "shear",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "rotation",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "cutout",
+    "n": 581,
+    "points": 724,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 420644
+  },
+  {
+    "condition": "distortion",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "occlusion",
+    "n": 581,
+    "points": 1024,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 594944
+  },
+  {
+    "condition": "lidar",
+    "n": 581,
+    "points": 768,
+    "identical_xyz_label_mask_index": 581,
+    "total_valid": 230942
+  }
+]

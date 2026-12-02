@@ -1,0 +1,207 @@
+{
+  "sha256": "86dafffc2f5070cc00d391f237d15b31392ad6508fe2e9b33b365cc2a36b7b8a",
+  "all": {
+    "n": 34860,
+    "near_origin_membership_changed": 8899,
+    "fps_sequence_changed": 10938,
+    "fps_point_multiset_changed": 8649,
+    "fps_replacements_among_1024_mean": 0.6540734366035571,
+    "fps_replacements_median": 0.0,
+    "max_replacements": 238,
+    "replacements_without_cutoff_change": 1
+  },
+  "per_geometry": {
+    "cf": {
+      "n": 8715,
+      "near_origin_membership_changed": 1916,
+      "fps_sequence_changed": 2421,
+      "fps_point_multiset_changed": 1888,
+      "fps_replacements_among_1024_mean": 0.6312105565117613,
+      "fps_replacements_median": 0,
+      "max_replacements": 238,
+      "replacements_without_cutoff_change": 0
+    },
+    "t20": {
+      "n": 8715,
+      "near_origin_membership_changed": 2311,
+      "fps_sequence_changed": 2787,
+      "fps_point_multiset_changed": 2246,
+      "fps_replacements_among_1024_mean": 0.6243258749282846,
+      "fps_replacements_median": 0,
+      "max_replacements": 117,
+      "replacements_without_cutoff_change": 1
+    },
+    "t10": {
+      "n": 8715,
+      "near_origin_membership_changed": 2358,
+      "fps_sequence_changed": 2886,
+      "fps_point_multiset_changed": 2277,
+      "fps_replacements_among_1024_mean": 0.678829604130809,
+      "fps_replacements_median": 0,
+      "max_replacements": 184,
+      "replacements_without_cutoff_change": 0
+    },
+    "t0": {
+      "n": 8715,
+      "near_origin_membership_changed": 2314,
+      "fps_sequence_changed": 2844,
+      "fps_point_multiset_changed": 2238,
+      "fps_replacements_among_1024_mean": 0.6819277108433734,
+      "fps_replacements_median": 0,
+      "max_replacements": 127,
+      "replacements_without_cutoff_change": 0
+    }
+  },
+  "per_condition": {
+    "background": {
+      "n": 2324,
+      "near_origin_membership_changed": 1069,
+      "fps_sequence_changed": 1157,
+      "fps_point_multiset_changed": 1063,
+      "fps_replacements_among_1024_mean": 2.5555077452667816,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 38,
+      "replacements_without_cutoff_change": 1
+    },
+    "cutout": {
+      "n": 2324,
+      "near_origin_membership_changed": 626,
+      "fps_sequence_changed": 693,
+      "fps_point_multiset_changed": 626,
+      "fps_replacements_among_1024_mean": 0.6751290877796902,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 13,
+      "replacements_without_cutoff_change": 0
+    },
+    "density": {
+      "n": 2324,
+      "near_origin_membership_changed": 672,
+      "fps_sequence_changed": 734,
+      "fps_point_multiset_changed": 672,
+      "fps_replacements_among_1024_mean": 0.6385542168674698,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 16,
+      "replacements_without_cutoff_change": 0
+    },
+    "density_inc": {
+      "n": 2324,
+      "near_origin_membership_changed": 716,
+      "fps_sequence_changed": 886,
+      "fps_point_multiset_changed": 716,
+      "fps_replacements_among_1024_mean": 0.9750430292598967,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 31,
+      "replacements_without_cutoff_change": 0
+    },
+    "distortion": {
+      "n": 2324,
+      "near_origin_membership_changed": 504,
+      "fps_sequence_changed": 684,
+      "fps_point_multiset_changed": 504,
+      "fps_replacements_among_1024_mean": 0.29561101549053354,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 5,
+      "replacements_without_cutoff_change": 0
+    },
+    "distortion_rbf": {
+      "n": 2324,
+      "near_origin_membership_changed": 344,
+      "fps_sequence_changed": 524,
+      "fps_point_multiset_changed": 340,
+      "fps_replacements_among_1024_mean": 0.20567986230636834,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 6,
+      "replacements_without_cutoff_change": 0
+    },
+    "distortion_rbf_inv": {
+      "n": 2324,
+      "near_origin_membership_changed": 422,
+      "fps_sequence_changed": 607,
+      "fps_point_multiset_changed": 419,
+      "fps_replacements_among_1024_mean": 0.2332185886402754,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 5,
+      "replacements_without_cutoff_change": 0
+    },
+    "gaussian": {
+      "n": 2324,
+      "near_origin_membership_changed": 708,
+      "fps_sequence_changed": 847,
+      "fps_point_multiset_changed": 707,
+      "fps_replacements_among_1024_mean": 0.6338209982788297,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 12,
+      "replacements_without_cutoff_change": 0
+    },
+    "impulse": {
+      "n": 2324,
+      "near_origin_membership_changed": 536,
+      "fps_sequence_changed": 689,
+      "fps_point_multiset_changed": 536,
+      "fps_replacements_among_1024_mean": 0.2977624784853701,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 5,
+      "replacements_without_cutoff_change": 0
+    },
+    "lidar": {
+      "n": 2324,
+      "near_origin_membership_changed": 432,
+      "fps_sequence_changed": 549,
+      "fps_point_multiset_changed": 432,
+      "fps_replacements_among_1024_mean": 0.2469879518072289,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 5,
+      "replacements_without_cutoff_change": 0
+    },
+    "occlusion": {
+      "n": 2324,
+      "near_origin_membership_changed": 538,
+      "fps_sequence_changed": 725,
+      "fps_point_multiset_changed": 538,
+      "fps_replacements_among_1024_mean": 0.37478485370051634,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 6,
+      "replacements_without_cutoff_change": 0
+    },
+    "rotation": {
+      "n": 2324,
+      "near_origin_membership_changed": 481,
+      "fps_sequence_changed": 661,
+      "fps_point_multiset_changed": 481,
+      "fps_replacements_among_1024_mean": 0.2891566265060241,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 6,
+      "replacements_without_cutoff_change": 0
+    },
+    "shear": {
+      "n": 2324,
+      "near_origin_membership_changed": 569,
+      "fps_sequence_changed": 748,
+      "fps_point_multiset_changed": 569,
+      "fps_replacements_among_1024_mean": 0.3614457831325301,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 6,
+      "replacements_without_cutoff_change": 0
+    },
+    "uniform": {
+      "n": 2324,
+      "near_origin_membership_changed": 507,
+      "fps_sequence_changed": 663,
+      "fps_point_multiset_changed": 507,
+      "fps_replacements_among_1024_mean": 0.25516351118760755,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 4,
+      "replacements_without_cutoff_change": 0
+    },
+    "upsampling": {
+      "n": 2324,
+      "near_origin_membership_changed": 775,
+      "fps_sequence_changed": 771,
+      "fps_point_multiset_changed": 539,
+      "fps_replacements_among_1024_mean": 1.7732358003442341,
+      "fps_replacements_median": 0.0,
+      "max_replacements": 238,
+      "replacements_without_cutoff_change": 0
+    }
+  }
+}
