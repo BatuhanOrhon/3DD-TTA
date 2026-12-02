@@ -122,3 +122,5 @@ Drive arşivi Mac’e indirildi. SHA-256 ve ZIP bütünlüğü kontrol edildi. 1
 [Open] Ölçek etkisini daha ileri sınamak için aynı kayıtlı düzeltilmiş bulutu hem birim yarıçapla hem ham nesnenin yarıçapı ve merkezi geri verilmiş halde aynı Scan sınıflandırıcısına okutmak yeterli. Bu karşılaştırma difüzyonu yeniden çalıştırmayı gerektirmez. Prior alanının etkisi için öteki koşulları sabit tutan ayrı bir prior kontrolü gerekir. Güncel t50 kıyasının eksik hücrelerini ancak aynı veri ve başlıklardaki t50 tahminleri doldurabilir.
 
 [Run, 1 Aralık 2026 21.16 UTC] Güncel t50 + geç PM’nin aynı Scan nesneleri ve başlıklardaki tam testi tamamlandı. Plain CloudFixer beş modelde de daha yüksek doğruluk verdi. Modellerin ortalamasında fark 7,24 puan. [Tam eşli karşılaştırma](scan_t50_five_20261201.md#tam-test-sonucu)
+
+[Run, 2 Aralık takip] Ham ve koordinat kontrolü referanslarının tam etkisi, sınıf ağırlıklı ortalama ve her iki yöntemin girdilerine özgün ölçeği geri veren DGCNN kontrolü ayrıca ölçüldü. [İki referans ve fiziksel ölçek karşılaştırması](scan_cloudfixer_accuracy_protocols_20261202.md)

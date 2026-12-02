@@ -1,3 +1,8 @@
+## 2026-12-02 — Scan doğruluk açığı ve koordinat ölçeği
+
+- [x] İki kaynak referansı, makro recall ve iki fiziksel çerçeve DGCNN kontrollerinde ayrıldı. 43.575 kararda referans farkı +0,61 puan, CF−t50 +7,24 puan. [Yeniden sayım ve ölçek müdahalesi](scan_cloudfixer_accuracy_protocols_20261202.md)
+- [ ] Tüm bozulmalarda özgün geometri bloklarını her iki çıktı çerçevesinde aynı başlıklara vererek DGCNN pilotunun payını belirle.
+
 ## 2026-12-02 — Eğitim alanı, sınıflandırıcı ve LION'un alanlar arası kazancı
 
 - [x] LION N8'in ham kaynağa katkısı, aynı üç mimari üzerinde her iki tam testte karşılaştırıldı.
