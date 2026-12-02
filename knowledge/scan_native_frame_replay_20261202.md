@@ -19,3 +19,22 @@
 [Run] CurveNet için iki fiziksel çerçeveyi aynı ileri geçişte, ayrı örnekler olarak okuma A100'de denendi. Önceki kodla 12 karşılaştırmada tüm skorlar bit düzeyinde aynıydı. t50 okuma süresi örnek panelinde 139,32 saniyeden 69,45 saniyeye indi. Altı farklı girdi boyutunda 8 ve 16 örnekli batch ile azami yaklaşık 0,000002 skor farkı görüldü. Tam değerlendirme iki örnekli doğrulanmış geçişi kullanıyor. [Kalibrasyon ölçümleri](evidence/scan_native_frame_replay_20261202/curve_calibration_summary.json)
 
 [Operator, 12.10 UTC] Point2Vec’in 15 koşulu doğrulandı. Diğer dört başlığın çalıştırıcısı aynı A100 üzerinde sürüyor. İki işçi de bitince uzaktaki finish.py SHA doğrulanmış 75 hücreyi Drive arşivine toplar. Yerel izleyici arşivi indirir ve bağımsız yeniden sayımdan sonra knowledge/evidence/scan_native_frame_replay_20261202 altında full_results.md, verified.json, iki CSV ve archive.json yazar. Yalnız eşli iki A100 kolunun karşılaştırması çerçeve etkisini verir. Tarihsel L4 kararlarıyla ayrışmalar ayrıca sayılır. Plan üst sınırı 15.00 UTC.
+
+## Tamamlanan beş sınıflandırıcı karşılaştırması
+
+[Sonuç, 2 Aralık 2026] Bozuk gözlemin özgün merkez ve yarıçapı geri verildiğinde CloudFixer’ın t50 üzerindeki doğruluk farkı 7,24 puandan 6,81 puana indi. Bu, 43.575 eşli kararda 189 daha az net doğruya karşılık gelir. Farkın değişimi −0,43 yüzde puan, aynı 581 nesneyi tüm bozulmaları ve sınıflandırıcılarıyla birlikte yeniden örnekleyen 10.000 tekrarlı bootstrap ile %95 aralık [−0,77, −0,09]. Son girdi çerçevesi bu beş başlıkta toplam farkın küçük bir bölümünü açıklıyor. Bu aralık tek üretim seed’iyle elde edilen geometrilere koşulludur. [Doğrulanmış sonuçlar](evidence/scan_native_frame_replay_20261202/full_results.md)
+
+Her başlıkta aynı 581 nesne × 15 bozulmanın 8.715 kararı var. Yöntem sütunları doğru sayısını, fark sütunları aynı çerçevede CF eksi t50 doğruluğunu yüzde puan olarak verir. t50 kararı üç adayın sınıf olasılıklarının ortalamasından alındı.
+
+| Sınıflandırıcı | Birim CF | Birim t50 | Birim fark | Özgün CF | Özgün t50 | Özgün fark |
+|---|---:|---:|---:|---:|---:|---:|
+| Point2Vec | 4.939 | 4.014 | 10,61 | 4.939 | 4.014 | 10,61 |
+| PointMAE | 3.520 | 2.756 | 8,77 | 3.437 | 2.717 | 8,26 |
+| DGCNN | 3.601 | 3.385 | 2,48 | 3.391 | 3.254 | 1,57 |
+| CurveNet | 5.129 | 4.638 | 5,63 | 5.129 | 4.638 | 5,63 |
+| PointNeXt | 4.645 | 3.884 | 8,73 | 4.468 | 3.773 | 7,97 |
+| **Tümü** | **21.834** | **18.677** | **7,24** | **21.364** | **18.396** | **6,81** |
+
+Özgün çerçevede CF için 1.720 yanlış karar düzeldi ve 2.190 doğru karar bozuldu (net −470). t50’de karşılıkları 1.718 ve 1.999 (net −281). İki yöntemin de Point2Vec ve CurveNet top-1 kararları her nesnede aynı kaldı. DGCNN’de her iki yöntem de özgün çerçevede doğruluk kaybetti ve CF üstünlüğü beş başlık içindeki en büyük düşüşü gösterdi (−0,91 puan). Tarihsel CF ile A100 birim çerçeve tekrarı arasında DGCNN’de 87, CurveNet’te 3, PointNeXt’te 2 ve diğer başlıklarda 0 top-1 ayrışması var. Tarihsel t50 kararlarının 43.575’i de eşleşti. Yukarıdaki farklar iki A100 kolundan hesaplandı. [Bozulma ve başlık bazında eşli sayımlar](evidence/scan_native_frame_replay_20261202/per_corruption.csv) · [Toplu doğrulama](evidence/scan_native_frame_replay_20261202/verified.json)
+
+[Arşiv denetimi] 15.00 UTC süre sınırında 73/75 hücre mühürlenmişti. Aynı VM’de doğrulanmış bloklardan devam edilerek kalan CurveNet/LiDAR ve PointNeXt/LiDAR hücreleri tamamlandı. Yerel arşiv 19.244.749 bayt ve SHA-256 özeti `48efb5b94d79b36586f8de73f506c472a4dd195b150c98e8cf2eaddebb5e7a7a`. ZIP bütünlüğü, 75 NPZ’nin ayrı SHA kayıtları, çalıştırıcı kimliği, sıralı nesne kimlikleri, 15 sınıf etiketi ve sonlu logitler doğrulandı. Arşivden yeniden hesaplanan 75 satır ve bootstrap sonucu saklanan CSV ve JSON ile eşleşti. [Arşiv konumu ve SHA](evidence/scan_native_frame_replay_20261202/archive.json) · [Yeniden sayım kodu](evidence/scan_native_frame_replay_20261202/report.py)
