@@ -10383,3 +10383,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 2026-12-02 — Tam Scan arşivinde geç ters adımların doğruluk değişimi
 
 [Run/Inference] c1ff735 tabanında mevcut tam XYZ t50 A100 sayımları yeniden toplandı. 43.575 karar, seed 0 ve şiddet 5'te t20/t10/t0/PM doğru sayısı 18.456/18.512/18.674/18.677. Açık t20'de mevcut, geç iki adımda net +218 doğru var. İlk adımın ve gürültü düzeyinin payları bu kayıttan çözülemiyor. Yeni çıkarım yapılmadı. [Arşiv, kapsam ve sınanabilir açıklama](scan_cause_20261202.md#doğru-kararlar-yörüngenin-hangi-kısmında-kayboluyor)
+
+## 2026-12-02 — ScanObjectNN-C eşli LION deneyi için ayrı A100
+
+[User report/Code/Run] Point-MAE için eski proximal N8+PM ile güncel yüzey onaylı LION arasındaki fark aynı başlangıçla ölçülecek. Scan main_split, seed 0, şiddet 5, 15 × 581. A100-SXM4-40GB atandı ve ilk kurulum hücresi tamamlandı. Kaynak b6ff456. [Deney ve oturum kaydı](lion_scan_surface_pm_20261202.md)

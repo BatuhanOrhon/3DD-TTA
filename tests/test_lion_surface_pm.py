@@ -10,7 +10,8 @@ from legacy_trajectory import _rng_state
 from scripts.run_lion_surface_pm import pm
 
 
-def test_noise_matched_grid_and_true_native_terminal(monkeypatch):
+@pytest.mark.parametrize("n_classes", [40, 15])
+def test_noise_matched_grid_and_true_native_terminal(monkeypatch, n_classes):
     alphas = (1 - torch.linspace(0.0001, 0.02, 1000)).cumprod(0)
     indices = [67, 58, 49, 40, 31, 22, 13, 5, 0]
     assert sampler.native_grid(alphas) == indices
@@ -45,16 +46,16 @@ def test_noise_matched_grid_and_true_native_terminal(monkeypatch):
         assert style is z
         torch.testing.assert_close(clean, h)
         flags.append(terminal)
-        return torch.zeros(1, 40)
+        return torch.zeros(1, n_classes)
 
     state = dict(
         local_latent=h, shape_latent=z, noise=noise, rng_after_prepare=_rng_state()
     )
     observed = h.reshape(1, 3, 4)[..., :3]
     logits, decisions = sampler.sample_surface(
-        lion, state, observed, lambda clean, z: clean.reshape(1, 3, 4)[..., :3], readout
+        lion, state, observed, lambda clean, z: clean.reshape(1, 3, 4)[..., :3], readout, num_classes=n_classes
     )
-    assert logits.shape == (1, 3, 40) and decisions == [0.0]
+    assert logits.shape == (1, 3, n_classes) and decisions == [0.0]
     assert calls == indices and flags == [False, False, True]
 
 

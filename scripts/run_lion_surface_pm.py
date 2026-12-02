@@ -268,7 +268,7 @@ def run(args):
                 logits = torch.stack(saved, 1)
                 native_pm = logits.softmax(-1).mean(1).argmax(-1)
             else:
-                logits, angle = sample_surface(lion, state, observed, decode, readout)
+                logits, angle = sample_surface(lion, state, observed, decode, readout, num_classes=n_classes)
                 result["angle"] = np.asarray(angle)
                 late_pm = logits.double().softmax(-1).mean(1).argmax(-1)
             torch.cuda.synchronize()

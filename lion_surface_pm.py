@@ -42,7 +42,7 @@ def rotate_local(latent, pose):
 
 
 @torch.no_grad()
-def sample_surface(lion, state, observed, decode, readout):
+def sample_surface(lion, state, observed, decode, readout, *, num_classes=40):
     from diffusers import DDIMScheduler
     from legacy_trajectory import _restore_rng, isolated_probe
 
@@ -100,6 +100,6 @@ def sample_surface(lion, state, observed, decode, readout):
         next_alpha = alphas[indices[step + 1]]
         noisy = next_alpha.sqrt() * corrected + (1 - next_alpha).sqrt() * eps
     logits = torch.stack(saved, 1)
-    if logits.shape != (len(h), 3, 40) or not torch.isfinite(logits).all():
+    if logits.shape != (len(h), 3, num_classes) or not torch.isfinite(logits).all():
         raise ValueError("Invalid late readout")
     return logits, decisions
