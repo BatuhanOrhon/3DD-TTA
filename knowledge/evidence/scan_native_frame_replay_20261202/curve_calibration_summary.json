@@ -1,0 +1,63 @@
+{
+  "paired_two_gpu": "NVIDIA A100-SXM4-40GB",
+  "paired_two_per_mode": {
+    "cf_tail": {
+      "paired_seconds": 4.146450624001773,
+      "reference_seconds": 8.14664839299985,
+      "speedup": 1.9647281812166992,
+      "use_pair": true
+    },
+    "t50": {
+      "paired_seconds": 69.45127972800037,
+      "reference_seconds": 139.3221473600006,
+      "speedup": 2.0060414711671712,
+      "use_pair": true
+    }
+  },
+  "total_cases": 12,
+  "paired_two_max_abs": 0.0,
+  "original_forward_sha": "ac0090a98f1c120c4112166ddbf35c2f9ab2edfafe8a3dd87c70b47013c43f8a",
+  "larger_batches": {
+    "device": "NVIDIA A100-SXM4-40GB",
+    "code": "5c1d0fd39684d8b1f03e342e40c7cda7f396ac85390284dd1e54c1751185b043",
+    "modes": {
+      "2": {
+        "complete": true,
+        "eligible": false,
+        "exact": true,
+        "oom": false,
+        "seconds": 148.697866348999,
+        "speedup_vs_b2": 1.0
+      },
+      "8": {
+        "complete": true,
+        "eligible": false,
+        "exact": false,
+        "oom": false,
+        "seconds": 33.566549985000165,
+        "speedup_vs_b2": 4.4299419039325585
+      },
+      "16": {
+        "complete": true,
+        "eligible": false,
+        "exact": false,
+        "oom": false,
+        "seconds": 22.410292308999487,
+        "speedup_vs_b2": 6.6352488534603
+      }
+    },
+    "conditions": [
+      "density",
+      "cutout",
+      "lidar",
+      "uniform",
+      "background",
+      "upsampling"
+    ],
+    "max_abs": {
+      "2": 0.0,
+      "8": 0.001035258173942566,
+      "16": 1.9073486328125e-06
+    }
+  }
+}

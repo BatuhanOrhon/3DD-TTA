@@ -3332,3 +3332,5 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 [Run] Birlikte taşınan çizelge, t50 PCA ve geç PM eski LION'u +0,73 puan geçti. Rotasyon hariç ortalama −0,88 puan. [Tam deney](lion_surface_pm_20261202.md)
 
 [Open] Aynı gürültü çizelgesi ve PM sabitken t50 dönüşünü kapatmak rotasyondaki +574 net doğrunun ne kadarını kaldırır? Aynı çizelgede kontrol kolu çalışırsa PCA'nın katkısı doğrudan ölçülebilir. Mevcut eşli karşılaştırma birleşik etkiyi, aynı yörüngedeki terminal karşılaştırması ise geç PM'nin etkisini ölçer.
+
+[Run/Open, 2 Aralık 2026] PointDA-10 ScanNet'in tam merkez+standart sapma kontrolü tamamlandı. Ölçek/merkez farkı ModelNet yönünde uyarlamasız kaybın 755/805'ini, ShapeNet yönünde 678/686'sını geri getirdi. Tam testte merkez ve ölçeğin ayrı katkıları yalnız sınıf-dengeli 40 nesne pilotunda ayrıldı. 15 sınıflı ScanObjectNN-C'de ön işlem iki yönteme de zaten uygulanıyor; sınıflandırıcıya verilen çıkış koordinatlarının etkisi Point2Vec için tüm örneklerde sıfır, diğer başlıkların tam arşivinde çiftli olarak raporlanacak. [Sonuç ve protokol](scannet_scanobjectnn_pipeline_20261202.md)

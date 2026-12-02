@@ -1,0 +1,13 @@
+{
+  "remote": "/content/drive/MyDrive/thesis/result/pointda_native_scale_20261202/pointda-scale-20261202-seed2.zip",
+  "local": "/Users/batuhan/Desktop/projects/3DD-TTA-worktrees/lion-scan-20261202/result/pointda10_scannet/paired_diffusion_scale/pointda-scale-20261202-seed2/pointda-scale-20261202-seed2.zip",
+  "sha256": "198825fc657773ad78caf5aa2d972ff6162514ce641c2a20d4f6f294f0f90006",
+  "bytes": 22976886,
+  "report": {
+    "drive": "/content/drive/MyDrive/thesis/result/pointda_native_scale_20261202/pointda-scale-20261202-seed2.report.zip",
+    "sha256": "f1358ad041a68516292220dd5c9738d1aba0718f11c94c75448f9d8f4a0dde05",
+    "bytes": 9804,
+    "local": "/Users/batuhan/Desktop/projects/3DD-TTA-worktrees/lion-scan-20261202/result/pointda10_scannet/paired_diffusion_scale/pointda-scale-20261202-seed2/pointda-scale-20261202-seed2.report.zip",
+    "verified": "Drive round trip"
+  }
+}
