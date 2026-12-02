@@ -1,0 +1,91 @@
+{
+  "files": {
+    "cfgs/tta_scanobj.yaml": {
+      "bytes": 946,
+      "sha256": "bb0f6adecbf60b7ae5e81efe4303c2344bec2518d832580a1d82d9489cac92a4"
+    },
+    "data/scanobjectnn_c/data_background_5.npy": {
+      "bytes": 7495028,
+      "sha256": "7ae596138cda587556767b02958f128e82de2190f72e6e743b669e8dda7b7b5c"
+    },
+    "data/scanobjectnn_c/data_cutout_5.npy": {
+      "bytes": 5047856,
+      "sha256": "2faae957c18a6358fc662ed88012d5714d21917e3e539dd48e81014032e6c0ff"
+    },
+    "data/scanobjectnn_c/data_density_5.npy": {
+      "bytes": 4524956,
+      "sha256": "ff6d4a92525c4213145847f002348e8d758f5d45d3920c431ff99ba46f9a024d"
+    },
+    "data/scanobjectnn_c/data_density_inc_5.npy": {
+      "bytes": 7139456,
+      "sha256": "d4207379dc86180eeffe852b28a86ec41ad8ce190ffbd2ba8f175e3f4cc0ded7"
+    },
+    "data/scanobjectnn_c/data_distortion_5.npy": {
+      "bytes": 7139456,
+      "sha256": "dec17492d0c8911e7c45b7df9df825addde2a096f766984fd1afebe1ff7e0738"
+    },
+    "data/scanobjectnn_c/data_distortion_rbf_5.npy": {
+      "bytes": 7139456,
+      "sha256": "93e2bb0b1ee63e21f58c1a18e25565736ca7fb2672e41db67e3972b3cd08ba53"
+    },
+    "data/scanobjectnn_c/data_distortion_rbf_inv_5.npy": {
+      "bytes": 7139456,
+      "sha256": "ca2b0c89ae1cfe01c78ec800e8a57af0f7ecd3b2c397ab08d2cc5ed24f8ff8b2"
+    },
+    "data/scanobjectnn_c/data_gaussian_5.npy": {
+      "bytes": 7139456,
+      "sha256": "b0e7b41640454205ca8bf9cedcd1c1c63d8555b4959d5fa8fca35ad2fdce5943"
+    },
+    "data/scanobjectnn_c/data_impulse_5.npy": {
+      "bytes": 7139456,
+      "sha256": "6c6fa51ff515c3666f03747e6196cd5e0b3c5ea3f269c73b7d70d5eaee85df36"
+    },
+    "data/scanobjectnn_c/data_lidar_5.npy": {
+      "bytes": 5354624,
+      "sha256": "f1062bb1d725a25a6df6e5a56ece87c1e0bf6c5893827a163d27f26609694584"
+    },
+    "data/scanobjectnn_c/data_occlusion_5.npy": {
+      "bytes": 7139456,
+      "sha256": "8432bbf2957a7f6eeead971bcf1d6f03814e51ad9b8d8224b9fa0d43914f03c6"
+    },
+    "data/scanobjectnn_c/data_original.npy": {
+      "bytes": 7139456,
+      "sha256": "5b54ed22bbb5061f13109883202b6701555bdb7e2427548882a1cf8d68889fd0"
+    },
+    "data/scanobjectnn_c/data_rotation_5.npy": {
+      "bytes": 7139456,
+      "sha256": "2c212684aff40d6ce51b4e98195658dd839f04d72505b7a053ffbf4c4aec3115"
+    },
+    "data/scanobjectnn_c/data_shear_5.npy": {
+      "bytes": 7139456,
+      "sha256": "11158fa4ae01a9cde8843cdbdf3e7c9b116a94b1f58ff2cd770471b1bae8b18c"
+    },
+    "data/scanobjectnn_c/data_uniform_5.npy": {
+      "bytes": 7139456,
+      "sha256": "e471d4e63217946a4c73a73f0e51aad74ec3f4f5b7852c1a27c1c526fd98136c"
+    },
+    "data/scanobjectnn_c/data_upsampling_5.npy": {
+      "bytes": 14278784,
+      "sha256": "f02134970ed7e26283ae7fdeb8979fa5fd93a061001bc1404190d41e4dcde56e"
+    },
+    "data/scanobjectnn_c/label.npy": {
+      "bytes": 4776,
+      "sha256": "e54a388693c681ddc7e668827719f8145ae6301d6179e8a504930667677bcbc3"
+    },
+    "lion_ckpts/epoch_10999_iters_2100999.pt": {
+      "bytes": 1508051672,
+      "sha256": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2"
+    },
+    "lion_ckpts/unconditional_all55_cfg.yml": {
+      "bytes": 7860,
+      "sha256": "9d4a826f35fe9b3053210105eb4857811c8bfd53cd8c6a998f8ea7953e975816"
+    },
+    "pointnet_ckpts/scanobject_jt.pth": {
+      "bytes": 351525407,
+      "sha256": "53f6c2e46d3c982c9c144a9c822acf5852ef626e2e3124ec0d165c64b9535dac"
+    }
+  },
+  "fulltest_manifest_sha256": "fae1cd8010694045c23ebc902703a1f020282ab7da1a181b8928a6b4874df1fd",
+  "input_sha256": "35509cfa7fa3750830991db5fca85a6eb9dc7b6d20073e5e87218bc9e43d81a4",
+  "split": "main_split"
+}
