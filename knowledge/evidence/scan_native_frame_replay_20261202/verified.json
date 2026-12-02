@@ -1,0 +1,99 @@
+{
+  "per_head": {
+    "point2vec": {
+      "n": 8715,
+      "cf_unit": 4939,
+      "cf_restored": 4939,
+      "t50_unit": 4014,
+      "t50_restored": 4014,
+      "cf_native": 4939,
+      "cf_native_disagree": 0,
+      "cf_fixed": 0,
+      "cf_broken": 0,
+      "t50_native": 4014,
+      "t50_native_disagree": 0,
+      "t50_fixed": 0,
+      "t50_broken": 0
+    },
+    "pointmae": {
+      "n": 8715,
+      "cf_unit": 3520,
+      "cf_restored": 3437,
+      "t50_unit": 2756,
+      "t50_restored": 2717,
+      "cf_native": 3520,
+      "cf_native_disagree": 0,
+      "cf_fixed": 572,
+      "cf_broken": 655,
+      "t50_native": 2756,
+      "t50_native_disagree": 0,
+      "t50_fixed": 510,
+      "t50_broken": 549
+    },
+    "dgcnn": {
+      "n": 8715,
+      "cf_unit": 3601,
+      "cf_restored": 3391,
+      "t50_unit": 3385,
+      "t50_restored": 3254,
+      "cf_native": 3596,
+      "cf_native_disagree": 87,
+      "cf_fixed": 599,
+      "cf_broken": 809,
+      "t50_native": 3385,
+      "t50_native_disagree": 0,
+      "t50_fixed": 603,
+      "t50_broken": 734
+    },
+    "curvenet": {
+      "n": 8715,
+      "cf_unit": 5129,
+      "cf_restored": 5129,
+      "t50_unit": 4638,
+      "t50_restored": 4638,
+      "cf_native": 5129,
+      "cf_native_disagree": 3,
+      "cf_fixed": 0,
+      "cf_broken": 0,
+      "t50_native": 4638,
+      "t50_native_disagree": 0,
+      "t50_fixed": 0,
+      "t50_broken": 0
+    },
+    "pointnext": {
+      "n": 8715,
+      "cf_unit": 4645,
+      "cf_restored": 4468,
+      "t50_unit": 3884,
+      "t50_restored": 3773,
+      "cf_native": 4646,
+      "cf_native_disagree": 2,
+      "cf_fixed": 549,
+      "cf_broken": 726,
+      "t50_native": 3884,
+      "t50_native_disagree": 0,
+      "t50_fixed": 605,
+      "t50_broken": 716
+    }
+  },
+  "overall": {
+    "n": 43575,
+    "cf_unit": 21834,
+    "cf_restored": 21364,
+    "t50_unit": 18677,
+    "t50_restored": 18396,
+    "cf_native": 21830,
+    "cf_native_disagree": 92,
+    "cf_fixed": 1720,
+    "cf_broken": 2190,
+    "t50_native": 18677,
+    "t50_native_disagree": 0,
+    "t50_fixed": 1718,
+    "t50_broken": 1999
+  },
+  "restored_minus_unit_cf_lead_pp": -0.43373493975903615,
+  "cluster_95_pp": [
+    -0.7710843373493977,
+    -0.09409064830751576
+  ]
+}

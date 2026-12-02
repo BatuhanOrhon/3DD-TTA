@@ -33,3 +33,7 @@
 uv run --offline --no-project --with numpy python knowledge/evidence/pointda_plain_cf_20261202/report.py \
   "$PLAIN_CF_ZIP" "$CORRECTED_T50_ZIP" --cf-sha256 "$PLAIN_CF_SHA256" --output "$RESULT_DIR"
 ```
+
+[Operator, 14.15 UTC] PointDA bitince tüm A100 hesap süresi sürmekte olan ScanObjectNN-C doğrulamasına geçti. 75 hücrenin 53'ü mühürlü, mevcut CurveNet/shear 288/581. 15.00 UTC'daki ilk dört saatlik çalışma bütçesi korunuyor. Kullanıcının GPU testlerini sürdürme talebi içinde, yalnız zaman sınırı nedeniyle en az 59 hücre hazırken durmuş bir koşunun kanıtlı bloklardan bir kez kurtarılması planlandı. Aynı kaynak, tohum ve doğrulamalarla en çok 35 ek dakika (ayrılmış A100 ücret örneğinde 0–4,8 CU). İlk arşiv zamanında biterse kurtarma hiçbir hesap başlatmaz. Herhangi bir veri/kurulum hatası zaman aşımı olarak ele alınmaz. Yeniden başlatma veya son arşiv gecikmesi olursa kaydedilir.
+
+[Run, 15.10 UTC] Paralel ScanObjectNN-C deneyi 73 hücrede ilk süre sınırına ulaştı. Kayıtlı 73 hücre yeniden doğrulanarak son iki LiDAR hücresi tamamlandı. İki sonuç arşivi yerelde ve Drive’da. [Beş modele göre sonuç](evidence/scan_native_frame_replay_20261202/full_results.md)

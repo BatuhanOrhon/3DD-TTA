@@ -3338,3 +3338,5 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 [Open, 2 Aralık 2026] Aynı 1.769 ScanNet ID ve kaynak ağırlıklarında düzeltilmiş t50 ile plain CloudFixer farkı, iki yönteme de aynı giriş ölçeği verilince ne kadar? [Sabitlenen deney ve durum](pointda_plain_cf_20261202.md)
 
 [Run, 14.11 UTC] Yukarıdaki PointDA karşılaştırması tamamlandı. Aynı standartlaştırmada t50, ModelNet kaynağında 2,09 puan geride, ShapeNet kaynağında 1,58 puan ileride. ShapeNet yönündeki net 28 doğru kazancın 23'ü sandalyede; makro recall’da t50 −0,32 puan. Seed’ler arası kararlılık ve özgün yayınla ham tahmin eşlemesi açık. [Doğrudan karşılaştırma](pointda_plain_cf_20261202.md)
+
+[Run/Open, 15.10 UTC] ScanObjectNN-C sınıflandırma öncesi çerçeve etkisi 75/75 koşulda ölçüldü. Yalnız fiziksel merkezi ve yarıçapı geri vermek farkı 0,43 puan daralttı. Geriye kalan 6,81 puanlık açığın yörünge, gözleme uygulanan düzeltme veya prior kaynaklı payları açık. [Tam sınıflandırıcı paneli](evidence/scan_native_frame_replay_20261202/full_results.md)
