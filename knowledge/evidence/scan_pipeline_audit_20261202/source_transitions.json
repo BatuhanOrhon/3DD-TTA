@@ -1,0 +1,65 @@
+{
+  "scope": "All 75 head / severity-5 corruption cells, source=raw",
+  "all": {
+    "both_break": 2749,
+    "both_fix": 3234,
+    "cf_breaks": 3714,
+    "cf_fixes": 5902,
+    "n": 43575,
+    "pm_breaks": 5263,
+    "pm_fixes": 4298,
+    "raw_correct": 19642
+  },
+  "by_head": {
+    "curvenet": {
+      "both_break": 260,
+      "both_fix": 565,
+      "cf_breaks": 453,
+      "cf_fixes": 1044,
+      "n": 8715,
+      "pm_breaks": 603,
+      "pm_fixes": 703,
+      "raw_correct": 4538
+    },
+    "dgcnn": {
+      "both_break": 500,
+      "both_fix": 910,
+      "cf_breaks": 711,
+      "cf_fixes": 1450,
+      "n": 8715,
+      "pm_breaks": 811,
+      "pm_fixes": 1339,
+      "raw_correct": 2857
+    },
+    "point2vec": {
+      "both_break": 773,
+      "both_fix": 446,
+      "cf_breaks": 1002,
+      "cf_fixes": 943,
+      "n": 8715,
+      "pm_breaks": 1582,
+      "pm_fixes": 598,
+      "raw_correct": 4998
+    },
+    "pointmae": {
+      "both_break": 537,
+      "both_fix": 592,
+      "cf_breaks": 652,
+      "cf_fixes": 1202,
+      "n": 8715,
+      "pm_breaks": 971,
+      "pm_fixes": 757,
+      "raw_correct": 2970
+    },
+    "pointnext": {
+      "both_break": 679,
+      "both_fix": 721,
+      "cf_breaks": 896,
+      "cf_fixes": 1263,
+      "n": 8715,
+      "pm_breaks": 1296,
+      "pm_fixes": 901,
+      "raw_correct": 4279
+    }
+  }
+}

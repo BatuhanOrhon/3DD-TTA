@@ -37,6 +37,7 @@ def analyze(t50, plain, pose=None):
     root = ROOT / "knowledge/evidence"
     counted = []
     paired = {}
+    source_transitions = {}
     examples = []
     classes = []
     smoke_pose = {}
@@ -155,6 +156,14 @@ def analyze(t50, plain, pose=None):
                         )
             mat = np.stack(rows)
             hcf = mat[:, :, 2]
+            raw, pm = mat[:, :, 0], mat[:, :, 6]
+            source_transitions[head] = dict(
+                n=int(raw.size), raw_correct=int(raw.sum()),
+                cf_fixes=int((~raw & hcf).sum()), pm_fixes=int((~raw & pm).sum()),
+                both_fix=int((~raw & hcf & pm).sum()),
+                cf_breaks=int((raw & ~hcf).sum()), pm_breaks=int((raw & ~pm).sum()),
+                both_break=int((raw & ~hcf & ~pm).sum()),
+            )
             anyprobe = mat[:, :, 7]
             paired[head] = dict(
                 cf_correct_all_late_wrong=int((hcf & ~anyprobe).sum()),
@@ -210,6 +219,7 @@ def analyze(t50, plain, pose=None):
         counts=counted,
         by_class=classes,
         paired=paired,
+        source_transitions=source_transitions,
         smoke_pose=smoke_pose,
         smoke_outcomes=examples,
     )
