@@ -10383,3 +10383,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 2026-12-02 — Tam Scan arşivinde geç ters adımların doğruluk değişimi
 
 [Run/Inference] c1ff735 tabanında mevcut tam XYZ t50 A100 sayımları yeniden toplandı. 43.575 karar, seed 0 ve şiddet 5'te t20/t10/t0/PM doğru sayısı 18.456/18.512/18.674/18.677. Açık t20'de mevcut, geç iki adımda net +218 doğru var. İlk adımın ve gürültü düzeyinin payları bu kayıttan çözülemiyor. Yeni çıkarım yapılmadı. [Arşiv, kapsam ve sınanabilir açıklama](scan_cause_20261202.md#doğru-kararlar-yörüngenin-hangi-kısmında-kayboluyor)
+
+## 2026-12-02 — ScanObjectNN-C CloudFixer referansı ve sınıflandırma çerçevesi
+
+[Run/Inference] Tam arşiv yeniden sayımı f380db3. CF − ham +5,02, CF − çerçeve +4,42, CF − t50 her iki referansta +7,24 puan. Sınıflara eşit ağırlıkla CF−t50 +6,94 puan. DGCNN'in 32 nesne × 4 bozulma pilotunda fiziksel merkez ve yarıçapı geri vermek CF/t50 doğru sayılarını 52/42’den 47/46’ya getirdi. İki özgün GPU geometrisinin ilk dört nesne × 15 bozulma kontrolünde fark değişmedi. [Yöntem, ham kararlar ve sınırlamalar](scan_cloudfixer_accuracy_protocols_20261202.md)
