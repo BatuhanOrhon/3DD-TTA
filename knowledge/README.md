@@ -1,3 +1,5 @@
+**[Run, 2 Aralık 2026] Eski LION N8 ham modele ModelNet40-C'de +3,85, ScanObjectNN-C'de +3,59 puan kazandırdı. Güncel t50'nin kazancı +11,16 ve +0,89 puan.** Üç ortak mimarinin tam testleri. Aynı XYZ ağında ShapeNet ağırlığı temiz Scan gürültü hatasını düşürdü. DGCNN'in 32 nesne × dört bozulmadaki doğru sayısı 42'den 33'e indi. [Ağırlık, sınıflandırıcı ve arka plan kontrolleri](scan_cause_20261202.md)
+
 **[Run, 2 Aralık 2026] ScanObjectNN-C'deki CloudFixer açığının %93,69'u PCA dönüşü uygulanmayan girdilerde.** Ortak üç mimaride t50 / CF ModelNet40-C'de %74,06 / %74,08, Scan'de %45,54 / %51,14. Aynı sınıf ve gürültüyle sınanan temiz nesnelerde XYZ prior'ı Scan'de sekiz sınıfın tamamında daha yüksek hata verdi. [Tam arşiv ayrımı ve eşli deneyler](scan_gap_20261202.md)
 
 **[Run, 2 Aralık 2026 TRT] ScanObjectNN-C tam testinde güncel t50 + geç PM beş modelde de plain CloudFixer’ın gerisinde kaldı.** Şiddet 5 ve seed 0’da 43.575 eşli tahmin üzerinden ortalama %42,86 ve %50,10, fark −7,24 yüzde puan. [Beş modelin sonuçları ve arşiv](scan_t50_five_20261201.md#tam-test-sonucu)

@@ -1,3 +1,10 @@
+## 2026-12-02 — Eğitim alanı, sınıflandırıcı ve LION'un alanlar arası kazancı
+
+- [x] LION N8'in ham kaynağa katkısı, aynı üç mimari üzerinde her iki tam testte karşılaştırıldı.
+- [x] Dört resmî XYZ ağırlığı aynı ağ, çizelge ve çekimle temiz nesnelerde ve DGCNN'in sabit bozulma panelinde sınandı.
+- [x] 581 nesnelik temiz DGCNN testinde kaynak H5'in kendi arka plan maskesi ve aynı sayıda rastgele nokta kontrolü ölçüldü.
+- [ ] Beş başlığın tam Scan açığının ne kadarının gözlenen noktalardan uzaklaşmaya, eklenen gürültüye veya eğitim alanına bağlı olduğunu ayrık nesneler ve birden çok çekimle belirle. [Bulgular ve sınırları](scan_cause_20261202.md)
+
 ## 2026-12-02 — ScanObjectNN-C doğruluk açığının hangi kısmı t50 dönüşünden gelebilir?
 
 - [x] Tüm 8.715 geometride poz, etiket ve beş modelin kararları eşlendi. Net kaybın %93,69'u dönüş uygulanmayan girdilerde. PCA'yı kapatmak tek başına ortalama CloudFixer skoruna ulaşamaz.

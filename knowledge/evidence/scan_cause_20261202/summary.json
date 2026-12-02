@@ -1,0 +1,407 @@
+{
+  "shared_history": {
+    "scan": {
+      "raw": 44.650984891948745,
+      "pm": 45.54216867469879,
+      "cf": 51.141709695926565,
+      "lion": 48.24249378466246,
+      "lion_n5": 46.295658825779306
+    },
+    "modelnet": {
+      "raw": 62.89483162254637,
+      "pm": 74.05636592832703,
+      "cf": 74.07617504051863,
+      "lion": 66.74860435800468,
+      "lion_n5": 65.40518638573744
+    }
+  },
+  "prior": {
+    "modelnet40": {
+      "80": {
+        "mse": {
+          "scan": 0.7678214106708765,
+          "modelnet": 0.7021343531087041
+        },
+        "difference": 0.06568705756217241,
+        "interval": [
+          0.05310293550137431,
+          0.0783225552062504
+        ],
+        "classes_with_larger_scan_error": 8,
+        "chamfer_ratio": {
+          "scan": 0.533730097827278,
+          "modelnet": 0.4214286508113526
+        }
+      },
+      "50": {
+        "mse": {
+          "scan": 0.8285700576379895,
+          "modelnet": 0.747790583409369
+        },
+        "difference": 0.08077947422862053,
+        "interval": [
+          0.06717713071266189,
+          0.09422202166169881
+        ],
+        "classes_with_larger_scan_error": 8,
+        "chamfer_ratio": {
+          "scan": 0.6444277075360375,
+          "modelnet": 0.5449248660988423
+        }
+      },
+      "20": {
+        "mse": {
+          "scan": 0.9384960345923901,
+          "modelnet": 0.8207418262027204
+        },
+        "difference": 0.11775420838966966,
+        "interval": [
+          0.10439651791239157,
+          0.13082593402359635
+        ],
+        "classes_with_larger_scan_error": 8,
+        "chamfer_ratio": {
+          "scan": 0.8486839390228925,
+          "modelnet": 0.756643417564391
+        }
+      }
+    },
+    "modelnet": {
+      "80": {
+        "mse": {
+          "scan": 0.8772810720838606,
+          "modelnet": 0.7531439727172256
+        },
+        "difference": 0.12413709936663508,
+        "interval": [
+          0.1061704769032076,
+          0.14277466165367514
+        ],
+        "classes_with_larger_scan_error": 8,
+        "chamfer_ratio": {
+          "scan": 0.7219385642273061,
+          "modelnet": 0.5335692094857637
+        }
+      },
+      "50": {
+        "mse": {
+          "scan": 0.9954887125641108,
+          "modelnet": 0.8186558517627418
+        },
+        "difference": 0.17683286080136895,
+        "interval": [
+          0.1559552173363045,
+          0.19897852262947707
+        ],
+        "classes_with_larger_scan_error": 8,
+        "chamfer_ratio": {
+          "scan": 0.8800601504312402,
+          "modelnet": 0.6544773355913395
+        }
+      },
+      "20": {
+        "mse": {
+          "scan": 1.1699658688157797,
+          "modelnet": 0.8904382297769189
+        },
+        "difference": 0.2795276390388608,
+        "interval": [
+          0.25765638570301236,
+          0.3017690366250463
+        ],
+        "classes_with_larger_scan_error": 8,
+        "chamfer_ratio": {
+          "scan": 1.0832293141018523,
+          "modelnet": 0.8276262473854487
+        }
+      }
+    },
+    "shapenet": {
+      "80": {
+        "mse": {
+          "scan": 0.7093713968060911,
+          "modelnet": 0.69905597390607
+        },
+        "difference": 0.010315422900021076,
+        "interval": [
+          -0.0020360666210763154,
+          0.022949236142449078
+        ],
+        "classes_with_larger_scan_error": 4,
+        "chamfer_ratio": {
+          "scan": 0.4530759982739646,
+          "modelnet": 0.4253894423781403
+        }
+      },
+      "50": {
+        "mse": {
+          "scan": 0.7602446093223989,
+          "modelnet": 0.7528310576453805
+        },
+        "difference": 0.007413551677018404,
+        "interval": [
+          -0.009026128379628061,
+          0.0247977555845864
+        ],
+        "classes_with_larger_scan_error": 4,
+        "chamfer_ratio": {
+          "scan": 0.576468033490127,
+          "modelnet": 0.5654285790472241
+        }
+      },
+      "20": {
+        "mse": {
+          "scan": 0.8448043381795287,
+          "modelnet": 0.8367328527383506
+        },
+        "difference": 0.008071485441178083,
+        "interval": [
+          -0.024557110643945633,
+          0.04405835664365438
+        ],
+        "classes_with_larger_scan_error": 5,
+        "chamfer_ratio": {
+          "scan": 0.785445988744792,
+          "modelnet": 0.7796189156610513
+        }
+      }
+    },
+    "scannet": {
+      "80": {
+        "mse": {
+          "scan": 0.674723707139492,
+          "modelnet": 0.7036896706558764
+        },
+        "difference": -0.028965963516384363,
+        "interval": [
+          -0.0391330357757397,
+          -0.018864091846626258
+        ],
+        "classes_with_larger_scan_error": 3,
+        "chamfer_ratio": {
+          "scan": 0.39951215627944564,
+          "modelnet": 0.4583915503566001
+        }
+      },
+      "50": {
+        "mse": {
+          "scan": 0.7051879181526601,
+          "modelnet": 0.746522733476013
+        },
+        "difference": -0.041334815323352814,
+        "interval": [
+          -0.0518421251908876,
+          -0.031110422359779497
+        ],
+        "classes_with_larger_scan_error": 1,
+        "chamfer_ratio": {
+          "scan": 0.49912613382653986,
+          "modelnet": 0.5800339163184463
+        }
+      },
+      "20": {
+        "mse": {
+          "scan": 0.7706553181633353,
+          "modelnet": 0.7980871172621846
+        },
+        "difference": -0.027431799098849297,
+        "interval": [
+          -0.03841183576732874,
+          -0.016517253406345855
+        ],
+        "classes_with_larger_scan_error": 4,
+        "chamfer_ratio": {
+          "scan": 0.7036095548597123,
+          "modelnet": 0.7571344044041753
+        }
+      }
+    }
+  },
+  "classifications": {
+    "raw": {
+      "n": 128,
+      "total": 33,
+      "correct": {
+        "impulse": 8,
+        "rotation": 10,
+        "gaussian": 11,
+        "lidar": 4
+      },
+      "gain": 10,
+      "loss": 19,
+      "paired_diff_points": -7.03125,
+      "paired_interval": [
+        -14.84375,
+        0.78125
+      ]
+    },
+    "cf": {
+      "n": 128,
+      "total": 52,
+      "correct": {
+        "impulse": 20,
+        "rotation": 14,
+        "gaussian": 15,
+        "lidar": 3
+      },
+      "gain": 15,
+      "loss": 5,
+      "paired_diff_points": 7.8125,
+      "paired_interval": [
+        1.5625,
+        14.0625
+      ]
+    },
+    "t50": {
+      "n": 128,
+      "total": 42,
+      "correct": {
+        "impulse": 15,
+        "rotation": 11,
+        "gaussian": 13,
+        "lidar": 3
+      },
+      "gain": 0,
+      "loss": 0,
+      "paired_diff_points": 0.0,
+      "paired_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "modelnet40": {
+      "n": 128,
+      "total": 42,
+      "correct": {
+        "impulse": 15,
+        "rotation": 11,
+        "gaussian": 13,
+        "lidar": 3
+      },
+      "gain": 0,
+      "loss": 0,
+      "paired_diff_points": 0.0,
+      "paired_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "modelnet": {
+      "n": 128,
+      "total": 30,
+      "correct": {
+        "impulse": 11,
+        "rotation": 7,
+        "gaussian": 9,
+        "lidar": 3
+      },
+      "gain": 4,
+      "loss": 16,
+      "paired_diff_points": -9.375,
+      "paired_interval": [
+        -18.75,
+        -1.5625
+      ]
+    },
+    "shapenet": {
+      "n": 128,
+      "total": 33,
+      "correct": {
+        "impulse": 11,
+        "rotation": 10,
+        "gaussian": 8,
+        "lidar": 4
+      },
+      "gain": 6,
+      "loss": 15,
+      "paired_diff_points": -7.03125,
+      "paired_interval": [
+        -14.84375,
+        0.78125
+      ]
+    },
+    "scannet": {
+      "n": 128,
+      "total": 40,
+      "correct": {
+        "impulse": 13,
+        "rotation": 12,
+        "gaussian": 11,
+        "lidar": 4
+      },
+      "gain": 11,
+      "loss": 13,
+      "paired_diff_points": -1.5625,
+      "paired_interval": [
+        -8.59375,
+        6.25
+      ]
+    }
+  },
+  "background": {
+    "correct": {
+      "archive_raw": 399,
+      "local_raw": 401,
+      "foreground": 452,
+      "random_same_n": 357
+    },
+    "parity": 573,
+    "differences": {
+      "local_raw": {
+        "points": 8.777969018932874,
+        "interval": [
+          4.991394148020654,
+          12.564543889845096
+        ],
+        "gain": 89,
+        "loss": 38
+      },
+      "random_same_n": {
+        "points": 16.351118760757316,
+        "interval": [
+          12.392426850258175,
+          20.309810671256454
+        ],
+        "gain": 124,
+        "loss": 29
+      }
+    },
+    "association": {
+      "curvenet": {
+        "points_per_10pp_background": 0.12459837856735002,
+        "interval": [
+          -0.5385283576408498,
+          0.7651628420269871
+        ]
+      },
+      "dgcnn": {
+        "points_per_10pp_background": 0.5450363509411771,
+        "interval": [
+          -0.08237025913169331,
+          1.205128920057361
+        ]
+      },
+      "point2vec": {
+        "points_per_10pp_background": -0.6478145277761368,
+        "interval": [
+          -1.3555141922330025,
+          0.07880664747674318
+        ]
+      },
+      "pointmae": {
+        "points_per_10pp_background": 1.2889711778728323,
+        "interval": [
+          0.6460505181868721,
+          1.9491737185022906
+        ]
+      },
+      "pointnext": {
+        "points_per_10pp_background": -0.6972493330051883,
+        "interval": [
+          -1.4124551722049918,
+          -0.009543692853513502
+        ]
+      }
+    }
+  }
+}
