@@ -3,6 +3,7 @@
 - [x] LION N8'in ham kaynağa katkısı, aynı üç mimari üzerinde her iki tam testte karşılaştırıldı.
 - [x] Dört resmî XYZ ağırlığı aynı ağ, çizelge ve çekimle temiz nesnelerde ve DGCNN'in sabit bozulma panelinde sınandı.
 - [x] 581 nesnelik temiz DGCNN testinde kaynak H5'in kendi arka plan maskesi ve aynı sayıda rastgele nokta kontrolü ölçüldü.
+- [ ] İlk temiz kestirim, gürültüsüz LION kodlama/geri açma ve sonraki ters adımların doğru/yanlış tahmin geçişlerini nesne düzeyinde ayır. Tam XYZ arşivinde t20 → terminal net +218 doğru. [Yörünge kaydı](scan_cause_20261202.md#doğru-kararlar-yörüngenin-hangi-kısmında-kayboluyor)
 - [ ] Beş başlığın tam Scan açığının ne kadarının gözlenen noktalardan uzaklaşmaya, eklenen gürültüye veya eğitim alanına bağlı olduğunu ayrık nesneler ve birden çok çekimle belirle. [Bulgular ve sınırları](scan_cause_20261202.md)
 
 ## 2026-12-02 — ScanObjectNN-C doğruluk açığının hangi kısmı t50 dönüşünden gelebilir?

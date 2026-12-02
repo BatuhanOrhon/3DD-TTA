@@ -10379,3 +10379,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 2026-12-02 — LION aktarımı, dört XYZ ağırlığı ve gerçek arka plan maskesi
 
 [Run/Inference] Üç ortak sınıflandırıcının tam testinde ham modele göre LION N8 kazancı ModelNet40-C / ScanObjectNN-C'de +3,85 / +3,59 puan, güncel t50 kazancı +11,16 / +0,89. Aynı mimari ve gürültüde PointDA ShapeNet ağırlığıyla t50 temiz Scan−ModelNet gürültü MSE farkı +0,0808'den +0,0074'e indi. DGCNN'in 32 nesne × dört bozulmada doğru sayısı ModelNet40, PointDA ModelNet, ShapeNet ve ScanNet ile sırasıyla 42, 30, 33, 40. Özgün H5'te 581 nesnenin maskesi doğrulandı. Tam girdi / yalnız nesne / eşit sayıda rastgele nokta DGCNN temiz doğruluğu %69,02 / %77,80 / %61,45. Arka plan duyarlılığı, başlıklar arasında tam t50−CF açığı için ortak yön göstermedi. Analiz tabanı d56293c, asıl deney seed 0, tanı örneklemesi 20261202. [Protokol, ölçümler ve yanlışlama koşulu](scan_cause_20261202.md)
+
+## 2026-12-02 — Tam Scan arşivinde geç ters adımların doğruluk değişimi
+
+[Run/Inference] c1ff735 tabanında mevcut tam XYZ t50 A100 sayımları yeniden toplandı. 43.575 karar, seed 0 ve şiddet 5'te t20/t10/t0/PM doğru sayısı 18.456/18.512/18.674/18.677. Açık t20'de mevcut, geç iki adımda net +218 doğru var. İlk adımın ve gürültü düzeyinin payları bu kayıttan çözülemiyor. Yeni çıkarım yapılmadı. [Arşiv, kapsam ve sınanabilir açıklama](scan_cause_20261202.md#doğru-kararlar-yörüngenin-hangi-kısmında-kayboluyor)
