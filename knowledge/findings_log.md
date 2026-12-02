@@ -10369,3 +10369,5 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ### 2026-12-01 21.16 UTC — Tam ScanObjectNN-C t50 karşılaştırması
 
 [Run] 581 × 15 × 5 panelinde güncel t50 + geç PM 18.677, plain CloudFixer 21.830 doğru verdi (−7,24 puan). Beş modelde fark −2,42 ile −10,61 puan arasında. Ham skorlar, etiketler ve 285 geometri bağlantısı üzerinden yerelde tekrar sayıldı. [Model tablosu ve doğrulanmış arşiv](scan_t50_five_20261201.md#tam-test-sonucu)
+
+[Run/Open, 2 Aralık 2026] ScanObjectNN-C tam panelinde dört ortak sınıflandırıcıda tarihsel ShapeNet LION N8+PM 15.918/34.860 (%45,66), güncel t50 + geç PM 14.663/34.860 (%42,06). ModelNet40 XYZ prior ile çalışan PCA'sız doğrudan önceki baseline'ın aynı panelde sonucu bulunamadı. [Model başına fark ve yöntem kapsamı](scan_t50_five_20261201.md#pca-öncesi-baseline-ile-karşılaştırma)
