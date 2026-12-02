@@ -67,6 +67,33 @@ def recount(read, source):
     return result,buf.getvalue().encode()
 
 
+def write_summary(directory, data):
+    lines = [
+        "# ScanObjectNN-C'de sınıflandırma öncesi merkez ve yarıçapın etkisi", "",
+        "Aynı düzeltilmiş geometriler iki koordinat sisteminde aynı A100'de yeniden sınıflandırıldı. Doğruluklar yüzde, farklar yüzde puan.",
+        "",
+        "| Sınıflandırıcı | Karar | CF birim | t50 birim | Fark | CF özgün | t50 özgün | Fark |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    def percent(value):
+        return f"{value:.2f}".replace(".", ",")
+    for head, record in [*data["per_head"].items(), ("Tümü", data["overall"])]:
+        n = record["n"]
+        row = [head, str(n)]
+        for frame in ("unit", "restored"):
+            cf, t50 = (record[f"{method}_{frame}"] for method in ("cf", "t50"))
+            row.extend(percent(100 * count / n) for count in (cf, t50, cf - t50))
+        lines.append("| " + " | ".join(row) + " |")
+    low, high = data["cluster_95_pp"]
+    effect = percent(data["restored_minus_unit_cf_lead_pp"])
+    overall = data["overall"]
+    lines.extend(["", f"Özgün merkez ve yarıçap geri verilince CF ile t50 arasındaki fark {effect} puan değişti. "
+                  f"Aynı 581 nesnenin tüm bozulma ve sınıflandırıcıları birlikte tutularak hesaplanan %95 aralık {percent(low)} ile {percent(high)} puan.",
+                  "", f"A100 birim çerçeve tekrarında tarihsel top-1 kararıyla ayrışma sayısı CloudFixer için {overall['cf_native_disagree']}, "
+                  f"t50 için {overall['t50_native_disagree']}. Çerçeve etkisi A100 üzerinde ölçülen iki kol arasındaki eşli farktır. Tek üretim seed'i kullanıldı.",
+                  "", "[Nesne bazında doğrulanmış sayımlar](verified.json) · [Bozulmalara göre sonuçlar](per_corruption.csv)"])
+    (directory / "full_results.md").write_text("\n".join(lines) + "\n")
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('archive',type=Path);p.add_argument('--pack',type=Path);p.add_argument('--evidence',type=Path)
@@ -101,6 +128,7 @@ def main():
             a.evidence.mkdir(exist_ok=True,parents=True)
             for name in ('summary.csv','per_corruption.csv','verified.json'):
                 (a.evidence/name).write_bytes(z.read(name))
+            write_summary(a.evidence, data)
     print('FRAME_ARCHIVE_VERIFIED',data['overall'],hashlib.sha256(a.archive.read_bytes()).hexdigest())
 
 if __name__=='__main__':main()
