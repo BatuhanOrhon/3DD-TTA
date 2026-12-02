@@ -83,6 +83,9 @@ def main():
                         name=f'{h}_{c}'+suf;z.writestr(name,read(name))
             for name in ('command.txt','config.json','environment.txt','stdout.log','notes.md','run_scan_native_frame.py','report.py'):
                 z.writestr(name,read(name))
+            if (root/'curve_calibration.json').is_file():
+                for name in ('curve_calibration.json','curve_smoke.py','curve_pair.py','optimized_four.py'):
+                    z.writestr(name,read(name))
             z.writestr('per_corruption.csv',table)
             compact=io.StringIO()
             fields=['head',*data['overall']]
