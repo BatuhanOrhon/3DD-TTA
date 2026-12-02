@@ -20,6 +20,8 @@
 
 Dört model 37.020 ortak geometriyi kullandı. Point2Vec ayrı çalıştırıldı. Tarihsel CF ve SCD ile batch ve rastgele çekim sırası farklıdır. Tam testler model başına bir seed içerir. [Dört modelin 15’er satırı, çalışma süreleri ve eşli Point-MAE karşılaştırmaları](evidence/cloudfixer_surface_four_20261128/report.md) · [Point2Vec sayımları](evidence/surfacefull_20261124/full_comparison.json)
 
+[Run, 2 Aralık 2026] İki alanda ortak üç mimaride t50 / plain CloudFixer ortalaması ModelNet40-C'de %74,06 / %74,08, ScanObjectNN-C'de %45,54 / %51,14. Tam Scan arşivinde beş modelin net kaybının %93,69'u PCA dönüşü uygulanmayan girdilerde. [Arşiv ve kontrollü tanı deneyleri](scan_gap_20261202.md)
+
 [Run, 2 Aralık 2026 TRT] ScanObjectNN-C şiddet 5, seed 0 tam panelinde kilitli t50 + geç PM ortalaması %42,86, plain CloudFixer %50,10. T50 ile en yüksek doğruluk CurveNet'te %53,22. Beş modelin tamamında CloudFixer daha yüksek sonuç verdi. [Scan model sonuçları, t0 ve veri kapsamı](scan_t50_five_20261201.md#tam-test-sonucu)
 
 ### Çalıştırma ve doğrulama

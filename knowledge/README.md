@@ -1,3 +1,5 @@
+**[Run, 2 Aralık 2026] ScanObjectNN-C'deki CloudFixer açığının %93,69'u PCA dönüşü uygulanmayan girdilerde.** Ortak üç mimaride t50 / CF ModelNet40-C'de %74,06 / %74,08, Scan'de %45,54 / %51,14. Aynı sınıf ve gürültüyle sınanan temiz nesnelerde XYZ prior'ı Scan'de sekiz sınıfın tamamında daha yüksek hata verdi. [Tam arşiv ayrımı ve eşli deneyler](scan_gap_20261202.md)
+
 **[Run, 2 Aralık 2026 TRT] ScanObjectNN-C tam testinde güncel t50 + geç PM beş modelde de plain CloudFixer’ın gerisinde kaldı.** Şiddet 5 ve seed 0’da 43.575 eşli tahmin üzerinden ortalama %42,86 ve %50,10, fark −7,24 yüzde puan. [Beş modelin sonuçları ve arşiv](scan_t50_five_20261201.md#tam-test-sonucu)
 
 **[Run, 1 Aralık 2026] PointDA-10 ScanNet tam testi tamamlandı.** Seed 2 ve her yönde 1.769 nesnede, ModelNet/ShapeNet kaynaklı DGCNN %52,97/%44,88, kilitli t50 + PM %7,46/%6,11 ve gerçek t0 %7,97/%6,78 verdi. İki yönde de tahminler `plant` sınıfında yoğunlaştı. 224 Drive bloğu ve tam arşiv yeniden sayıldı. [Sınıf recall’u, süreler ve CloudFixer Tablo 5 referansları](pointda10_scannet_t50_20261201.md#tam-test-sonucu)

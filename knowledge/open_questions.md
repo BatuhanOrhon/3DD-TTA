@@ -1,3 +1,9 @@
+## 2026-12-02 — ScanObjectNN-C doğruluk açığının hangi kısmı t50 dönüşünden gelebilir?
+
+- [x] Tüm 8.715 geometride poz, etiket ve beş modelin kararları eşlendi. Net kaybın %93,69'u dönüş uygulanmayan girdilerde. PCA'yı kapatmak tek başına ortalama CloudFixer skoruna ulaşamaz.
+- [x] Sınıf eşlemeli temiz gürültü deneyi ve sabit DGCNN pilotunda PCA, çerçeve ölçeği ve eklenen gürültü ayrı kontrol edildi.
+- [ ] Test dışında seçilen nesnelerde, iki alanda ortak ayar ve birden çok çekimle gözlenen noktayı korumanın ve başlangıç gürültüsünün katkılarını ayır. [Bulgular ve yanlışlama koşulu](scan_gap_20261202.md)
+
 ## 2026-12-01 — t50 baseline’ı doğal ScanNet alan kaymasına taşınıyor mu?
 
 - [x] CloudFixer Tablo 5’te ScanNet’in hedef olduğu iki PointDA-10 yönü ve kaynak ağırlık eşleri belirlendi.
