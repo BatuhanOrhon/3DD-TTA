@@ -1,0 +1,49 @@
+{
+  "run_id": "pointda-plain-cf-20261202-seed2",
+  "cf_sha256": "d8d9dffa40e3372d1d1b9a6661924311ff1288e261f9d637fd0d44621ebcbd16",
+  "t50_sha256": "198825fc657773ad78caf5aa2d972ff6162514ce641c2a20d4f6f294f0f90006",
+  "history_sha256": "d3a85e90710c93e2a9d9a6f754da3feab2cbeb00205d8edd476a68321b147c85",
+  "prepared_manifest_sha256": "19d899e600d52edd99350530044b90051dbaa3712649c6564d1a01078e32fd80",
+  "prepared_inputs_sha256": "27924281bb7f086697eecc1781bd168369c13da8fe52aed9089745b8551a47c6",
+  "plain_worker_sha256": "d45496e4dc0aae250d3a487f7ba816b19fb933ca2fd20d9e194f4c01d3e903fa",
+  "n": 1769,
+  "directions": {
+    "modelnet": {
+      "blocks": 56,
+      "source_agree_b1": 1769,
+      "source_disagree_b1": 0,
+      "source_disagree_b1_ids": [],
+      "source_b1_correct": 937,
+      "source_cf_correct": 937,
+      "native_minus_paper_plain_pp": -40.45747880158281,
+      "std_minus_paper_plain_pp": -0.887100056529107
+    },
+    "shapenet": {
+      "blocks": 56,
+      "source_agree_b1": 1769,
+      "source_disagree_b1": 0,
+      "source_disagree_b1_ids": [],
+      "source_b1_correct": 794,
+      "source_cf_correct": 794,
+      "native_minus_paper_plain_pp": -20.34918032786885,
+      "std_minus_paper_plain_pp": -0.45093273035612924
+    }
+  },
+  "table5": {
+    "modelnet": {
+      "source": 52.23,
+      "plain_cf": 53.12,
+      "vote3": 53.47
+    },
+    "shapenet": {
+      "source": 44.83,
+      "plain_cf": 43.3,
+      "vote3": 43.64
+    }
+  },
+  "bootstrap": {
+    "sampling": "paired original IDs within each target class",
+    "replicates": 10000,
+    "seed": 20261202
+  }
+}

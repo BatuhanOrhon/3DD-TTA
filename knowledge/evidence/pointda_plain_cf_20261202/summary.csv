@@ -1,0 +1,11 @@
+run_id,dataset,direction,method,seed,severity,n_corruptions,macro_accuracy,total_examples,total_correct,micro_accuracy,macro_recall,total_runtime_seconds,status
+pointda-plain-cf-20261202-seed2,pointda10_scannet,modelnet,source,2,,1,0.5296777840587903,1769,937,0.5296777840587903,0.48262041973909026,,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,modelnet,cf_native,2,,1,0.12662521198417184,1769,224,0.12662521198417184,0.22706740562725622,,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,modelnet,cf_std,2,,1,0.5223289994347089,1769,924,0.5223289994347089,0.4590092983300704,,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,modelnet,t50_std_pm,2,,1,0.5014132278123233,1769,887,0.5014132278123233,0.4419296885108815,471.92612887700943,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,modelnet,t50_std_t0,2,,1,0.5002826455624647,1769,885,0.5002826455624647,0.4422896534782164,,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,shapenet,source,2,,1,0.44884115319389484,1769,794,0.44884115319389484,0.3760078210957659,,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,shapenet,cf_native,2,,1,0.22950819672131148,1769,406,0.22950819672131148,0.17740303762519857,,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,shapenet,cf_std,2,,1,0.42849067269643865,1769,758,0.42849067269643865,0.36859277314801514,,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,shapenet,t50_std_pm,2,,1,0.44431882419446017,1769,786,0.44431882419446017,0.36534926886521424,438.0398882530217,complete
+pointda-plain-cf-20261202-seed2,pointda10_scannet,shapenet,t50_std_t0,2,,1,0.4420576596947428,1769,782,0.4420576596947428,0.3663322848139646,,complete
