@@ -1,0 +1,57 @@
+{
+  "session": "tta-lion-scan-pm-a100-20261202-r9",
+  "endpoint": "gpu-a100-s-ass1c0-rb6ime3ge7h3",
+  "boot": "203c9453-794f-4054-852f-a8f050579c14",
+  "run_id": "lion-scan-pm-20261202T101754Z",
+  "package_sha256": "16a5312c81cf901c66bb3c078362ab89ad32d12051b162fc8f77aeec984e9f36",
+  "source_commit": "c123b31c5a3d6f82da7445f16ae20b79d8ff9a1a",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "drive": "/content/drive/MyDrive/thesis/result/scanobjectnn_c/lion_surface_pm/lion-scan-pm-20261202T101754Z/",
+  "dataset": "scanobjectnn_c",
+  "seed": 0,
+  "first_host_verified": {
+    "condition": "uniform",
+    "n": 64,
+    "first": 0,
+    "last": 63,
+    "sha256": "905034938fc932dca845d96be0825e4f95cf953e87e62e5a881ac8f66e43177a"
+  },
+  "batch": 64,
+  "calibration": {
+    "selected": 64,
+    "trials": {
+      "16": {
+        "free": 34816327680,
+        "reserved": 6987710464,
+        "samples_s": 3.7728953049328458,
+        "total": 42405855232
+      },
+      "2": {
+        "free": 39518142464,
+        "reserved": 2285895680,
+        "samples_s": 1.3205340665767151,
+        "total": 42405855232
+      },
+      "32": {
+        "free": 28306767872,
+        "reserved": 13497270272,
+        "samples_s": 4.230998785032318,
+        "total": 42405855232
+      },
+      "64": {
+        "free": 14515896320,
+        "reserved": 27288141824,
+        "samples_s": 4.458574615156471,
+        "total": 42405855232
+      },
+      "8": {
+        "free": 37467127808,
+        "reserved": 4336910336,
+        "samples_s": 3.159476800784091,
+        "total": 42405855232
+      }
+    }
+  },
+  "failed_predecessor": "lion-scan-pm-20261202T090513Z",
+  "status_at_receipt": "running"
+}

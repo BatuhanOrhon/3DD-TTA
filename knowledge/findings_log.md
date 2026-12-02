@@ -10391,3 +10391,5 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 2026-12-02 — ScanObjectNN-C eşli LION deneyi için ayrı A100
 
 [User report/Code/Run] Point-MAE için eski proximal N8+PM ile güncel yüzey onaylı LION arasındaki fark aynı başlangıçla ölçülecek. Scan main_split, seed 0, şiddet 5, 15 × 581. A100-SXM4-40GB atandı ve ilk kurulum hücresi tamamlandı. Kaynak b6ff456. [Deney ve oturum kaydı](lion_scan_surface_pm_20261202.md)
+
+[Run, 10.20 UTC] Kaynak c123b31, ayrı çalışma lion-scan-pm-20261202T101754Z. Önceki iki nesnelik smoke sınıf sayısı kontrolünde ve sıfır üretim bloğuyla durdu. Düzeltilmiş 15/40 sınıf testleri, native A100 smoke, hız/bellek kalibrasyonu ve ilk 64 nesnenin Drive → Mac logit/ID/SHA doğrulaması geçti. Eski ve yeni LION tam karşılaştırması çalışıyor. [Başlatma makbuzu](evidence/lion_scan_surface_pm_20261202/launch.json)
