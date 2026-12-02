@@ -1,0 +1,185 @@
+{
+  "run_id": "lion-surface-20261202T085225Z",
+  "state": "complete_recounted_from_drive",
+  "run_source": {
+    "commit": "b1e6d263acc2af37434c1b5c0ca2bf66024b7921",
+    "archive": "lion_b1e6d263acc2_models.zip",
+    "sha256": "161c5c43032c9487637dbb1cda1dc35729e9a8fb0551893c012594c87493aa52",
+    "members": 175,
+    "run_id": "lion-surface-20261202T085225Z",
+    "model_sources": {
+      "models/lion.py": "8c2de488bfd52ac917485a5437f1bc46feb4d0bf5d3908de67365736259966da",
+      "models/pvcnn2.py": "32484c97b0890e77913c138d9203faea65600b4d597acee832b199ffd88a3cfa",
+      "models/pvcnn2_ada.py": "eb07f7eab33fe341524bca4a900c26cf1b49196fbe86a210a998159db371936b"
+    }
+  },
+  "source_branch": "experiment/lion-surface-pm-20261202",
+  "runtime": {
+    "session": "tta-lion-surface-pm-a100-20261202-r9",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "torch": "2.1.2+cu121",
+    "torch_cuda": "12.1",
+    "native_checks": [
+      "CUDA tensor sum",
+      "FPS",
+      "KNN",
+      "Chamfer identical input",
+      "EMD finite output"
+    ],
+    "setup_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+    "assigned_to_archive_hours_approx": 3.168,
+    "estimated_compute_units_at_8_16_per_hour": 25.85
+  },
+  "calibration": {
+    "selected": 64,
+    "trials": {
+      "16": {
+        "free": 34952642560,
+        "reserved": 6851395584,
+        "samples_s": 3.7124555099158147,
+        "total": 42405855232
+      },
+      "2": {
+        "free": 39520239616,
+        "reserved": 2283798528,
+        "samples_s": 1.292071356713302,
+        "total": 42405855232
+      },
+      "32": {
+        "free": 28711518208,
+        "reserved": 13092519936,
+        "samples_s": 4.26256520993958,
+        "total": 42405855232
+      },
+      "64": {
+        "free": 15390408704,
+        "reserved": 26413629440,
+        "samples_s": 4.4976306898609595,
+        "total": 42405855232
+      },
+      "8": {
+        "free": 37536333824,
+        "reserved": 4267704320,
+        "samples_s": 3.12257934234099,
+        "total": 42405855232
+      }
+    }
+  },
+  "scoring_source": "b1e6d263acc2af37434c1b5c0ca2bf66024b7921@161c5c43032c9487637dbb1cda1dc35729e9a8fb0551893c012594c87493aa52",
+  "drive_path": "MyDrive/thesis/result/lion_surface_pm_20261202/lion-surface-20261202T085225Z.zip",
+  "archive_bytes": 40297418,
+  "archive_sha256": "ad5be5e05b6b3651551a74caac291fa5ce8de732b9104add3c5347604b7a2160",
+  "required_artifact_files_present": true,
+  "zip_crc": "pass",
+  "verified_block_receipts": 585,
+  "original_objects": 2468,
+  "corruptions": 15,
+  "sample_corruption_pairs": 37020,
+  "stored_logits_per_arm": [
+    4,
+    3
+  ],
+  "verified_against_historical_xyz": {
+    "n_corruption_files": 15,
+    "label_file": "label.npy",
+    "dataset_sha256": {
+      "data_background_5.npy": "db05e75cffb4440323a064df9e23ebd526584daf027f9ad02e391a36b051a616",
+      "data_cutout_5.npy": "b3ffb68ec412f54c89e02b5c128b3590eeaf16dd4ff08cc89f7039247a6c9c4b",
+      "data_density_5.npy": "bdde461b92427a0eaafc125eb93c8af89d979c0141d6ca5ae8e2bd61d6be65ba",
+      "data_density_inc_5.npy": "719fd79232fb6c6a72e83d4f5f219d499b253b2caadc55bd128110bb299ee86b",
+      "data_distortion_5.npy": "43b5849e878ba73bbda781491b689db3af5cd958dc8d57c2fd6b4460a584e19e",
+      "data_distortion_rbf_5.npy": "9cbcca3ee41e0f10e77b36aaa9b7021095aae860e81688009cbd8bab0055b596",
+      "data_distortion_rbf_inv_5.npy": "604c6acaacc4111dcef1cc22dee936c938e00cfafff9c7bb569d4b78a2439cce",
+      "data_gaussian_5.npy": "bf762a8f441a4234d0ca3e91da1f5101440acb7e5902c4854300041103f7171c",
+      "data_impulse_5.npy": "2174438eec71c4d98ebf23b48c5571805e280411a2a3a0ff51ee377462d50cfb",
+      "data_lidar_5.npy": "99ccaf1d62b5b308dd34d4fc1b09013cba8b73e9d1c8f0df1e94cfb812b9e91a",
+      "data_occlusion_5.npy": "5f37e9de373402007214fcb9fc90e00db4783f9801d0620f21bbeee6328cda2c",
+      "data_rotation_5.npy": "b75c5c8c0cb0ed57038d4677750a5e4fdad3aaf82de96357f33fe7c3a3bc4958",
+      "data_shear_5.npy": "78df0043e5cea431d10c817ac6a13e85e6e246fc64765e32546ecdd1d6614069",
+      "data_uniform_5.npy": "2cfbe01e02ae6745503eddf548db8f362656e92ec7efc6636281468547c73572",
+      "data_upsampling_5.npy": "4984bfac96c7b559727fd0d967d115855eab30a315c3c3b2608cc43878fd782e",
+      "label.npy": "97b6e660820103074ab192f10b6d9c33aa0446f1547ddb6ad2ca35a029a63b31"
+    },
+    "pointmae_sha256": "507e0bbfc91b9293ef021b9078e86c0f333c04f408fa21e9c3320a83f53aec75",
+    "historical_xyz_record": "knowledge/evidence/cloudfixer_surface_four_20261128/recount.json"
+  },
+  "whole_phase_readback": "Local CPU validation from full ZIP downloaded through Colab Contents API from the Drive mount. Verified by the run-specific source and the generalized integration branch scorer.",
+  "summaries": [
+    {
+      "run_id": "lion-surface-20261202T085225Z",
+      "dataset": "modelnet40_c",
+      "severity": "5",
+      "method": "old",
+      "seed": "0",
+      "n_corruptions": "15",
+      "macro_accuracy": "0.6370610480821178",
+      "total_examples": "37020",
+      "total_correct": "23584",
+      "micro_accuracy": "0.6370610480821177",
+      "total_runtime_seconds": "4132.058617405991",
+      "status": "complete"
+    },
+    {
+      "run_id": "lion-surface-20261202T085225Z",
+      "dataset": "modelnet40_c",
+      "severity": "5",
+      "method": "old_t0",
+      "seed": "0",
+      "n_corruptions": "15",
+      "macro_accuracy": "0.6230956239870339",
+      "total_examples": "37020",
+      "total_correct": "23067",
+      "micro_accuracy": "0.623095623987034",
+      "total_runtime_seconds": "4132.058617405991",
+      "status": "complete"
+    },
+    {
+      "run_id": "lion-surface-20261202T085225Z",
+      "dataset": "modelnet40_c",
+      "severity": "5",
+      "method": "new",
+      "seed": "0",
+      "n_corruptions": "15",
+      "macro_accuracy": "0.6443544030253917",
+      "total_examples": "37020",
+      "total_correct": "23854",
+      "micro_accuracy": "0.6443544030253917",
+      "total_runtime_seconds": "4562.706993608004",
+      "status": "complete"
+    },
+    {
+      "run_id": "lion-surface-20261202T085225Z",
+      "dataset": "modelnet40_c",
+      "severity": "5",
+      "method": "new_t0",
+      "seed": "0",
+      "n_corruptions": "15",
+      "macro_accuracy": "0.6373041599135603",
+      "total_examples": "37020",
+      "total_correct": "23593",
+      "micro_accuracy": "0.6373041599135603",
+      "total_runtime_seconds": "4562.706993608004",
+      "status": "complete"
+    }
+  ],
+  "paired_bootstrap": {
+    "new_minus_old_pm": {
+      "delta_pp": 0.7293354943273906,
+      "cluster_bootstrap_95_pp": [
+        0.46731496488384594,
+        0.9994597514856811
+      ]
+    },
+    "new_pm_minus_own_t0": {
+      "delta_pp": 0.7050243111831442,
+      "cluster_bootstrap_95_pp": [
+        0.5294435440302533,
+        0.8806050783360325
+      ]
+    }
+  },
+  "resamples": 10000,
+  "resampling_unit": "original test object over all 15 corruptions",
+  "bootstrap_seed": 20261202,
+  "old_native_vs_f64_changed": 0
+}

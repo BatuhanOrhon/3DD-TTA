@@ -3326,3 +3326,9 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 [Open, 2 Aralık 2026] Aynı ScanObjectNN-C panelinde, ModelNet40 XYZ prior ve geç PM sabitken t50 PCA dönüşü doğruluğu ne kadar değiştiriyor? Tarihsel LION N8+PM ile dört ortak modelde ölçülen −3,60 puanda prior ve okuma adımları da değişiyor. [Doğrudan kontrolün durumu ve tam sonuçlar](scan_t50_five_20261201.md#pca-öncesi-baseline-ile-karşılaştırma)
 
 [Open/Run, 2 Aralık 2026] PointDA ve Scan'in kaynak taramalarındaki örtüşmeden aynı fiziksel nesne olup olmadığı satır bazında çıkarılamıyor. PointDA'da eşli ölçek düzeltmesinin doğal, dengesiz 1.769 nesnede etkisi, ScanObjectNN-C'de ise aynı düzeltmenin zaten yapıldığı doğrulandığı için yalnız sınıflandırıcıdan önceki çerçevenin beş modelde katkısı ayrı sorular. İki tam kontrol için aynı A100 kullanılıyor. [Kaynak ve ön işleme denetimi](scannet_scanobjectnn_pipeline_20261202.md) · [GPU ölçümü](scan_native_frame_replay_20261202.md)
+
+## 2 Aralık 2026 — LION ile ModelNet40-C'de rotasyon kazancı
+
+[Run] Birlikte taşınan çizelge, t50 PCA ve geç PM eski LION'u +0,73 puan geçti. Rotasyon hariç ortalama −0,88 puan. [Tam deney](lion_surface_pm_20261202.md)
+
+[Open] Aynı gürültü çizelgesi ve PM sabitken t50 dönüşünü kapatmak rotasyondaki +574 net doğrunun ne kadarını kaldırır? Aynı çizelgede kontrol kolu çalışırsa PCA'nın katkısı doğrudan ölçülebilir. Mevcut eşli karşılaştırma birleşik etkiyi, aynı yörüngedeki terminal karşılaştırması ise geç PM'nin etkisini ölçer.
