@@ -10393,3 +10393,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [User report/Code/Run] Point-MAE için eski proximal N8+PM ile güncel yüzey onaylı LION arasındaki fark aynı başlangıçla ölçülecek. Scan main_split, seed 0, şiddet 5, 15 × 581. A100-SXM4-40GB atandı ve ilk kurulum hücresi tamamlandı. Kaynak b6ff456. [Deney ve oturum kaydı](lion_scan_surface_pm_20261202.md)
 
 [Run, 10.20 UTC] Kaynak c123b31, ayrı çalışma lion-scan-pm-20261202T101754Z. Önceki iki nesnelik smoke sınıf sayısı kontrolünde ve sıfır üretim bloğuyla durdu. Düzeltilmiş 15/40 sınıf testleri, native A100 smoke, hız/bellek kalibrasyonu ve ilk 64 nesnenin Drive → Mac logit/ID/SHA doğrulaması geçti. Eski ve yeni LION tam karşılaştırması çalışıyor. [Başlatma makbuzu](evidence/lion_scan_surface_pm_20261202/launch.json)
+
+## 2 Aralık 2026 — Point-MAE ile LION t50 aktarımı, tam ModelNet40-C
+
+[Run] Şiddet 5, seed 0 ve 15 × 2.468 eşli kararda eski/yeni LION PM %63,71/%64,44, net +270 doğru (+0,73 puan, nesne bazlı eşli %95 bootstrap +0,47 ila +1,00). Yeni LION rotasyonda +574 doğru, kalan 14 bozulmada −304 doğru verdi. Yeni kolda PM'nin kendi terminaline katkısı +261 doğru (+0,71 puan). Önceki XYZ t50 sonucu aynı test dosyaları ve aynı Point-MAE ile %71,76. Deney kaynağı `b1e6d26`, tamamlanmış araştırma dalı `e0876b1`. Ham arşiv Drive'dan geri okunup yeniden sayıldı. [Sonuç ve Drive arşivi](lion_surface_pm_20261202.md) · [Doğrulama kaydı](evidence/lion_surface_pm_20261202/verification.json)

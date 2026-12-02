@@ -24,6 +24,8 @@ Dört model 37.020 ortak geometriyi kullandı. Point2Vec ayrı çalıştırıld�
 
 [Run, 2 Aralık 2026 TRT] ScanObjectNN-C şiddet 5, seed 0 tam panelinde kilitli t50 + geç PM ortalaması %42,86, plain CloudFixer %50,10. T50 ile en yüksek doğruluk CurveNet'te %53,22. Beş modelin tamamında CloudFixer daha yüksek sonuç verdi. [Scan model sonuçları, t0 ve veri kapsamı](scan_t50_five_20261201.md#tam-test-sonucu)
 
+[Run, 2 Aralık 2026] Aynı Point-MAE ile LION prior'a taşınan t50 + geç PM %64,44, eşli eski LION %63,71 verdi. Yukarıdaki XYZ t50 Point-MAE satırı %71,76. [LION karşılaştırması ve 15 bozulma](lion_surface_pm_20261202.md)
+
 ### Çalıştırma ve doğrulama
 
 Ana giriş `python run_baseline.py`. `run` dört modelin kalibrasyonunu ve taramasını yürütür. Ölçülen A100 koşularında B1 seçildi. Aşağıdaki komut hazırlanmış Colab ortamında doğrulanmış manifest, ağırlıklar ve bağlı Drive kullanır. `DEADLINE_EPOCH` koşunun mutlak Unix bitiş sınırıdır. Aynı koşuyu sürdürmek için aynı `STORE` kullanılır. Koşucu kapanmış 32 nesnelik blokları (her bozulmada son blok 4 nesne) kimlik, SHA ve içerik bakımından doğrular.

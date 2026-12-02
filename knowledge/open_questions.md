@@ -3324,3 +3324,9 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 [Run, 1 Aralık 2026 21.16 UTC] Yüzey onaylı t50 + geç PM’nin plain CloudFixer’a karşı tam Scan panelindeki farkı beş modelde ölçüldü. Point2Vec −10,61, Point-MAE −8,77, DGCNN −2,42, CurveNet −5,63 ve PointNeXt −8,74 puan. Tek seed’de bu kaybın prior veya yöntem adımları arasındaki dağılımı açık. [Eşli sonuçlar](scan_t50_five_20261201.md#tam-test-sonucu)
 
 [Open, 2 Aralık 2026] Aynı ScanObjectNN-C panelinde, ModelNet40 XYZ prior ve geç PM sabitken t50 PCA dönüşü doğruluğu ne kadar değiştiriyor? Tarihsel LION N8+PM ile dört ortak modelde ölçülen −3,60 puanda prior ve okuma adımları da değişiyor. [Doğrudan kontrolün durumu ve tam sonuçlar](scan_t50_five_20261201.md#pca-öncesi-baseline-ile-karşılaştırma)
+
+## 2 Aralık 2026 — LION ile ModelNet40-C'de rotasyon kazancı
+
+[Run] Birlikte taşınan çizelge, t50 PCA ve geç PM eski LION'u +0,73 puan geçti. Rotasyon hariç ortalama −0,88 puan. [Tam deney](lion_surface_pm_20261202.md)
+
+[Open] Aynı gürültü çizelgesi ve PM sabitken t50 dönüşünü kapatmak rotasyondaki +574 net doğrunun ne kadarını kaldırır? Aynı çizelgede kontrol kolu çalışırsa PCA'nın katkısı doğrudan ölçülebilir. Mevcut eşli karşılaştırma birleşik etkiyi, aynı yörüngedeki terminal karşılaştırması ise geç PM'nin etkisini ölçer.
