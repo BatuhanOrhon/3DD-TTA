@@ -1,0 +1,98 @@
+{
+  "clean": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "uniform": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "gaussian": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "background": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1075,
+    "original_dtype": "float32"
+  },
+  "impulse": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "upsampling": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 2048,
+    "original_dtype": "float32"
+  },
+  "distortion_rbf": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "distortion_rbf_inv": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "density": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 649,
+    "original_dtype": "float32"
+  },
+  "density_inc": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "shear": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "rotation": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "cutout": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 724,
+    "original_dtype": "float32"
+  },
+  "distortion": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "occlusion": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 1024,
+    "original_dtype": "float32"
+  },
+  "lidar": {
+    "objects": 581,
+    "byte_identical_both_readers": 581,
+    "points": 768,
+    "original_dtype": "float32"
+  }
+}

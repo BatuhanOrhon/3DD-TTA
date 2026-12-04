@@ -1,12 +1,18 @@
+## 2026-12-04 — ScanObjectNN-C okuyucusu veya çıktı işlemi farkı açıklıyor mu?
+
+- [x] CloudFixer'ın ayrı Scan test sınıfı ve BFTT3D'nin test sınıfı aynı 8.715 bozuk ve 581 temiz girdinin XYZ baytları ile etiketlerini koruyor. adapt.py içindeki veri kümesi seçimi ve başlık çağrıları izlendi.
+- [x] Sabit gözlem/düzeltme olasılık ortalaması tam arşivde iki yönteme de uygulandı. Beş başlıkta t50 %46,65 ve CF %50,27 verdi. [Okuyucular ve eşli kontroller](scan_axis_20261204.md)
+- [ ] Aynı anda ModelNet40-C ve ScanObjectNN-C'de CloudFixer'a yakın veya daha yüksek doğruluğu, ayrı geliştirme verisinde kilitlenen tek yöntemle ve birden çok üretim seed'iyle göster.
+
 ## 2026-12-02 — Scan doğruluk açığı ve koordinat ölçeği
 
 - [x] İki kaynak referansı, makro recall ve iki fiziksel çerçeve DGCNN kontrollerinde ayrıldı. 43.575 kararda referans farkı +0,61 puan, CF−t50 +7,24 puan. [Yeniden sayım ve ölçek müdahalesi](scan_cloudfixer_accuracy_protocols_20261202.md)
-- [ ] Tüm bozulmalarda özgün geometri bloklarını her iki çıktı çerçevesinde aynı başlıklara vererek DGCNN pilotunun payını belirle.
+- [x] Aynı 8.715 geometri beş başlıkta her iki çıktı çerçevesinde A100 üzerinde okundu. Merkez ve yarıçapın geri verilmesi 7,24 puanlık açığın 0,43 puanını kapattı. [Tam eşli sonuç](scan_native_frame_replay_20261202.md)
 
 ## 2026-12-02 — Eski LION ile yeni yüzey onaylı LION ScanObjectNN-C’de nasıl karşılaştırılıyor?
 
 - [x] Bağımsız A100'de eşli tam test başlatıldı, ilk 64 özgün ID'nin iki kolu Mac'e indirildi ve kontrol edildi.
-- [ ] 8.715 eşli tahminin tamamını arşivden doğrula ve farkları bozulma başına raporla. [Canlı koşunun kimliği ve hazırlığı](lion_scan_surface_pm_20261202.md)
+- [x] 8.715 eşli tahmin arşivden doğrulandı. Aynı Point-MAE ile eski LION PM %37,61, yüzey onaylı LION PM %36,41. [Tam test ve bozulma başına rapor](lion_scan_surface_pm_20261202.md)
 
 ## 2026-12-02 — Eğitim alanı, sınıflandırıcı ve LION'un alanlar arası kazancı
 
@@ -27,6 +33,8 @@
 - [x] CloudFixer Tablo 5’te ScanNet’in hedef olduğu iki PointDA-10 yönü ve kaynak ağırlık eşleri belirlendi.
 - [x] Resmî ScanNet 1.769 test ID’si, iki kaynak DGCNN/prior hash’leri, sınıf sırası ve hazırlanan XYZ/maske/ind manifesti doğrulandı.
 - [x] ModelNet → ScanNet ve ShapeNet → ScanNet source-only, CUDA smoke, tam t50/PM ve Drive geri sayımı. Yerel DGCNN %52,97/%44,88, PM %7,46/%6,11, t0 %7,97/%6,78. [Tam test sonucu](pointda10_scannet_t50_20261201.md#tam-test-sonucu)
+
+- [x] Merkez ve birim standart sapma düzeltmesiyle 1.769 eşli nesnede ModelNet → ScanNet t50/CF %50,14/%52,23, ShapeNet → ScanNet %44,43/%42,85. [İki kaynaklı eşli karşılaştırma](pointda_plain_cf_20261202.md)
 
 ## 2026-11-30 — Hangi hızlı aday Point2Vec tam testinde t50 baseline’ını geçiyor?
 

@@ -1,0 +1,230 @@
+[
+  {
+    "head": "point2vec",
+    "n": 8715,
+    "counts": {
+      "source": 4998,
+      "cf": 4939,
+      "pm": 4014,
+      "source_cf": 5335,
+      "source_pm": 4951
+    },
+    "differences": {
+      "source_pm_minus_pm": {
+        "pp": 10.752,
+        "lo": 9.478,
+        "hi": 12.06
+      },
+      "source_cf_minus_cf": {
+        "pp": 4.544,
+        "lo": 3.58,
+        "hi": 5.542
+      },
+      "pm_minus_cf": {
+        "pp": -10.614,
+        "lo": -11.945,
+        "hi": -9.294
+      },
+      "source_pm_minus_cf": {
+        "pp": 0.138,
+        "lo": -1.205,
+        "hi": 1.48
+      },
+      "source_pm_minus_source_cf": {
+        "pp": -4.406,
+        "lo": -5.164,
+        "hi": -3.637
+      }
+    }
+  },
+  {
+    "head": "pointmae",
+    "n": 8715,
+    "counts": {
+      "source": 2916,
+      "cf": 3520,
+      "pm": 2756,
+      "source_cf": 3268,
+      "source_pm": 2889
+    },
+    "differences": {
+      "source_pm_minus_pm": {
+        "pp": 1.526,
+        "lo": 0.585,
+        "hi": 2.524
+      },
+      "source_cf_minus_cf": {
+        "pp": -2.892,
+        "lo": -3.798,
+        "hi": -2.019
+      },
+      "pm_minus_cf": {
+        "pp": -8.766,
+        "lo": -10.212,
+        "hi": -7.355
+      },
+      "source_pm_minus_cf": {
+        "pp": -7.24,
+        "lo": -8.526,
+        "hi": -5.967
+      },
+      "source_pm_minus_source_cf": {
+        "pp": -4.349,
+        "lo": -5.267,
+        "hi": -3.477
+      }
+    }
+  },
+  {
+    "head": "dgcnn",
+    "n": 8715,
+    "counts": {
+      "source": 3026,
+      "cf": 3596,
+      "pm": 3385,
+      "source_cf": 3419,
+      "source_pm": 3334
+    },
+    "differences": {
+      "source_pm_minus_pm": {
+        "pp": -0.585,
+        "lo": -1.629,
+        "hi": 0.459
+      },
+      "source_cf_minus_cf": {
+        "pp": -2.031,
+        "lo": -2.869,
+        "hi": -1.182
+      },
+      "pm_minus_cf": {
+        "pp": -2.421,
+        "lo": -3.511,
+        "hi": -1.308
+      },
+      "source_pm_minus_cf": {
+        "pp": -3.006,
+        "lo": -4.119,
+        "hi": -1.905
+      },
+      "source_pm_minus_source_cf": {
+        "pp": -0.975,
+        "lo": -1.71,
+        "hi": -0.218
+      }
+    }
+  },
+  {
+    "head": "curvenet",
+    "n": 8715,
+    "counts": {
+      "source": 4539,
+      "cf": 5129,
+      "pm": 4638,
+      "source_cf": 5080,
+      "source_pm": 4745
+    },
+    "differences": {
+      "source_pm_minus_pm": {
+        "pp": 1.228,
+        "lo": 0.493,
+        "hi": 1.962
+      },
+      "source_cf_minus_cf": {
+        "pp": -0.562,
+        "lo": -1.216,
+        "hi": 0.115
+      },
+      "pm_minus_cf": {
+        "pp": -5.634,
+        "lo": -6.736,
+        "hi": -4.532
+      },
+      "source_pm_minus_cf": {
+        "pp": -4.406,
+        "lo": -5.427,
+        "hi": -3.339
+      },
+      "source_pm_minus_source_cf": {
+        "pp": -3.844,
+        "lo": -4.578,
+        "hi": -3.11
+      }
+    }
+  },
+  {
+    "head": "pointnext",
+    "n": 8715,
+    "counts": {
+      "source": 4427,
+      "cf": 4646,
+      "pm": 3884,
+      "source_cf": 4801,
+      "source_pm": 4410
+    },
+    "differences": {
+      "source_pm_minus_pm": {
+        "pp": 6.036,
+        "lo": 4.945,
+        "hi": 7.126
+      },
+      "source_cf_minus_cf": {
+        "pp": 1.779,
+        "lo": 0.895,
+        "hi": 2.685
+      },
+      "pm_minus_cf": {
+        "pp": -8.744,
+        "lo": -10.063,
+        "hi": -7.447
+      },
+      "source_pm_minus_cf": {
+        "pp": -2.708,
+        "lo": -3.936,
+        "hi": -1.457
+      },
+      "source_pm_minus_source_cf": {
+        "pp": -4.487,
+        "lo": -5.301,
+        "hi": -3.672
+      }
+    }
+  },
+  {
+    "head": "all",
+    "n": 43575,
+    "counts": {
+      "source": 19906,
+      "cf": 21830,
+      "pm": 18677,
+      "source_cf": 21903,
+      "source_pm": 20329
+    },
+    "differences": {
+      "source_pm_minus_pm": {
+        "pp": 3.791,
+        "lo": 3.167,
+        "hi": 4.429
+      },
+      "source_cf_minus_cf": {
+        "pp": 0.168,
+        "lo": -0.365,
+        "hi": 0.716
+      },
+      "pm_minus_cf": {
+        "pp": -7.236,
+        "lo": -7.95,
+        "hi": -6.506
+      },
+      "source_pm_minus_cf": {
+        "pp": -3.445,
+        "lo": -4.202,
+        "hi": -2.674
+      },
+      "source_pm_minus_source_cf": {
+        "pp": -3.612,
+        "lo": -4.039,
+        "hi": -3.181
+      }
+    }
+  }
+]
