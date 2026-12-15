@@ -1,3 +1,7 @@
+## 15 Aralık 2026 — yüzey kontrolünün katkı sınırı
+
+[Paper/Code/Run/Inference] Ara tahminden tek poz önerisi, bozuk gözlemden yüzey onayı ve aynı dönüşün zincire aktarımı birlikte araştırma katkısı adayı. Eşli 512 nesnede Rotation +18,49, kalan 14 tür +0,01 puan. Bu testte karşılaştırıcı dönüşsüz SCD + PM. Yüzey kontrolü ile zincire taşımanın ayrı faydaları açık. [Öncüller, güncel kanıt ve ayırt edici deneyler](publication_readiness_20261215.md)
+
 ## 2026-11-29 — yüzey onaylı t50 PCA + geç PM
 
 [User report/Decision/Inference] Yeni çalışma referansı, donmuş XYZ diffusion zincirinde tek bir t50 poz önerisini gözlemin yerel yüzeyleriyle doğrular. Rotation’da önceki SCD + PM’ye göre artış, karşılaştırılabilir dört modelin tamamında görüldü. Background ve CurveNet’in plain CloudFixer karşısındaki genel kaybı, geometri politikasının sınırlarını gösteriyor. [Yöntem sözleşmesi](current_baseline.md) · [Model ve bozulma bazında değerlendirme](cloudfixer_surface_four_models_20261128.md#tam-test-sonucu)

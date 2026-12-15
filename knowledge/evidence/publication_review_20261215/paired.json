@@ -1,0 +1,754 @@
+{
+  "modelnet_pm_vs_t0_five": {
+    "n": 185100,
+    "correct": 137075,
+    "reference": 136207,
+    "fixes": 2754,
+    "breaks": 1886,
+    "pp": 0.4689,
+    "lo": 0.3874,
+    "hi": 0.5521
+  },
+  "three_seed0_cf_all15": {
+    "n": 111060,
+    "correct": 82247,
+    "reference": 82269,
+    "fixes": 5933,
+    "breaks": 5955,
+    "pp": -0.0198,
+    "lo": -0.3151,
+    "hi": 0.2783
+  },
+  "three_seed0_cf_rotation": {
+    "n": 7404,
+    "correct": 5166,
+    "reference": 5486,
+    "fixes": 624,
+    "breaks": 944,
+    "pp": -4.322,
+    "lo": -5.6456,
+    "hi": -3.0254
+  },
+  "three_seed0_cf_other14": {
+    "n": 103656,
+    "correct": 77081,
+    "reference": 76783,
+    "fixes": 5309,
+    "breaks": 5011,
+    "pp": 0.2875,
+    "lo": -0.0087,
+    "hi": 0.5837
+  },
+  "three_seed0_scd_pm_all15": {
+    "n": 111060,
+    "correct": 82247,
+    "reference": 81319,
+    "fixes": 4817,
+    "breaks": 3889,
+    "pp": 0.8356,
+    "lo": 0.6456,
+    "hi": 1.0238
+  },
+  "three_seed0_scd_pm_rotation": {
+    "n": 7404,
+    "correct": 5166,
+    "reference": 4303,
+    "fixes": 1100,
+    "breaks": 237,
+    "pp": 11.6559,
+    "lo": 10.4943,
+    "hi": 12.8714
+  },
+  "three_seed0_scd_pm_other14": {
+    "n": 103656,
+    "correct": 77081,
+    "reference": 77016,
+    "fixes": 3717,
+    "breaks": 3652,
+    "pp": 0.0627,
+    "lo": -0.1177,
+    "hi": 0.2441
+  },
+  "point2vec_seed2_cf_all15": {
+    "n": 37020,
+    "correct": 28261,
+    "reference": 28596,
+    "fixes": 1539,
+    "breaks": 1874,
+    "pp": -0.9049,
+    "lo": -1.2777,
+    "hi": -0.5348
+  },
+  "point2vec_seed2_cf_rotation": {
+    "n": 2468,
+    "correct": 1603,
+    "reference": 1715,
+    "fixes": 252,
+    "breaks": 364,
+    "pp": -4.5381,
+    "lo": -6.5235,
+    "hi": -2.5932
+  },
+  "point2vec_seed2_cf_other14": {
+    "n": 34552,
+    "correct": 26658,
+    "reference": 26881,
+    "fixes": 1287,
+    "breaks": 1510,
+    "pp": -0.6454,
+    "lo": -1.013,
+    "hi": -0.2836
+  },
+  "point2vec_seed2_scd_pm_all15": {
+    "n": 37020,
+    "correct": 28261,
+    "reference": 27748,
+    "fixes": 1405,
+    "breaks": 892,
+    "pp": 1.3857,
+    "lo": 1.1237,
+    "hi": 1.6505
+  },
+  "point2vec_seed2_scd_pm_rotation": {
+    "n": 2468,
+    "correct": 1603,
+    "reference": 1186,
+    "fixes": 464,
+    "breaks": 47,
+    "pp": 16.8963,
+    "lo": 15.235,
+    "hi": 18.5981
+  },
+  "point2vec_seed2_scd_pm_other14": {
+    "n": 34552,
+    "correct": 26658,
+    "reference": 26562,
+    "fixes": 941,
+    "breaks": 845,
+    "pp": 0.2778,
+    "lo": 0.0289,
+    "hi": 0.5267
+  },
+  "four_mixed_cf_all15": {
+    "n": 148080,
+    "correct": 110508,
+    "reference": 110865,
+    "fixes": 7472,
+    "breaks": 7829,
+    "pp": -0.2411,
+    "lo": -0.5132,
+    "hi": 0.029
+  },
+  "four_mixed_cf_rotation": {
+    "n": 9872,
+    "correct": 6769,
+    "reference": 7201,
+    "fixes": 876,
+    "breaks": 1308,
+    "pp": -4.376,
+    "lo": -5.7131,
+    "hi": -3.0794
+  },
+  "four_mixed_cf_other14": {
+    "n": 138208,
+    "correct": 103739,
+    "reference": 103664,
+    "fixes": 6596,
+    "breaks": 6521,
+    "pp": 0.0543,
+    "lo": -0.2185,
+    "hi": 0.322
+  },
+  "four_mixed_scd_pm_all15": {
+    "n": 148080,
+    "correct": 110508,
+    "reference": 109067,
+    "fixes": 6222,
+    "breaks": 4781,
+    "pp": 0.9731,
+    "lo": 0.8117,
+    "hi": 1.1365
+  },
+  "four_mixed_scd_pm_rotation": {
+    "n": 9872,
+    "correct": 6769,
+    "reference": 5489,
+    "fixes": 1564,
+    "breaks": 284,
+    "pp": 12.966,
+    "lo": 11.8312,
+    "hi": 14.1511
+  },
+  "four_mixed_scd_pm_other14": {
+    "n": 138208,
+    "correct": 103739,
+    "reference": 103578,
+    "fixes": 4658,
+    "breaks": 4497,
+    "pp": 0.1165,
+    "lo": -0.0347,
+    "hi": 0.2656
+  },
+  "four_mixed_cf_uniform": {
+    "n": 9872,
+    "correct": 8804,
+    "reference": 8775,
+    "fixes": 293,
+    "breaks": 264,
+    "pp": 0.2938,
+    "lo": -0.2532,
+    "hi": 0.8205
+  },
+  "four_mixed_cf_gaussian": {
+    "n": 9872,
+    "correct": 8828,
+    "reference": 8778,
+    "fixes": 306,
+    "breaks": 256,
+    "pp": 0.5065,
+    "lo": -0.0506,
+    "hi": 1.0636
+  },
+  "four_mixed_cf_background": {
+    "n": 9872,
+    "correct": 5035,
+    "reference": 6342,
+    "fixes": 402,
+    "breaks": 1709,
+    "pp": -13.2395,
+    "lo": -14.2322,
+    "hi": -12.2769
+  },
+  "four_mixed_cf_impulse": {
+    "n": 9872,
+    "correct": 8878,
+    "reference": 8804,
+    "fixes": 329,
+    "breaks": 255,
+    "pp": 0.7496,
+    "lo": 0.2127,
+    "hi": 1.2966
+  },
+  "four_mixed_cf_upsampling": {
+    "n": 9872,
+    "correct": 8854,
+    "reference": 8764,
+    "fixes": 321,
+    "breaks": 231,
+    "pp": 0.9117,
+    "lo": 0.3647,
+    "hi": 1.4688
+  },
+  "four_mixed_cf_distortion_rbf": {
+    "n": 9872,
+    "correct": 8041,
+    "reference": 8084,
+    "fixes": 453,
+    "breaks": 496,
+    "pp": -0.4356,
+    "lo": -1.1447,
+    "hi": 0.2634
+  },
+  "four_mixed_cf_distortion_rbf_inv": {
+    "n": 9872,
+    "correct": 8235,
+    "reference": 8270,
+    "fixes": 393,
+    "breaks": 428,
+    "pp": -0.3545,
+    "lo": -1.0028,
+    "hi": 0.3039
+  },
+  "four_mixed_cf_density": {
+    "n": 9872,
+    "correct": 7300,
+    "reference": 6943,
+    "fixes": 792,
+    "breaks": 435,
+    "pp": 3.6163,
+    "lo": 2.8566,
+    "hi": 4.376
+  },
+  "four_mixed_cf_density_inc": {
+    "n": 9872,
+    "correct": 8521,
+    "reference": 8480,
+    "fixes": 436,
+    "breaks": 395,
+    "pp": 0.4153,
+    "lo": -0.2735,
+    "hi": 1.1143
+  },
+  "four_mixed_cf_shear": {
+    "n": 9872,
+    "correct": 7632,
+    "reference": 7741,
+    "fixes": 487,
+    "breaks": 596,
+    "pp": -1.1041,
+    "lo": -1.874,
+    "hi": -0.3343
+  },
+  "four_mixed_cf_cutout": {
+    "n": 9872,
+    "correct": 7933,
+    "reference": 7462,
+    "fixes": 836,
+    "breaks": 365,
+    "pp": 4.7711,
+    "lo": 4.0113,
+    "hi": 5.5612
+  },
+  "four_mixed_cf_distortion": {
+    "n": 9872,
+    "correct": 7799,
+    "reference": 7885,
+    "fixes": 473,
+    "breaks": 559,
+    "pp": -0.8712,
+    "lo": -1.6309,
+    "hi": -0.1216
+  },
+  "four_mixed_cf_occlusion": {
+    "n": 9872,
+    "correct": 4025,
+    "reference": 3787,
+    "fixes": 501,
+    "breaks": 263,
+    "pp": 2.4109,
+    "lo": 1.7727,
+    "hi": 3.0392
+  },
+  "four_mixed_cf_lidar": {
+    "n": 9872,
+    "correct": 3854,
+    "reference": 3549,
+    "fixes": 574,
+    "breaks": 269,
+    "pp": 3.0895,
+    "lo": 2.4412,
+    "hi": 3.7581
+  },
+  "dgcnn_vs_cf": {
+    "n": 37020,
+    "correct": 26625,
+    "reference": 26387,
+    "fixes": 2191,
+    "breaks": 1953,
+    "pp": 0.6429,
+    "lo": 0.2188,
+    "hi": 1.0616
+  },
+  "curvenet_vs_cf": {
+    "n": 37020,
+    "correct": 27648,
+    "reference": 28110,
+    "fixes": 1556,
+    "breaks": 2018,
+    "pp": -1.248,
+    "lo": -1.6478,
+    "hi": -0.8563
+  },
+  "pointnext_vs_cf": {
+    "n": 37020,
+    "correct": 27974,
+    "reference": 27772,
+    "fixes": 2186,
+    "breaks": 1984,
+    "pp": 0.5457,
+    "lo": 0.0972,
+    "hi": 0.9914
+  },
+  "point2vec_vs_cf": {
+    "n": 37020,
+    "correct": 28261,
+    "reference": 28596,
+    "fixes": 1539,
+    "breaks": 1874,
+    "pp": -0.9049,
+    "lo": -1.2777,
+    "hi": -0.5348
+  },
+  "scan_pm_vs_t0_five": {
+    "n": 43575,
+    "correct": 18677,
+    "reference": 18674,
+    "fixes": 854,
+    "breaks": 851,
+    "pp": 0.0069,
+    "lo": -0.1882,
+    "hi": 0.2042
+  },
+  "scan_five_vs_cf": {
+    "n": 43575,
+    "correct": 18677,
+    "reference": 21830,
+    "fixes": 2029,
+    "breaks": 5182,
+    "pp": -7.2358,
+    "lo": -7.9587,
+    "hi": -6.5267
+  },
+  "scan_five_cf_uniform": {
+    "n": 2905,
+    "correct": 1278,
+    "reference": 1529,
+    "fixes": 100,
+    "breaks": 351,
+    "pp": -8.6403,
+    "lo": -10.1205,
+    "hi": -7.1601
+  },
+  "scan_five_cf_gaussian": {
+    "n": 2905,
+    "correct": 1272,
+    "reference": 1523,
+    "fixes": 99,
+    "breaks": 350,
+    "pp": -8.6403,
+    "lo": -10.1893,
+    "hi": -7.0568
+  },
+  "scan_five_cf_background": {
+    "n": 2905,
+    "correct": 963,
+    "reference": 1288,
+    "fixes": 152,
+    "breaks": 477,
+    "pp": -11.1876,
+    "lo": -13.012,
+    "hi": -9.3632
+  },
+  "scan_five_cf_impulse": {
+    "n": 2905,
+    "correct": 1410,
+    "reference": 1827,
+    "fixes": 116,
+    "breaks": 533,
+    "pp": -14.3546,
+    "lo": -16.3511,
+    "hi": -12.3924
+  },
+  "scan_five_cf_upsampling": {
+    "n": 2905,
+    "correct": 1375,
+    "reference": 1723,
+    "fixes": 107,
+    "breaks": 455,
+    "pp": -11.9793,
+    "lo": -13.8382,
+    "hi": -10.1885
+  },
+  "scan_five_cf_distortion_rbf": {
+    "n": 2905,
+    "correct": 1460,
+    "reference": 1680,
+    "fixes": 154,
+    "breaks": 374,
+    "pp": -7.5731,
+    "lo": -9.3976,
+    "hi": -5.7831
+  },
+  "scan_five_cf_distortion_rbf_inv": {
+    "n": 2905,
+    "correct": 1514,
+    "reference": 1755,
+    "fixes": 134,
+    "breaks": 375,
+    "pp": -8.296,
+    "lo": -9.9828,
+    "hi": -6.5404
+  },
+  "scan_five_cf_density": {
+    "n": 2905,
+    "correct": 1447,
+    "reference": 1615,
+    "fixes": 157,
+    "breaks": 325,
+    "pp": -5.7831,
+    "lo": -7.3666,
+    "hi": -4.2341
+  },
+  "scan_five_cf_density_inc": {
+    "n": 2905,
+    "correct": 1700,
+    "reference": 1748,
+    "fixes": 203,
+    "breaks": 251,
+    "pp": -1.6523,
+    "lo": -3.3046,
+    "hi": 0.0344
+  },
+  "scan_five_cf_shear": {
+    "n": 2905,
+    "correct": 1532,
+    "reference": 1698,
+    "fixes": 166,
+    "breaks": 332,
+    "pp": -5.7143,
+    "lo": -7.333,
+    "hi": -4.062
+  },
+  "scan_five_cf_rotation": {
+    "n": 2905,
+    "correct": 1209,
+    "reference": 1598,
+    "fixes": 132,
+    "breaks": 521,
+    "pp": -13.3907,
+    "lo": -15.4561,
+    "hi": -11.3253
+  },
+  "scan_five_cf_cutout": {
+    "n": 2905,
+    "correct": 1552,
+    "reference": 1616,
+    "fixes": 195,
+    "breaks": 259,
+    "pp": -2.2031,
+    "lo": -3.7177,
+    "hi": -0.7229
+  },
+  "scan_five_cf_distortion": {
+    "n": 2905,
+    "correct": 1519,
+    "reference": 1762,
+    "fixes": 162,
+    "breaks": 405,
+    "pp": -8.3649,
+    "lo": -10.2246,
+    "hi": -6.506
+  },
+  "scan_five_cf_occlusion": {
+    "n": 2905,
+    "correct": 225,
+    "reference": 254,
+    "fixes": 76,
+    "breaks": 105,
+    "pp": -0.9983,
+    "lo": -2.031,
+    "hi": 0.0
+  },
+  "scan_five_cf_lidar": {
+    "n": 2905,
+    "correct": 221,
+    "reference": 214,
+    "fixes": 76,
+    "breaks": 69,
+    "pp": 0.241,
+    "lo": -0.654,
+    "hi": 1.136
+  },
+  "paired512_all15": {
+    "n": 23040,
+    "correct": 17312,
+    "reference": 17026,
+    "fixes": 321,
+    "breaks": 35,
+    "pp": 1.2413,
+    "lo": 0.9592,
+    "hi": 1.5148
+  },
+  "paired512_rotation": {
+    "n": 1536,
+    "correct": 992,
+    "reference": 708,
+    "fixes": 284,
+    "breaks": 0,
+    "pp": 18.4896,
+    "lo": 15.3646,
+    "hi": 21.6146
+  },
+  "paired512_clean": {
+    "n": 1536,
+    "correct": 1403,
+    "reference": 1403,
+    "fixes": 0,
+    "breaks": 0,
+    "pp": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+  },
+  "paired512_other14": {
+    "n": 21504,
+    "correct": 16320,
+    "reference": 16318,
+    "fixes": 37,
+    "breaks": 35,
+    "pp": 0.0093,
+    "lo": -0.1815,
+    "hi": 0.1628
+  },
+  "paired512_except_rotation_shear": {
+    "n": 19968,
+    "correct": 15138,
+    "reference": 15158,
+    "fixes": 11,
+    "breaks": 31,
+    "pp": -0.1002,
+    "lo": -0.2905,
+    "hi": 0.0402
+  },
+  "paired512_rotation_by_class_objects_and_net_correct": {
+    "airplane": [
+      16,
+      0
+    ],
+    "bathtub": [
+      12,
+      21
+    ],
+    "bed": [
+      15,
+      19
+    ],
+    "bench": [
+      2,
+      0
+    ],
+    "bookshelf": [
+      22,
+      30
+    ],
+    "bottle": [
+      24,
+      0
+    ],
+    "bowl": [
+      5,
+      0
+    ],
+    "car": [
+      21,
+      10
+    ],
+    "chair": [
+      24,
+      0
+    ],
+    "cone": [
+      4,
+      0
+    ],
+    "cup": [
+      6,
+      3
+    ],
+    "curtain": [
+      1,
+      3
+    ],
+    "desk": [
+      16,
+      7
+    ],
+    "door": [
+      5,
+      7
+    ],
+    "dresser": [
+      18,
+      17
+    ],
+    "flower_pot": [
+      2,
+      0
+    ],
+    "glass_box": [
+      23,
+      22
+    ],
+    "guitar": [
+      26,
+      11
+    ],
+    "keyboard": [
+      3,
+      9
+    ],
+    "lamp": [
+      6,
+      0
+    ],
+    "laptop": [
+      2,
+      0
+    ],
+    "mantel": [
+      18,
+      9
+    ],
+    "monitor": [
+      19,
+      0
+    ],
+    "night_stand": [
+      16,
+      10
+    ],
+    "person": [
+      9,
+      3
+    ],
+    "piano": [
+      28,
+      12
+    ],
+    "plant": [
+      19,
+      0
+    ],
+    "radio": [
+      2,
+      0
+    ],
+    "range_hood": [
+      22,
+      12
+    ],
+    "sink": [
+      4,
+      9
+    ],
+    "sofa": [
+      21,
+      10
+    ],
+    "stairs": [
+      3,
+      0
+    ],
+    "stool": [
+      4,
+      0
+    ],
+    "table": [
+      26,
+      25
+    ],
+    "tent": [
+      2,
+      0
+    ],
+    "toilet": [
+      22,
+      1
+    ],
+    "tv_stand": [
+      19,
+      20
+    ],
+    "vase": [
+      17,
+      1
+    ],
+    "wardrobe": [
+      6,
+      12
+    ],
+    "xbox": [
+      2,
+      1
+    ]
+  }
+}

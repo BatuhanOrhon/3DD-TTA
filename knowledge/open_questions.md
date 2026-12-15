@@ -1,3 +1,9 @@
+## 2026-12-15 — yöntem makalesinde hangi iddia destekleniyor?
+
+- [x] [Eşli yeniden sayım ve literatür değerlendirmesi](publication_readiness_20261215.md) önceki SCD + PM, plain CF ve aynı yörüngenin gerçek t0 kararlarını ayırdı.
+- [ ] Aynı PCA önerisi altında yüzey kontrolü kaldırıldığında veya normaller t50’den çıkarıldığında, Rotation dışındaki kayıplar artıyor mu? Kabul edilen R’yi yalnız çıktıya uygulamak yeterli mi?
+- [ ] Önceden sabitlenmiş, eşit maliyetli çoklu tohum karşılaştırmasında ve bağımsız nesnelerde sonuç korunuyor mu? Point2Vec Rotation’da yayımlanan CF ile yerel CF farkı hangi koşullara duyarlı?
+
 ## 2026-12-04 — ScanObjectNN-C okuyucusu veya çıktı işlemi farkı açıklıyor mu?
 
 - [x] CloudFixer'ın ayrı Scan test sınıfı ve BFTT3D'nin test sınıfı aynı 8.715 bozuk ve 581 temiz girdinin XYZ baytları ile etiketlerini koruyor. adapt.py içindeki veri kümesi seçimi ve başlık çağrıları izlendi.

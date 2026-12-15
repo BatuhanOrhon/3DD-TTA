@@ -1,3 +1,5 @@
+**[Run/Inference, 15 Aralık 2026] [Yayın kararı, katkıların kaynakları ve öncelikli deneyler](publication_readiness_20261215.md).** Tam ModelNet40-C referansı olan dört modelde t50 + geç PM, önceki SCD + PM’ye göre +0,97, plain CloudFixer’a göre −0,24 puan. Eşli 512 nesnelik panelde artışın neredeyse tamamı Rotation’da. Scan’deki kayıp sürüyor. Yöntem değişmedi. [Nesne düzeyinde yeni eşli sayımlar](evidence/publication_review_20261215/paired.json)
+
 **[Run/Code, 4 Aralık 2026] ScanObjectNN-C için CloudFixer ve BFTT3D okuyucuları 8.715 bozuk ve 581 temiz örnekte aynı XYZ ve etiketleri verdi.** İki yöntemde de gözlem ile düzeltmenin olasılıklarını eşit ortalamak beş modelde t50'yi %42,86'dan %46,65'e, CloudFixer'ı %50,10'dan %50,27'ye taşıdı. [Çıktı kontrolü, difüzyon girişi ve yörünge deneyi](scan_axis_20261204.md)
 
 **[Decision, 4 Aralık 2026]** PointDA giriş düzeltmesi, ModelNet40-C’deki yakın sonuçlar ve açık ScanObjectNN-C araştırma sorusu [güncel baseline kaydında](current_baseline.md#pointda-10-scannet-ve-scanobjectnn-c-için-ön-işleme) birlikte açıklanıyor.
