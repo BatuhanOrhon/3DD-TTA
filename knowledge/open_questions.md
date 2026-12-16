@@ -1,3 +1,11 @@
+## 2026-12-17 — [Point2Vec pilotlarından sonra](publication_pilots_20261217.md)
+
+- [x] Kabul aralığı ve gerçek hareket sınırını ayır. Çapraz 45° ve z 60° için genişletmenin etkileri ters. Simetriye duyarlı uzaklık ve SO(3) açısı birlikte sayıldı.
+- [x] Yüzey onayını kaldırmak diğer 14'te net 85 kayba yol açtı. Gözlemden teklif aynı 15 tür toplamını verdi.
+- [x] ScanObjectNN-C’de XYZ önseli × yöntem etkileşimini aynı girdiler üzerinde sınadık. Fark −0,94 [−5,56, +3,65] puan.
+- [ ] Ayrık örneklerde Point2Vec ve DGCNN için D, F, veto, 60° kabul / 30° hareket, çift işaret ve sıra dengeli maliyet kıyası.
+- [ ] Aynı mimari ve eşli nesnelerle XYZ ve LION aktarımını, temiz zararı ve girdi korumayı ölç. Önceki LION ve ScanNet tablolarını ayrı raporla.
+
 ## 2026-12-15 — yöntem makalesinde hangi iddia destekleniyor?
 
 - [x] [Eşli yeniden sayım ve literatür değerlendirmesi](publication_readiness_20261215.md) önceki SCD + PM, plain CF ve aynı yörüngenin gerçek t0 kararlarını ayırdı.

@@ -723,3 +723,7 @@ independent Drive→host size/SHA/CRC readback passed (62members). OAuth/consent
 TTY and private Drive inventory were excluded. [Canonical proof](evidence/cloudfixer_multibackbone_20261122/a100_canonical_receipt.json),
 [archive proof](evidence/cloudfixer_multibackbone_20261122/a100_canonical_operational_archive_receipt.json),
 [execution/adaptations](cloudfixer_multibackbone_preparation_20261122.md).
+
+## 2026-12-17 — On hücre ve kesinti sonrası geri okuma
+
+[Run] [Point2Vec pilotlarında](publication_pilots_20261217.md) A100 r6 ve r120'de on hücre doğrulandı. r6'da güncel condacolab 0.2.0 Pixi'ye geçti, aynı VM'de 0.1.9 ile yeniden kuruldu. Hücre 8'de derleyici kitaplığı sırası nedeniyle ilk PVCNN denemesi durdu. Yalnız bu süreçte ortamın libstdc++ yolu öne alınıp hücre 8 ayrı tekrarlandı. r120'de bu yürütme uyarlamaları ve kullanıcı Drive izniyle on hücre, CUDA 12.1, GCC 11.4, PyTorch 2.1.2+cu121, EMD, Chamfer, PointNet++, PVCNN, temiz ve bozuk veriler geçti. Yalnız hücre 2'nin bilinen fastrlock hatası ertelendi. Depodaki on hücrenin hiç uyarlama olmadan çalıştığı sonucu çıkarılmamalı. Scan için ayrı veri makbuzu ve dondurulmuş ağırlıklar doğrulandı. r6'dan kurtarılan 382 blokta özet, ayarlar ve kimlikler eşleşti. Yeniden üretim ayrıntıları deney dalında saklandı.

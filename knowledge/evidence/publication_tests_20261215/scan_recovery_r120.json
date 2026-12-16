@@ -1,0 +1,39 @@
+{
+  "run_id": "20261215T203248Z_scan_modelnet40_base",
+  "session": "tta-review-scan-a100-20261216-r120",
+  "prior_session": "tta-review-scan-a100-20261215-r6",
+  "prior_boot": "e5f7e28e-9743-494a-adb5-bc6d06f6d917",
+  "config": "140923b8996157cf110160fde492ecd7b0de69ed8673f7d94b7926a5cda28a87",
+  "package": "4d2327e1224590168fb998631e98bad4c5f219480ab4d88eabc0f35c83d2781b",
+  "blocks_expected": 384,
+  "blocks_checked": 382,
+  "logged": 309,
+  "sidecars_remote": 73,
+  "pairs": 3056,
+  "missing": [
+    "lidar_5_s2_b048.npz",
+    "lidar_5_s2_b056.npz"
+  ],
+  "remaining_ids": [
+    221,
+    227,
+    149,
+    206,
+    562,
+    168,
+    290,
+    58,
+    281,
+    18,
+    83,
+    23,
+    414,
+    455,
+    551,
+    262
+  ],
+  "sha256_sorted_block_ledger": "aa22805038a7a55824a47cdd5cf3d2ffb869efcda7a5dae268d4671d04f11ec5",
+  "local": "result/scanobjectnn_c/publication_tests_20261215/partial_r6",
+  "readback_script": "f1be0f545fb6dbf70801cbf6a6dbc6dbcd29a8e923dc61171dd238b6d8cb1972",
+  "readback_log": "3f305d92e32b82b72d86c2bcf84e91a35a6b6bf6af68b52ec81e575a22bd92db"
+}

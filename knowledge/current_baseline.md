@@ -6,6 +6,8 @@
 
 [User report/Decision, 1 Aralık 2026] Kullanıcı t50 + eşit geç PM baseline’ını korudu. N8/K80/t60 + eşit PM aday statüsünde kaldı. Sıradaki transfer hedefi CloudFixer’ın PointDA-10 ScanNet test bölümüdür. [Aday sonuçları](point2vec_full_candidates_20261130.md#tam-test-sonucu) · [ScanNet protokolü](cloudfixer_scannet_scanobjectnn_lion_provenance_20261122.md#6-pointda-10-scannet-hedefi-için-t50-protokolü)
 
+[Run/Inference, 17 Aralık 2026] [Dört geliştirme pilotu ve açı grafiği](publication_pilots_20261217.md) sonrasında 5–30° ve geç PM referansı korundu. 60° kabul / 30° hareket yalnızca doğrulanacak aday. Pilotlar aşağıdaki tam test tablolarını değiştirmez.
+
 ### Tam testte ölçülen doğruluk
 
 [Run] ModelNet40-C şiddet 5, 15 bozulma × 2.468 nesne. Her satırın paydası 37.020’dir. Clean örnekler dışarıda tutuldu. Son iki sütun aynı modelin tarihsel referansına göre yüzde puan farkıdır.
