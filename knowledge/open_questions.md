@@ -1,9 +1,16 @@
+## 2026-12-17 — [Ayrık nesnelerde doğrulama](publication_confirm_20261217.md)
+
+- [x] Point2Vec ve DGCNN'de D−A artışı Rotation'a özgü. D−B diğer 14 türde +2,27 ve +1,64 puan. D−F farkı +0,03 ve 0,00.
+- [x] Çift yönlü açı ve dengeli süre deneyi tamamlandı. Eksen seçimi z ±60° kaybını azalttı. İki modelde de sıfırlayamadı. 5–30° değişmedi.
+- [x] Scan Point-MAE LION−XYZ farkı t0 +4,69, geç PM +4,78 puan. Tek tohumlu arşiv kontrolü nedenselliği ayırmıyor.
+- [ ] Tam panelde Point-MAE CF30 ile çoklu tohum, iki ek mimaride D / F ve aynı maliyet kontrolü. Eksen seçimi tek geçişte denenmeli. Scan'de eşleşen FPS ve temiz test bekliyor.
+
 ## 2026-12-17 — [Point2Vec pilotlarından sonra](publication_pilots_20261217.md)
 
 - [x] Kabul aralığı ve gerçek hareket sınırını ayır. Çapraz 45° ve z 60° için genişletmenin etkileri ters. Simetriye duyarlı uzaklık ve SO(3) açısı birlikte sayıldı.
 - [x] Yüzey onayını kaldırmak diğer 14'te net 85 kayba yol açtı. Gözlemden teklif aynı 15 tür toplamını verdi.
 - [x] ScanObjectNN-C’de XYZ önseli × yöntem etkileşimini aynı girdiler üzerinde sınadık. Fark −0,94 [−5,56, +3,65] puan.
-- [ ] Ayrık örneklerde Point2Vec ve DGCNN için D, F, veto, 60° kabul / 30° hareket, çift işaret ve sıra dengeli maliyet kıyası.
+- [x] Ayrık örneklerde Point2Vec ve DGCNN için D, F, veto, 60° kabul / 30° hareket, çift işaret ve sıra dengeli maliyet kıyası.
 - [ ] Aynı mimari ve eşli nesnelerle XYZ ve LION aktarımını, temiz zararı ve girdi korumayı ölç. Önceki LION ve ScanNet tablolarını ayrı raporla.
 
 ## 2026-12-15 — yöntem makalesinde hangi iddia destekleniyor?

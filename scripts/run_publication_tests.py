@@ -89,8 +89,36 @@ def setup(args):
                            directory=directory, labels=labels, pc=pc_utils, device_info=device, adapt=adapt)
 
 
+def use_dgcnn(env, root):
+    from pointnet2_ops import pointnet2_utils
+    from scripts import eval_multibackbone_source as src
+
+    manifest = json.loads((ROOT/'cfgs/confirm_dgcnn.json').read_bytes())
+    for name, digest in manifest['files'].items():
+        if file_sha(root/name) != digest:
+            raise ValueError('DGCNN source or weights mismatch: ' + name)
+    cfg = dict(manifest['config'], asset_root=str(root))
+    model = src.load_classifier(cfg, manifest)
+    if src.state_hash(model) != manifest['state']:
+        raise ValueError('Unexpected frozen DGCNN state')
+
+    def fps(points, count):
+        idx = pointnet2_utils.furthest_point_sample(points.contiguous(), count)
+        return pointnet2_utils.gather_operation(points.transpose(1,2).contiguous(), idx).transpose(1,2).contiguous()
+
+    def forward(x):
+        points = env.pc.rotate_shape_tensor(env.pc.scale_to_unit_cube_torch(x), 'x', np.pi/2)
+        pos, features = src.preprocess(points.contiguous(), cfg, fps)
+        return model(pos, features=features)
+
+    env.device_info['dgcnn'] = dict(classifier=cfg, state=manifest['state'],
+                                    native=src.file_identity(Path(pointnet2_utils._ext.__file__)))
+    env.head = forward
+    env.models = dict(prior=env.prior, dgcnn=model)
+
+
 def array_path(env, condition):
-    name = 'original' if condition in protocol.ANGLES else condition
+    name = 'original' if condition in protocol.ROTATIONS else condition
     return env.directory / ('data_' + name + '.npy')
 
 
@@ -98,7 +126,7 @@ def dataset(env, condition):
     points = np.load(array_path(env, condition), mmap_mode='r', allow_pickle=False)
     if len(points) != len(env.labels) or points.ndim != 3 or points.shape[-1] != 3:
         raise ValueError('Unexpected point array dimensions')
-    name = 'original' if condition in protocol.ANGLES else condition.rsplit('_', 1)[0]
+    name = 'original' if condition in protocol.ROTATIONS else condition.rsplit('_', 1)[0]
     return xyz_dataset(env.adapt, points, env.labels, name)
 
 
@@ -115,7 +143,7 @@ def item(env, data, condition, seed, ident):
     original = torch.tensor(data.pc_list[ident], device='cuda', dtype=x.dtype)[None]
     raw = env.pc.rotate_shape_tensor(original, 'x', -np.pi/2).contiguous()
     rotation = protocol.transform(condition, ident)
-    if condition in protocol.ANGLES:
+    if condition in protocol.ROTATIONS:
         x = x @ x.new_tensor(rotation)
         if condition.startswith('noisy_'):
             noise = np.random.default_rng(920000+ident).normal(0, .02, tuple(x.shape))
@@ -196,21 +224,42 @@ def residual_geometry(x, rotation, poses):
     return torch.stack(values).cpu().numpy()
 
 
-def evaluate(env, record, raw, rotation, arms, cf):
+def evaluate(env, record, raw, rotation, arms, cf, *, order_shift=None):
     rng, x, mask, ind = record
     k = 15 if len(env.labels) == 581 else 40
-    measured = []
+    metrics = {}
 
-    def measure(fn, *args):
+    def measure(name, fn, *args):
         result, sec, memory = timed(lambda: fn(*args))
-        measured.append((sec*1000, memory))
+        metrics[name] = (sec*1000, memory)
         return result
 
-    clouds, seeds, update, d = measure(standard, env, record, k)
-    probes = [seeds[0][i] for i in protocol.PROBES]
-    raw_score = measure(read, env.head, raw, probes[-1])
-    frame_score = measure(read, env.head, x, probes[-1])
-    fixed = [measure(plain, env, record, probes[-1], name, steps) for name, steps in cf.items()]
+    # Precompute the terminal FPS seed when CF is scheduled before the trajectory.
+    if order_shift is not None:
+        generator = torch.Generator(device='cpu').manual_seed(rng)
+        if not x.is_cuda:
+            torch.randn(x.shape, generator=generator, dtype=x.dtype)
+        terminal_seed = torch.randint(2**31, (501,), generator=generator, device='cpu')[0].item()
+    methods = ['D', *cf]
+    i = order_shift or 0
+    results = {}
+    for name in methods[i:] + methods[:i]:
+        if name == 'D':
+            clouds, seeds, update, d = measure('D', standard, env, record, k)
+            probes = [seeds[0][j] for j in protocol.PROBES]
+            if order_shift is not None and terminal_seed != probes[-1]:
+                raise ValueError('Unmatched classifier seed')
+            terminal_seed = probes[-1]
+            if order_shift is None:
+                raw_score = measure('raw', read, env.head, raw, terminal_seed)
+                frame_score = measure('frame', read, env.head, x, terminal_seed)
+        else:
+            results[name] = measure(name, plain, env, record, terminal_seed, name, cf[name])
+    if order_shift is not None:
+        raw_score = measure('raw', read, env.head, raw, terminal_seed)
+        frame_score = measure('frame', read, env.head, x, terminal_seed)
+    fixed = [results[name] for name in cf]
+    measured = [metrics[name] for name in ['D', 'raw', 'frame', *cf]]
     terminal = score_clouds(env.head, clouds[:, -1:].expand_as(clouds), seeds, num_classes=k)[0]
     identity = torch.eye(3, device=x.device, dtype=x.dtype)
     motion = x.new_tensor(update['pose'])
@@ -310,7 +359,13 @@ def run(args):
     args.output = args.out/'input_audit'
     if args.task == 'scan' and args.panel != 'base':
         raise ValueError('Only the locked Scan panel is available')
+    if args.head and (args.task != 'pose' or not args.confirm):
+        raise ValueError('Balanced controls require disjoint ModelNet40-C inputs')
+    if args.panel in ('signed','timing') and not args.head:
+        raise ValueError('Select a confirmation head')
     env = setup(args)
+    if args.head == 'dgcnn':
+        use_dgcnn(env, args.assets/'dgcnn')
     env.parallel = torch.nn.DataParallel(env.prior).eval()
     env.cosine = cosine_cf(env.adapt)
     weights = scan.verify_frozen(env.models)
@@ -321,7 +376,9 @@ def run(args):
     arrays = {array_path(env, c) for c in conditions}
     short, memory = calibrate(env, args.task, args.prior, args.out, boot)
     cf = dict(CF=30, short=short)
-    if args.task == 'pose' and args.panel == 'base':
+    if args.head:
+        cf = dict(CF=30, cf9=9, cf10=10)
+    elif args.task == 'pose' and args.panel == 'base':
         cf['cosine'] = 30
     key = str(time.time_ns())
     run_id = '20261215T203248Z_' + args.task + '_' + args.prior + '_' + output.name
@@ -334,6 +391,9 @@ def run(args):
                 classifier_calls=dict(D=3, raw=1, frame=1, **{k: 1 for k in cf}),
                 dataset={p.name: file_sha(p) for p in arrays},
                 source_sha256=args.package_sha, versions={k: env.device_info[k] for k in ('python', 'torch', 'numpy', 'cuda', 'cudnn')})
+    if args.head:
+        spec.update(head=args.head, order='cyclic by within-seed position + seed, raw and frame last',
+                    run_id='20261217T074035Z_'+args.head+'_'+output.name)
     digest = scan.seal_json(output, 'config.json', spec)
     scan.seal_json(output, 'environment_'+key+'.json', dict(boot=boot, memory=memory, device=env.device_info,
                     argv=sys.argv, deadline_epoch=args.deadline_epoch, config=digest))
@@ -350,10 +410,11 @@ def run(args):
                                 condition=cond, seed=seed, arms=arms, cf_names=list(cf), config=digest)
                 def compute():
                     rows = []
-                    for ident in group:
+                    for offset, ident in enumerate(group):
                         scan.deadline(args)
                         record, raw, rotation = item(env, data, cond, seed, int(ident))
-                        rows.append(evaluate(env, record, raw, rotation, arms, cf))
+                        shift = (start+offset+seed) % (len(cf)+1) if args.head else None
+                        rows.append(evaluate(env, record, raw, rotation, arms, cf, order_shift=shift))
                     return {k: np.stack([v[k] for v in rows]) for k in rows[0]}
                 row, h = scan.publish_block(output, name, expected, compute, protocol.validate, producer_boot=boot)
                 if sha(scan.contents(output, name)) != h:
@@ -375,6 +436,7 @@ if __name__ == '__main__':
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--assets', type=Path, required=True)
     p.add_argument('--official', type=Path, required=True)
+    p.add_argument('--head', choices=['point2vec', 'dgcnn'])
     p.add_argument('--confirm', action='store_true')
     p.add_argument('--package-sha', required=True)
     p.add_argument('--deadline-epoch', type=float, required=True)

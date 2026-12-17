@@ -11,7 +11,11 @@ SEEDS = (0, 1, 2)
 BLOCK = 8
 BASE = ['original'] + [c + '_5' for c in CORRUPTIONS]
 ANGLES = [f'{axis}_{d}' for d in (3, 10, 20, 30, 35, 45, 60, 90) for axis in ('z', 'xyz', 'noisy')]
+SIGNED = [f'{c}_{sign}' for c in ('z_30','z_60','xyz_45','noisy_45','xyz_60') for sign in ('pos','neg')]
+ROTATIONS = ANGLES + SIGNED
 PANELS = {
+    'signed': SIGNED,
+    'timing': ['background_5', 'upsampling_5', 'rotation_5'],
     'base': BASE,
     'angles': [f'rotation_{s}' for s in range(1, 5)] + ANGLES,
     'severity': [f'{c}_{s}' for s in range(1, 5) for c in CORRUPTIONS if c != 'rotation'],
@@ -33,6 +37,9 @@ def ids_for(task, confirmation=False):
 
 def transform(condition, ident):
     """Row vectors in the prior frame. XYZ rotates around a diagonal axis."""
+    if condition in SIGNED:
+        base, sign = condition.rsplit('_', 1)
+        return transform(base, int(sign == 'neg'))
     if condition not in ANGLES:
         return np.eye(3)
     axis, angle = condition.split('_')

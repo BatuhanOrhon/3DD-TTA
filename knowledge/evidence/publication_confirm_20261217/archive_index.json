@@ -1,0 +1,227 @@
+{
+  "20261217T134832Z_l4r3_dgcnn_base_confirm": {
+    "head": "dgcnn",
+    "path": "publication_confirm_l4_20261217_r3/controls/dgcnn",
+    "sha256": "854b0c33812b4ab75e8b6a87d1324978030e52d19403a9d0a6f2e21022a10163",
+    "source": "20e6138eecdc8fa60d9559ccc2a673ccf7a3bf98728dcd18862dbe60fb5284b9",
+    "blocks": 384,
+    "n": 3072,
+    "median_p95_ms": {
+      "D": [
+        227.939,
+        592.077
+      ],
+      "raw": [
+        7.228,
+        8.656
+      ],
+      "frame": [
+        7.002,
+        8.264
+      ],
+      "CF": [
+        800.49,
+        1965.951
+      ],
+      "cf9": [
+        245.8,
+        594.043
+      ],
+      "cf10": [
+        271.876,
+        659.3
+      ]
+    },
+    "weights": {
+      "dgcnn": "8cbefb805cd7422d88f96c40d7fad45967810c2f2b2eeac9332dc0244314bfa1",
+      "prior": "3e6684712d1ecd40fff7f3f27fcf163d44a26c359ec74c1c75ae87fd47038427"
+    },
+    "versions": {
+      "cuda": "12.1",
+      "cudnn": 8902,
+      "numpy": "1.24.4",
+      "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:45:18) [GCC 12.3.0]",
+      "torch": "2.1.2+cu121"
+    }
+  },
+  "20261217T134832Z_l4r3_dgcnn_signed_confirm": {
+    "head": "dgcnn",
+    "path": "publication_confirm_l4_20261217_r3/controls/dgcnn",
+    "sha256": "d7bbd43a4112c02574ef9162e9ed92d0aced10a3eece103ea1af2e2746aa3240",
+    "source": "20e6138eecdc8fa60d9559ccc2a673ccf7a3bf98728dcd18862dbe60fb5284b9",
+    "blocks": 240,
+    "n": 1920,
+    "median_p95_ms": {
+      "D": [
+        227.048,
+        238.541
+      ],
+      "raw": [
+        7.247,
+        7.544
+      ],
+      "frame": [
+        7.002,
+        7.305
+      ],
+      "CF": [
+        799.983,
+        810.301
+      ],
+      "cf9": [
+        245.724,
+        251.287
+      ],
+      "cf10": [
+        271.729,
+        277.949
+      ]
+    },
+    "weights": {
+      "dgcnn": "8cbefb805cd7422d88f96c40d7fad45967810c2f2b2eeac9332dc0244314bfa1",
+      "prior": "3e6684712d1ecd40fff7f3f27fcf163d44a26c359ec74c1c75ae87fd47038427"
+    },
+    "versions": {
+      "cuda": "12.1",
+      "cudnn": 8902,
+      "numpy": "1.24.4",
+      "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:45:18) [GCC 12.3.0]",
+      "torch": "2.1.2+cu121"
+    }
+  },
+  "20261217T092910Z_l4r2_point2vec_signed_confirm": {
+    "head": "point2vec",
+    "path": "publication_confirm_l4_20261217_r2/controls/point2vec",
+    "sha256": "22e84213b70405c63e39bc165b5a72c815ed36c1b03fd02f9aecc4808f755039",
+    "source": "120a8be8e37aefaa0c87ad8682bd8d474b0c82db08c83fad5ea9795fdc247200",
+    "blocks": 240,
+    "n": 1920,
+    "median_p95_ms": {
+      "D": [
+        259.129,
+        270.903
+      ],
+      "raw": [
+        17.985,
+        18.955
+      ],
+      "frame": [
+        17.849,
+        18.762
+      ],
+      "CF": [
+        809.07,
+        820.262
+      ],
+      "cf9": [
+        255.482,
+        261.652
+      ],
+      "cf10": [
+        281.618,
+        288.395
+      ]
+    },
+    "weights": {
+      "point2vec": "0eb24acb1bc06c0f9b5c5bd2c22e7e217a51b599dfd1ee74292cbe699120b3fa",
+      "prior": "3e6684712d1ecd40fff7f3f27fcf163d44a26c359ec74c1c75ae87fd47038427"
+    },
+    "versions": {
+      "cuda": "12.1",
+      "cudnn": 8902,
+      "numpy": "1.24.4",
+      "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:45:18) [GCC 12.3.0]",
+      "torch": "2.1.2+cu121"
+    }
+  },
+  "20261217T092910Z_l4r2_point2vec_timing_confirm": {
+    "head": "point2vec",
+    "path": "publication_confirm_l4_20261217_r2/controls/point2vec",
+    "sha256": "a52f1ff00fabee84d640aa0a37a9034df8f5868caa2178c76239f239348df774",
+    "source": "120a8be8e37aefaa0c87ad8682bd8d474b0c82db08c83fad5ea9795fdc247200",
+    "blocks": 72,
+    "n": 576,
+    "median_p95_ms": {
+      "D": [
+        272.581,
+        640.482
+      ],
+      "raw": [
+        18.451,
+        19.414
+      ],
+      "frame": [
+        18.268,
+        19.319
+      ],
+      "CF": [
+        826.294,
+        1972.522
+      ],
+      "cf9": [
+        261.501,
+        602.786
+      ],
+      "cf10": [
+        288.592,
+        668.219
+      ]
+    },
+    "weights": {
+      "point2vec": "0eb24acb1bc06c0f9b5c5bd2c22e7e217a51b599dfd1ee74292cbe699120b3fa",
+      "prior": "3e6684712d1ecd40fff7f3f27fcf163d44a26c359ec74c1c75ae87fd47038427"
+    },
+    "versions": {
+      "cuda": "12.1",
+      "cudnn": 8902,
+      "numpy": "1.24.4",
+      "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:45:18) [GCC 12.3.0]",
+      "torch": "2.1.2+cu121"
+    }
+  },
+  "20261217T092910Z_l4r2_pose_modelnet40_base_confirm": {
+    "head": "pose",
+    "path": "publication_confirm_l4_20261217_r2/pose",
+    "sha256": "87785404f81a9f2cc7306b75bddd34c3fe6bc6f84a84785e693ab899c22cae70",
+    "source": "b4e6a1a45ee20eb9ff6be3fbadaba8f34b67ce891f703fa76744371dba68c95f",
+    "blocks": 384,
+    "n": 3072,
+    "median_p95_ms": {
+      "D": [
+        259.57,
+        605.61
+      ],
+      "raw": [
+        17.912,
+        19.026
+      ],
+      "frame": [
+        17.866,
+        19.032
+      ],
+      "CF": [
+        810.72,
+        1961.006
+      ],
+      "short": [
+        282.19,
+        662.635
+      ],
+      "cosine": [
+        810.824,
+        1962.126
+      ]
+    },
+    "weights": {
+      "point2vec": "0eb24acb1bc06c0f9b5c5bd2c22e7e217a51b599dfd1ee74292cbe699120b3fa",
+      "prior": "3e6684712d1ecd40fff7f3f27fcf163d44a26c359ec74c1c75ae87fd47038427"
+    },
+    "versions": {
+      "cuda": "12.1",
+      "cudnn": 8902,
+      "numpy": "1.24.4",
+      "python": "3.10.14 | packaged by conda-forge | (main, Mar 20 2024, 12:45:18) [GCC 12.3.0]",
+      "torch": "2.1.2+cu121"
+    }
+  }
+}

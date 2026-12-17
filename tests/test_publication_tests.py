@@ -119,3 +119,41 @@ def test_symmetric_geometry_handles_equivalent_orientations():
     x[0, 0, 0] = 2
     errors = run.residual_geometry(x, r, [torch.eye(3), torch.tensor(r.T, dtype=x.dtype)])
     assert errors[0] > .1 and errors[1] < 1e-6
+
+
+def test_signed_panels_do_not_select_direction_by_object():
+    assert len(p.SIGNED)==len(set(p.SIGNED))==10
+    for cond in p.SIGNED:
+        original, sign = cond.rsplit('_', 1)
+        expected = p.transform(original, int(sign=='neg'))
+        for ident in (0, 1, 83):
+            np.testing.assert_allclose(p.transform(cond, ident), expected)
+    assert not set(p.SIGNED) & set(p.ANGLES)
+
+
+def test_balanced_cost_order_and_prediction_identity(monkeypatch):
+    monkeypatch.setattr(run, 'timed', lambda fn: (fn(), .001, 12))
+    calls = []
+    cf = {'CF': 30, 'cf9': 9, 'short': 10}
+    def head(x):
+        return torch.rand(1, 40)
+    def plain(env, record, seed, name, steps):
+        calls.append(name)
+        return run.read(env.head, record[1], seed)
+    standard = run.standard
+    def record_d(*args):
+        calls.append('D')
+        return standard(*args)
+    monkeypatch.setattr(run, 'plain', plain)
+    monkeypatch.setattr(run, 'standard', record_d)
+    env = SimpleNamespace(head=head, prior=ConstantEpsilon(), labels=np.zeros(p.N['pose']))
+    x = torch.randn(1, 64, 3)
+    rec = (21, x, torch.ones(1,64), torch.arange(64)[None])
+    args = env, rec, x, np.eye(3), p.ARMS['pose'], cf
+    ref = run.evaluate(*args)
+    calls.clear()
+    for shift in range(4):
+        got = run.evaluate(*args, order_shift=shift)
+        for field in ('logits', 'source', 'cf', 'terminal3', 'probe_seeds'):
+            np.testing.assert_array_equal(got[field], ref[field])
+    assert all(set(col)=={'D', *cf} for col in np.array(calls).reshape(4, 4).T)

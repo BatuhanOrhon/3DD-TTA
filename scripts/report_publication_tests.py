@@ -52,6 +52,10 @@ def recount(read):
                         or row['arms'].tolist() != spec['arms'] or row['cf_names'].tolist() != spec['timings'][3:]
                         or int(row['seed']) != seed or not np.array_equal(row['ids'], ids[start:start+p.BLOCK])):
                     raise ValueError('Wrong block identity')
+                if cond in p.ROTATIONS:
+                    expected = np.stack([p.transform(cond, i) for i in row['ids']])
+                    if not np.allclose(row['transform'], expected, rtol=0, atol=1e-7):
+                        raise ValueError('Wrong signed rotation '+name)
                 for ident, label in zip(row['ids'], row['labels']):
                     if truth.setdefault(int(ident), int(label)) != label:
                         raise ValueError('Label drift')
@@ -73,7 +77,7 @@ def recount(read):
                     line.update(accepted=int((reason[:, i]=='accepted').sum()),
                                 surface_veto=int((reason[:, i]=='surface_veto').sum()),
                                 mean_motion=float(applied[:, i].mean()))
-                    if cond in p.ANGLES:
+                    if cond in p.ROTATIONS:
                         line['residual_nn'] = float(cat('residual_nn')[:, i].mean())
                         line['residual_so3'] = float(p.degrees(cat('transform') @ cat('pose')[:, i]).mean())
                 if k in spec['timings']:

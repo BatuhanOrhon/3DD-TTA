@@ -1,0 +1,18 @@
+{
+  "files": {
+    "checkpoints/svwa_dgcnn_modelnet40.pth": "e9eb118cd5adb42b7a564e2cc396ce698dee6cad42342d5e6c518e47ea152494",
+    "model_probe_sources/study_svwa/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model_probe_sources/study_svwa/curvenet_util.py": "328059dc2b6570c45c8679a2d7c14cc8a862944919a876bf1e27d32695514587",
+    "model_probe_sources/study_svwa/model.py": "2c5c88a2a2580daf03c9b59ae877b6a9a47dd5d652fd19887835252db55b79a6",
+    "model_probe_sources/study_svwa/walk.py": "2cf875216e9f78600c73f6a0e890462425b0085e3f17962aa70e1c2529caed86"
+  },
+  "state": "8cbefb805cd7422d88f96c40d7fad45967810c2f2b2eeac9332dc0244314bfa1",
+  "config": {
+    "backbone": "dgcnn",
+    "dataset": "modelnet40_c",
+    "checkpoint": "checkpoints/svwa_dgcnn_modelnet40.pth",
+    "dgcnn_head_dataset_name": "scanobject",
+    "num_classes": 40,
+    "input_layout": "bnc"
+  }
+}
