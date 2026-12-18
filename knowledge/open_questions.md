@@ -8,6 +8,7 @@
 - [x] [Tam ModelNet40-C, tohum 0](submit_controls_20261217.md#tam-modelnet40-c-sonuçları). D ve F, Point-MAE dahil üç modelde CF30 ve CF10 ile aynı bloklarda ölçüldü. D, CF30’u iki modelde ve CF10’u üçünde geçti. D − F aralıkları sıfırı içerdi.
 - [ ] Tohum 1 ve 2’de Point-MAE kazancı, Point2Vec kaybı ve D − F farkının küçüklüğü aynı B96’da tekrarlanıyor mu? Sonuçları modele göre ortalama ve standart sapmayla ver.
 - [ ] Background’da üç modelde görülen 9,81–14,71 puanlık CF30 açığının ne kadarı doğruyu korumadan ve ne kadarı hata düzeltmeden geliyor?
+- [x] [Dönüş kararını ayırınca açık nerede?](submit_controls_20261217.md#dönüş-uygulanan-ve-uygulanmayan-örnekler) Rotation’da üç modelde de net kayıp dönüş yapılmayan grupta. Background’da 2.468 girdiden 15’ine dönüş uygulandı. Açı sınırı ile yüzey reddini ayırmak için yeni ölçüm gerekli.
 
 ## 2026-12-17 — [Ayrık nesnelerde doğrulama](publication_confirm_20261217.md)
 

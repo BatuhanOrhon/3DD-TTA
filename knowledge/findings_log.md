@@ -10447,3 +10447,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run/Inference/Open] D − CF30 farkı Point-MAE +3,53, Point2Vec −0,91, DGCNN +0,64 puan. Ortalama +1,09 [0,78, 1,40], Point-MAE hariç −0,13 [−0,45, 0,18]. CF30/D süre oranı 2,71–2,96. CF10’a göre D daha doğru ve biraz daha yavaş. D − F +0,015 [−0,027, 0,058] puan. Öneri kaynağının üstünlüğü açık. Yeni bütçede aynı protokolle tohum 1 ve 2, ayrıca Background ve kalan 517 Scan nesnesi öncelikli. Bu tek tohum, farklı modellerle yapılan tarihsel ortalamanın yerine geçmez.
 
 [Code] Sonuçlar ve yeniden sayım kodu `experiment/submit-controls-20261217@5adf6ad57119618de8f8838bac4ec174a167876f` üzerinden alındı. Hazırlık günlükleri ve oturuma özgü başlatma betikleri deney dalında, ham arşivler yerelde ve Drive’da korundu. Ağırlıklar ve ham bloklar Git’e eklenmedi.
+
+## 2026-12-18 — Dönüş kararına göre Rotation ve Background
+
+[Run/Inference] [Eşli hata ayrımı](submit_controls_20261217.md#dönüş-uygulanan-ve-uygulanmayan-örnekler). B96 tohum 0, yeni GPU kullanımı yok. Rotation’da 916 girdiye dönüş uygulandı. D − CF30 net doğruları sırasıyla Point-MAE, Point2Vec ve DGCNN’de +365 / +217 / +106. Kalan 1.552 girdide −261 / −324 / −260. Background’da yalnız 15 dönüş ve kaybın ağırlığı diğer 2.453 girdide. Bu gruplardan nedensellik çıkarılamaz. Geniş açı deneyinde ret nedenleri ve aynı örnekte karşılaştırma gerekli.

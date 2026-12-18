@@ -150,3 +150,41 @@ python knowledge/evidence/submit_controls_20261217/full_audit.py "$archive" --pa
 1. Önce aynı B96 ve dört kolla tohum 1 ve 2’yi ayrı çalışma kimliklerinde tamamla. Her tohumda model bazında farkları ve üç tohumun ortalama ± standart sapmasını ver. D − F için tekrarlanan bir yarar görülmezse gözlemden önerilen daha basit F’yi tartış. Şimdilik D 5–30° referansını koru.
 2. Background için CF30’un düzelttiği hatalar ve D’nin bozduğu doğrular üzerinde, kaynağın korunduğu ayrı bir doğrulama kümesinde mekanizmayı incele. Geniş açı kuralını yalnız daha büyük bir nesne kümesinde z ±60° zarar sınırı ve eğik ±60° kalan açı birlikte desteklerse ana yönteme al.
 3. Eşli Scan P3’ü kalan 517 nesneye genişlet. Kaynak hatalarının geri kazanımını ve doğru kararların korunmasını ayrı ölç. LION ve XYZ farkını ağırlıklara bağlamak için mimari ve örneklemeyi sabit tutan bir karşılaştırma gerekir.
+
+### Dönüş uygulanan ve uygulanmayan örnekler
+
+[Run, 18 Aralık 2026] [Tohum 0 arşivindeki](evidence/submit_controls_20261217/full_s0_receipt.json) Rotation ve Background için sonradan yapılan eşli sayım. D’nin gerçekten uyguladığı dönüşe göre ayırdık. Net sütunu yalnız D’nin doğru bildiği örnek sayısından yalnız CF30’un doğru bildiği örnek sayısını çıkarır. Son iki sütun yalnızca CF30 doğru ve D yanlış olan alt kümede hesaplandı.
+
+| Tür | D döndü mü? | N | Model | D doğru, CF30 yanlış | CF30 doğru, D yanlış | Net | F doğru | CF10 yanlış |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| Rotation | Evet | 916 | Point-MAE | 377 | 12 | +365 | 1 | 8 |
+| Rotation | Hayır | 1.552 | Point-MAE | 40 | 301 | −261 | 11 | 228 |
+| Rotation | Evet | 916 | Point2Vec | 235 | 18 | +217 | 1 | 12 |
+| Rotation | Hayır | 1.552 | Point2Vec | 23 | 347 | −324 | 16 | 246 |
+| Rotation | Evet | 916 | DGCNN | 131 | 25 | +106 | 5 | 13 |
+| Rotation | Hayır | 1.552 | DGCNN | 47 | 307 | −260 | 10 | 169 |
+| Background | Evet | 15 | Point-MAE | 2 | 1 | +1 | 0 | 1 |
+| Background | Hayır | 2.453 | Point-MAE | 70 | 434 | −364 | 0 | 407 |
+| Background | Evet | 15 | Point2Vec | 0 | 4 | −4 | 0 | 2 |
+| Background | Hayır | 2.453 | Point2Vec | 79 | 317 | −238 | 0 | 244 |
+| Background | Evet | 15 | DGCNN | 0 | 3 | −3 | 0 | 2 |
+| Background | Hayır | 2.453 | DGCNN | 149 | 417 | −268 | 0 | 318 |
+
+[Code] [Bağımsız sayımdaki](evidence/submit_controls_20261217/full_audit.py) `audit` fonksiyonunda `groups`, `moved` ve `correct` oluştuktan sonra aşağıdaki işlem tabloyu verir. `moved` için eşik 0,001°. D ve F’nin her ikisi de dönüş uygulamadığında tahminler eşleşiyor. İki satırın toplamı her model ve tür için [tam sayımdaki](evidence/submit_controls_20261217/full_s0_per_corruption.csv) `fixes` ve `losses` değerlerini veriyor.
+
+```python
+for group in ('rotation_5', 'background_5'):
+    for h, head in enumerate(HEADS):
+        for applied in (True, False):
+            mask = groups[group] & (moved[:, 0] == applied)
+            cf30, d, cf10, f = correct[mask, h].T
+            win, loss = d & ~cf30, cf30 & ~d
+            print(group, applied, len(d), head, win.sum(), loss.sum(),
+                  win.sum() - loss.sum(), (loss & f).sum(), (loss & ~cf10).sum())
+```
+
+[Inference] Rotation’da D’nin döndüğü grupta üç modelde de CF30’a göre net kazanç, dönmediği grupta net kayıp var. İkinci grupta CF30’un doğru, D’nin yanlış bildiği 301 / 347 / 307 örnekten F ancak 11 / 16 / 10’unu doğru bildi. Öneriyi gözlemden almak bu açık için zayıf bir çözüm. Grupları yöntem seçtiği için aynı örneği döndürmenin nedensel etkisi bu farklardan çıkarılamaz. Reddedilen adayların açıları bu arşivde yok.
+
+[Inference/Open] Background’da D’nin dönmediği gruptaki kayıp baskın. Dönüş uygulanan ve uygulanmayan örnekler birlikte sayıldığında, CF30 doğru ve D yanlış iken CF10 da 408/435, 246/321 ve 320/420 kez yanlış. Model sırası Point-MAE, Point2Vec, DGCNN. İleride aynı veri ve tohumlarla düzeltme bütçesini ve kaynak doğrularını korumayı ayrı ölç. Kaynak sınıflandırıcının işlenmemiş girdideki çıktısı bu dört kolda yok. Bu sonuçlarla kaç kaynak hatasının düzeldiği bilinemez.
+
+[Plan] 5–30° aralığını koru. Sonraki açı deneyinde aday bulunmaması, açı sınırı, yüzey reddi ve kabul sayılarını ayrı kaydet. Aynı girdiyi aynı gürültüyle hem 5–30° hem de önceden belirlenen geniş sınırla değerlendir. Yalnız bu kuralın değiştirdiği kararları ve tüm paneldeki toplam etkiyi birlikte ver. Etiketleri karar mekanizmasına verme.
