@@ -10435,3 +10435,15 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run/Inference] [Protokoller ve arşivler](submit_controls_20261217.md). Tek geçişte arşiv kararları ve ham skorlar 2.304 girdi için ayrı ayrı eşleşti. İki eğik ±45° panelinde +29,69 ile +33,07 puan. X ve z ±60° kayıp gözlenmedi. Gerçek Rotation s5 değişimi 0 ve +0,52 puan. Önceki z kaybı ve ±60° eğik eksende kalan açı artışı nedeniyle D 5–30° korunuyor.
 
 [Run/Inference] Aynı Point-MAE ile Scan'de LION t50 %38,72, XYZ t50 %35,38, CF30 %43,92, eski LION %39,93. 64 nesnede üç tohumluk panelde aktarım uygulanabildi. Difüzyon ağırlıklarının tek başına belirleyici olduğu gösterilmedi. Her iki deneyin tekrar sayımları ve Drive kopyaları doğrulandı.
+
+## 2026-12-18 10.13 UTC — Eşli Scan P3 farkının kaynağı
+
+[Run/Inference] [Doğruyu koruma ve hatayı düzeltme](submit_controls_20261217.md#scan-p3te-doğruyu-koruma-ve-hatayı-düzeltme). 64 nesnede 2.880 kararın önceki ham sayımı doğrulandı. LION t50’nin XYZ’ye göre +96 net doğrusunun +86’sı kaynak doğrularını korumada. CF30’a göre +11 koruma ve −161 hata düzeltme var. Nesne bazında 10.000 tekrarlı ikincil analiz, yeni GPU deneyi yok. Genelleme için kalan 517 nesne açık.
+
+## 2026-12-18 12.03 UTC — Tam ModelNet40-C, Point-MAE ve iki eşli kontrol
+
+[Code/Run] [Protokol, doğrulama ve deney kaydı](submit_controls_20261217.md#tam-modelnet40-c-sonuçları) · [Arşiv](evidence/submit_controls_20261217/full_s0_receipt.json) · [Grafik](evidence/submit_controls_20261217/full_s0.png). Dal experiment/submit-controls-20261217, kilit 808e4a6, yürütücü ce4e1a2. 20261217T215645Z_full_s0, B96, 2.468 × 15 şiddet 5. İlk makineden 127 blok değişmeden korundu, 263 yeni blok, toplam 390/390. Yerel ZIP ile Drive kopyası birebir. İki sayım, sınıflandırma çekimleri ve 27/153 CSV satırı doğrulandı. A100 devamı ve aktarım 4 saat 22 dk 51 sn.
+
+[Run/Inference/Open] D − CF30 farkı Point-MAE +3,53, Point2Vec −0,91, DGCNN +0,64 puan. Ortalama +1,09 [0,78, 1,40], Point-MAE hariç −0,13 [−0,45, 0,18]. CF30/D süre oranı 2,71–2,96. CF10’a göre D daha doğru ve biraz daha yavaş. D − F +0,015 [−0,027, 0,058] puan. Öneri kaynağının üstünlüğü açık. Yeni bütçede aynı protokolle tohum 1 ve 2, ayrıca Background ve kalan 517 Scan nesnesi öncelikli. Bu tek tohum, farklı modellerle yapılan tarihsel ortalamanın yerine geçmez.
+
+[Code] Sonuçlar ve yeniden sayım kodu `experiment/submit-controls-20261217@5adf6ad57119618de8f8838bac4ec174a167876f` üzerinden alındı. Hazırlık günlükleri ve oturuma özgü başlatma betikleri deney dalında, ham arşivler yerelde ve Drive’da korundu. Ağırlıklar ve ham bloklar Git’e eklenmedi.

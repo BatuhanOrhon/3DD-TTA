@@ -8,7 +8,9 @@
 
 [Run/Inference, 17 Aralık 2026] [Dört geliştirme pilotu ve açı grafiği](publication_pilots_20261217.md) sonrasında 5–30° ve geç PM referansı korundu. 60° kabul / 30° hareket yalnızca doğrulanacak aday. Pilotlar aşağıdaki tam test tablolarını değiştirmez.
 
-### Tam testte ölçülen doğruluk
+[Run/Inference, 18 Aralık 2026] [Aynı B96 ve tohum 0’da dört kol](submit_controls_20261217.md#tam-modelnet40-c-sonuçları). Point-MAE D 26.566/37.020 (%71,76), CF30 25.260 (%68,23). Önceki tablodaki eksik Point-MAE CF karşılaştırması bu yeni protokolde ölçüldü. Point2Vec %76,20 / %77,11, DGCNN %71,93 / %71,29. CF30 süresi D’nin 2,71–2,96 katı. D − F üç modelde 0 ile +0,03 puan. F aynı t50 adımında gözlemden öneri üretir. D 5–30° referansı korunuyor. Aşağıdaki farklı tohum, toplu işlem ve sınıflandırma çekimleri içeren tarihsel sayılarla birleştirilmemeli.
+
+### Önceki tam testte ölçülen doğruluk
 
 [Run] ModelNet40-C şiddet 5, 15 bozulma × 2.468 nesne. Her satırın paydası 37.020’dir. Clean örnekler dışarıda tutuldu. Son iki sütun aynı modelin tarihsel referansına göre yüzde puan farkıdır.
 

@@ -183,12 +183,16 @@ def cosine_cf(adapt):
     return scope['cloudfixer']
 
 
-def read(head, cloud, seed):
+def read_batch(head, cloud, seed):
     with torch.no_grad(), host_rng(), torch.random.fork_rng(devices=[0] if cloud.is_cuda else []):
         random.seed(seed)
         np.random.seed(seed)
         torch.manual_seed(seed)
-        return head(cloud.contiguous())[0]
+        return head(cloud.contiguous())
+
+
+def read(head, cloud, seed):
+    return read_batch(head, cloud, seed)[0]
 
 
 def standard(env, record, classes):

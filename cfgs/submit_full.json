@@ -1,0 +1,73 @@
+{
+  "conditions": [
+    "rotation_5",
+    "uniform_5",
+    "gaussian_5",
+    "background_5",
+    "impulse_5",
+    "upsampling_5",
+    "distortion_rbf_5",
+    "distortion_rbf_inv_5",
+    "density_5",
+    "density_inc_5",
+    "shear_5",
+    "cutout_5",
+    "distortion_5",
+    "occlusion_5",
+    "lidar_5"
+  ],
+  "n": 2468,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "arms": [
+    "CF30",
+    "D",
+    "CF10",
+    "F"
+  ],
+  "heads": [
+    "pointmae",
+    "point2vec",
+    "dgcnn"
+  ],
+  "views": [
+    1,
+    3,
+    1,
+    3
+  ],
+  "weights": {
+    "point2vec": "0eb24acb1bc06c0f9b5c5bd2c22e7e217a51b599dfd1ee74292cbe699120b3fa",
+    "prior": "3e6684712d1ecd40fff7f3f27fcf163d44a26c359ec74c1c75ae87fd47038427",
+    "dgcnn": "8cbefb805cd7422d88f96c40d7fad45967810c2f2b2eeac9332dc0244314bfa1"
+  },
+  "author_pointmae": "d61ed6f54fe15c3dbcfa180b6a5c02ff462562a153b6872d5457356e1e2ced91",
+  "checkpoint": "507e0bbfc91b9293ef021b9078e86c0f333c04f408fa21e9c3320a83f53aec75",
+  "rng": "100003*seed+id for D and F noise. CF starts with the first ID draw per batch. Readout draws per batch at t20,t10,t0 with shared t0.",
+  "probes": [
+    20,
+    10,
+    0
+  ],
+  "bootstrap_seed": 20261217,
+  "calibrate": [
+    1,
+    4,
+    8,
+    16,
+    32,
+    48,
+    64,
+    96,
+    128
+  ],
+  "headroom_fraction": 0.2,
+  "calibration_conditions": [
+    "background_5",
+    "upsampling_5"
+  ],
+  "order": "cyclic by block index + seed"
+}

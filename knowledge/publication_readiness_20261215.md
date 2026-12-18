@@ -1,5 +1,7 @@
 # 3D test zamanı uyarlaması için yayın kararı
 
+[Run/Inference, 18 Aralık 2026] **Güncelleme.** [Eksen kontrolü, eşli Scan P3 ve tam ModelNet40-C tohum 0](submit_controls_20261217.md) tamamlandı. Point-MAE için aynı girişlerle CF30 karşılaştırması artık var. Üç modele ait yeni B96 deneyinde CF30 süresi D’nin 2,71–2,96 katı. D, Point-MAE ve DGCNN'de daha doğru, Point2Vec’te daha düşük. Gözlemden PCA önerisiyle fark çok küçük. Aşağıdaki 15 Aralık değerlendirmesi kendi tarihindeki kapsamı anlatır. Çoklu tohum ve daha geniş Scan doğrulaması açık.
+
 15 Aralık 2026 · İncelenen sürüm `origin/thesis-integration@e4107b8` · [Çalışan yöntem](current_baseline.md) · [Eşli sayımlar ve aralıklar](evidence/publication_review_20261215/paired.json)
 
 **[Inference] Yöntemi şimdilik dondurup yazmaya başlardım.** Tez ve odaklı bir uluslararası çalıştay bildirisi için yeterli araştırma malzemesi var. Genel doğruluk üstünlüğü iddiasıyla seçici bir ana konferansa veya yöntem odaklı bir dergiye bugün göndermezdim. En savunulabilir katkı, donmuş bir difüzyon modelinin ara adımında **ne zaman poz düzeltmesi yapılacağını** sınıflandırıcıya danışmadan belirlemek. Bu fikrin temel rakibi aynı veri ve ağırlıklarla çalıştırılan plain CloudFixer. Makale taslağı veya tüm kaynak kodları üzerinde intihal taraması yapılmadı. Bu bir bilimsel katkı değerlendirmesidir.

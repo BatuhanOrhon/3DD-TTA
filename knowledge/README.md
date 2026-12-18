@@ -1,3 +1,5 @@
+**[Run/Inference, 18 Aralık 2026] [Tam ModelNet40-C, tohum 0](submit_controls_20261217.md#tam-modelnet40-c-sonuçları) · [15 bozulma grafiği](evidence/submit_controls_20261217/full_s0.png).** 390/390 blok doğrulandı. B96’da t50 + geç PM, 30 adımlı CloudFixer’a göre Point-MAE’de +3,53, Point2Vec’te −0,91, DGCNN’de +0,64 puan. CF30 süresi yöntemin 2,71–2,96 katı. Ham PCA önerisiyle ortalama fark +0,015 puan. Tohum 1 ve 2 açık. [Scan’de doğruyu koruma ve hata düzeltme](submit_controls_20261217.md#scan-p3te-doğruyu-koruma-ve-hatayı-düzeltme).
+
 **[Run, 18 Aralık 2026] [Eşli Scan P3](submit_controls_20261217.md#scan-p3-sonuçları-ve-yorumu).** Aynı 64 nesne ve üç tohumda Point-MAE ile CF30 %43,92, eski LION %39,93, LION t50 %38,72, kaynak %38,02, XYZ t50 %35,38. LION t50 − XYZ +3,33 [1,08, 5,90] puan. Tam Scan protokolünden ayrı değerlendirin.
 
 **[Run, 17 Aralık 2026] [Tek geçişli eksen sınaması ve Scan P3](submit_controls_20261217.md).** Yeni 64 nesne ve üç tohumda eğik ±45° kazancı 29,69–33,07 yüzde puan. X ve z ±60° doğru sayısı aynı, gerçek Rotation s5 farkı 0 ve +0,52. D 5–30° korunuyor.

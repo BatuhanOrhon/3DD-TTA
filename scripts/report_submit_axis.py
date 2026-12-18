@@ -87,7 +87,7 @@ def recount(read):
     return {'summary.csv':csv_bytes(summary),'per_corruption.csv':csv_bytes(results)}, cfg
 
 
-def verify(path):
+def verify(path, *, count=recount, marker=b'AXIS_RUN_COMPLETE'):
     if path.with_suffix('.sha256').read_text().strip()!=sha(path.read_bytes()):
         raise ValueError('Archive digest mismatch')
     with ZipFile(path) as z:
@@ -96,12 +96,12 @@ def verify(path):
                 or any(Path(i.filename).name!=i.filename or i.filename=='..' or chr(92) in i.filename
                        or (i.external_attr>>16)&0o170000==0o120000 for i in members) or z.testzip()):
             raise ValueError('Invalid ZIP')
-        docs,cfg = recount(z.read)
+        docs,cfg = count(z.read)
         for name,data in docs.items():
             if data!=z.read(name):
                 raise ValueError('Recount differs from '+name)
         if (cfg['run_id'].encode() not in z.read('command.txt') or cfg['package_sha'].encode() not in z.read('command.txt')
-                or not z.read('environment.txt') or not z.read('notes.md') or b'AXIS_RUN_COMPLETE' not in z.read('stdout.log')):
+                or not z.read('environment.txt') or not z.read('notes.md') or marker not in z.read('stdout.log')):
             raise ValueError('Missing evidence')
         return cfg
 

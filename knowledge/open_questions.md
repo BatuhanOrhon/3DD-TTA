@@ -1,10 +1,13 @@
-## 2026-12-17 — [Gönderim öncesi](submit_controls_20261217.md)
+## 2026-12-17–18 — [Gönderim öncesi](submit_controls_20261217.md)
 
 - [x] Tek geçişte 2.304 girdide arşiv seçimiyle aynı poz ve logitler. Yeni 64 nesnede x ve z ±60° için doğruluk kaybı sıfır. Önceki z örnekleminde Point2Vec kaybı sürdü.
 - [ ] Daha geniş bağımsız bir nesne kümesinde z ±60° için bir puanlık zarar sınırı savunulabilir mi? (3,2,1) ±60° kalan açı kötüleştiği için sınıflandırma ve geometri ayrı kalmalı.
 - [x] Eşli Scan P3 ilk panelinde LION t50, XYZ’ye göre +3,33 puan. CF30'a göre −5,21 ve eski LION'a göre −1,22 puan.
+- [x] [P3 farkı nereden geliyor?](submit_controls_20261217.md#scan-p3te-doğruyu-koruma-ve-hatayı-düzeltme) LION t50, XYZ’ye göre kaynak doğrularını daha iyi korudu. CF30’a göre 161 daha az kaynak hatasını düzeltti.
 - [ ] Kalan 517 Scan nesnesinde aynı protokolün yönü korunuyor mu? Ağırlık etkisini izole etmek için mimari ve örnekleme sabit bir kontrol mümkün mü?
-- [ ] Tam ModelNet40-C, üç model ve üç tohumda Point-MAE dahil D, F, CF10 ve CF30 kontrolü ne gösteriyor?
+- [x] [Tam ModelNet40-C, tohum 0](submit_controls_20261217.md#tam-modelnet40-c-sonuçları). D ve F, Point-MAE dahil üç modelde CF30 ve CF10 ile aynı bloklarda ölçüldü. D, CF30’u iki modelde ve CF10’u üçünde geçti. D − F aralıkları sıfırı içerdi.
+- [ ] Tohum 1 ve 2’de Point-MAE kazancı, Point2Vec kaybı ve D − F farkının küçüklüğü aynı B96’da tekrarlanıyor mu? Sonuçları modele göre ortalama ve standart sapmayla ver.
+- [ ] Background’da üç modelde görülen 9,81–14,71 puanlık CF30 açığının ne kadarı doğruyu korumadan ve ne kadarı hata düzeltmeden geliyor?
 
 ## 2026-12-17 — [Ayrık nesnelerde doğrulama](publication_confirm_20261217.md)
 

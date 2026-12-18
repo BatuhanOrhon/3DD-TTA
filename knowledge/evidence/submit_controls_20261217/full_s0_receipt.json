@@ -1,0 +1,23 @@
+{
+  "run_id": "20261217T215645Z_full_s0",
+  "local": "result/modelnet40_c/submit_controls_20261217/20261217T215645Z_full_s0.zip",
+  "drive": "MyDrive/thesis/result/submit_controls_20261217/archives/20261217T215645Z_full_s0_c6c93a515d985b5939f207e7e6e5262e774f3f575a795bf64089088801f00ef6.zip",
+  "bytes": 85195492,
+  "sha256": "c6c93a515d985b5939f207e7e6e5262e774f3f575a795bf64089088801f00ef6",
+  "source_commit": "ce4e1a22190cea2a1fedd09fbe089679eff11aa0",
+  "package_sha256": "a5325d509147b7a53226e6f078157c08e9bb2ac1c485fc48601ed231fecf7c6f",
+  "blocks": 390,
+  "config_sha256": "745b42a9811bb9e2e0f3c9356707b317b8b6d56972e901820e1c6afda6d9bb1f",
+  "environment_sha256": "a0c85b9ea4cd247db15dd330b16f6744a1ca57c7964180e09f2a9b435d4c9269",
+  "cli": "0.8.1",
+  "command": [
+    "$ conda run --no-capture-output -n cf_point2vec python -u /content/submission_full_r2/package/scripts/submit_full.py --out /content/drive/MyDrive/thesis/result/submit_controls_20261217/20261217T215645Z_full_s0 --assets /content/submission_axis/assets --official /content/submission_axis/official --package-sha a5325d509147b7a53226e6f078157c08e9bb2ac1c485fc48601ed231fecf7c6f --deadline-epoch 1797571408.0 --native /content/submission_full_r2/native --classifier /content/3DD-TTA/pointnet_ckpts/modelnet_jt.pth --seed 0 --calibrate-only",
+    "$ conda run --no-capture-output -n cf_point2vec python -u /content/submission_full_r2/package/scripts/submit_full.py --out /content/drive/MyDrive/thesis/result/submit_controls_20261217/20261217T215645Z_full_s0 --assets /content/submission_axis/assets --official /content/submission_axis/official --package-sha a5325d509147b7a53226e6f078157c08e9bb2ac1c485fc48601ed231fecf7c6f --deadline-epoch 1797571408.0 --native /content/submission_full_r2/native --classifier /content/3DD-TTA/pointnet_ckpts/modelnet_jt.pth --seed 0",
+    "$ conda run --no-capture-output -n cf_point2vec python -u /content/submission_full_r2/package/scripts/submit_full.py --out /content/drive/MyDrive/thesis/result/submit_controls_20261217/20261217T215645Z_full_s0 --assets /content/submission_axis/assets --official /content/submission_axis/official --package-sha a5325d509147b7a53226e6f078157c08e9bb2ac1c485fc48601ed231fecf7c6f --deadline-epoch 1797600724.0 --native /content/submission_full_r2/native --classifier /content/3DD-TTA/pointnet_ckpts/modelnet_jt.pth --seed 0 --calibrate-only",
+    "$ conda run --no-capture-output -n cf_point2vec python -u /content/submission_full_r2/package/scripts/submit_full.py --out /content/drive/MyDrive/thesis/result/submit_controls_20261217/20261217T215645Z_full_s0 --assets /content/submission_axis/assets --official /content/submission_axis/official --package-sha a5325d509147b7a53226e6f078157c08e9bb2ac1c485fc48601ed231fecf7c6f --deadline-epoch 1797600724.0 --native /content/submission_full_r2/native --classifier /content/3DD-TTA/pointnet_ckpts/modelnet_jt.pth --seed 0"
+  ],
+  "hardware": "A100-SXM4-40GB",
+  "drive_byte_match": true,
+  "prior_unchanged": 127,
+  "prior_archive": "b7e68a17b759ef5e3d43ea759249d96a8b23f61167ad502a91f4fd46edbcf052"
+}
