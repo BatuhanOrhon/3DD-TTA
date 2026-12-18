@@ -10451,3 +10451,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 2026-12-18 — Dönüş kararına göre Rotation ve Background
 
 [Run/Inference] [Eşli hata ayrımı](submit_controls_20261217.md#dönüş-uygulanan-ve-uygulanmayan-örnekler). B96 tohum 0, yeni GPU kullanımı yok. Rotation’da 916 girdiye dönüş uygulandı. D − CF30 net doğruları sırasıyla Point-MAE, Point2Vec ve DGCNN’de +365 / +217 / +106. Kalan 1.552 girdide −261 / −324 / −260. Background’da yalnız 15 dönüş ve kaybın ağırlığı diğer 2.453 girdide. Bu gruplardan nedensellik çıkarılamaz. Geniş açı deneyinde ret nedenleri ve aynı örnekte karşılaştırma gerekli.
+
+## 2026-12-18 — Gönderim incelemesi ve küçük panellerin yeniden sayımı
+
+[Run/Inference/Open] [12 deney ve yeniden sayım](submission_review_20261218.md) · [Karar ölçütleri](plans/submission_20261218.md). İncelenen `origin/thesis-integration@52c7da2`, kaynak `research/submission-review-20261218`. On iki yerel arşivde 4.590 bloğun imzası doğrulandı. ModelNet40-C B1, tohumlar 0/1/2, 64 nesne, Rotation s5 için Point2Vec pilotu ve ayrık Point2Vec / DGCNN doğrulamasında yalnız kabulü 60°’ye açmak D’ye karşı 4 / 16 / 6 ek doğru getirdi. CF30 doğru, D yanlış alt kümesinde 1/36, 7/30, 4/36 düzeldi. Background’da D − CF30 doğruyu koruma farkı −4 / −4 / 0, kaynak hatasını düzeltme farkı −14 / −20 / −16. Ayrıntılar, çalışma yolları ve kod özette. Bu sayımlar sonradan yapılmış küçük örneklem tanısı. B96 için kaynak kontrolü ve ayrı bir dönüş doğrulaması gerekli. Yeni GPU çalıştırılmadı ve varsayılan değişmedi.

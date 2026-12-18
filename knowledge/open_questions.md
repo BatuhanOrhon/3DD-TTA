@@ -1,3 +1,9 @@
+## 2026-12-18 — [Hakem değerlendirmesi ve gönderim planı](plans/submission_20261218.md)
+
+- [x] [Küçük B1 panellerinde açı ve Background ayrımı](submission_review_20261218.md). CF30 doğru ve D yanlış olan Rotation örneklerinden yalnız kabul üst sınırını 60°’ye çıkarmak 1/36, 7/30 ve 4/36’sını düzeltti. Background’da kaynak hatalarının düzeltilmesindeki net açık 14, 20 ve 16 karardı.
+- [ ] Aynı B96 ve son okuma tohumlarıyla kaynak kararı eklendiğinde Background farkının ağırlığı yine hataları düzeltmede mi?
+- [ ] Yerel B1 Point2Vec ile CloudFixer Tablo 1 arasındaki Rotation farkı yeniden üretilebiliyor mu? Donmuş yöntemle ayrı bir doğrulamada D − B diğer 14 kazanımı korunuyor mu?
+
 ## 2026-12-17–18 — [Gönderim öncesi](submit_controls_20261217.md)
 
 - [x] Tek geçişte 2.304 girdide arşiv seçimiyle aynı poz ve logitler. Yeni 64 nesnede x ve z ±60° için doğruluk kaybı sıfır. Önceki z örnekleminde Point2Vec kaybı sürdü.
