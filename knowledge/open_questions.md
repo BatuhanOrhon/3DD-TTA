@@ -1,3 +1,11 @@
+## 2026-12-17 — [Gönderim öncesi](submit_controls_20261217.md)
+
+- [x] Tek geçişte 2.304 girdide arşiv seçimiyle aynı poz ve logitler. Yeni 64 nesnede x ve z ±60° için doğruluk kaybı sıfır. Önceki z örnekleminde Point2Vec kaybı sürdü.
+- [ ] Daha geniş bağımsız bir nesne kümesinde z ±60° için bir puanlık zarar sınırı savunulabilir mi? (3,2,1) ±60° kalan açı kötüleştiği için sınıflandırma ve geometri ayrı kalmalı.
+- [x] Eşli Scan P3 ilk panelinde LION t50, XYZ’ye göre +3,33 puan. CF30'a göre −5,21 ve eski LION'a göre −1,22 puan.
+- [ ] Kalan 517 Scan nesnesinde aynı protokolün yönü korunuyor mu? Ağırlık etkisini izole etmek için mimari ve örnekleme sabit bir kontrol mümkün mü?
+- [ ] Tam ModelNet40-C, üç model ve üç tohumda Point-MAE dahil D, F, CF10 ve CF30 kontrolü ne gösteriyor?
+
 ## 2026-12-17 — [Ayrık nesnelerde doğrulama](publication_confirm_20261217.md)
 
 - [x] Point2Vec ve DGCNN'de D−A artışı Rotation'a özgü. D−B diğer 14 türde +2,27 ve +1,64 puan. D−F farkı +0,03 ve 0,00.

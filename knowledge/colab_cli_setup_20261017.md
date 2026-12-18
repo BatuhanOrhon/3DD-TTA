@@ -1,3 +1,7 @@
+## 2026-12-17 — A100 40 GB ve CLI 0.8.1
+
+[Run] [On hücre makbuzu ve ek ortam](submit_controls_20261217.md). Kullanıcının tarayıcıdan açtığı A100 üzerinde aynı VM yeniden bağlantısı ve bütün tamamlanma işaretleri doğrulandı. Tek ertelenen hata hücre 2 fastrlock. CUDA 12.1, FPS, KNN, Chamfer, EMD, 15 bozulma ve ağırlıklar geçti. Ek cf_point2vec ortamında PointNet++ derleme sonrası ikinci paket denetimi başarılı.
+
 ## 2026-11-14 — fresh r9canonical ten-cell sequence validated
 
 [Run] Fresh owned r9A10080/High-RAM, setupdev@a458cd46. Exact extracted ten

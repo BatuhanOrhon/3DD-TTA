@@ -1,3 +1,7 @@
+**[Run, 18 Aralık 2026] [Eşli Scan P3](submit_controls_20261217.md#scan-p3-sonuçları-ve-yorumu).** Aynı 64 nesne ve üç tohumda Point-MAE ile CF30 %43,92, eski LION %39,93, LION t50 %38,72, kaynak %38,02, XYZ t50 %35,38. LION t50 − XYZ +3,33 [1,08, 5,90] puan. Tam Scan protokolünden ayrı değerlendirin.
+
+**[Run, 17 Aralık 2026] [Tek geçişli eksen sınaması ve Scan P3](submit_controls_20261217.md).** Yeni 64 nesne ve üç tohumda eğik ±45° kazancı 29,69–33,07 yüzde puan. X ve z ±60° doğru sayısı aynı, gerçek Rotation s5 farkı 0 ve +0,52. D 5–30° korunuyor.
+
 **[Run/Inference, 17 Aralık 2026] [Beş L4 paneli ve Scan P3](publication_confirm_20261217.md) · [Dönüş grafiği](evidence/publication_confirm_20261217/signed.png).** 64 ayrı nesne ve üç tohumda yüzey kontrolünün Rotation dışındaki yararı Point2Vec ve DGCNN’de tekrarlandı. 5–30° korundu. Geniş aralık çapraz dönüşlere yardım ederken z ±60° kaybı sürüyor. CF10 karşısında doğruluk ve süre avantajı var. CF30 karşısında genel üstünlük kanıtlanmadı. Scan LION−XYZ farkı t0'da da mevcut.
 
 **[Run/Inference, 17 Aralık 2026] [Dört Point2Vec pilotu tamamlandı](publication_pilots_20261217.md).** ModelNet40-C’de t50 + geç PM %75,00, CF30 %75,21, CF10 %68,37. Yüzey kontrolü gereksiz dönüşleri engelliyor. [Açı grafiği](evidence/publication_tests_20261215/pose_angles.png) 60°’ye genişletmenin eksene bağlı ters etkisini gösteriyor. ScanObjectNN-C’de iki XYZ ağırlığı arasındaki değişim açığı kapatmadı. 5–30° referansı korunuyor.

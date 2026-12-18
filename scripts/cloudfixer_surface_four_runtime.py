@@ -62,7 +62,7 @@ def devices(x):
 
 
 @torch.no_grad()
-def shared_trajectory(model, items):
+def shared_trajectory(model, items, *, pose_factory=None):
     """Object-addressed B1 noise and readout draws, also when phi is batched."""
     x = torch.cat([item[1] for item in items])
     mask = torch.cat([item[2] for item in items])
@@ -72,7 +72,8 @@ def shared_trajectory(model, items):
             torch.manual_seed(rng)
             draws.append(torch.randn_like(xyz))
             seeds.append(torch.randint(2**31, (501,), device='cpu').tolist())
-            poses.append(OutputPose(xyz, valid, indices, SURFACE_ARM))
+            poses.append(OutputPose(xyz, valid, indices, SURFACE_ARM) if pose_factory is None
+                         else pose_factory(xyz, valid, indices))
 
         def update(index, clean, reference):
             if index != 50:

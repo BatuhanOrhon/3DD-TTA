@@ -197,7 +197,7 @@ def standard(env, record, classes):
     return clouds, seeds, updates[0], logits
 
 
-def plain(env, record, seed, name, steps):
+def plain_repair(env, record, name, steps):
     rng, x, mask, ind = record
     with host_rng(), torch.random.fork_rng(devices=[0] if x.is_cuda else []):
         random.seed(rng)
@@ -205,8 +205,11 @@ def plain(env, record, seed, name, steps):
         torch.manual_seed(rng)
         fn = env.cosine if name == 'cosine' else env.adapt.cloudfixer
         options = SimpleNamespace(**dict(CF_OPTIONS, n_update=steps))
-        repaired = fn(options, env.parallel, x, mask.unsqueeze(-1), ind).detach()
-        return read(env.head, repaired, seed)
+        return fn(options, env.parallel, x, mask.unsqueeze(-1), ind).detach()
+
+
+def plain(env, record, seed, name, steps):
+    return read(env.head, plain_repair(env, record, name, steps), seed)
 
 
 @torch.no_grad()

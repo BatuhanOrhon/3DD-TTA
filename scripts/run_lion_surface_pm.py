@@ -131,7 +131,7 @@ def units(config, corruption):
         )
 
 
-def run(args):
+def run(args, *, matched=None):
     import torch
     from default_config import cfg
     from models.lion import LION
@@ -243,6 +243,8 @@ def run(args):
 
         def classify(decoded):
             geom = decoded_to_geometry(decoded, dataset, scale, center, ops)
+            if matched is not None:
+                geom = matched.frame(geom)
             points, features = source.preprocess(geom, base, fps)
             return head(points, features=features)
 
@@ -287,6 +289,11 @@ def run(args):
         )
         result["seconds"] = np.asarray([times[k] for k in ("prepare", "old", "new")])
         return result
+
+    if matched is not None:
+        if dataset != "scanobjectnn_c":
+            raise ValueError("Matched control is only available for Scan")
+        return matched.score(args, batches, labels, models, initial, base, fps, backend)
 
     def data(c):
         return np.load(root / "data" / dataset / f"data_{c}_5.npy", mmap_mode="r")

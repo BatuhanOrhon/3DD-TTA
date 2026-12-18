@@ -10429,3 +10429,9 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 2026-12-17 16.48 UTC — Beş L4 paneli ve Scan kontrolü
 
 [Run/Inference] [Adım adım sonuçlar](publication_confirm_20261217.md) · [Kaynak ve arşiv özetleri](evidence/publication_confirm_20261217/archive_index.json). 1.320 blok, 10.560 değerlendirme, pilottan ayrık 64 ModelNet40 nesnesi, tohumlar 0/1/2. ModelNet40-C Point2Vec D/CF30 %78,06/%78,33, DGCNN %76,18/%75,24. Yüzey kontrolünün yararı tekrarlandı. D−F küçük. D−CF30 Rotation farkları −10,94 ve −14,58 puan. Çift işarette eksen kuralı çapraz 45°'de +29,69/+32,03, z 60°'de −2,08/−0,26. 5–30° korunuyor. Eski Scan Point-MAE arşivinde LION t50−XYZ son adım +4,69. Farkı tek başına önsele bağlamak için ortak ön işleme ve yeni tohumlar gerekli. İlk Drive kökü ve kurulum makbuzu hataları 0 blokta durdu. Ayrı r2/r3 onarımından sonra beş arşivin de Drive kopyası bire bir doğrulandı.
+
+## 2026-12-18 — A100 dönüş kontrolü ve eşli Scan P3
+
+[Run/Inference] [Protokoller ve arşivler](submit_controls_20261217.md). Tek geçişte arşiv kararları ve ham skorlar 2.304 girdi için ayrı ayrı eşleşti. İki eğik ±45° panelinde +29,69 ile +33,07 puan. X ve z ±60° kayıp gözlenmedi. Gerçek Rotation s5 değişimi 0 ve +0,52 puan. Önceki z kaybı ve ±60° eğik eksende kalan açı artışı nedeniyle D 5–30° korunuyor.
+
+[Run/Inference] Aynı Point-MAE ile Scan'de LION t50 %38,72, XYZ t50 %35,38, CF30 %43,92, eski LION %39,93. 64 nesnede üç tohumluk panelde aktarım uygulanabildi. Difüzyon ağırlıklarının tek başına belirleyici olduğu gösterilmedi. Her iki deneyin tekrar sayımları ve Drive kopyaları doğrulandı.
