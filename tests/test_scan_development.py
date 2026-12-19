@@ -33,3 +33,16 @@ def test_deformation_only_uses_next_four_rows_per_class():
     np.testing.assert_array_equal(excluded, np.sort(np.r_[first, second]))
     np.testing.assert_array_equal(np.bincount(y[third]), [4]*15)
     assert not np.intersect1d(third,excluded).size
+
+def test_alt_sampling_preserves_source_and_sizes():
+    from scripts.prepare_scan_completion import alternate
+    x=np.random.default_rng(2).normal(size=(2,2048,3)).astype('float32')
+    ids=np.arange(2)
+    before=x.copy()
+    a,b=alternate(x,ids),alternate(x,ids)
+    np.testing.assert_array_equal(x,before)
+    for k,n in [('original',1024),('cutout',724),('density',649)]:
+        np.testing.assert_array_equal(a[k],b[k])
+        assert a[k].shape==(2,n,3)
+        assert set(map(tuple,a[k][0]))<=set(map(tuple,a['original'][0]))
+    assert not np.array_equal(a['original'],dict(dev.clouds(x,ids))['original'])

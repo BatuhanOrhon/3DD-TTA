@@ -1,0 +1,4 @@
+panel,head,n,source,zero,losses,fixes,accepted,lost_with_pose,lost_without_pose,pose_fixes,pose_losses,all_late_wrong,same_wrong,t0_hits,t0_right_lost,source_pred11,zero_pred11,lost_to11,lost_10_to11,lost_wrong_t20,lost_wrong_t10,lost_wrong_t0,cf30_all_correct_on_lost,d_all_correct_on_lost,half_all_correct_on_lost
+pilot,curvenet,60,56,51,5,0,6,2,5,1,0,5,4,51,0,5,8,3,2,5,5,5,4,2,1
+pilot,dgcnn,60,53,50,6,3,6,1,6,1,0,4,3,50,1,6,10,4,2,5,6,5,3,1,4
+pilot,pointnext,60,49,39,11,1,6,2,11,0,0,9,9,39,0,9,13,3,1,10,10,11,4,2,1

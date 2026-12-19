@@ -1,0 +1,4 @@
+panel,head,n,source,zero,losses,fixes,accepted,lost_with_pose,lost_without_pose,pose_fixes,pose_losses,all_late_wrong,same_wrong,t0_hits,t0_right_lost,source_pred11,zero_pred11,lost_to11,lost_10_to11,lost_wrong_t20,lost_wrong_t10,lost_wrong_t0,cf30_all_correct_on_lost,d_all_correct_on_lost,half_all_correct_on_lost
+repeat,curvenet,120,108,94,18,4,22,1,18,4,0,13,13,97,3,10,21,11,4,17,16,15,11,9,7
+repeat,dgcnn,120,101,97,10,6,22,0,10,5,0,4,2,100,3,15,20,6,2,8,8,7,6,5,6
+repeat,pointnext,120,78,72,10,4,22,0,10,6,1,7,6,76,2,26,33,7,2,9,9,8,5,2,2

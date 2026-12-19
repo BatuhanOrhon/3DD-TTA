@@ -3,7 +3,8 @@
 - [x] Üç yazar sınıflandırıcısında 10 tür ve kalan beş türün tam test katkılarını, ilk t80 ile PM kayıplarının örtüşmesini ve temiz alt küme farkını say. Bunlar geçmiş arşiv tanıları.
 - [x] Dokuz ModelNet40-C panelinin birleşimi ve dışında D − CF30’u karşılaştır. Fark +0,07 [−0,54, +0,68] puan. Testin geneline uyumu dışlamıyor.
 - [x] [FFD, RBF ve ters RBF](scan_development_20261219.md#1719-utc--ayrı-deformasyon-deneyi-tamamlandı). İlk adımın hareketi yarıya inince ayrı 60 eğitim satırında tek tohumlu CurveNet kaybı 23 → 4 ve yarım − D +11,11 [+5,00, +18,33] puan. Kaynağı geçmedi.
-- [ ] Deformasyon etkisi diğer tohumlarda sürüyor mu? Cutout ve Density’de başlangıç noktalarını yeniden örnekleyince sonuç korunuyor mu?
+- [x] [Üç deformasyonda tohum kontrolü](scan_corruptions_20261219.md#1746-utc--deformasyon-tohumları-ve-240-özgün-tarama). Yarım hareket CurveNet'te D'yi üç tohumda da geçti. [İkinci örneklemede](scan_corruptions_20261219.md#nokta-alt-kümesine-duyarlılık) Cutout ve Density sıfır başlangıçta kaynak altında kaldı.
+- [x] [Kaynak ve temiz koruma](scan_corruptions_20261219.md#kısa-karar). Sıfır başlangıç için her bozulmada artış ve temiz kayıpsızlık yok. Üç başlıkta da gürültü dışı 11 türde ortalama kaynak altı.
 - [ ] Dış önselin son veya doğrulama kaybına göre seçilmiş sürümü doğrulanabilir mi? Yeni nihai panelde nesne ve sahne çakışması, önceki etiket kullanımı ve sabit yöntem sürümü belgelenebiliyor mu?
 
 ## 19 Aralık 2026 · [ScanObjectNN-C ve aktarım geçerliliği](scan_mechanisms_20261219.md)
@@ -15,8 +16,9 @@
 - [ ] GSDTTA’nın Scan dosyaları ve örnek sırası için birebir kimlik kanıtı var mı? DGCNN Background açığı 12,73 puan. Etiket, nokta sırası, veri üretimi, eğitim reçetesi ve kaynak sürümünü ayrıştır.
 - [x] [İlk gürültü × PCA ve ilk hareket](scan_development_20261219.md#1709-utc--120-nesnede-tekrar-tamamlandı). Ayrı 60 ve 120 eğitim satırında CurveNet yarım hareket − D +7,22 ve +8,69 puan. Kaynak yanlışlarına ek düzeltme ilkinde −3, ikincide +43. Kazancın çoğu mevcut doğruları koruyor. Sıfır başlangıçta on türdeki kaynak kazanımı dört gürültüyle sınırlı, diğer altı türün toplamı kayıp.
 - [x] [Rastgele başlangıç eklenmediğinde ağ neyi değiştiriyor?](scan_development_20261219.md#1715-utc--tahmin-edilen-hareket-gerçek-bozulmayı-geri-alıyor-mu) İlk hareket özgün taramada da sıfırdan farklı. Nokta eşlemesi bilinen üç bozulmada 179/180 çiftte referans yönünde bileşen, yalnız 76/180'inde RMS iyileşmesi var.
-- [ ] [İki müdahale birlikte](scan_development_20261219.md#1520-utc--olası-etkileşim-kontrolü-yalnız-ilk-60-satır) ek fayda veriyor mu? İlk pilotta tek eksik koşulu ölç. Sıfır başlangıç hareketi ile normal başlangıç hareketinin etkisini eşli farklarla ayır.
-- [ ] Rotation'da 120 satırda CurveNet sıfır başlangıç %78,33 ve kaynak %90,00. t50 ve gözlem PCA kabulü ile geri kazanımları ayrıştır. Üst açı sınırı deneyi ayrı kalsın. Bu sonuçlardan açı seçme.
+- [x] [Birleşik kontrol](scan_corruptions_20261219.md#1735-utc--birleşim-sonucu-ve-ikinci-iş). İlk 60 satırın on türünde sıfır çekime yarım hareket ekleme üç modelde de ortalamayı azalttı. Kaynak kararıyla sabit ortalama da ayrı bir deneyde gürültü kazancını azalttı.
+- [x] [Rotation hata izi](scan_corruptions_20261219.md#1812-utc--rotationda-kaç-doğru-bozuldu) ve [ayrı 60 nesnede PCA kararı](scan_corruptions_20261219.md#1833-utc--pca-girdisi-ve-dönüş-aralığı). 120 satırda 18 kayıp, dört düzeltme. 60 satırda CurveNet sıfır başlangıçta F ve 60° kabulü Rotation'da ek doğru üretmedi. Geniş aralık iki ek temiz hata üretti.
+- [ ] Sıfır başlangıçtaki 18 kaybın 17'si t20'de zaten görülüyor. İlk t80 ve t50 öncesi/sonrası hangi sınıf değişimleri ve hangi geometrik hareketler var? Dört gürültüdeki artışı koruyup kaynak doğrularını ne ölçüde koruyabiliriz? [Çalışma planı](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı).
 - [ ] [Güncel P1–P5](plans/submission_20261218.md). Dondurulmuş tek sürümle hedefleri bir kez ölç. Dört eksik PointDA yönünü şimdilik kapalı tut. ModelNet40-C tekrarları en son.
 
 ## 2026-12-18 — [Hakem değerlendirmesi ve gönderim planı](plans/submission_20261218.md)
