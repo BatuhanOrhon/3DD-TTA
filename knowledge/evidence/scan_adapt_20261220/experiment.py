@@ -72,7 +72,8 @@ def reports(result,data,exp=local):
         y = data[c][0]
         for h in a.v.HEADS:
             for arm in (*exp.VIEWS,*exp.ARMS):
-                group = dict(run_id=cfg['run_id'],dataset=cfg['dataset']+'_'+c,method=h+'_'+arm,seed=0)
+                group = dict(run_id=cfg['run_id'],dataset=cfg['dataset']+'_'+c,method=h+'_'+arm,
+                             seed=cfg.get('view_seeds',{}).get(arm,0))
                 rows = []
                 for k in kinds:
                     correct = int((scores[c,k,h,arm]==y).sum())
@@ -113,19 +114,23 @@ def execute(out,digest,boot,cutoff,archive,exp=local):
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
         start = time.monotonic()
-        series,flags,stats = [],[],[]
+        series,flags,stats,trace = [],[],[],[]
         for j,key in enumerate(keys,take.start):
             run.guard(boot,cutoff)
-            frames,accepted,metrics = exp.item(assets,x[k],y,k,j,key)
+            frames,accepted,metrics,*fingerprints = exp.item(assets,x[k],y,k,j,key)
             series.append(frames)
             flags.append(accepted)
             stats.append(metrics)
+            trace.extend(fingerprints)
         logits,peak = run.readouts(heads,x[k][take],list(np.stack(series,axis=1)))
         if exp.states(assets,heads)!=frozen:
             raise ValueError('Frozen parameters changed')
         torch.cuda.synchronize()
-        return dict(logits=logits,accepted=np.asarray(flags,bool),metrics=np.array(stats),
-                    seconds=time.monotonic()-start,peak_mib=peak)
+        row = dict(logits=logits,accepted=np.asarray(flags,bool),metrics=np.array(stats),
+                   seconds=time.monotonic()-start,peak_mib=peak)
+        if trace:
+            row['trace'] = np.array(trace)
+        return row
 
     y,x = data['pilot']
     torch.cuda.reset_peak_memory_stats()
