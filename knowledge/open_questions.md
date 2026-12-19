@@ -1,16 +1,18 @@
 ## 19 Aralık 2026 · İlk tahmin deneyi
 
 - [x] [CPU, sıfır çekim](scan_pca_20261219.md). 120 Rotation örneğinde F, ilk tahmin ve ilk SCD önerilerinin hata hesabı tamamlandı. İlk tahminle daha az açı hatası gözlenmedi.
-- [ ] [A100 eşlemesi ve sınıf etkisi](scan_pca_20261219.md). Kurulum makbuzlarını kontrol et. Önce 32 + 24 satır, sonra altı koşulda 72 blok. Açı hatasıyla doğru korunumu birlikte değerlendirilsin.
+- [x] [A100 eşlemesi ve sınıf etkisi](scan_pca_20261219.md). 32 + 24 duman kontrolü ve 72 blok tamamlandı. Kaynak 6.480/6.480, kabul 2.880/2.880 aynı. İlk tahminden PCA almak iki başlangıçta da açı hatasını azaltmadı.
+- [ ] [L4 ile farklı karar içeren bloklar](scan_pca_20261219.md#a100-ile-l4-arasındaki-fark). 22 bloğu A100'de arşivdeki kodla tekrar değerlendir.
+- [ ] [Koruma kuralı](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı). Kimlik, sınıf, bozulma türü ve başlıktan bağımsız tek müdahaleyi önce sabitle. Temiz, Rotation, 11 tür ve dört gürültü sonuçlarını birlikte değerlendir. Bağımsız sahne kontrolü ve XYZ/LION ayrı aşamalar.
 
 ## 19 Aralık 2026 · Kaynak doğruları ve PCA girdisi
 
 - [x] [Oturum devri](scan_handoff_20261219.md). Yedi arşiv ve dokuz türetilmiş CSV yeniden doğrulandı. Önceki L4 fazı tamamlandı. A100 için yalnız kaynak bilgisi okundu.
-- [ ] [Bir sonraki çalışma](scan_handoff_20261219.md#sıradaki-testler). 120 satırda eski 11 koşulun anahtarlarını koruyarak D ve sıfır kararlarını eşleştir. İlk t80 tahmini ve ilk SCD sonrası PCA kollarının t50'de uygulanacağı yeni sürümü ve kontrollerini hazırla.
+- [x] [Devirdeki ilk karşılaştırma](scan_pca_20261219.md). 11 koşulun eski tohum anahtarları korunarak dört PCA girdisi ve dönüşsüz kontrol ölçüldü.
 
 - [x] [CF30 ve sıfır başlangıç](scan_retention_20261219.md#kaynağın-doğru-bildiği-nesneler). 240 temiz ve aynı 60 nesnede 15 bozulma. Düzeltme ile kayıp oranları farklı paydalardan hesaplandı. CF30'un da temiz kaybı var.
-- [x] [Gözlem ve t50](scan_retention_20261219.md#f-ile-d-karşılaştırmaları). ModelNet40-C tek tohumda birbirine yakın. Scan eğitim panelinde F yalnız Rotation, Background ve temiz girdide sınandı. Varsayılan değişmedi.
-- [ ] [İlk ağ tahmini PCA'yı iyileştiriyor mu?](plans/submission_20261218.md#ilk-deneyde-pca-girdisini-başlangıç-gürültüsünden-ayır) İlk t80 SCD öncesini, sonrasını ve t50 önerisini gözleme karşı iki başlangıçta ayır. Uygulama zamanı sabit kalsın.
+- [x] [Gözlem ve t50](scan_retention_20261219.md#f-ile-d-karşılaştırmaları). ModelNet40-C tek tohumda birbirine yakın. İlk 60 satırda F yalnız Rotation, Background ve temiz girdide sınandı. 120 satırlık son karşılaştırmada ayrıca dört gürültü var. Varsayılan değişmedi.
+- [x] [İlk ağ tahmini PCA'yı iyileştiriyor mu?](scan_pca_20261219.md) Kalan açı ilk tahminde F'ye göre olağan +0,350°, sıfır +0,319°. CurveNet Rotation'da kaynak koruması artmadı.
 
 ## 19 Aralık 2026 · [Pilot kapsamı ve bağımsız doğrulama](scan_publication_audit_20261219.md)
 

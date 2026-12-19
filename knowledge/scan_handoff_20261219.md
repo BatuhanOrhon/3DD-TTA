@@ -4,6 +4,8 @@
 
 **[User report/Decision] Kullanıcı bundan sonrasını yeni sohbete bıraktı.** Yedi çalışma tamamlandı. Devam ettirilecek yarım GPU bloğu yok. Yeni aşamada ilk soru, gözlenen buluttan PCA almak yerine ilk ağ kestiriminden almanın dönüşü iyileştirip iyileştirmediği. İki başlangıç ve dört PCA girdisiyle bu karşılaştırma henüz çalıştırılmadı. Varsayılan yöntem değişmedi.
 
+[Run, 19 Aralık 2026 21.07 UTC] **Güncelleme.** Devir alındı. [A100 PCA karşılaştırması](scan_pca_20261219.md) tamamlandı. Aşağıdaki tahsis kaydı ve ilk çalışma talimatı tarihsel. Yeni görevde önce son deney günlüğünü oku.
+
 ## Yeni sohbetin ilk işlemleri
 
 1. Uzak `origin/thesis-integration` ucunu getir, son değişiklikleri ve [bilgi dizinini](README.md) oku. [Araştırma yönergesi](../.agents/skills/iterative-thesis-researcher/SKILL.md), [Colab yönergesi](../.codex/skills/colab-research-operator/SKILL.md) ve [deney protokolü](experiment_protocol.md) geçerli. Kök çalışma ağacında başka değişiklikler var. Yeni geliştirmeye güncel uzak daldan ayrı bir dal ve çalışma ağacıyla başla.

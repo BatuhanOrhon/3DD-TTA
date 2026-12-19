@@ -1,0 +1,434 @@
+{
+  "run_id": "20261219T195000Z_scan_pca",
+  "phase": "panel",
+  "package": "c4ad9ba3da22e05338939d44273dd6282794352da10fe95b387d38b6fd74b3da",
+  "source": "5a205524eef8706444ab660d0153f71168e860e7",
+  "session": "tta-scan-pca-a100-20261219-r1",
+  "boot": "b375d319-5842-4944-97bb-1e3ee7f79a35",
+  "launcher": "995f4f160e7fad2335d0cc7c221a6c9d9cc8ea871635c8e727f3b4a5ed005e0e",
+  "data": "fb3fef671168edf655288ebf143b08a463b8ff0474ab1cb67aee29c60bc706b4",
+  "state_sha256": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367"
+  ],
+  "reference": "2336861d75eb310f3eb5026da1e0863cfc0a78752ba630ffeedcadb079c7cfbd",
+  "local": "result/scanobjectnn_c/scan_pca_20261219/20261219T195000Z_scan_pca.zip",
+  "drive": "MyDrive/thesis/result/scan_pca_20261219/archives/20261219T195000Z_scan_pca_48cf7bfc9802e892094ee339fcf07ed47f65cfb1a65ca5634407bcaa01b28f9c.zip",
+  "sha256": "48cf7bfc9802e892094ee339fcf07ed47f65cfb1a65ca5634407bcaa01b28f9c",
+  "bytes": 235785835,
+  "entries": 181,
+  "blocks": 72,
+  "observations": 2160,
+  "logits": 179280,
+  "block_seconds": 1477.2060543700036,
+  "peak_worker_mib": 4808.22119140625,
+  "workers": 1,
+  "profiles": [
+    {
+      "free_fraction": 0.7665772368026557,
+      "objects_per_second": 0.49975918953530335,
+      "workers": 1
+    },
+    {
+      "free_fraction": 0.5332812002559261,
+      "objects_per_second": 0.43851694511974265,
+      "workers": 2
+    },
+    {
+      "free_fraction": 0.29998361826223763,
+      "objects_per_second": 0.4484008067607158,
+      "workers": 3
+    }
+  ],
+  "l4_different_blocks": [
+    {
+      "name": "rotation_0_32.npz",
+      "predictions": [
+        [
+          2,
+          3,
+          13
+        ],
+        [
+          2,
+          4,
+          13
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "rotation_0_64.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          16
+        ],
+        [
+          1,
+          2,
+          16
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "original_0_96.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          2,
+          7
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "uniform_0_32.npz",
+      "predictions": [
+        [
+          1,
+          3,
+          9
+        ],
+        [
+          1,
+          4,
+          9
+        ],
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          2,
+          2,
+          15
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "uniform_0_96.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_0_32.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          19
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_0_64.npz",
+      "predictions": [
+        [
+          2,
+          1,
+          18
+        ],
+        [
+          2,
+          2,
+          18
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_0_96.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          13
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "upsampling_0_00.npz",
+      "predictions": [
+        [
+          0,
+          1,
+          8
+        ],
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          1,
+          1,
+          7
+        ],
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          2,
+          3,
+          18
+        ],
+        [
+          2,
+          4,
+          18
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "upsampling_0_64.npz",
+      "predictions": [
+        [
+          0,
+          1,
+          17
+        ],
+        [
+          0,
+          2,
+          17
+        ],
+        [
+          1,
+          1,
+          27
+        ],
+        [
+          1,
+          2,
+          27
+        ],
+        [
+          2,
+          1,
+          7
+        ],
+        [
+          2,
+          2,
+          7
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "rotation_1_00.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          31
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_1_00.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          1,
+          2,
+          12
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_1_64.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          21
+        ],
+        [
+          1,
+          2,
+          21
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "upsampling_1_00.npz",
+      "predictions": [
+        [
+          0,
+          1,
+          21
+        ],
+        [
+          0,
+          2,
+          21
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "upsampling_1_32.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          16
+        ],
+        [
+          1,
+          2,
+          16
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "upsampling_1_64.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          13
+        ],
+        [
+          1,
+          2,
+          13
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "uniform_2_96.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          1,
+          2,
+          6
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_2_00.npz",
+      "predictions": [
+        [
+          2,
+          1,
+          15
+        ],
+        [
+          2,
+          2,
+          15
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_2_64.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          8
+        ],
+        [
+          1,
+          2,
+          8
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "impulse_2_96.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          16
+        ],
+        [
+          1,
+          2,
+          16
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "upsampling_2_32.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          12
+        ],
+        [
+          1,
+          2,
+          12
+        ]
+      ],
+      "acceptance": []
+    },
+    {
+      "name": "upsampling_2_64.npz",
+      "predictions": [
+        [
+          1,
+          1,
+          13
+        ],
+        [
+          1,
+          2,
+          13
+        ]
+      ],
+      "acceptance": []
+    }
+  ]
+}

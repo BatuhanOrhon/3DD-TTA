@@ -1,3 +1,7 @@
+## 19 Aralık 2026 20.36 UTC · PCA çalışması için A100
+
+[Run] [Kurulum ve doğrulama kayıtları](scan_pca_20261219.md). CLI 0.8.1, aynı A100, tek tek on hücre. İlk hücreden sonra yeniden bağlantı başarılı. Hücre 2'de yalnız bilinen fastrlock hatası ertelendi. 3'te ikinci kullanıcı onayıyla Drive doğrulandı. 9'un CLI bağlantısı koptuğunda uzak tamamlanma işareti okunarak 10'da yerel uzantı, veri ve ağırlık doğrulaması yapıldı. Bütün kontroller geçti. Scan eğitim paneli, önceki Drive makbuzu ve dört donuk model ayrıca kontrol edildi.
+
 ## 19 Aralık 2026 · CLI 0.8.1 ile kullanıcının açtığı A100
 
 [Run] 11.23.33 UTC itibarıyla on hücre ve aynı VM’de Conda yeniden bağlantısı doğrulandı. Hücre 2’de yalnız bilinen fastrlock istisnası ertelendi. Hücre 3’te kullanıcı Drive onayı verdi. 7 numaralı hücre öncesi kesilen yerel CLI aynı VM’de tamamlananları yeniden çalıştırmadan devam etti. NVIDIA A100-SXM4 80 GB High-RAM, Python 3.8.20, Torch 2.1.2+cu121, CUDA 12.1 ve NumPy 1.21.2. CUDA tensörü, FPS, KNN, özdeş girişte Chamfer, sonlu EMD, 15 bozulma, temiz ModelNet40 ve kanonik ağırlıklar doğrulandı. Kurulum deposu `dev@a458cd46bba1288a3f41302548bc777700cbc7d4`. Ayrı bilimsel paketler kullanılacak. Yerel `result/preparation/scan_fps_20261219/pose/canonical_verified.json` SHA-256 `8e89794b89add01c3c7891713b402a097725a46828de7b2936d84591266ac46e`. İlk gözlemden itibaren 48 dk 43 sn, bakiye 517,44 CU. [Oturum, aşama ve kurtarma kaydı](scan_fps_20261219.md).

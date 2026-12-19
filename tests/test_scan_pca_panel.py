@@ -131,6 +131,7 @@ def test_offline_recount_checks_72_digests_and_groups(tmp_path, monkeypatch):
         data = write(len(p.views(seed)),clouds=xyz,metrics=np.zeros((n,s,6,4)),
                      rotation=np.tile(np.eye(3),(n,s,4,1,1)),reason=np.ones((n,s,4),int))
         store.sealed(tmp_path/name,data)
+        store.sealed(tmp_path/('prior_'+name),write(len(p.v.views(seed))))
         blocks[name] = dict(digest=p.g.sha(data),seconds=1.,peak_mib=1.,
                             changed_predictions=[],changed_acceptance=[])
         old[name] = dict(meta, pred=np.zeros((3,1+2*s,n),int), accepted=np.zeros((n,s),bool))
@@ -142,9 +143,16 @@ def test_offline_recount_checks_72_digests_and_groups(tmp_path, monkeypatch):
     d = report.effects(read)
     assert len(d['contrasts.csv'].splitlines()) == 91
     assert len(d['rotation_transitions.csv'].splitlines()) == 1441
-    from knowledge.evidence.scan_pca_20261219.diagnostics import independent_checks
+    from knowledge.evidence.scan_pca_20261219.diagnostics import independent_checks, stability
+    audit = stability(read, lambda k:read('prior_'+k))
+    result = list(csv.DictReader(audit.decode().splitlines()))
+    assert [int(r['n']) for r in result if r['head']=='all'] == [6480,17280]
+    assert all(float(r['max_tv'])==0 for r in result)
     checks = independent_checks(read,old)
-    assert set(checks) == {'source_deltas.csv','interaction.csv'}
+    assert set(checks) == {'source_deltas.csv','interaction.csv','device_accuracy.csv'}
+    devices = list(csv.DictReader(checks['device_accuracy.csv'].decode().splitlines()))
+    assert sum(int(r['n']) for r in devices)==23760
+    assert all(r['l4']==r['a100'] and int(r['changed'])==0 for r in devices)
     assert len(checks['source_deltas.csv'].splitlines()) == 109
     assert all(float(r['effect'])==0 for r in csv.DictReader(checks['interaction.csv'].decode().splitlines()))
     (tmp_path/name).write_bytes(b'corrupt')

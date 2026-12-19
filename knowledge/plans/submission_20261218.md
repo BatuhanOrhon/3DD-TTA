@@ -143,7 +143,7 @@ P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numara
 
 ## Sonraki çalışma için başlangıç talimatı
 
-[User report/Plan, 19 Aralık 2026] Önce [devir kaydından](../scan_handoff_20261219.md) tahsisi, arşivleri ve kod sürümünü kontrol et. Bu planın ilk t80 kestirimini içeren bölümü çalıştırılmayı bekliyor.
+[User report/Plan, 19 Aralık 2026] Önce [devir kaydından](../scan_handoff_20261219.md) tahsisi, arşivleri ve kod sürümünü kontrol et. Bu devirdeki [ilk t80 deneyi](../scan_pca_20261219.md) sonradan tamamlandı. Sırada madde 2 var. Madde 1'in Background kapsamını 15 tür üzerinde koruma deneyiyle birlikte tamamla. 120 nesnenin altı koşullu PCA panelinde Background yoktu.
 
 [Run/Decision, 19 Aralık 2026] [On beş tür, temiz kayıp, birleşik koşul ve dönüş kontrolü](../scan_corruptions_20261219.md). İlk üç tanı adımı tamamlandı. Yarım hareket ve sıfır başlangıç birlikte genel kazanç sağlamadı. Sıfırın 15 türdeki ortalaması D'den yüksek, gürültü dışı 11 türde kaynak altında. Sürüm henüz kilitlenmedi. Üç modeldeki sıfır başlangıç sonuçlarını ve olumsuz bulguları birlikte koru. D'nin 5–30° aralığı, t50 ve geç PM'i deneylerde karşılaştırma için tut.
 
@@ -155,6 +155,8 @@ P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numara
 [Plan] Yeni Colab oturumunda güncel hazırlama, izin ve maliyet sınırlarını kaydet. Önceki oturumdaki son tarih ve başlatıcıyı yeniden kullanma. Kimlik ve blok temelli Drive devamı, iki yerde arşiv doğrulaması ve bilgi günlüğü her ölçümde sürsün.
 
 ### İlk deneyde PCA girdisini başlangıç gürültüsünden ayır
+
+[Run, 19 Aralık 2026 21.07 UTC] [Sonuçlar ve arşivler](../scan_pca_20261219.md). İlk temizleme hipotezi desteklenmedi. Bu bölüm ölçüm öncesi planı korur.
 
 [User report/Plan, 19 Aralık 2026] [Gerekçe ve mevcut kanıtlar](../scan_retention_20261219.md#pca-için-neyi-seçtik). İlk soru, bir denoiser çağrısının PCA'ya sağladığı olası faydanın rastgele başlangıç veya önselin şekli değiştirmesiyle kaybolup kaybolmadığı. Varsayılanı seçmeden önce şu sırayı izle.
 

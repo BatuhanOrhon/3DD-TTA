@@ -43,6 +43,8 @@ def replay(root, previous):
         for table in (report.effects(main.read), diagnostics.independent_checks(main.read, old)):
             for name, data in table.items():
                 match(HERE / 'panel' / name, data)
+        with ZipFile(previous / p.REF['local']) as legacy:
+            match(HERE / 'panel' / 'score_stability.csv', diagnostics.stability(main.read, legacy.read))
         cfg = json.loads(p.g.checked(check.read, 'config.json'))
         full = json.loads(p.g.checked(main.read, 'complete.json'))
         if (cfg['parent_config'] != full['config'] or cfg['selected'] != verify_matched.selection(full['blocks'])

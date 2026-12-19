@@ -4,6 +4,8 @@
 
 **[Decision] Sıfır başlangıç geliştirme adayı olarak kalıyor.** Donmuş XYZ önseli ve mevcut 5–30° t50 kuralı ile 15 türde üç sınıflandırıcının da ortalaması olağan başlangıçtan yüksek. Dört gürültü dışındaki 11 türün ortalaması üçünde de kaynağın altında. Temiz taramalarda hem sıfır başlangıç hem de yerel CloudFixer bazı kaynak doğrularını bozuyor. Dönüş için PCA'nın hangi buluttan çıkarılması gerektiği hâlâ açık.
 
+[Run, 19 Aralık 2026 21.07 UTC] [İlk ağ tahmini ve t50 karşılaştırması](scan_pca_20261219.md). Dört PCA girdisi ve dönüşsüz kontrol artık 120 eğitim nesnesinde karşılaştırıldı. İlk ağ tahmini lehine açı ve sınıf kanıtı yok. Aşağıdaki plan deney öncesine aittir.
+
 ## PCA için neyi seçtik?
 
 [User report] Kullanıcı ilk temizleme adımının PCA eksenlerini iyileştirebileceğini, buna karşılık kendi eklediğimiz gürültünün eksenleri saptırabileceğini belirtti. İki etkiyi ayırmak için başlangıç durumunu, ağın o andaki temiz bulut kestirimini ve dönüşün uygulandığı anı ayrı izlemek gerekiyor.
