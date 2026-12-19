@@ -2,6 +2,8 @@
 
 ## Kısa karar
 
+[19 Aralık ek analizi](scan_retention_20261219.md) temiz kayıpları, 15 türde kaynak doğrularının korunmasını ve gözlem ile difüzyon tahmininden PCA'nın ayrımını içerir.
+
 **Sıfır başlangıç D'ye göre belirgin bir ilerleme sağlıyor. Kaynağın doğru bildiği nesneleri hâlâ bozuyor.** [Aynı 60 eğitim nesnesinin 15 türünde](#1825-utc--aynı-nesnelerde-on-beş-tür) CurveNet ortalaması D ile %67,30, sıfırla %76,89. Kaynak %70,67, yerel CF30 %77,00. Sıfır, kaynağı beş türde geçti, üçünde eşitledi ve yedisinde gerisinde kaldı. Dört gürültü türü net +73 doğru, diğer 11 tür −17. [Temiz 240 taramada](#özgün-taramalar) kaynak üç modelde de %100. Sıfır sonrasında sırasıyla 3, 3 ve 7 hata var.
 
 [Ayrı 120 taramada Rotation](#1812-utc--rotationda-kaç-doğru-bozuldu) için CurveNet 108 doğrudan 18'ini kaybedip yalnız dört hatayı düzeltti. [Kaynakla yarı yarıya birleştirme](#1814-utc--kaynak-kontrolü-ve-örnekleme) kayıpların 12'sini kurtardı, gürültü kazancını azalttı. Tek bir sınıf veya koşula ayarlanmış seçim yok. Varsayılan korunuyor.

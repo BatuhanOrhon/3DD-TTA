@@ -1,3 +1,9 @@
+## 19 Aralık 2026 · Kaynak doğruları ve PCA girdisi
+
+- [x] [CF30 ve sıfır başlangıç](scan_retention_20261219.md#kaynağın-doğru-bildiği-nesneler). 240 temiz ve aynı 60 nesnede 15 bozulma. Düzeltme ile kayıp oranları farklı paydalardan hesaplandı. CF30'un da temiz kaybı var.
+- [x] [Gözlem ve t50](scan_retention_20261219.md#f-ile-d-karşılaştırmaları). ModelNet40-C tek tohumda birbirine yakın. Scan eğitim panelinde F yalnız Rotation, Background ve temiz girdide sınandı. Varsayılan değişmedi.
+- [ ] [İlk ağ tahmini PCA'yı iyileştiriyor mu?](plans/submission_20261218.md#ilk-deneyde-pca-girdisini-başlangıç-gürültüsünden-ayır) İlk t80 SCD öncesini, sonrasını ve t50 önerisini gözleme karşı iki başlangıçta ayır. Uygulama zamanı sabit kalsın.
+
 ## 19 Aralık 2026 · [Pilot kapsamı ve bağımsız doğrulama](scan_publication_audit_20261219.md)
 
 - [x] Üç yazar sınıflandırıcısında 10 tür ve kalan beş türün tam test katkılarını, ilk t80 ile PM kayıplarının örtüşmesini ve temiz alt küme farkını say. Bunlar geçmiş arşiv tanıları.
