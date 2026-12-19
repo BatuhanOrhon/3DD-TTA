@@ -43,13 +43,18 @@ def replay(root, previous):
         for table in (report.effects(main.read), diagnostics.independent_checks(main.read, old)):
             for name, data in table.items():
                 match(HERE / 'panel' / name, data)
-        with ZipFile(previous / p.REF['local']) as legacy:
-            match(HERE / 'panel' / 'score_stability.csv', diagnostics.stability(main.read, legacy.read))
         cfg = json.loads(p.g.checked(check.read, 'config.json'))
         full = json.loads(p.g.checked(main.read, 'complete.json'))
-        if (cfg['parent_config'] != full['config'] or cfg['selected'] != verify_matched.selection(full['blocks'])
+        selection = verify_matched.selection(full['blocks'])
+        if (cfg['parent_config'] != full['config'] or cfg['selected'] != selection
                 or cfg['run_id'] != audit['run_id'] or cfg['parent'] != parent['run_id']):
             raise ValueError('Different audit selection')
+        # Sealed JSON sorts keys. The archived CSV writer used the original schedule.
+        cfg['selected'] = selection
+        with ZipFile(previous / p.REF['local']) as legacy:
+            match(HERE / 'panel' / 'score_stability.csv', diagnostics.stability(main.read, legacy.read))
+            match(HERE / 'check' / 'stages.csv',
+                  diagnostics.stage_drift(main.read, legacy.read, check.read, cfg['selected']))
         for name, data in verify_matched.check(check.read, main.read, cfg).items():
             if p.g.checked(check.read, name) != data:
                 raise ValueError(f'Different control result for {name}')

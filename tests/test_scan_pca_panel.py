@@ -143,11 +143,19 @@ def test_offline_recount_checks_72_digests_and_groups(tmp_path, monkeypatch):
     d = report.effects(read)
     assert len(d['contrasts.csv'].splitlines()) == 91
     assert len(d['rotation_transitions.csv'].splitlines()) == 1441
-    from knowledge.evidence.scan_pca_20261219.diagnostics import independent_checks, stability
+    from knowledge.evidence.scan_pca_20261219.diagnostics import independent_checks, stability, stage_drift
     audit = stability(read, lambda k:read('prior_'+k))
     result = list(csv.DictReader(audit.decode().splitlines()))
     assert [int(r['n']) for r in result if r['head']=='all'] == [6480,17280]
     assert all(float(r['max_tv'])==0 for r in result)
+    from io import BytesIO
+    for k in run.SMOKE:
+        with np.load(BytesIO(read('prior_'+k)),allow_pickle=False) as block:
+            store.sealed(tmp_path/('full_ref_'+k),store.scan.npz(ids=block['ids'],pilot_logits=block['logits']))
+    stages = stage_drift(read,lambda k:read('prior_'+k),lambda k:read('full_'+k),run.SMOKE)
+    paired = list(csv.DictReader(stages.decode().splitlines()))
+    assert len(paired)==12 and int(paired[-1]['n'])==3*56
+    assert all(int(r['different_classes'])==0 for r in paired)
     checks = independent_checks(read,old)
     assert set(checks) == {'source_deltas.csv','interaction.csv','device_accuracy.csv'}
     devices = list(csv.DictReader(checks['device_accuracy.csv'].decode().splitlines()))

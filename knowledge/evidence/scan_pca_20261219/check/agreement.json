@@ -1,0 +1,156 @@
+{
+  "impulse_0_32.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 1248
+  },
+  "impulse_0_64.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 1248
+  },
+  "impulse_0_96.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 936
+  },
+  "impulse_1_00.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "impulse_1_64.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "impulse_2_00.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "impulse_2_64.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "impulse_2_96.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 504
+  },
+  "original_0_96.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 936
+  },
+  "rotation_0_32.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 1248
+  },
+  "rotation_0_64.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 1248
+  },
+  "rotation_1_00.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "uniform_0_32.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 1248
+  },
+  "uniform_0_96.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 936
+  },
+  "uniform_2_96.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 504
+  },
+  "upsampling_0_00.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 1248
+  },
+  "upsampling_0_64.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 1248
+  },
+  "upsampling_1_00.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "upsampling_1_32.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "upsampling_1_64.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "upsampling_2_32.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  },
+  "upsampling_2_64.npz": {
+    "acceptance": [],
+    "argmax_changes": 0,
+    "max_abs_logit": 0.0,
+    "predictions": [],
+    "vectors": 672
+  }
+}

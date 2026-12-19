@@ -118,3 +118,30 @@ def stability(current, previous):
                     max_gap_l4=subset[:,2].max(),median_tv=np.median(subset[:,4]),
                     max_tv=subset[:,4].max(),max_abs_logit=subset[:,5].max()))
     return p.g.csv_bytes(rows).replace(b'\r\n',b'\n')
+
+
+def stage_drift(current, previous, audit, selected):
+    """Keep intermediate argmax changes separate from the final PM comparisons."""
+    stages = ('source', 'pre80', 'post80', 'd_20', 'd_10', 'd_0')
+    pairs, repeated = [], []
+    for seed,kind,take,name in p.schedule():
+        ix = [p.v.views(seed).index(k) for k in stages]
+        iy = [p.views(seed).index(k if k=='source' else 'random_'+k) for k in stages]
+        with np.load(io.BytesIO(p.g.checked(previous,name)),allow_pickle=False) as a, \
+                np.load(io.BytesIO(p.g.checked(current,name)),allow_pickle=False) as b:
+            np.testing.assert_array_equal(a['ids'],b['ids'])
+            x, y = a['logits'][:,ix], b['logits'][:,iy]
+            pairs.append((x,y))
+        if name in selected:
+            with np.load(io.BytesIO(p.g.checked(audit,'ref_'+name)),allow_pickle=False) as ref:
+                np.testing.assert_array_equal(ref['ids'],p.IDS[take])
+                repeated.append((ref['pilot_logits'][:,ix],y))
+    rows = []
+    for label,blocks in [('l4_to_a100',pairs),('a100_to_a100',repeated)]:
+        x,y = [np.concatenate(items,axis=2) for items in zip(*blocks)]
+        for j,step in enumerate(stages):
+            a,b = x[:,j],y[:,j]
+            rows.append(dict(pair=label,stage=step,n=a.size//15,
+                different_vectors=(a!=b).any(-1).sum(),different_classes=(a.argmax(-1)!=b.argmax(-1)).sum(),
+                max_abs_logit=np.abs(a-b).max()))
+    return p.g.csv_bytes(rows).replace(b'\r\n',b'\n')

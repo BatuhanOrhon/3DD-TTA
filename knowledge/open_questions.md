@@ -2,7 +2,7 @@
 
 - [x] [CPU, sıfır çekim](scan_pca_20261219.md). 120 Rotation örneğinde F, ilk tahmin ve ilk SCD önerilerinin hata hesabı tamamlandı. İlk tahminle daha az açı hatası gözlenmedi.
 - [x] [A100 eşlemesi ve sınıf etkisi](scan_pca_20261219.md). 32 + 24 duman kontrolü ve 72 blok tamamlandı. Kaynak 6.480/6.480, kabul 2.880/2.880 aynı. İlk tahminden PCA almak iki başlangıçta da açı hatasını azaltmadı.
-- [ ] [L4 ile farklı karar içeren bloklar](scan_pca_20261219.md#a100-ile-l4-arasındaki-fark). 22 bloğu A100'de arşivdeki kodla tekrar değerlendir.
+- [x] [L4 ile farklı karar içeren bloklar](scan_pca_20261219.md#a100-ile-l4-arasındaki-fark). Arşivdeki kodla 22/22 blokta A100'de 7.752 sınıf kararı, 960 kabul ve 19.272 ortak skor vektörü eşleşti. İki GPU'daki iç hesap farkının kesin nedeni açık.
 - [ ] [Koruma kuralı](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı). Kimlik, sınıf, bozulma türü ve başlıktan bağımsız tek müdahaleyi önce sabitle. Temiz, Rotation, 11 tür ve dört gürültü sonuçlarını birlikte değerlendir. Bağımsız sahne kontrolü ve XYZ/LION ayrı aşamalar.
 
 ## 19 Aralık 2026 · Kaynak doğruları ve PCA girdisi
