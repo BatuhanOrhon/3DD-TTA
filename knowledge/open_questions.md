@@ -1,3 +1,8 @@
+## 19 Aralık 2026 · İlk tahmin deneyi
+
+- [x] [CPU, sıfır çekim](scan_pca_20261219.md). 120 Rotation örneğinde F, ilk tahmin ve ilk SCD önerilerinin hata hesabı tamamlandı. İlk tahminle daha az açı hatası gözlenmedi.
+- [ ] [A100 eşlemesi ve sınıf etkisi](scan_pca_20261219.md). Kurulum makbuzlarını kontrol et. Önce 32 + 24 satır, sonra altı koşulda 72 blok. Açı hatasıyla doğru korunumu birlikte değerlendirilsin.
+
 ## 19 Aralık 2026 · Kaynak doğruları ve PCA girdisi
 
 - [x] [Oturum devri](scan_handoff_20261219.md). Yedi arşiv ve dokuz türetilmiş CSV yeniden doğrulandı. Önceki L4 fazı tamamlandı. A100 için yalnız kaynak bilgisi okundu.
