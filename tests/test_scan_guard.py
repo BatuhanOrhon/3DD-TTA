@@ -57,3 +57,59 @@ def test_reference_frame_shape_preserves_only_relevant_views():
     torch.testing.assert_close(output,original+2,atol=0,rtol=0)
     with pytest.raises(ValueError,match='normalized views'):
         a.frame_like_reference(frame,original[:8])
+
+
+def test_effect_counts_distinguish_restored_hits_and_forgone_fixes():
+    from knowledge.evidence.scan_guard_20261220.analysis import effects, groups
+    x = np.array([[1,1,0,0]],bool)
+    z = np.array([[0,1,0,1]],bool)
+    l = ~z
+    out = effects(x,z,l,np.array([[0,1,2,3],[3,2,1,0]]))
+    for k in ('restored','new_losses','extra_fixes','forgone_fixes'):
+        assert out[k]==1
+    assert out['pp']==out['lo']==out['hi']==0
+    g = groups('pilot')
+    assert len(g['all15'])==15 and len(g['other11'])==11
+    assert not set(g['noise4']) & set(g['other11'])
+    assert 'original' not in g['all15']
+
+
+def test_guard_recount_requires_prior_scores_and_exact_block_ids(tmp_path):
+    import csv
+    from knowledge.evidence.scan_guard_20261220 import evaluate as e, analysis
+    store = a.g.store
+    prior = tmp_path/'prior'
+    prior.mkdir()
+    data = {c:(np.repeat(np.arange(15),len(a.IDS[c])//15),
+               {k:np.zeros((len(a.IDS[c]),5,3),np.float32) for k in kinds})
+            for c,kinds in a.KINDS.items()}
+    cfg = store.seal_json(tmp_path,'config.json',a.config('mock','sha','vm'))
+    blocks = {}
+    for job in a.schedule():
+        c,k,take,name = job
+        n = len(a.IDS[c][take])
+        meta = dict(a.identity(job,data),config=cfg,producer_boot='vm',seconds=1.,peak_mib=2.)
+        blob = store.scan.npz(**meta,logits=np.zeros((3,len(a.VIEWS),n,15),np.float32),
+                              metrics=np.tile([4,2,5,1.,2.,1.],(n,1)),accepted=np.zeros((n,2),bool))
+        store.sealed(tmp_path/name,blob)
+        blocks[name]=a.g.sha(blob)
+        if c=='repeat':
+            old = store.scan.npz(**meta,logits=np.zeros((3,len(a.p.views(0)),n,15),np.float32),
+                                 reason=np.ones((n,2,4),int))
+            store.sealed(prior/name.replace('repeat_'+k,k+'_0'),old)
+    store.seal_json(tmp_path,'complete.json',dict(config=cfg,blocks=blocks))
+    def count():
+        return e.recount(lambda k:(tmp_path/k).read_bytes(),data,lambda k:(prior/k).read_bytes())
+    result = count()
+    reports = e.reports(result,data)
+    assert len(reports['summary.csv'].splitlines())==49
+    assert len(reports['per_corruption.csv'].splitlines())==529
+    paired = list(csv.DictReader(analysis.paired(result,data)['paired.csv'].decode().splitlines()))
+    assert len(paired)==81 and all(float(r['pp'])==0 for r in paired)
+    data['pilot'][0][0] = 1
+    with pytest.raises(AssertionError):
+        count()
+    data['pilot'][0][0] = 0
+    (prior/'rotation_0_00.npz').write_bytes(b'bad')
+    with pytest.raises(ValueError,match='SHA'):
+        count()

@@ -10635,3 +10635,5 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Code/Plan, 19 Aralık 2026 21.43 UTC] [A100 ilk hareket sınırı](scan_guard_20261220.md). fdd8e1f, paket 7dd988c4, 56 blok. İlk 32 ve son 24 Rotation örneğinde önceki A100 skorlarıyla tam eşleşme gerekiyor. 2.048 noktayla bellek kontrolü. Kurulum ve ilk karşılaştırma aynı VM'de.
 
 [Run/Code, 19 Aralık 2026 21.46 UTC] [İlk A100 denemesi ve aynı cihazda görünüm boyutu](scan_guard_20261220.md). İlk blokta ham skor eşliği sağlanmayınca durdu. Sınıf kararları aynı. İlk arşiv febe9bf6 saklandı. Aynı t80 bulutlarında 9 görünümle hatalı, 40 ile eski skorlar birebir üretildi. Yeni çalışma kimliği r2, yalnız normalizasyon grubu değişiyor. Eşitlik koşulu ve yöntem aynı.
+
+[Run, 19 Aralık 2026 21.48 UTC] [İkinci deneme](scan_guard_20261220.md). 9d23be3 ve 84e2e16b. İlk 32 + son 24 eski A100 Rotation nesnesinde ortak 1.008 skor vektörü aynı. En ağır blokta tepe 4.784,91 MiB. 56 blok planı sürüyor. Üç tohumlu L4 karşılaştırmaları arşivden ayrıca sayıldı.
