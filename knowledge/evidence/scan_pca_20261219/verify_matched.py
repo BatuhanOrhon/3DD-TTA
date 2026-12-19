@@ -3,12 +3,89 @@ import io
 import json
 from pathlib import Path
 import sys
+import time
+from types import ModuleType
+from zipfile import ZipFile
+
+import torch
 
 import numpy as np
 
 from knowledge.evidence.scan_pca_20261219 import panel as p, run
 
 g = p.g
+
+
+PILOT_SHA = 'f42a95d3ba116626598576a8e64f5e2b6a2656251678344fa3a3eb096f56f4c5'
+
+
+def original_pilot(archive):
+    """Load only the pinned pilot from the exact L4 repeat, with its original manifests."""
+    if archive.stat().st_size != p.REF['bytes'] or g.report.file_sha(archive) != p.REF['sha256']:
+        raise ValueError('Unexpected repeat archive')
+    with ZipFile(archive) as previous:
+        source = previous.read('proof/science.zip')
+    if g.sha(source) != p.REF['package']:
+        raise ValueError('Wrong L4 science package')
+    path = Path(p.v.__file__)
+    with ZipFile(io.BytesIO(source)) as science:
+        for name in ('development.json', 'repeat/development.json'):
+            if science.read('knowledge/evidence/scan_development_20261219/'+name) != (path.parent/name).read_bytes():
+                raise ValueError('Changed L4 manifest')
+        code = science.read('knowledge/evidence/scan_development_20261219/pilot.py')
+    if g.sha(code) != PILOT_SHA:
+        raise ValueError('Unexpected L4 pilot source')
+    module = ModuleType('archived_pilot')
+    module.__file__ = str(path.with_name('pilot_'+PILOT_SHA[:12]+'.py'))
+    exec(compile(code,module.__file__,'exec'), module.__dict__)
+    if (module.META != p.META or module.HEADS != p.v.HEADS or module.POLICY != p.v.POLICY
+            or module.KINDS != p.v.KINDS or any(module.views(s)!=p.v.views(s) for s in p.v.SEEDS)):
+        raise ValueError('Different pilot settings')
+    return module
+
+
+def common_views(pilot, seed):
+    names = pilot.views(seed)
+    arms = ('d','off') if seed else ('d','off','zero','zero_off')
+    return [names.index('source')] + [names.index(a+'_'+str(t)) for a in arms for t in p.LATE]
+
+
+def pilot_block(job, out, cfg, pilot, assets):
+    seed, kind, take, name = job
+    original, heads, y, raw, boot, cutoff = run.DATA
+    x = raw[kind]
+    meta = dict(config=cfg, **p.identity(seed,kind,take,x,y))
+    common = common_views(pilot,seed)
+
+    def compute():
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+        start = time.monotonic()
+        series, flags = [], []
+        for j in range(take.start,take.stop):
+            run.guard(boot,cutoff)
+            frames, accept = pilot.materialize(assets,x,y,j,kind,seed)
+            series.append(frames)
+            flags.append(accept)
+        scores, peak = run.readouts(heads,x[take],list(np.stack(series,axis=1)))
+        return dict(pilot_logits=scores,pilot_accepted=np.array(flags,dtype=bool),
+                    logits=scores[:,common],accepted=np.array(flags,dtype=bool)[:,::2],
+                    seconds=time.monotonic()-start,peak_mib=peak)
+
+    def validate(row):
+        p.validate(row,True)
+        full = dict(row,logits=row['pilot_logits'],accepted=row['pilot_accepted'])
+        pilot.validate(full)
+        np.testing.assert_array_equal(row['logits'],full['logits'][:,common])
+        np.testing.assert_array_equal(row['accepted'],full['accepted'][:,::2])
+
+    target = 'ref_'+name
+    row,digest = g.store.publish_block(out,target,meta,compute,validate,producer_boot=boot)
+    if (row['producer_boot']!=boot or g.sha(g.store.contents(out,target))!=digest
+            or run.states(original,heads)!=p.REF['state_sha256']):
+        raise ValueError('Invalid archived replay block')
+    print('SEALED', time.strftime('%FT%TZ', time.gmtime()),target,float(row['seconds']),float(row['peak_mib']),flush=True)
+    return dict(name=target,digest=digest,seconds=float(row['seconds']),peak_mib=float(row['peak_mib']))
 
 
 def compare(old, new):
@@ -31,7 +108,14 @@ def check(read, parent, cfg):
                     or p.g.sha(g.checked(parent,name))!=cfg['selected'][name]):
                 raise ValueError('Unpaired configuration')
             mismatches,flips = compare(old,new)
-            diffs[name] = dict(predictions=mismatches,acceptance=flips)
+            seed = int(old['seed'])
+            views = p.views(seed)
+            indices = [0]+[views.index(s+'_'+a+'_'+str(t)) for s in p.starts(seed)
+                           for a in ('d','off') for t in p.LATE]
+            x, y = old['logits'], new['logits'][:,indices]
+            diffs[name] = dict(predictions=mismatches,acceptance=flips,vectors=x.size//15,
+                               argmax_changes=int((x.argmax(-1)!=y.argmax(-1)).sum()),
+                               max_abs_logit=float(np.abs(x-y).max()))
             pred,_ = p.controls(old, True)
             labels = old['labels']
             # This is a parity check on selected blocks. Never pool their accuracy into a benchmark.
@@ -72,16 +156,19 @@ def audit(out, digest, boot, cutoff, parent):
     if not selected:
         raise ValueError('Nothing to verify')
     cfg = dict(json.loads(base),run_id=out.name,parent=parent.name,parent_config=g.sha(base),
-               selected=selected,verifier=g.report.file_sha(Path(__file__)),mode='reference_only')
+               selected=selected,verifier=g.report.file_sha(Path(__file__)),mode='archived_pilot',pilot_sha=PILOT_SHA)
     cfg.pop('views')
     key = g.store.seal_json(out,'config.json',cfg)
     run.initialize(boot,cutoff,None)
     g.store.seal_json(out,'hardware.json',run.ENVIRONMENT)
     print('WARM',run.ENVIRONMENT['memory'],len(selected),flush=True)
+    pilot = original_pilot(run.DRIVE / p.REF['drive'])
+    original = run.DATA[0]
+    assets = (*original,pilot.cloudfixer(),torch.nn.DataParallel(original[0]))
     reports = {}
     for j in p.schedule():
         if j[3] in selected:
-            reports[j[3]] = run.block(j,out,key,True)
+            reports[j[3]] = pilot_block(j,out,key,pilot,assets)
     g.store.seal_json(out,'complete.json',dict(config=key,blocks=reports))
     answers = check(lambda n:(out/n).read_bytes(),lambda n:(parent/n).read_bytes(),cfg)
     for k,b in answers.items():

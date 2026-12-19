@@ -183,3 +183,14 @@ def test_pca_archive_checks_bytes_before_opening(tmp_path):
         assert z.read('result') == b'ok'
     with pytest.raises(ValueError, match='Archive mismatch'):
         archive(tmp_path, dict(meta, sha256='wrong'))
+
+
+def test_original_pilot_reader_rejects_wrong_archive_and_preserves_views(tmp_path):
+    from knowledge.evidence.scan_pca_20261219 import verify_matched as vm
+    fake = tmp_path/'other.zip'
+    fake.write_bytes(b'wrong')
+    with pytest.raises(ValueError, match='Unexpected repeat archive'):
+        vm.original_pilot(fake)
+    for seed in (0, 1, 2):
+        wanted = [0, 5, 6, 7, 8, 9, 10] + ([] if seed else [14, 15, 16, 17, 18, 19])
+        assert vm.common_views(p.v, seed) == wanted
