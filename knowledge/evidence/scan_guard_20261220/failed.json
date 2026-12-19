@@ -1,0 +1,16 @@
+{
+  "sha": "7dd988c489ce879e3129146a9c9dc6808c56b17f922a6266abd8d72420eb05a7",
+  "source": "fdd8e1f86a4632a1565bca04ff3b287134c8e536",
+  "run_id": "20261219T213700Z_scan_guard",
+  "launcher": "launch_guard_7dd988c489ce87.py",
+  "launch_sha": "b7ccccd22cc0653bb289d1715864a57b44a627326322b6780a06641e77225386",
+  "entry": "297cc7749cf7c23fb11996a1628abd5e83cd84792841c3d226286eba201467e4",
+  "deadline": 1797723900,
+  "status": "failed_at_first_parity_check",
+  "local": "result/scanobjectnn_c/scan_guard_20261220/20261219T213700Z_scan_guard_failed.zip",
+  "bytes": 26798950,
+  "sha256": "febe9bf6f2d99cbe9b287ad22a89fe7b3ac90606168606e261a3690e9d38e2b0",
+  "boot": "b375d319-5842-4944-97bb-1e3ee7f79a35",
+  "session": "tta-scan-pca-a100-20261219-r1",
+  "drive": "MyDrive/thesis/result/scan_guard_20261220/archives/20261219T213700Z_scan_guard_failed_febe9bf6f2d99cbe9b287ad22a89fe7b3ac90606168606e261a3690e9d38e2b0.zip"
+}

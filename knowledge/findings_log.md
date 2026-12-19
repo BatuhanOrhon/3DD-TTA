@@ -10631,3 +10631,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [User report/Plan, 19 Aralık 2026 21.37 UTC] [İlk adım sınırı](scan_guard_20261220.md). Aynı canlı A100, aynı boot ve doğrulanmış ortam. Kullanıcı devam etmek istedi. 20261219T213700Z_scan_guard, sıfır çekim ve ilk SCD sonrasında en yakın geçerli komşu aralığı. 60 nesnede 15 tür ve temiz, 120 ayrı satırda altı koşul. Eski 3 tohumlu kontroller ayrı. Üst sınır 23.45 UTC veya 21 CU.
 
 [Code/Run, 19 Aralık 2026 21.41 UTC] [Sınırlama ön denetimi](scan_guard_20261220.md). 12 birim testi geçti. Gerçek CPU önseliyle 16 ana gözlem ve bir ek Rotation yürütüldü. Maskeler ve nokta sınırı geçerli. Önceki örnekleyiciyle sıfır kolu, 3 geç bulut ve kabul aynı. İlk yerel komut geçici inspect.py adı yüzünden standart kitaplık importunda durdu. Geçici dosya adı değiştirildikten sonra geçti. GPU henüz ölçülmedi.
+
+[Code/Plan, 19 Aralık 2026 21.43 UTC] [A100 ilk hareket sınırı](scan_guard_20261220.md). fdd8e1f, paket 7dd988c4, 56 blok. İlk 32 ve son 24 Rotation örneğinde önceki A100 skorlarıyla tam eşleşme gerekiyor. 2.048 noktayla bellek kontrolü. Kurulum ve ilk karşılaştırma aynı VM'de.
+
+[Run/Code, 19 Aralık 2026 21.46 UTC] [İlk A100 denemesi ve aynı cihazda görünüm boyutu](scan_guard_20261220.md). İlk blokta ham skor eşliği sağlanmayınca durdu. Sınıf kararları aynı. İlk arşiv febe9bf6 saklandı. Aynı t80 bulutlarında 9 görünümle hatalı, 40 ile eski skorlar birebir üretildi. Yeni çalışma kimliği r2, yalnız normalizasyon grubu değişiyor. Eşitlik koşulu ve yöntem aynı.

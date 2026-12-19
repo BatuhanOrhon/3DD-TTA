@@ -46,3 +46,14 @@ def test_three_late_readouts_are_not_terminal_scores():
     scores = a.decisions(logits)
     assert np.all(scores['limit']==1) and np.all(scores['limit_0']==2)
     assert np.all(scores['zero']==1) and np.all(scores['zero_0']==2)
+
+
+def test_reference_frame_shape_preserves_only_relevant_views():
+    def frame(x):
+        assert x.shape==(40,1024,3)
+        return x+2
+    original = torch.randn(9,1024,3)
+    output = a.frame_like_reference(frame,original)
+    torch.testing.assert_close(output,original+2,atol=0,rtol=0)
+    with pytest.raises(ValueError,match='normalized views'):
+        a.frame_like_reference(frame,original[:8])

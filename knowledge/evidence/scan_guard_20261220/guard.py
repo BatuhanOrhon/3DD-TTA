@@ -122,6 +122,15 @@ def paths(prior,x,mask,idx):
     return torch.cat([pre,post,limited,zero,test]),(z,l),stats
 
 
+def frame_like_reference(frame, views):
+    # CUDA reductions on nine views changed t80 logits on the same A100. Match the old 40.
+    count = len(p.views(0))-1
+    if len(views)!=len(VIEWS)-1 or count!=40:
+        raise ValueError('Unexpected number of normalized views')
+    padded = torch.cat([views,views[:1].expand(count-len(views),-1,-1)])
+    return frame(padded)[:len(views)]
+
+
 def item(assets,raw,y,k,j,key,device='cuda'):
     prior,reader,ops = assets
     ds = v.SimpleNamespace(pc_list=raw,label_list=y,corruption=k,rotate=True,
@@ -139,7 +148,7 @@ def item(assets,raw,y,k,j,key,device='cuda'):
     src = ops['scale_to_unit_cube_torch'](torch.as_tensor(raw[j],device=device)[None])
     torch.testing.assert_close(frame(x),src,rtol=3e-5,atol=3e-5)
     frames,accepted,metrics = paths(prior,x,mask,idx)
-    return frame(frames).cpu().numpy(),accepted,metrics
+    return frame_like_reference(frame,frames).cpu().numpy(),accepted,metrics
 
 
 def decisions(scores):
@@ -168,5 +177,5 @@ def config(rid,digest,boot):
         conditions=KINDS,ids={k:x.tolist() for k,x in IDS.items()},geometry_batch=1,batch=32,
         data={n:v.metadata(n)['archive'] for n in ('pilot','completion','repeat')},
         starts='zero once',seed=0,policy=v.POLICY,pose_at=50,surface=v.p.SURFACE_ARM,angle_limits=[5,30],
-        rule='cap first post-SCD displacement at nearest different valid input neighbor distance',
+        normalization_views=40,rule='cap first post-SCD displacement at nearest different valid input neighbor distance',
         views=VIEWS,metrics=METRICS,acceptance=['zero','limit'])

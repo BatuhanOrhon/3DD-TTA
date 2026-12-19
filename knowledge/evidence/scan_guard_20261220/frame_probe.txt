@@ -1,0 +1,10 @@
+SHAPE 2 max vs 40, vs 9 1.1920929e-07 5.9604645e-08
+SHAPE 6 max vs 40, vs 9 1.1920929e-07 0.0
+SHAPE 9 max vs 40, vs 9 1.1920929e-07 0.0
+SHAPE 10 max vs 40, vs 9 1.1920929e-07 0.0
+SHAPE 12 max vs 40, vs 9 0.0 1.1920929e-07
+SHAPE 19 max vs 40, vs 9 0.0 1.1920929e-07
+SHAPE 40 max vs 40, vs 9 0.0 1.1920929e-07
+PRE_POST 9 max vs prior, now 0.039103985 0.0
+PRE_POST 40 max vs prior, now 0.0 0.039103985
+FRAME_PROBE_VERIFIED
