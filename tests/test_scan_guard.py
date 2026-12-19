@@ -89,7 +89,11 @@ def test_guard_recount_requires_prior_scores_and_exact_block_ids(tmp_path):
         c,k,take,name = job
         n = len(a.IDS[c][take])
         meta = dict(a.identity(job,data),config=cfg,producer_boot='vm',seconds=1.,peak_mib=2.)
-        blob = store.scan.npz(**meta,logits=np.zeros((3,len(a.VIEWS),n,15),np.float32),
+        logits = np.zeros((3,len(a.VIEWS),n,15),np.float32)
+        if c=='pilot' and k=='background' and not take.start:
+            logits[:,a.VIEWS.index('limited80'),:2,1] = 1
+            logits[:,a.VIEWS.index('limit_20'):,[0,4],1] = 1
+        blob = store.scan.npz(**meta,logits=logits,
                               metrics=np.tile([4,2,5,1.,2.,1.],(n,1)),accepted=np.zeros((n,2),bool))
         store.sealed(tmp_path/name,blob)
         blocks[name]=a.g.sha(blob)
@@ -106,6 +110,8 @@ def test_guard_recount_requires_prior_scores_and_exact_block_ids(tmp_path):
     assert len(reports['per_corruption.csv'].splitlines())==529
     paired = list(csv.DictReader(analysis.paired(result,data)['paired.csv'].decode().splitlines()))
     assert len(paired)==81 and all(float(r['pp'])==0 for r in paired)
+    bg = next(r for r in paired if r['group']=='background')
+    assert [bg[k] for k in ('limited80_losses','limited80_still_lost','limit_fixes')]==['2','1','1']
     data['pilot'][0][0] = 1
     with pytest.raises(AssertionError):
         count()

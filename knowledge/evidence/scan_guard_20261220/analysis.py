@@ -44,7 +44,14 @@ def paired(result,data):
             for group,names in groups(cohort).items():
                 def correct(arm):
                     return np.stack([scores[cohort,k,head,arm]==y for k in names])
-                row = effects(correct('source'),correct('zero'),correct('limit'),draws)
+                source,zero,limit = map(correct,('source','zero','limit'))
+                row = effects(source,zero,limit,draws)
+                for stage in ('pre80','post80','limited80'):
+                    early = correct(stage)
+                    final = limit if stage=='limited80' else zero
+                    row[stage+'_losses'] = (source & ~early).sum()
+                    row[stage+'_fixes'] = (~source & early).sum()
+                    row[stage+'_still_lost'] = (source & ~early & ~final).sum()
                 tables['paired'].append(dict(cohort=cohort,head=head,group=group,**row))
             for j,idx in enumerate(a.IDS[cohort]):
                 tables['rotation'].append(dict(cohort=cohort,head=head,id=idx,label=y[j],
