@@ -1,0 +1,46 @@
+{
+  "run_id": "20261219T195000Z_scan_pca",
+  "phase": "smoke",
+  "package": "c4ad9ba3da22e05338939d44273dd6282794352da10fe95b387d38b6fd74b3da",
+  "source": "5a205524eef8706444ab660d0153f71168e860e7",
+  "session": "tta-scan-pca-a100-20261219-r1",
+  "boot": "b375d319-5842-4944-97bb-1e3ee7f79a35",
+  "launcher": "77f03c489d5ab9e98f60e739535702320a2bba816b62e7a2071481d7d2a714c7",
+  "data": "fb3fef671168edf655288ebf143b08a463b8ff0474ab1cb67aee29c60bc706b4",
+  "state_sha256": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367"
+  ],
+  "reference": "2336861d75eb310f3eb5026da1e0863cfc0a78752ba630ffeedcadb079c7cfbd",
+  "local": "result/scanobjectnn_c/scan_pca_20261219/20261219T195000Z_scan_pca_smoke.zip",
+  "drive": "MyDrive/thesis/result/scan_pca_20261219/archives/20261219T195000Z_scan_pca_smoke_d15d676631053f1111bca2204a2df9bc2921458127e4939701d3509bd0b19b82.zip",
+  "sha256": "d15d676631053f1111bca2204a2df9bc2921458127e4939701d3509bd0b19b82",
+  "bytes": 22440101,
+  "entries": 34,
+  "blocks": 2,
+  "observations": 56,
+  "logits": 6888,
+  "block_seconds": 48.01468749700052,
+  "peak_worker_mib": 2515.47119140625,
+  "workers": 1,
+  "profiles": [
+    {
+      "free_fraction": 0.7665772368026557,
+      "objects_per_second": 0.49975918953530335,
+      "workers": 1
+    },
+    {
+      "free_fraction": 0.5332812002559261,
+      "objects_per_second": 0.43851694511974265,
+      "workers": 2
+    },
+    {
+      "free_fraction": 0.29998361826223763,
+      "objects_per_second": 0.4484008067607158,
+      "workers": 3
+    }
+  ],
+  "l4_different_blocks": []
+}

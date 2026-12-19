@@ -10607,3 +10607,11 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [User report/Run/Plan] 2026-12-19 19.50 UTC · [Yeni A100 ve PCA fazı](scan_pca_20261219.md). Kullanıcı devriyle yedi arşiv ve dokuz CSV doğrulandı. Mevcut A100 tek görev adıyla kaydedildi. Sırada kurulum, tekrar paneliyle eşleme ve başlangıç × PCA girdisi var. Etkin iş sınırı 23.50 UTC veya 40 CU. Testler kapalı.
 
 [Code/Run/Inference, 19 Aralık 2026 20.02 UTC] [120 Rotation nesnesinde CPU geometri kontrolü](scan_pca_20261219.md). Sıfır başlangıçta ilk tahminin ortalama açı hatası gözlenen girdiden 0,319° daha yüksek. Kabul 24 → 23. İlk SCD sonrası fark yaklaşık −0,010°. Yalnız geometri, yeni sınıflandırıcı kararı yok. Eski 72 blok için karşılaştırma girdileri çıktı. Drive izni bekleniyor, GPU ölçümü başlamadı.
+
+[Run/Plan] 2026-12-19 20.09 UTC · [A100 kurulumuna devam](scan_pca_20261219.md). İlk Terminal istemi kullanıcı yanıtından sonra beklemede kaldı. Yalnız kendi Drive çağrısı kesildi, uzaktan hata ve günlüğü saklandı. Aynı VM'de ikinci istek ve gerçek bağlantı denetimi başarılı. Kaynak 5a20552, değişmez bilim paketi c4ad9ba3. Yeni ölçüm için 4–10. hücreler bekleniyor.
+
+[Run] 2026-12-19 20.36 UTC · [A100 kurulumu ve duman testi](scan_pca_20261219.md). Aynı boot üzerinden 10 hücre tamamlandı. 9. hücre çıktısında kopma oldu, uzak başarı işareti ve 10. hücrede bağımsız varlık kontrolü doğrulandı. 477,49 CU. CLI 80120 eşleme işine başladı.
+
+[Run/Plan] 20.41 UTC · [A100 duman testi](scan_pca_20261219.md) başarılı. Üç başlık, 56 nesne, 840 kontrol kararı ve 112 kabul L4 ile aynı. 6.888 vektör. İki ZIP kopyasının d15d6766 özeti eşit. Tek süreç, B1 ve B32/24 ile 70 yeni blok sırada.
+
+[Run/Plan, 20.43 UTC] [Ana faz](scan_pca_20261219.md). A100 80505/38311, gerçek ağır blokta tepe 4.808 MiB, 54–61 sn. İlk Upsampling grubunda altı L4 uyuşmazlığı, kaynak ve PCA kabulleri aynı. Çapraz cihaz farklarını yöntem etkisi sayma. Aynı cihazda eski zincirle ek denetim planlandı.

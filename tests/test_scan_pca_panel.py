@@ -143,3 +143,23 @@ def test_offline_recount_checks_72_digests_and_groups(tmp_path, monkeypatch):
     (tmp_path/name).write_bytes(b'corrupt')
     with pytest.raises(ValueError,match='SHA'):
         report.read_panel(read)
+
+
+def test_disagreement_selects_whole_blocks_and_checks_old_order():
+    from knowledge.evidence.scan_pca_20261219 import verify_matched as verify
+    blocks = {j[3]:dict(digest='fixture',changed_predictions=[],changed_acceptance=[]) for j in p.schedule()}
+    blocks['rotation_0_00.npz']['changed_predictions'] = [[0,1,1]]
+    blocks['original_1_96.npz']['changed_acceptance'] = [[1,0]]
+    assert list(verify.selection(blocks)) == ['rotation_0_00.npz','original_1_96.npz']
+    meta = dict(seed=0,condition='rotation',ids=p.IDS[:32],labels=np.zeros(32),keys=np.zeros(32),
+                raw_sha='a',producer_boot='vm',seconds=1.,peak_mib=1.)
+    new = dict(meta, logits=np.zeros((3,41,32,15),np.float32),
+               metrics=np.zeros((32,2,6,4)),clouds=np.zeros((32,2,6,1024,3)),
+               rotation=np.tile(np.eye(3),(32,2,4,1,1)),reason=np.ones((32,2,4),int))
+    old = dict(meta, logits=np.zeros((3,13,32,15),np.float32),accepted=np.zeros((32,2),bool))
+    assert verify.compare(old,new) == ([],[])
+    old['logits'][1,7,5,3] = 10.
+    old['accepted'][5,1] = True
+    assert verify.compare(old,new) == ([[1,3,5]],[[5,1]])
+    with pytest.raises(ValueError,match='producer_boot'):
+        verify.compare(dict(old,producer_boot='wrong'),new)
