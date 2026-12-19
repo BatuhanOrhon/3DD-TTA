@@ -55,3 +55,37 @@ def test_native_views_and_separate_draw_pm():
     ref['logits'][1,4,1,0]=1
     with pytest.raises(AssertionError):
         p.compare(row,ref)
+
+
+def test_bootstrap_matches_objects_across_repeated_latents():
+    from knowledge.evidence.scan_adapt_20261220 import audit
+    src=np.array([[[True,False]]])
+    ref=src.copy()
+    q=np.array([[[True,True]],[[False,False]],[[True,False]]])
+    resamples=np.array([[0,1]]*10)
+    r=audit.effects(src,ref,q,resamples)
+    assert r['draws']==3 and r['n']==2 and r['lo']==r['hi']==r['pp']==0
+    assert r['new_losses']==r['extra_fixes']==1/3
+    assert [r[f'draw{i}_pp'] for i in range(3)]==[50,-50,0]
+
+
+def test_tables_include_both_protocols_and_different_condition_groups():
+    from knowledge.evidence.scan_adapt_20261220 import audit, local
+    import csv
+    for exp in (local,p):
+        cfg=exp.config('trial','sha','vm')
+        s,m,f,d={},{},{},{}
+        for c,names in p.a.KINDS.items():
+            n=len(p.a.IDS[c])
+            d[c]=(np.zeros(n,int),None)
+            for k in names:
+                m[c,k]=np.ones((n,len(exp.METRICS)))
+                f[c,k]=np.zeros((n,4),bool)
+                for h in p.a.v.HEADS:
+                    for arm in (*exp.VIEWS,*exp.ARMS):
+                        s[c,k,h,arm]=np.zeros(n,int)
+        r=audit.tables((cfg,s,m,f,None),d,exp)
+        rows=list(csv.DictReader(r['paired.csv'].decode().splitlines()))
+        assert len(rows)==84*len(audit.comparisons(exp))
+        assert all(float(v['pp'])==0 for v in rows)
+        assert {int(v['n']) for v in rows if v['group']=='other14'}=={840}
