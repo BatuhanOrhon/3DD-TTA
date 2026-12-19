@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 19 Aralık 2026 · Test verisi ve kaynak kaybının ayrımı
+
+[Run/Code/Inference] [Yeni arşiv denetimi](scan_publication_audit_20261219.md) ModelNet40-C çıkarımında etiketle ağırlık güncellemesi, araştırmacının önceki etiketli sonuçları kullanması ve dış önselin temiz test NLL’sine göre seçim reçetesini ayırıyor. Mevcut Scan testinde CurveNet kaynağına göre pilotun kapsadığı 10 türde +29, dışındaki beş türde −207 doğru var. Cutout ve Density’de bozuk test görünümü temiz 1.024 noktanın alt kümesi değil. Aynı bozuk girdi üzerindeki eşli karşılaştırmalar geçerli kalıyor.
+
 ## 2026-12-19 · ScanObjectNN-C ve PointDA-10
 
 [Run/Inference] [Üç farklı referansı](transfer_validity_20261219.md) ayır. CloudFixer makalesinde PointDA-10 için altı yön, yerelde yalnız ScanNet hedefli iki yön var. GSDTTA Tablo 2 ayrı ağırlık ve güncelleme protokolüyle ScanObjectNN-C ölçüyor. [Yeni kaynak denetimi](gsd_scan_20261219.md) ve [düzeltme ile zarar verme ayrımı](scan_mechanisms_20261219.md) başlangıç doğruluğu ile aynı modelin uyarlama faydasını ayrı hesaplıyor.

@@ -1,3 +1,10 @@
+## 19 Aralık 2026 · [Pilot kapsamı ve bağımsız doğrulama](scan_publication_audit_20261219.md)
+
+- [x] Üç yazar sınıflandırıcısında 10 tür ve kalan beş türün tam test katkılarını, ilk t80 ile PM kayıplarının örtüşmesini ve temiz alt küme farkını say. Bunlar geçmiş arşiv tanıları.
+- [x] Dokuz ModelNet40-C panelinin birleşimi ve dışında D − CF30’u karşılaştır. Fark +0,07 [−0,54, +0,68] puan. Testin geneline uyumu dışlamıyor.
+- [ ] Önceden ayrılmış geliştirme nesnelerinde FFD, RBF ve ters RBF ile ilk adımı küçültmek son kaybı azaltıyor mu? Cutout ve Density’de başlangıç noktalarını yeniden örnekleyince sonuç korunuyor mu?
+- [ ] Dış önselin son veya doğrulama kaybına göre seçilmiş sürümü doğrulanabilir mi? Yeni nihai panelde nesne ve sahne çakışması, önceki etiket kullanımı ve sabit yöntem sürümü belgelenebiliyor mu?
+
 ## 19 Aralık 2026 · [ScanObjectNN-C ve aktarım geçerliliği](scan_mechanisms_20261219.md)
 
 - [x] [Yazar ağırlıklarıyla kaynağı ölç](gsd_scan_20261219.md). Eski DGCNN farkının çoğu ağırlıkla ilgili. Üç yazar modelinde D kaynak altında. GSDTTA’nın CloudFixer satırı yerel CF30’dan farklı protokol.

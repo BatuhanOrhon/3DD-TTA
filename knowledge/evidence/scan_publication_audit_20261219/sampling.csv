@@ -1,0 +1,9 @@
+panel,kind,objects,points,in_clean_min,in_clean_median,in_clean_max
+test,original,581,1024,1024,1024.0,1024
+test,cutout,581,724,347,368.0,389
+test,density,581,649,307,330.0,355
+test,density_inc,581,1024,463,512.0,553
+pilot,original,60,1024,1024,1024.0,1024
+pilot,cutout,60,724,724,724.0,724
+pilot,density,60,649,649,649.0,649
+pilot,density_inc,60,1024,484,510.0,538

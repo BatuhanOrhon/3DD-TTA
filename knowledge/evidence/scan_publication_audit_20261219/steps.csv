@@ -1,0 +1,13 @@
+head,scope,chain,src,pre80,D,lost_pre,recovered,lost_D,lost_both,new_after_pre
+curvenet,all15,d,243,234,260,69,36,44,33,11
+curvenet,all15,zero_d,243,235,272,66,41,32,25,7
+curvenet,noise,d,53,66,76,14,9,7,5,2
+curvenet,noise,zero_d,53,80,92,11,6,5,5,0
+curvenet,other,d,190,168,184,55,27,37,28,9
+curvenet,other,zero_d,190,155,180,55,35,27,20,7
+dgcnn,all15,d,258,215,238,88,36,70,52,18
+dgcnn,all15,zero_d,258,236,262,67,43,44,24,20
+dgcnn,noise,d,67,73,70,16,6,19,10,9
+dgcnn,noise,zero_d,67,78,84,14,7,12,7,5
+dgcnn,other,d,191,142,168,72,30,51,42,9
+dgcnn,other,zero_d,191,158,178,53,36,32,17,15
