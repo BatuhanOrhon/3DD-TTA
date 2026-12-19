@@ -117,7 +117,7 @@ def test_offline_recount_checks_72_digests_and_groups(tmp_path, monkeypatch):
     cfg = store.seal_json(tmp_path,'config.json',run.config('mock','hash','vm'))
     store.seal_json(tmp_path,'smoke.json',dict(config=cfg))
     labels = np.repeat(np.arange(15),8)
-    blocks = {}
+    blocks,old = {},{}
     points = np.random.default_rng(10).normal(size=(120,8,3)).astype(np.float32)
     for seed,kind,take,name in p.schedule():
         n, s = len(p.IDS[take]),len(p.starts(seed))
@@ -131,7 +131,9 @@ def test_offline_recount_checks_72_digests_and_groups(tmp_path, monkeypatch):
         data = write(len(p.views(seed)),clouds=xyz,metrics=np.zeros((n,s,6,4)),
                      rotation=np.tile(np.eye(3),(n,s,4,1,1)),reason=np.ones((n,s,4),int))
         store.sealed(tmp_path/name,data)
-        blocks[name] = dict(digest=p.g.sha(data),seconds=1.,peak_mib=1.)
+        blocks[name] = dict(digest=p.g.sha(data),seconds=1.,peak_mib=1.,
+                            changed_predictions=[],changed_acceptance=[])
+        old[name] = dict(meta, pred=np.zeros((3,1+2*s,n),int), accepted=np.zeros((n,s),bool))
     store.seal_json(tmp_path,'complete.json',dict(config=cfg,blocks=blocks))
     read = lambda k:(tmp_path/k).read_bytes()
     rows = list(csv.DictReader(report.reports(read)['summary.csv'].decode().splitlines()))
@@ -140,6 +142,11 @@ def test_offline_recount_checks_72_digests_and_groups(tmp_path, monkeypatch):
     d = report.effects(read)
     assert len(d['contrasts.csv'].splitlines()) == 91
     assert len(d['rotation_transitions.csv'].splitlines()) == 1441
+    from knowledge.evidence.scan_pca_20261219.diagnostics import independent_checks
+    checks = independent_checks(read,old)
+    assert set(checks) == {'source_deltas.csv','interaction.csv'}
+    assert len(checks['source_deltas.csv'].splitlines()) == 109
+    assert all(float(r['effect'])==0 for r in csv.DictReader(checks['interaction.csv'].decode().splitlines()))
     (tmp_path/name).write_bytes(b'corrupt')
     with pytest.raises(ValueError,match='SHA'):
         report.read_panel(read)
@@ -163,3 +170,16 @@ def test_disagreement_selects_whole_blocks_and_checks_old_order():
     assert verify.compare(old,new) == ([[1,3,5]],[[5,1]])
     with pytest.raises(ValueError,match='producer_boot'):
         verify.compare(dict(old,producer_boot='wrong'),new)
+
+
+def test_pca_archive_checks_bytes_before_opening(tmp_path):
+    from zipfile import ZipFile
+    from knowledge.evidence.scan_pca_20261219.replay import archive
+    path = tmp_path/'proof.zip'
+    with ZipFile(path, 'x') as z:
+        z.writestr('result', 'ok')
+    meta = dict(local=path.name, bytes=path.stat().st_size, sha256=p.g.report.file_sha(path))
+    with archive(tmp_path, meta) as z:
+        assert z.read('result') == b'ok'
+    with pytest.raises(ValueError, match='Archive mismatch'):
+        archive(tmp_path, dict(meta, sha256='wrong'))

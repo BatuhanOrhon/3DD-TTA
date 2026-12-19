@@ -10615,3 +10615,5 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run/Plan] 20.41 UTC · [A100 duman testi](scan_pca_20261219.md) başarılı. Üç başlık, 56 nesne, 840 kontrol kararı ve 112 kabul L4 ile aynı. 6.888 vektör. İki ZIP kopyasının d15d6766 özeti eşit. Tek süreç, B1 ve B32/24 ile 70 yeni blok sırada.
 
 [Run/Plan, 20.43 UTC] [Ana faz](scan_pca_20261219.md). A100 80505/38311, gerçek ağır blokta tepe 4.808 MiB, 54–61 sn. İlk Upsampling grubunda altı L4 uyuşmazlığı, kaynak ve PCA kabulleri aynı. Çapraz cihaz farklarını yöntem etkisi sayma. Aynı cihazda eski zincirle ek denetim planlandı.
+
+[Run/Plan, 19 Aralık 2026 20.54 UTC] [Rotation ilk hata sayımı](scan_pca_20261219.md). 120 eğitim nesnesinde CurveNet sıfır çekimle 108 → 94 doğru. 18 kaybın 14'ünde ilk ağ kestirimi yanlış. İlk tahminde kaybolan 27 doğrunun 13'ü geri döndü. t20'deki L4/A100 farkı 282 numaralı satır. A100'de duman bloklarının tüm ortak skorları iki işlem sırasında aynı. Diğer koşullar sürüyor. 4123b6c tabanlı 20261219T204600Z_scan_pca_check aynı cihazda yalnız fark saptanan blokları önceden tanımlı seçimle tekrarlayacak.
