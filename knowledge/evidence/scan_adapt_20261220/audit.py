@@ -62,6 +62,10 @@ def tables(result,data,exp):
             if exp is local:
                 info['max_total_gap'] = np.abs(points[:,9]-points[:,10]).max()
                 info['local_vs_uniform_pose_flips'] = (f[:,2]!=f[:,3]).sum()
+                # Equal sums imply that half the L1 difference is the movement redistributed.
+                moved = .5*points[:,2]*points[:,11]
+                info['reallocated_fraction'] = np.divide(moved,points[:,9],
+                    out=np.zeros_like(moved),where=points[:,9]>0).mean()
             else:
                 info['mean_points'] = info.pop('n')
             geometry.append(dict(cohort=c,kind=k,n=len(y),**info,

@@ -10649,3 +10649,9 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Code/Run, 19 Aralık 2026 22.59 UTC] [Hücre 1–3 ve ilk hareket eşliği](scan_adapt_20261220.md). Kullanıcı aynı A100'de takip aşamalarına da devam etmemizi istedi. Drive bağlandı, hazırlık 4 başladı. CPU'da 17 nesne ve koşul kontrolü ve 43 test geçti. d1b74a0 çalışma paketi 59f04386 aktarıldı. GPU sonucu bekleniyor.
 
 [Run/Plan, 19 Aralık 2026 23.02 UTC] [Kimlikler ve eşli önseller](scan_priors_20261220.md). H5 satırları ve nokta sırası bağımsız tam bulut karşılaştırması geçti. Ham listede 230 ortak sahne var. Sahne düzeyinde ayrıklık iddiası yok. Kullanıcı aynı A100'de takip çalışmasını da istedi. Yeni soruda üç LION örneklemesi, yalnız kodlama ve ara değerleme kontrolleri ile sabit XYZ sıfır başlangıç planlandı. İki faz birlikte en geç 02.45 UTC veya 38 CU.
+
+[Run, 19 Aralık 2026 23.25 UTC] [On hücreli kurulum](scan_adapt_20261220.md) aynı VM'de eksiksiz geçti. GPU ve beş derleme işareti, veri ve ağırlık doğrulaması tamam. Makbuz 52ea2f79. İki planın yerel denetiminde 48 test geçti. İlk GPU paketi 59f04386, sıradaki 5ad9f3a3.
+
+[Run/Plan, 19 Aralık 2026 23.28 UTC] [İlk deneme](scan_adapt_20261220.md) OpenPoints multimethod eksikliğiyle ilk bloktan önce durdu. c97d445a arşivi iki yerde kontrol edildi. Önceki duman adımındaki üç sabit ek paketle aynı kaynak ve yeni dizin, r2.
+
+[Run, 19 Aralık 2026 23.31 UTC] [İkinci giriş](scan_adapt_20261220.md). OpenPoints ek paketleriyle başlangıç eşliği geçti. 88 girdide 2.640 ortak skor vektörü tam aynı. En ağır blok 4.790,93 MiB, 50,52 sn.

@@ -1,0 +1,18 @@
+{
+  "sha": "59f04386122527d77dcc92ff0b709b64e627c612508cf6bf38671830865f089e",
+  "source": "d1b74a02e00d7ef438350e4bcfa9782125b55d73",
+  "run_id": "20261219T225000Z_scan_adapt",
+  "launcher": "launch_adapt_59f04386122527.py",
+  "launch_sha": "41888b3a8421b2be7e2caeea3595b91a0308880b9c0c0b73a7bd7ea47636a5cd",
+  "entry": "76ff8f12ffa26de92d63a7cea387fedb38c24cab9b48f446cb95741ab9510170",
+  "deadline": 1797729600,
+  "sha256": "c97d445a4d543f3d3c6868c20eca989c0c054f8b33e13d30f905e5b6f9a075cc",
+  "bytes": 26750327,
+  "local": "result/scanobjectnn_c/scan_adapt_20261220/20261219T225000Z_scan_adapt_failed.zip",
+  "drive": "MyDrive/thesis/result/scan_adapt_20261220/archives/20261219T225000Z_scan_adapt_failed_c97d445a4d543f3d3c6868c20eca989c0c054f8b33e13d30f905e5b6f9a075cc.zip",
+  "session": "tta-scan-adapt-a100-20261219-r1",
+  "boot": "6a32a600-3068-4ca9-a586-60a618a742aa",
+  "status": "failed",
+  "error": "Missing multimethod in OpenPoints. No results. Restore the three pinned dependencies from the earlier A100 smoke stage.",
+  "blocks": 0
+}
