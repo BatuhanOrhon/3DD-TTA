@@ -143,7 +143,9 @@ P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numara
 
 ## Sonraki çalışma için başlangıç talimatı
 
-[User report/Plan, 19 Aralık 2026] Önce [devir kaydından](../scan_handoff_20261219.md) tahsisi, arşivleri ve kod sürümünü kontrol et. Bu devirdeki [ilk t80 deneyi](../scan_pca_20261219.md) sonradan tamamlandı. Sırada madde 2 var. Madde 1'in Background kapsamını 15 tür üzerinde koruma deneyiyle birlikte tamamla. 120 nesnenin altı koşullu PCA panelinde Background yoktu.
+[Run/Decision, 20 Aralık 2026 İstanbul] [Yerel hareket sınırı ve Background](../scan_guard_20261220.md) ile madde 2 ve madde 1'in açık kalan Background adım sayımı tamamlandı. CurveNet'te gürültü dışı 11 türde +15, dört gürültüde −8 doğru var. Kural varsayılan olmadı. Ayrı 120 satırın Rotation kaybı azaldı. Bu satırlarda Background ölçülmedi. **Sıradaki adım 3.** Önce veri kökeni, nesne ve sahne çakışması, ardından aynı gözlem ve çıktı koordinatlarıyla XYZ ve LION. Sıfır başlangıcı karşılaştırmada tut. Geçmiş planın ayrıntıları aşağıda.
+
+[User report/Plan, 19 Aralık 2026] Önce [devir kaydından](../scan_handoff_20261219.md) tahsisi, arşivleri ve kod sürümünü kontrol et. Bu devirdeki [ilk t80 deneyi](../scan_pca_20261219.md) sonradan tamamlandı. Bu tarihte sırada madde 2 ve madde 1'in Background kapsamı vardı. 120 nesnenin altı koşullu PCA panelinde Background yoktu.
 
 [Run/Decision, 19 Aralık 2026] [On beş tür, temiz kayıp, birleşik koşul ve dönüş kontrolü](../scan_corruptions_20261219.md). İlk üç tanı adımı tamamlandı. Yarım hareket ve sıfır başlangıç birlikte genel kazanç sağlamadı. Sıfırın 15 türdeki ortalaması D'den yüksek, gürültü dışı 11 türde kaynak altında. Sürüm henüz kilitlenmedi. Üç modeldeki sıfır başlangıç sonuçlarını ve olumsuz bulguları birlikte koru. D'nin 5–30° aralığı, t50 ve geç PM'i deneylerde karşılaştırma için tut.
 

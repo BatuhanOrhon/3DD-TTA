@@ -1,9 +1,15 @@
+## 20 Aralık 2026 · İlk hareket ve kalan aktarım sorusu
+
+- [x] [Yerel mesafe sınırı](scan_guard_20261220.md). CurveNet'te 60 satırda temiz kayıp 1 → 0, Rotation kaybı 5 → 3, diğer 11 türde +2,27 puan. Dört gürültüde −3,33 puan. Başarı koşullarının biri karşılanmadı. Üç tohumlu A100 referans tekrarı bu nedenle açılmadı.
+- [x] [Background ve ayrı Rotation satırları](evidence/scan_guard_20261220/paired.csv). Background'da ilk ve son sınıf geçişleri 60 satırda sayıldı. Ayrı 120 satırda Rotation için 94 → 103 doğru, kaynak 108. İlk tahmin ve son karardaki hatalar kısmen örtüşüyor.
+- [ ] [Çakışma ve eşli önsel kontrolü](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı). Eğitim nesne ve sahnelerini ayır. Aynı fiziksel taramada XYZ ve LION'u dondurulmuş üç başlıkla eşleştir. Girdi ile yalnız kodlama ve çözme işlemi arasındaki kaybı da ölç. 581 tarihsel testine, saklı aktarımlara veya P1'e henüz dönme.
+
 ## 19 Aralık 2026 · İlk tahmin deneyi
 
 - [x] [CPU, sıfır çekim](scan_pca_20261219.md). 120 Rotation örneğinde F, ilk tahmin ve ilk SCD önerilerinin hata hesabı tamamlandı. İlk tahminle daha az açı hatası gözlenmedi.
 - [x] [A100 eşlemesi ve sınıf etkisi](scan_pca_20261219.md). 32 + 24 duman kontrolü ve 72 blok tamamlandı. Kaynak 6.480/6.480, kabul 2.880/2.880 aynı. İlk tahminden PCA almak iki başlangıçta da açı hatasını azaltmadı.
 - [x] [L4 ile farklı karar içeren bloklar](scan_pca_20261219.md#a100-ile-l4-arasındaki-fark). Arşivdeki kodla 22/22 blokta A100'de 7.752 sınıf kararı, 960 kabul ve 19.272 ortak skor vektörü eşleşti. İki GPU'daki iç hesap farkının kesin nedeni açık.
-- [ ] [Koruma kuralı](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı). Kimlik, sınıf, bozulma türü ve başlıktan bağımsız tek müdahaleyi önce sabitle. Temiz, Rotation, 11 tür ve dört gürültü sonuçlarını birlikte değerlendir. Bağımsız sahne kontrolü ve XYZ/LION ayrı aşamalar.
+- [x] [Koruma kuralı](scan_guard_20261220.md). Aynı ilk hareket sınırı temiz, Rotation, 11 tür ve dört gürültüyle birlikte incelendi. Sonuç yukarıda.
 
 ## 19 Aralık 2026 · Kaynak doğruları ve PCA girdisi
 
