@@ -28,6 +28,8 @@ P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numara
 
 ### Bir sonraki deney · Eğitim ve geliştirme ayrımı
 
+[Run/Decision, 19 Aralık] Aşağıda planlanan eğitim bölmesi ve ilk hareket deneyi [tamamlandı](../scan_development_20261219.md). Ana koşul D ile karşılaştırılan yarım hareket ve sıfır başlangıç ayrı geliştirme adayları. Hiçbirini test doğruluğuna göre seçme. Eğitim H5 satırları ayrık, eğitimde görülmemiş nesne ve sahne garantisi yok. Üç sınıflandırıcının temiz kaynak doğruluğunun ilk iki panelde %100 olması özellikle önemli. Bundan sonraki sırayı [son bölüm](#sonraki-çalışma-için-başlangıç-talimatı) belirler.
+
 [Plan] [19 Aralık bulguları](../scan_mechanisms_20261219.md) sonrası ilk karar, t50 ve kaynak PCA arasında test doğruluğuna bakarak seçim yapmak yerine geliştirme ve son değerlendirme verilerini ayırmak.
 
 1. İlk aşamada gerçek tarama için test dışındaki nesnelerden geliştirme bölmesi tanımla. Aynı nesnenin bütün taramalarını, kopyalarını ve bozulmalarını tek bölümde tut. Sınıflandırıcının geçmişte eğitimde gördüğü örnekleri sadece geliştirme için kullan ve kayda geçir. Kaynak veya önsel eğitimiyle çakışmayı doğrulayamadığın örnekleri bağımsız test diye sunma. Sonuçlara bakmadan veri kimliklerini ve seçim ölçütlerini yaz.
@@ -141,4 +143,9 @@ P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numara
 
 ## Sonraki çalışma için başlangıç talimatı
 
-[Plan] `$development-agent` için ilk iş yukarıdaki [eğitim ve geliştirme ayrımını](#bir-sonraki-deney--eğitim-ve-geliştirme-ayrımı) kurmak. [FPS](../scan_fps_20261219.md), [tam kaynak karşılaştırması](../gsd_scan_20261219.md) ve [adım tanıları](../scan_steps_20261219.md) 19 Aralık’ta tamamlandı. Ayrık veri ve denetim ölçütleri kayda geçmeden yeni parametre seçme. D ve F’yi değiştirme. Yeni PointDA yönleri ve P1 kapalı.
+[Plan] [Geliştirme günlüğü](../scan_development_20261219.md) ve [açık sorular](../open_questions.md) ile başla. D, F, 5–30° ve geç PM referanslarını koru. Hazırlanan yeni oturum için ilk adım, eski oturumun kimliğini veya bitmiş zaman sınırını kullanmadan kurulum, yetki, maliyet ve devam sözleşmesini yeniden doğrulamak.
+
+1. Önceden tanımlanan [birleşik koşulu](../scan_development_20261219.md#1520-utc--olası-etkileşim-kontrolü-yalnız-ilk-60-satır) yalnız ilk 60 satırda tamamla. 22 ek blok, 660 girdi. Önceki üç kolu doğrulanmış ZIP'ten oku. Sıfır başlangıca yarım hareket eklenince gelen değişimi, normal başlangıçta yarım hareketin etkisiyle eşleştir. Dört gürültü ve diğer altı tür, temiz kayıp ve üç model birlikte raporlansın. Bu kontrol tek başına yöntem seçimi için yeterli değil.
+2. Ayrı eğitim nesnelerinde üç deformasyonun tohum duyarlılığını ve Cutout ile Density'nin farklı başlangıç örneklemesini kontrol et. Occlusion ve LiDAR için veri kökenini doğrula. On tür, üç deformasyon ve kalan iki türü farklı nesnelerden toplayarak 15 tür test skoru oluşturma.
+3. Rotation ve Background'da düzeltme ve kayıp sayımlarını ayır. Dönüşte t50 ve kaynak PCA girdisini aynı 5–30° aralığında karşılaştır. Aralığı genişletmek ayrı bir deney. Her tür için ayrı yöntem seçme. Sürümü kilitlemeden önce test dışında, sınıflandırıcının eğitiminden ayrılmış nesne ve sahne kanıtını ara.
+4. Sürüm sabitlendikten sonra 581 nesneye tarihsel testin tekrarı olarak dön. Yeni bağımsız gerçek tarama kanıtını ayrıca sun. PointDA-10'un dört saklı yönü son sürüme kadar kapalı, P1 en sonda.

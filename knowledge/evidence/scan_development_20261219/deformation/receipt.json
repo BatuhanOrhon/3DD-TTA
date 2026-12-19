@@ -1,0 +1,65 @@
+{
+  "run_id": "20261219T152500Z_scan_deformation",
+  "session": "tta-scan-development-l4-20261219-r1",
+  "boot": "ad6eaa3e-73f6-4d8a-bc40-0d98ff8aac52",
+  "source": "d3bcb5ca6772ce0d73e47d9e6fa90fb9387553f9",
+  "package": "932faffa1b158b2a48c35cb8365630f414742ca4eb71c77f59935f5b0333cca2",
+  "launcher": "1b03ad2d4c7a4cd1df779cb16257085e3d5b39ca8d2baddea207bb711fc7592b",
+  "remote_base": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "status_sha256": "2f94db53330d9c5dc233b4cb5615959382b981135dd8dd7975f8da6e55921b33",
+  "cli": "0.8.1",
+  "gpu": "NVIDIA L4",
+  "torch": "2.1.2+cu121",
+  "cuda": "12.1",
+  "memory": [
+    23248109568,
+    23659151360
+  ],
+  "warmup": {
+    "curvenet": [
+      671.013671875,
+      0.44245449799927883
+    ],
+    "dgcnn": [
+      2532.38916015625,
+      0.3965982600002462
+    ],
+    "pointnext": [
+      1054.451171875,
+      0.07207531000130984
+    ]
+  },
+  "local": "result/scanobjectnn_c/scan_development_20261219/20261219T152500Z_scan_deformation.zip",
+  "drive": "MyDrive/thesis/result/scan_development_20261219/archives/20261219T152500Z_scan_deformation_b482179941548bebebcf104eede1a6ce874fafaadb113fb0b7591ebd21bb8ccc.zip",
+  "sha256": "b482179941548bebebcf104eede1a6ce874fafaadb113fb0b7591ebd21bb8ccc",
+  "bytes": 4149182,
+  "entries": 38,
+  "blocks": 8,
+  "observations": 240,
+  "vectors": 14400,
+  "seconds": 399.51016538099975,
+  "peak_mib": 2539.55517578125,
+  "start_epoch": 1797700335.1767917,
+  "state_sha256": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367"
+  ],
+  "data": "dccc8534e7565476e995fab385ca377dc8fc07822653e52773729dacc57b0d7c",
+  "pose_d_rows_half_cols_reject_accept": [
+    [
+      215,
+      2
+    ],
+    [
+      0,
+      23
+    ]
+  ],
+  "csv": {
+    "summary.csv": "66b20748d83ee902d951c9e83c7929ec614f0248a5ecaa8e104cdd6d45713f56",
+    "per_corruption.csv": "19cf344a6e2c7be9c5162fa1d0a8ce07aa094a91ea32b431003c1712bbd99d8c"
+  },
+  "csv_format": "Raw archive hashes. Published CSV files use LF."
+}

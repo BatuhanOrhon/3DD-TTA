@@ -2,7 +2,8 @@
 
 - [x] Üç yazar sınıflandırıcısında 10 tür ve kalan beş türün tam test katkılarını, ilk t80 ile PM kayıplarının örtüşmesini ve temiz alt küme farkını say. Bunlar geçmiş arşiv tanıları.
 - [x] Dokuz ModelNet40-C panelinin birleşimi ve dışında D − CF30’u karşılaştır. Fark +0,07 [−0,54, +0,68] puan. Testin geneline uyumu dışlamıyor.
-- [ ] Önceden ayrılmış geliştirme nesnelerinde FFD, RBF ve ters RBF ile ilk adımı küçültmek son kaybı azaltıyor mu? Cutout ve Density’de başlangıç noktalarını yeniden örnekleyince sonuç korunuyor mu?
+- [x] [FFD, RBF ve ters RBF](scan_development_20261219.md#1719-utc--ayrı-deformasyon-deneyi-tamamlandı). İlk adımın hareketi yarıya inince ayrı 60 eğitim satırında tek tohumlu CurveNet kaybı 23 → 4 ve yarım − D +11,11 [+5,00, +18,33] puan. Kaynağı geçmedi.
+- [ ] Deformasyon etkisi diğer tohumlarda sürüyor mu? Cutout ve Density’de başlangıç noktalarını yeniden örnekleyince sonuç korunuyor mu?
 - [ ] Dış önselin son veya doğrulama kaybına göre seçilmiş sürümü doğrulanabilir mi? Yeni nihai panelde nesne ve sahne çakışması, önceki etiket kullanımı ve sabit yöntem sürümü belgelenebiliyor mu?
 
 ## 19 Aralık 2026 · [ScanObjectNN-C ve aktarım geçerliliği](scan_mechanisms_20261219.md)
@@ -12,7 +13,10 @@
 - [x] [Yazar modellerinde F’nin etki alanı](gsd_scan_20261219.md#pca-önerisinin-değişebileceği-kararlar). Tek başına PCA girdisi değişirse erişilebilecek iyimser ortalama %52,81. Mevcut kaynağın altında.
 - [x] [İlk kestirim, PCA, SCD ve çekim](scan_steps_20261219.md). PCA açıkken sıfır ilk çekim denendi. İlk t80’de kalan 11 türde kaynak kararları hâlâ kayboluyor. SCD faydalı, başlangıç gürültüsü etkisi gruplar arasında farklı. Küçük pilotta CurveNet’in tam veri sonucunun işareti bile değişebiliyor.
 - [ ] GSDTTA’nın Scan dosyaları ve örnek sırası için birebir kimlik kanıtı var mı? DGCNN Background açığı 12,73 puan. Etiket, nokta sırası, veri üretimi, eğitim reçetesi ve kaynak sürümünü ayrıştır.
-- [ ] Ayrı geliştirme nesnelerinde aynı zaman çizelgesiyle ilk gürültü × PCA, SCD sabit, eşli tohumlarla. İlk t80’den kalan kaybı gözlemi koruyarak gidermek, zaten yanlış girdilerde de daha fazla doğru kazandırıyor mu?
+- [x] [İlk gürültü × PCA ve ilk hareket](scan_development_20261219.md#1709-utc--120-nesnede-tekrar-tamamlandı). Ayrı 60 ve 120 eğitim satırında CurveNet yarım hareket − D +7,22 ve +8,69 puan. Kaynak yanlışlarına ek düzeltme ilkinde −3, ikincide +43. Kazancın çoğu mevcut doğruları koruyor. Sıfır başlangıçta on türdeki kaynak kazanımı dört gürültüyle sınırlı, diğer altı türün toplamı kayıp.
+- [x] [Rastgele başlangıç eklenmediğinde ağ neyi değiştiriyor?](scan_development_20261219.md#1715-utc--tahmin-edilen-hareket-gerçek-bozulmayı-geri-alıyor-mu) İlk hareket özgün taramada da sıfırdan farklı. Nokta eşlemesi bilinen üç bozulmada 179/180 çiftte referans yönünde bileşen, yalnız 76/180'inde RMS iyileşmesi var.
+- [ ] [İki müdahale birlikte](scan_development_20261219.md#1520-utc--olası-etkileşim-kontrolü-yalnız-ilk-60-satır) ek fayda veriyor mu? İlk pilotta tek eksik koşulu ölç. Sıfır başlangıç hareketi ile normal başlangıç hareketinin etkisini eşli farklarla ayır.
+- [ ] Rotation'da 120 satırda CurveNet sıfır başlangıç %78,33 ve kaynak %90,00. t50 ve gözlem PCA kabulü ile geri kazanımları ayrıştır. Üst açı sınırı deneyi ayrı kalsın. Bu sonuçlardan açı seçme.
 - [ ] [Güncel P1–P5](plans/submission_20261218.md). Dondurulmuş tek sürümle hedefleri bir kez ölç. Dört eksik PointDA yönünü şimdilik kapalı tut. ModelNet40-C tekrarları en son.
 
 ## 2026-12-18 — [Hakem değerlendirmesi ve gönderim planı](plans/submission_20261218.md)

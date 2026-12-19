@@ -29,6 +29,8 @@
 
 ## 2. Son pilot neyi ölçebiliyor?
 
+[Run] Bu geriye dönük incelemeden sonra [60 nesnelik pilot ve 120 nesnelik tekrar](scan_development_20261219.md) tamamlandı. Aşağıdaki tarihsel test sayımlarını yeni geliştirme sonuçlarıyla birleştirme.
+
 [Code] 19 Aralık pilotu OBJ_BG eğitim H5’inden her sınıfa dört nesne, toplam 60 nesne seçti. Sınıf başına sekiz ek satır, toplam 120 nesne ayrıldı. Tohumlar 0/1/2, B1 geometri, B32/B28 okuma. Tek müdahale t80’de SCD **sonrası** konum ile aynı indeksli gözlemi yarı yarıya karıştırmak. Bu işlem gözlemden toplam uzaklaşmayı yarıya indiriyor. İleride t50 dönüş kararı da değişebilir. İlk SCD katsayısını yarıya indirmenin etkisini tek başına ölçmüyor. İlk gürültünün sıfırlandığı tek deterministik koşu üç bağımsız çekim sayılmamalı.
 
 [Run] Aşağıdaki satırlar **mevcut 581 test nesnesinin** aynı tür adlarına göre geriye dönük ayrımıdır. 60 eğitim nesnesinin sonucu değildir. Pilot sınıf dengeli, test sınıf sıklığına göre ağırlıklı. Birincil model CurveNet.

@@ -1,0 +1,13 @@
+run_id,head,group,arm,n,source,miss_pre80,recovered_after_first,miss_after_first,recovered_by_pm,miss_pre80_and_pm,lost_final,fixed_final,t20,t10,t0,pm,fixed_vs_t0,lost_vs_t0,sd_pp
+20261219T152500Z_scan_deformation,curvenet,original,d,60,60,14,2,12,8,6,6,0,55,55,54,54,0,0,
+20261219T152500Z_scan_deformation,curvenet,original,half,60,60,14,14,0,14,0,0,0,60,60,60,60,0,0,
+20261219T152500Z_scan_deformation,curvenet,deformations,d,180,177,65,11,60,44,21,23,2,153,158,156,156,1,1,
+20261219T152500Z_scan_deformation,curvenet,deformations,half,180,177,65,56,9,62,3,4,3,173,177,178,176,1,3,
+20261219T152500Z_scan_deformation,dgcnn,original,d,60,60,21,8,14,14,7,7,0,54,53,54,53,0,1,
+20261219T152500Z_scan_deformation,dgcnn,original,half,60,60,21,20,1,19,2,2,0,59,59,58,58,0,0,
+20261219T152500Z_scan_deformation,dgcnn,deformations,d,180,177,67,15,52,39,28,32,0,141,144,147,145,4,6,
+20261219T152500Z_scan_deformation,dgcnn,deformations,half,180,177,67,53,15,57,10,13,1,164,166,167,165,1,3,
+20261219T152500Z_scan_deformation,pointnext,original,d,60,60,23,7,17,17,6,7,0,52,53,53,53,1,1,
+20261219T152500Z_scan_deformation,pointnext,original,half,60,60,23,20,3,22,1,2,0,58,58,60,58,0,2,
+20261219T152500Z_scan_deformation,pointnext,deformations,d,180,173,87,12,77,45,42,46,1,132,127,131,128,4,7,
+20261219T152500Z_scan_deformation,pointnext,deformations,half,180,173,87,55,34,70,17,20,3,154,155,156,156,1,1,

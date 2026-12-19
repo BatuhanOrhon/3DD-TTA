@@ -10519,3 +10519,41 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run/Code/Inference/Open] `research/scan-publication-audit-20261219`, taban `91e277e`, incelenen son deney `research/scan-development-20261219@4064e36`. [Dosya yolları, sürümler ve tekrar komutları](scan_publication_audit_20261219.md#7-kanıtlar-ve-yeniden-üretim) · [CSV ve kod](evidence/scan_publication_audit_20261219/). Tam Scan s5, geometri 0, yeniden okuma 1, üç yazar sınıflandırıcısı, 581 nesne. D kaynağın 2.184 yanlışını düzeltti ve 3.215 doğrusunu bozdu. 2.538 kayıpta üç geç tahmin de yanlış. Pilotun dışında kalan beş bozulmada −665, bunların üç deformasyonunda −581 net doğru. Ayrı 32 nesnede kalan 11 türde iki yazar modelinin 88 son kaybının 70’i t80’de de yanlış. İlk hataların 57’si geri geldi. Cutout ve Density temiz nokta örtüşmesi, testte ve eğitim pilotunda farklı.
 
 [Run/Inference] Tam ModelNet40-C s5, B96, tohum 0. D − CF30 üç modelde özel panel birleşimi ve dışı arasında +0,07 [−0,54, +0,68] puan ayrılıyor. İki grup geçmiş tam taramalara dahil. Bağımsız başarı iddiası yok. Sıradaki sınama ayrı nesnelerde deformasyon ve örnekleme kontrolü. Erken koruma son zararı azaltmıyorsa tek adım açıklaması yetersiz. Yedi sonuç ZIP’i ve dört veri dosyasının kimliği denetlendi. Yeni GPU işlemi, pilot sonucu veya yöntem değişikliği yok.
+
+## 2026-12-19 13.05 UTC · Yeni geliştirme oturumu
+
+[User report/Plan] [ScanObjectNN geliştirme bölmesi](scan_development_20261219.md). Kullanıcının isteğiyle ayrı A100, öncelik üçüncü hücrede Drive onayı. Kaynak `91e277e`, önceki VM kapalı. Kurulum ve envanter 45–80 dk. Sonuçlar henüz yok.
+
+[User report/Run] 13.06 UTC. A100 reddedildi. Kullanıcı `tta-scan-development-l4-20261219-r1` L4 oturumunu atadı. 2,73 CU/saat, 17.06.02 UTC veya 12 CU sınırı. [Kurulum kaydı](scan_development_20261219.md).
+
+[Run] 13.16 UTC. [L4 hazırlığı](scan_development_20261219.md) aynı VM’de ilk iki hücreyi doğruladı. 3. hücrede Drive kullanıcı onayı istendi. Yeni çıkarım başlatılmadı.
+
+[Run/Open] 13.21 UTC, L4 açık. İlk Drive istemi `mount failed` ile sonlandı. Önceki hata ve yeniden başlatma adımları [ayrı kayıtta](scan_development_20261219.md). Yeni 10 dakikalık Google onayı Terminal’de, yalnız kullanıcı izin verebilir. Sunucuda başlangıç işareti doğrulandı.
+
+[User report/Run] 13.41 UTC [L4 Drive](scan_development_20261219.md) yeni istekle doğrulandı. İlk iki başarısız denemeden sonra `03_a11c34e6a877.done` ve çıkış 0. Hücre 4 başladı. Ana bölmede özgün H5 eğitim ve test dosyaları görüldü.
+
+[Code/Run] 13.48 UTC [geliştirme girdisi](scan_development_20261219.md) iki kez aynı üretildi. 60 eğitim nesnesi, 120 ayrı kontrol kimliği. 660 girdi, SHA-256 `5e1e6e63ab9667a9180e64a92500b7a41436a222a2d0b7a33350835f82cd7612`. Sahne bazında ayrıklık doğrulanamadı. Kullanım yalnız geliştirme.
+
+[Code/Run] 13.59 UTC. [Pilot kayıtları](scan_development_20261219.md) ve `57559ca`. EMD ve Chamfer aşamaları geçti. Yerelde 660 girişin koordinat doğrulaması, dört eşli t80 uygulaması ve bir CloudFixer CPU şekil denetimi geçti. [Önceki LION](lion_scan_surface_pm_20261202.md) karşılaştırması nedeniyle t0 ile PM ayrı sayılacak. L4 henüz kurulumda. Yeni skor yok.
+
+[Run/Inference] 14.03 UTC · [LION ve GSDTTA CurveNet ayrımı](scan_development_20261219.md). Point-MAE'de 15 türde ham %34,08, XYZ %31,62, LION t50 %36,41, eski LION %37,61, CF30 %40,39. LION t50'nin XYZ'ye göre 417 ek doğrusunun 407'si gürültü dışı. Eski LION'un t50 karşısında 105 ek doğrusunun 97'si gürültüde. Background'da ikisi de hamın altında. Yazar CurveNet'inde 605 net CF30 farkının 300'ü dört gürültü, 305'i kalan 11 türde. Üç mimari ortalamasını tek mimariyle karıştırma. Bunlar yeni L4 skoru değil.
+
+[Run] 14.12 UTC [L4 kurulumu](scan_development_20261219.md). 10. hücrenin A100'a sabitlenmiş cihaz kontrolü durdu. Yalnız donanım kontrolü tek NVIDIA L4'e uyarlanarak aynı makinede 10. hücre başarıyla tamamlandı. Varlık kimliklerinin tamamı A100 r2 ile eşleşti. Tek oturum, 2,73 CU/saat. Eğitim pilotunun başlatma paketi `3917b4f0`.
+
+[Run] 14.17 UTC · [L4 Scan geliştirme pilotu çalışıyor](scan_development_20261219.md). Kimlik `20261219T134500Z_scan_dev`, 1/66 blok doğru geri okundu. Tam ZIP ve SHA bekliyor. Öncesinde 60 satır × 11 koşul, B32/B28, 3 tohum sabitlendi. Karar vermeden 66/66 doğrulama ve yeniden sayım gereklidir.
+
+[Run/Inference] 15.12 UTC · [ScanObjectNN eğitim pilotu](scan_development_20261219.md), [doğrulama](evidence/scan_development_20261219/receipt.json). 66/66, 60 nesne, üç tohum. CurveNet kaynak %74,17, D %72,56, ilk hareketi yarıya indirme %79,78, sıfır çekim %84,83, CF30 %85,22. Yarım hareket farkı +7,22 [+3,06, +11,72]. Koruma arttı, düzeltme sayısı artmadı. Üç terminal kontrolü +1,44 [−0,22, +3,11]. Temiz kaynağın üç mimaride %100 olması dış geçerliliği sınırlar. Aynı ayarlar ikinci geliştirme paneline taşınıyor.
+
+[Run/Plan] 15.20 UTC · [Sıfır çekim](scan_development_20261219.md) ilk pilotta CF30 karşısında CurveNet −0,39, DGCNN +3,67, PointNeXt +3,83 puan. İkinci geliştirme paneli `20261219T151400Z_scan_repeat`, `ddcd4a7`, 120 nesne, aynı protokol, çalışıyor. Arşiv bekleniyor. Yeterli süre kalırsa ilk 60 satırla sınırlı, iki müdahalenin etkileşimi için bir ek kol önceden tanımlandı.
+
+[Run/Plan] 15.25 UTC · `2363643` incelemesindeki 581 net deformasyon kaybı nedeniyle [L4 ek sıra](scan_development_20261219.md) değişti. 120 satırlık kilitli tekrarın ardından öncelik daha önce pilotta kullanılmayan 60 eğitim satırında FFD, RBF ve ters RBF. Süre kalırsa yalnız pilot için birlikte müdahale. Bütçe artışı yok.
+
+[User report/Run] 15.41 UTC · [Sıfır çekimin yorumu](scan_development_20261219.md). Aynı önsel ve t80'de rastgele ekleme kaldırıldığında ağ ilk adımda 60/60 temiz taramayı hareket ettirdi. Eşleşen Gaussian noktalarında 25/60 nesne yaklaştı. İlk RMS ortalaması 0,269 → 0,283. Sınıflandırma kazancını sensör gürültüsünün doğru tahminiyle eşitleme. CPU'da aynı 240 girdinin son geometrisi ayrıca inceleniyor.
+
+[Run/Inference] 15.58 UTC · [Sıfır çekim son kontrolü](scan_development_20261219.md#1558-utc--son-geometri-ile-sınıf-kararı). Üç bozulmada son t0 RMS ortalama değişim aralıkları sıfırı içeriyor. CurveNet'te düzeltilen 59 kararın 51'inde temiz taramaya noktadan noktaya hata azaldı. CPU ile GPU dönüş kabulleri 240/240 eşleşti. Gaussian'da kaynak 35, t0 51, PM 52 doğru. Sınıflandırma kazancı ile yüzeyin geri kazanımı ayrı iddialar.
+
+[Run/Inference] 17.09 UTC · [120 nesnelik tekrar](scan_development_20261219.md#1709-utc--120-nesnede-tekrar-tamamlandı), [arşiv](evidence/scan_development_20261219/repeat/receipt.json). `ddcd4a7`, 132/132 blok. CurveNet kaynak %74,25, D %72,81, yarım %81,50, sıfır %84,83, CF30 %85,33. Yarım − D +8,69 [+6,06, +11,47], 313 ek doğrunun 270'i daha az kayıp. Sıfır − CF30 −0,50 [−2,11, +1,11], Rotation'da −8,89. D ve 5–30° değişmedi. 17.12 UTC'de ayrı 60 eğitim satırında FFD ve iki RBF başladı. İki müdahalenin birleşimi süre sınırı nedeniyle bu tahsiste çalıştırılmayacak.
+
+[Run/Inference] 17.15 UTC · [Sıfır başlangıçta ilk hareketin yönü](scan_development_20261219.md#1715-utc--tahmin-edilen-hareket-gerçek-bozulmayı-geri-alıyor-mu). 60 eğitim taraması × 3 bozulma. Gözleme sonradan Gauss gürültüsü eklemeden de ağın t80 düzeltmesi 179/180 çiftte bozulmamış referansa doğru bir bileşen taşıyor. Hareketin tümüyle 76/180 çift yaklaşıyor. 120 nesnelik ayrı panelde CurveNet için sıfır başlangıcın kaynağa göre +127 net doğrusu, dört gürültüde +145 ve altı diğer türde −18. Tüm türlerde aktarım veya doğru gürültü kestirimi iddiası yok.
+
+[Run/Decision] 17.19 UTC · [Üç deformasyon, ayrı 60 eğitim satırı](scan_development_20261219.md#1719-utc--ayrı-deformasyon-deneyi-tamamlandı) · [Arşiv](evidence/scan_development_20261219/deformation/receipt.json) · [Üç deney](evidence/scan_development_20261219/effects.png). `d3bcb5c`, tohum 0, 8/8 blok. CurveNet kaynak %98,33, D %86,67, yarım %97,78, sıfır ve CF30 %93,89. Yarım − D +11,11 [+5,00, +18,33], temiz %90 → %100. 23 kaynak kaybı 4'e indi. İki ikincil modelde de kaynak açığı sürüyor. Üç arşiv Drive ve yerelde aynı, 206 blok. Birleşim 12 dk kalmadığı için ölçülmedi. D ve 5–30° korundu. Yeni PointDA yönleri, P1 ve yeni adaylarla 581 nesne değerlendirmesi yapılmadı. Kapatma izni ayrıca istendi.
