@@ -10645,3 +10645,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run, 19 Aralık 2026 22.45 UTC] [A100 oturumu](scan_guard_20261220.md). tta-scan-pca-a100-20261219-r1 için beklenmeyen tahsis kaybı. İki Colab sunucu sorgusunda etkin oturum yok. 0 etkin tahsis, 0,00 CU/saat ve 460,70 CU. Son canlı kontrol 22.04 UTC. Kapatma komutu verilmedi. Bitiş nedeni ve saati bilinmiyor. Tamamlanan 56 blokluk r2 arşivinin yerel özeti tekrar doğrulandı.
 
 [User report/Plan, 19 Aralık 2026 22.50 UTC] [Nokta başına hareket kontrolü](scan_adapt_20261220.md). Yeni tek A100 tta-scan-adapt-a100-20261219-r1. Kurulum 1–10, aynı eğitim örneklerinde dört eşli yol, eşit toplam hareket kontrolü. Üst sınır 20 Aralık 01.20 UTC veya 25 CU. Kullanıcı açık oturumda devam etmek istedi.
+
+[Code/Run, 19 Aralık 2026 22.59 UTC] [Hücre 1–3 ve ilk hareket eşliği](scan_adapt_20261220.md). Kullanıcı aynı A100'de takip aşamalarına da devam etmemizi istedi. Drive bağlandı, hazırlık 4 başladı. CPU'da 17 nesne ve koşul kontrolü ve 43 test geçti. d1b74a0 çalışma paketi 59f04386 aktarıldı. GPU sonucu bekleniyor.
+
+[Run/Plan, 19 Aralık 2026 23.02 UTC] [Kimlikler ve eşli önseller](scan_priors_20261220.md). H5 satırları ve nokta sırası bağımsız tam bulut karşılaştırması geçti. Ham listede 230 ortak sahne var. Sahne düzeyinde ayrıklık iddiası yok. Kullanıcı aynı A100'de takip çalışmasını da istedi. Yeni soruda üç LION örneklemesi, yalnız kodlama ve ara değerleme kontrolleri ile sabit XYZ sıfır başlangıç planlandı. İki faz birlikte en geç 02.45 UTC veya 38 CU.

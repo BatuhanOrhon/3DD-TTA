@@ -1,0 +1,33 @@
+{
+  "train": "d334dd3e44556606b0c38560a6a2ed6b191c2e2fe6588f22e3f154d5cbdf3cb1",
+  "test": "4465e207202fe9375e3c58d2e13bf44bddc1baa1fcb6b123b82f99e55353e22e",
+  "raw": {
+    "train": 2315,
+    "test": 587,
+    "shared_scenes": 230,
+    "candidates": 1083,
+    "candidate_scenes": 306,
+    "mapped_to_h5": false
+  },
+  "h5_keys": {
+    "training_objectdataset.h5": [
+      "data",
+      "label",
+      "mask"
+    ],
+    "test_objectdataset.h5": [
+      "data",
+      "label",
+      "mask"
+    ]
+  },
+  "train_unique": 2309,
+  "test_unique": 581,
+  "shared_sorted_clouds": 0,
+  "panel_counts": [
+    60,
+    120
+  ],
+  "shared_train_indices": 0,
+  "min_spectrum_distance": 0.00010415884300301662
+}
