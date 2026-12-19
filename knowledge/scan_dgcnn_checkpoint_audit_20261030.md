@@ -1,5 +1,7 @@
 # ScanObjectNN-C / DGCNN checkpoint investigation — 2026-10-30
 
+[Code/Run · 2026-12-19] See the [GSDTTA release audit and paired replay](gsd_scan_20261219.md). The 1 December public release supersedes the October availability finding. Its DGCNN state fits the same architecture but differs in all 70 tensor entries from the local SVWA state. The records below describe the earlier search.
+
 [User report/Decision] Prioritize checkpoint/training/preprocessing provenance for
 the unexplained DGCNN source gap. Keep the accepted581-object `main_split`,
 severity5 and existing corruption arrays fixed. Other backbones' closer results

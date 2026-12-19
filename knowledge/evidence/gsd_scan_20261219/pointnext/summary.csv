@@ -1,0 +1,10 @@
+run_id,head,group,arm,reference,n,correct,accuracy,reference_correct,fixes,losses,pp,lo,hi
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,original,author_source,author_source,581,481,0.827882960,481,0,0,0.000000000,0.000000000,0.000000000
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_source,author_source,8715,4522,0.518875502,4522,0,0,0.000000000,0.000000000,0.000000000
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_cf30,author_source,8715,4851,0.556626506,4522,1093,764,3.775100402,2.363740677,5.048766495
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_t20,author_source,8715,3878,0.444979920,4522,747,1391,-7.389558233,-9.145152037,-5.702524383
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_t10,author_source,8715,3888,0.446127367,4522,720,1354,-7.274813540,-8.973034997,-5.656913368
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_t0,author_source,8715,3946,0.452782559,4522,708,1284,-6.609294320,-8.215720023,-5.060240964
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_pm,author_source,8715,3942,0.452323580,4522,729,1309,-6.655192197,-8.330464716,-5.060240964
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_pm,author_cf30,8715,3942,0.452323580,4851,443,1352,-10.430292599,-11.795754446,-9.087492828
+20261219T105400Z_scan_gsd_source_pointnext,pointnext,all15,author_pm,author_t0,8715,3942,0.452323580,3946,175,179,-0.045897877,-0.481927711,0.401606426

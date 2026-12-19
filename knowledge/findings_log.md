@@ -10455,3 +10455,61 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 2026-12-18 — Gönderim incelemesi ve küçük panellerin yeniden sayımı
 
 [Run/Inference/Open] [12 deney ve yeniden sayım](submission_review_20261218.md) · [Karar ölçütleri](plans/submission_20261218.md). İncelenen `origin/thesis-integration@52c7da2`, kaynak `research/submission-review-20261218`. On iki yerel arşivde 4.590 bloğun imzası doğrulandı. ModelNet40-C B1, tohumlar 0/1/2, 64 nesne, Rotation s5 için Point2Vec pilotu ve ayrık Point2Vec / DGCNN doğrulamasında yalnız kabulü 60°’ye açmak D’ye karşı 4 / 16 / 6 ek doğru getirdi. CF30 doğru, D yanlış alt kümesinde 1/36, 7/30, 4/36 düzeldi. Background’da D − CF30 doğruyu koruma farkı −4 / −4 / 0, kaynak hatasını düzeltme farkı −14 / −20 / −16. Ayrıntılar, çalışma yolları ve kod özette. Bu sayımlar sonradan yapılmış küçük örneklem tanısı. B96 için kaynak kontrolü ve ayrı bir dönüş doğrulaması gerekli. Yeni GPU çalıştırılmadı ve varsayılan değişmedi.
+
+## 2026-12-19 10.30 UTC · ScanObjectNN-C tanısı
+
+[User report/Plan] [A100 test kaydı ve durma sınırları](scan_fps_20261219.md). Kullanıcı ek kredi sağladı. PointDA-10’un görülmemiş dört yönü sürüm sabitlenene kadar bekleyecek. 17 Aralık’ın 64 nesnelik panelinde 3.072 karar/yöntem için son örneklemenin etkisini karşılaştır. A100, tek oturum, 150 dk veya 30 CU etkin iş sınırı. Hazırlık öncesi 527,92 CU ve sıfır tahsis. Henüz yeni GPU sonucu yok.
+
+## 2026-12-19 11.02 UTC · A100 kurulumu ve karşılaştırma protokolü
+
+[Run/Code/Plan] CLI r1 kapasite alamadı. Kullanıcının açtığı tek A100 High-RAM `tta-scan-fps-a100-20261219-r2`, 13,10 CU/saat, 12.34.50 UTC veya 30 CU toplam etkin iş sınırı. [FPS kaydında](scan_fps_20261219.md) r2 kimlik, hata kurtarma ve `aa09573` paket özetleri bulunuyor. Drive kullanıcı onayıyla doğrulandı, kurulumun dördüncü hücresi sürüyor. Ham sonuç ve arşiv özeti bekleniyor.
+
+[Paper/Run] 1 Aralık tarihli GSDTTA sürümü, Ekim’de açık kalan ağırlık sorusunu yeniden sınama olanağı verdi. [Yazar ve yerel ağırlıkları](gsd_scan_20261219.md) eşleştirdik. DGCNN ve CurveNet durum şekilleri aynı ama tüm tensörler farklı. PointNeXt mimarisi de değişiyor. Önce B1 Point-MAE’de dış FPS, ardından dondurulmuş sınıflandırıcılarla B32 ve 581 nesne. DGCNN kaynak düzelse bile yöntemin aynı girdide CF30’u geçmesi ayrıca sınanacak.
+
+## 2026-12-19 11.17 UTC · Bloklar ve mekanizma denetimi
+
+[Run] [Girişten karara beş sınıflandırıcı](scan_mechanisms_20261219.md). Eski yerel CurveNet D − çerçeveli kaynak +99, D − CF30 −491 doğru. Beşinde PM − t0 net +3, PCA önerisini değiştirmekle erişilemeyen ortak retlerde net −2.939. İki PointDA-10 ve iki tam Scan arşivinden yedi eski rapor, yeni eşli sayım, 64 nesne ve 8.715 öneri karşılaştırması dosyalarla eşleşti. [Aktarım incelemesi](transfer_validity_20261219.md).
+
+[Run/Plan] r2’de 7. hücre gönderiminden önce kalan CLI bağlantı hatası aynı VM’de giderildi. Sekizinci kurulum aşaması devam ediyor. [GSD okuma](gsd_scan_20261219.md) `c673605` ve [zincir müdahalesi](scan_steps_20261219.md) `28d34b2` için kaynak özetleri, durma ve devam sınırları ilgili notlarda. Beş bozulmada 32 nesnelik pilot GPU’da 5–15 dk tahmin. İlk iki aşama ile ortak üst sınır 12.34.50 UTC veya 30 CU. Ham arşivler henüz yok.
+
+## 2026-12-19 11.23 UTC · Kurulum doğrulandı
+
+[Run] [On hücre tamam](colab_cli_setup_20261017.md), kurulum makbuzu `8e89794b…`, tek A100 r2, 517,44 CU. [Point-MAE FPS](scan_fps_20261219.md) paketi `0a7764a1…` çalıştırıldı. Ayrı Scan girdi makbuzu ve 384 blok doğrulaması bekleniyor. Süre sınırı 12.34.50 UTC.
+
+## 2026-12-19 11.37 UTC · Son örnekleme sonucu
+
+[Run/Inference] [Point-MAE B1 FPS](scan_fps_20261219.md) `20261219T103000Z_scan_fps`, A100 r2, SHA-256 `782525fbe4ba80699df6e4a6c79b7864ed4d1bb3c7648bf59c006aa694328c7f`. 384/384 Drive bloğu, [iki arşiv yolu ve imzalar](evidence/scan_fps_20261219/receipt.json), yerel sayım geçti. 563,55 sn hesap, tepe 168,04 MiB. 2.880 bozuk kararda XYZ sabit − yeni FPS −0,07 [−0,42, +0,31] puan. Rotation’da XYZ 68, CF30 96 doğru, aynı kaldı. Sabitleme önerilmiyor. [GSDTTA ağırlıklarının](gsd_scan_20261219.md) DGCNN aşaması başladı. Toplam sınır 12.34.50 UTC veya 30 CU.
+
+## 2026-12-19 11.42 UTC · Kaynak DGCNN ile uyarlama ayrıldı
+
+[Run] [GSDTTA kaynak denetimi](gsd_scan_20261219.md) 304/304, A100 r2, 149,12 sn ölçüm, tepe 4.605,20 MiB. [İki arşiv ve kimlikler](evidence/gsd_scan_20261219/dgcnn/receipt.json), SHA-256 `18670661ba0461c5eb32e7a86a05c867d82e5e123f0c63c983cbd169bd475558`. Aynı işlemede yerel %34,30, yazar %55,07. D − kaynak yerel +5,07, yazar −3,13 puan. CF30 yazar %58,38. Dosya ve ön işleme eşliği hâlâ açık. İlk CurveNet çağrısı ölçümden önce kilit hatası aldı. Boş VM denetiminden sonra sarmalayıcı düzeltildi ve aynı plan sürdü.
+
+## 2026-12-19 11.54 UTC · CurveNet
+
+[Run/Inference] [Yazar ve yerel CurveNet karşılaştırması](gsd_scan_20261219.md) `20261219T105400Z_scan_gsd_source_curvenet` · A100 r2 304/304, 675,68 sn, 1.854,90 MiB. [Arşivler ve SHA](evidence/gsd_scan_20261219/curvenet/receipt.json). Yazar kaynağı %53,07, D %51,03, CF30 %57,97. 13/15 kaynak hücresi makaleye tam uydu. D − kaynak −2,04 [−3,55, −0,65]. Dört gürültü türü +265, diğer 11 tür −443 doğru. Ağırlık veya son oylama tek açıklama olamaz. PointNeXt başladı.
+
+## 2026-12-19 11.57 UTC · Gürültü ve diğer bozulmalar
+
+[Run/Plan] [Yazar PointNeXt](gsd_scan_20261219.md) 304/304, 34,79 sn, 1.653,66 MiB, [arşiv yolları](evidence/gsd_scan_20261219/pointnext/receipt.json), SHA-256 `1491278e30266d0e766168f78bb1e4d45ec3e9db428418c6c7f21326ef8d84b9`. Kaynak %51,89, D %45,23, CF30 %55,66. Üç yazar modelinde D − kaynak dört gürültü türünde +6,81 puan, diğerlerinde −7,85. [Zincir pilotu](scan_steps_20261219.md) iki blok yazdı. Ortak 32 nesnede geri kalan 10 türü ayrı kapsamla ekle. A100 r2 toplam sınırları aynı.
+
+## 2026-12-19 11.59 UTC · İlk gürültü, PCA ve SCD
+
+[Run/Inference] [İlk pilot](scan_steps_20261219.md) A100 r2, 5/5 blok 160 giriş, tepe 2.619,51 MiB, 178,88 sn. [Makbuz](evidence/scan_steps_20261219/receipt.json) `f30c947cb5841d79e999f22ec038db7dd497e69ef1ecad8884cd78f1c0fcc28e`. 128 kararda CurveNet yazar, PCA kapalı ilk gürültüyü sıfırlama +5,47 [−0,78, +11,72] puan. Birincil ölçüt geçmedi. DGCNN yazar +10,94 [+1,56, +21,09]. Ek on tür `20261219T115700Z_scan_steps_extra` SHA `e6d395783361a1cf83abe3b3d10184eb38d86ec822d8a49fa5d1cc56dcea0975` başladı. Bu alt kümede eşik veya yöntem seçimi yapılmayacak.
+
+## 2026-12-19 12.06 UTC · 15 türde adım kontrolü
+
+[Run/Inference] [Ek 320 giriş](scan_steps_20261219.md) tamamlandı. [Yerel ve Drive makbuzu](evidence/scan_steps_20261219/extra/receipt.json) `e0d6b5b0bcdf8bd206d21f3c2ededacdf25030a2829b021365e45930f6f55434`. 10/10 blok, 367,00 sn, tepe 4.790,85 MiB. 480/480 geç geometri eşleşti. Ana 32 nesnede yazar CurveNet için ilk çekimi kaldırma +1,67 [−3,75, +7,50], SCD’yi kaldırma −6,46 [−11,25, −2,08]. İlk çekimin dört gürültü türünde etkisi belirgin, diğer 11 türde tek başına açıklayıcı değil. Eski ve yeni ağırlıklar ayrıldı. Ana yöntemi değiştirmedik. Son GPU işi 12.05.37, arşiv yedeği ve yerel doğrulama 12.05.51 itibarıyla tamam. r2 A100 hâlâ tahsisli, 508,69 CU gözlendi. İlk 527,92’ye göre fark 19,23 CU. Saatlik ücret 13,10. Kesin hesap faturası ayrı.
+
+## 2026-12-19 12.09 UTC · Eksik gürültü kontrolü
+
+[User report/Plan] Ana zincirde PCA açıkken ilk gürültünün ayrıştırılması henüz eksikti. [Aynı 32 nesnede son kontrol](scan_steps_20261219.md) için kullanıcının aynı makineyle devam ve açıklama tamamlanınca kapatma talebi alındı. r2, 4–9 dk, aynı 12.34.50 UTC ve 30 CU sınırları. GPU görevi son kayıt doğrulanınca tamamlanacak.
+
+## 2026-12-19 12.17 UTC · Başlangıç çekimi kontrolü ve oturum sonu
+
+[Run] [Son kontrol](scan_steps_20261219.md) `20261219T120900Z_scan_steps_zero`, sürüm `a18d6cd8bc7b662c762f0706471195398165f6e8`. [İki konum, ölçüm paketi, cihaz ve doğrulama](evidence/scan_steps_20261219/zero/receipt.json). SHA-256 `7e1e0c4fab7692a56a0de4476f866bededc1045200e8e33cedf755d26793b57b`. B1 üretim, B32 okuma, 32 kimlik × 15 bozulma. 15/15 blok, 334,10 sn, 4.786,33 MiB. Drive ve yerel doğrulama, önceki üç okuma ile ortak sınıf kararları ve 30.720 vektörden yeniden sayım geçti. PCA açıkken ilk çekimi sıfırlamak bütün panelde yazar CurveNet’inde +2,50, DGCNN’inde +5,00 puan. Her iki aralık da sıfırı içeriyor. Diğer 11 türde ilk temiz kestirim sıfır çekimle de kaynaktan −9,94 ve −9,38 puan aşağıda. Başlangıç gürültüsünü tek neden sayma.
+
+[User report/Run] Kullanıcının koşulu, tanı tamamlanınca yalnız atanmış A100’ü kapatmaktı. Yedi arşiv Drive ve yerelde doğrulandı. İki çekirdek boşta, atama kimliği eşleşti. `colab stop -s tta-scan-fps-a100-20261219-r2` başarılı. 12.17.53 UTC sunucuda sıfır etkin tahsis, bakiye 506,50 CU, 0,00 CU/saat. Gözlenen bakiye farkı 21,42 CU. Yeni bir makine açılmadı.
+
+## 2026-12-19 12.20 UTC · Kaynak açığı ve PCA
+
+[Run/Inference] [Üç yazar modelinin ayrı hesabı](gsd_scan_20261219.md#pca-önerisinin-değişebileceği-kararlar). 8.715 girişte kabul kayıtlarını ve üç makbuzla bağlı kararları yeniden saydık. [İki ret grubunda](evidence/gsd_scan_20261219/reach.csv) 993/1.031 net kaynak kaybı ve 1.928/2.076 net CF30 açığı var. Olası 892 hatanın tümünü düzeltmek bile üç model ortalamasını %52,81’e taşır. Bu sınır diğer ayarlar ve ortak retlerde kararlar aynıysa geçerlidir. [Hakem değerlendirmesi](scan_mechanisms_20261219.md) ve [plan](plans/submission_20261218.md) güncellendi. Teste göre D veya F seçilmedi. Sıradaki doğrulama, ayrı nesnelerde ilk kestirimin düzeltme ve zarar etkisini eşlemek. Yeni dört PointDA yönü ve P1 bekliyor.

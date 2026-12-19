@@ -1,0 +1,124 @@
+{
+  "run_id": "20261219T120900Z_scan_steps_zero",
+  "head": "zero",
+  "session": "tta-scan-fps-a100-20261219-r2",
+  "boot": "5e713754-29ba-41bc-a189-75b93395e786",
+  "source": "a18d6cd8bc7b662c762f0706471195398165f6e8",
+  "package": "2ae1d5f66cb401456a2c1f2df84f29fbf98b36fa8fe143c13d259811a480e865",
+  "launcher": "969e53f9e243853fb6481b9f25d00d48f75b7daba720e4a6c4f05f46a53c2750",
+  "remote_base": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "status_sha256": "e4a98ed0b6202b47bc984e58218ddde70940ad71cff03b6dc2e033567e26ec9e",
+  "cli": "0.8.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.1.2+cu121",
+  "cuda": "12.1",
+  "free_total_bytes": [
+    84436385792,
+    85094825984
+  ],
+  "local": "result/scanobjectnn_c/scan_steps_zero_20261219/20261219T120900Z_scan_steps_zero.zip",
+  "drive": "MyDrive/thesis/result/scan_steps_zero_20261219/archives/20261219T120900Z_scan_steps_zero_7e1e0c4fab7692a56a0de4476f866bededc1045200e8e33cedf755d26793b57b.zip",
+  "sha256": "7e1e0c4fab7692a56a0de4476f866bededc1045200e8e33cedf755d26793b57b",
+  "bytes": 2304532,
+  "entries": 50,
+  "blocks": 15,
+  "observations": 480,
+  "logits_vectors": 30720,
+  "batch": 32,
+  "seconds": 334.09723243999724,
+  "milliseconds_per_batch_p95": 31202.770916999805,
+  "peak_mib": 4786.32958984375,
+  "observations_per_second": 1.4367075012697281,
+  "start_epoch": 1797682287.094632,
+  "last_block": "2026-12-19T12:17:15Z",
+  "metrics": {
+    "summary.csv": "426e402ea7011429f7258418b4ad857f2dc8a4738be8c88aaabb18c176b549e9",
+    "per_corruption.csv": "ffabbc21e5240c64ab56008f31845d77274bc0e4ea8be8177d8f8701cfdf1cc6"
+  },
+  "state_sha256": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "369bd8e250bb02b7096221196a73b5d588f732e434fbd8481a6f6a7cc9a75451",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "35e19bbe8dd48d5c217fa6511546cb02c4105fbce877ae656e766e0c7617fcfc"
+  ],
+  "generation_batch": 1,
+  "checks": {
+    "uniform": {
+      "accepted": 0,
+      "max": 2.384185791015625e-07,
+      "mean": 2.6399469277293974e-08
+    },
+    "gaussian": {
+      "accepted": 1,
+      "max": 2.384185791015625e-07,
+      "mean": 1.482973832622747e-08
+    },
+    "background": {
+      "accepted": 0,
+      "max": 1.1920928955078125e-07,
+      "mean": 9.303213310829506e-09
+    },
+    "impulse": {
+      "accepted": 1,
+      "max": 2.980232238769531e-07,
+      "mean": 2.5948667214947818e-08
+    },
+    "upsampling": {
+      "accepted": 0,
+      "max": 4.172325134277344e-07,
+      "mean": 4.27798561020154e-08
+    },
+    "distortion_rbf": {
+      "accepted": 4,
+      "max": 2.384185791015625e-07,
+      "mean": 2.953248134929254e-08
+    },
+    "distortion_rbf_inv": {
+      "accepted": 3,
+      "max": 3.5762786865234375e-07,
+      "mean": 3.2716346964889453e-08
+    },
+    "density": {
+      "accepted": 0,
+      "max": 1.7881393432617188e-07,
+      "mean": 2.1909478675752325e-08
+    },
+    "density_inc": {
+      "accepted": 0,
+      "max": 3.5762786865234375e-07,
+      "mean": 3.112617363854042e-08
+    },
+    "shear": {
+      "accepted": 3,
+      "max": 3.2782554626464844e-07,
+      "mean": 3.023780337230164e-08
+    },
+    "rotation": {
+      "accepted": 4,
+      "max": 2.384185791015625e-07,
+      "mean": 2.7954662584761536e-08
+    },
+    "cutout": {
+      "accepted": 1,
+      "max": 1.7881393432617188e-07,
+      "mean": 1.9182575528020607e-08
+    },
+    "distortion": {
+      "accepted": 4,
+      "max": 2.384185791015625e-07,
+      "mean": 2.8624695502799113e-08
+    },
+    "occlusion": {
+      "accepted": 0,
+      "max": 2.980232238769531e-07,
+      "mean": 3.981364571359336e-08
+    },
+    "lidar": {
+      "accepted": 0,
+      "max": 2.980232238769531e-07,
+      "mean": 3.721424945979379e-08
+    }
+  },
+  "csv_format": "Hashes describe the archived bytes. Published CSV line endings are LF."
+}

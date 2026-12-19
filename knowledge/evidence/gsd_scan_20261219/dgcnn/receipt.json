@@ -1,0 +1,43 @@
+{
+  "run_id": "20261219T105400Z_scan_gsd_source_dgcnn",
+  "head": "dgcnn",
+  "session": "tta-scan-fps-a100-20261219-r2",
+  "boot": "5e713754-29ba-41bc-a189-75b93395e786",
+  "source": "c6736050c62efb22db29a655c5b5db9c64ac1735",
+  "package": "068151a9a636ca52119969d9798575b5ba6c82a903bdfa8dc82add9582342d29",
+  "launcher": "a7bf9238086a094ba0c204c973207f387661b2b07ba94b3b7e7f116b9af03eef",
+  "remote_base": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "status_sha256": "e4a98ed0b6202b47bc984e58218ddde70940ad71cff03b6dc2e033567e26ec9e",
+  "cli": "0.8.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.1.2+cu121",
+  "cuda": "12.1",
+  "free_total_bytes": [
+    84623032320,
+    85094825984
+  ],
+  "local": "result/scanobjectnn_c/scan_gsd_source_20261219/20261219T105400Z_scan_gsd_source_dgcnn.zip",
+  "drive": "MyDrive/thesis/result/scan_gsd_source_20261219/archives/20261219T105400Z_scan_gsd_source_dgcnn_18670661ba0461c5eb32e7a86a05c867d82e5e123f0c63c983cbd169bd475558.zip",
+  "sha256": "18670661ba0461c5eb32e7a86a05c867d82e5e123f0c63c983cbd169bd475558",
+  "bytes": 8049341,
+  "entries": 628,
+  "blocks": 304,
+  "observations": 9296,
+  "logits_vectors": 125496,
+  "batch": 32,
+  "seconds": 149.12402035800142,
+  "milliseconds_per_batch_p95": 1017.2144536500809,
+  "peak_mib": 4605.2041015625,
+  "observations_per_second": 62.33737514374365,
+  "start_epoch": 1797680328.2985218,
+  "last_block": "2026-12-19T11:41:43Z",
+  "metrics": {
+    "summary.csv": "96fc491f9fc72b3492522095d0cac0deba602bc5f63fe445ec50f506b8f5cbfb",
+    "per_corruption.csv": "adf578ee16bc089ae387b0b9ab872cc1c5f774ade042081b152a0568b0e8ae54"
+  },
+  "state_sha256": [
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "35e19bbe8dd48d5c217fa6511546cb02c4105fbce877ae656e766e0c7617fcfc"
+  ],
+  "csv_format": "Hashes describe the archived bytes. Published CSV line endings are LF."
+}

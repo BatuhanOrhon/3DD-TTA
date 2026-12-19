@@ -1,5 +1,7 @@
 # Gönderim öncesi 12 deney ve hakem değerlendirmesi
 
+[User report/Plan, 19 Aralık] [P1–P5’in güncel sırası](plans/submission_20261218.md) önceliklidir. Önce [ScanObjectNN-C tanısı](scan_mechanisms_20261219.md), dört yeni PointDA yönü nihai sürümde, P1 en son. Aşağıdaki kararlar 18 Aralık verisini anlatır.
+
 18 Aralık 2026 · İncelenen sürüm `origin/thesis-integration@52c7da2` · [Deney planı ve karar ölçütleri](plans/submission_20261218.md) · [15 Aralık’taki özgünlük değerlendirmesi](publication_readiness_20261215.md)
 
 **[Inference] Yazıma başlayalım, ana yöntemi şimdilik 5–30° ile sabitleyelim.** En savunulabilir katkı, nokta bulutunu düzeltirken hatalı poz önerilerini gözlenen yüzeyle elemek. Maliyet açısından güçlü sonuç, üç donmuş sınıflandırıcıda 30 adımlık yerel CloudFixer’a göre belirgin hız kazanımı ve 10 adımlık sürüme göre daha yüksek doğruluk. Seçici bir ana konferans veya dergi için kalan en önemli eksikler tam testte iki ek tohum, yayın protokolüne yakın tek örnekli kontrol ve geliştirmeden ayrılmış doğrulama.

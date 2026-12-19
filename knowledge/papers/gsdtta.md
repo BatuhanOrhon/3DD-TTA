@@ -1,3 +1,7 @@
+## 19 Aralık 2026 · ScanObjectNN-C kaynak ağırlıkları
+
+[Paper/Code] [Tablo 2’de](https://arxiv.org/pdf/2507.18225#page=7) DGCNN için %55,72 kaynak, %57,08 3DD-TTA, %60,73 CloudFixer. [Ek §2](https://openaccess.thecvf.com/content/ICCV2025/supplemental/Wei_3D_Test-time_Adaptation_ICCV_2025_supplemental.pdf#page=2) CloudFixer’ı K=3 ve model güncellemesiyle tarif eder. [Yazar ağırlıkları](https://github.com/weixmath/GSDTTA/releases/tag/v1.0.0) yayımlandı. [Ağırlık, giriş ve düzeltme karşılaştırması](../gsd_scan_20261219.md) bu makalenin sayılarını yerel tek geometrili CF30’dan ayırır.
+
 ## Guidance-domain and computational reread — 2026-11-03
 
 [Paper/Code/Run/Inference/Open] [Eleven-source focused review and derivations](../gsd_guidance_math_efficiency_20261103.md)

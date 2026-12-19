@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 2026-12-19 · ScanObjectNN-C ve PointDA-10
+
+[Run/Inference] [Üç farklı referansı](transfer_validity_20261219.md) ayır. CloudFixer makalesinde PointDA-10 için altı yön, yerelde yalnız ScanNet hedefli iki yön var. GSDTTA Tablo 2 ayrı ağırlık ve güncelleme protokolüyle ScanObjectNN-C ölçüyor. [Yeni kaynak denetimi](gsd_scan_20261219.md) ve [düzeltme ile zarar verme ayrımı](scan_mechanisms_20261219.md) başlangıç doğruluğu ile aynı modelin uyarlama faydasını ayrı hesaplıyor.
+
 ## 2026-11-04 — decoded physical pilot does not close an accuracy or stability gap
 
 [Run/Inference/Open] [Frozen32-ID/all15/seed0 pilot](decoded_physical_accuracy_20261104.md)

@@ -1,3 +1,13 @@
+## 19 Aralık 2026 · [ScanObjectNN-C ve aktarım geçerliliği](scan_mechanisms_20261219.md)
+
+- [x] [Yazar ağırlıklarıyla kaynağı ölç](gsd_scan_20261219.md). Eski DGCNN farkının çoğu ağırlıkla ilgili. Üç yazar modelinde D kaynak altında. GSDTTA’nın CloudFixer satırı yerel CF30’dan farklı protokol.
+- [x] [Örnekleme](scan_fps_20261219.md) ve [PCA retleri](transfer_validity_20261219.md) tek başına yeterli açıklama sağlamıyor.
+- [x] [Yazar modellerinde F’nin etki alanı](gsd_scan_20261219.md#pca-önerisinin-değişebileceği-kararlar). Tek başına PCA girdisi değişirse erişilebilecek iyimser ortalama %52,81. Mevcut kaynağın altında.
+- [x] [İlk kestirim, PCA, SCD ve çekim](scan_steps_20261219.md). PCA açıkken sıfır ilk çekim denendi. İlk t80’de kalan 11 türde kaynak kararları hâlâ kayboluyor. SCD faydalı, başlangıç gürültüsü etkisi gruplar arasında farklı. Küçük pilotta CurveNet’in tam veri sonucunun işareti bile değişebiliyor.
+- [ ] GSDTTA’nın Scan dosyaları ve örnek sırası için birebir kimlik kanıtı var mı? DGCNN Background açığı 12,73 puan. Etiket, nokta sırası, veri üretimi, eğitim reçetesi ve kaynak sürümünü ayrıştır.
+- [ ] Ayrı geliştirme nesnelerinde aynı zaman çizelgesiyle ilk gürültü × PCA, SCD sabit, eşli tohumlarla. İlk t80’den kalan kaybı gözlemi koruyarak gidermek, zaten yanlış girdilerde de daha fazla doğru kazandırıyor mu?
+- [ ] [Güncel P1–P5](plans/submission_20261218.md). Dondurulmuş tek sürümle hedefleri bir kez ölç. Dört eksik PointDA yönünü şimdilik kapalı tut. ModelNet40-C tekrarları en son.
+
 ## 2026-12-18 — [Hakem değerlendirmesi ve gönderim planı](plans/submission_20261218.md)
 
 - [x] [Küçük B1 panellerinde açı ve Background ayrımı](submission_review_20261218.md). CF30 doğru ve D yanlış olan Rotation örneklerinden yalnız kabul üst sınırını 60°’ye çıkarmak 1/36, 7/30 ve 4/36’sını düzeltti. Background’da kaynak hatalarının düzeltilmesindeki net açık 14, 20 ve 16 karardı.

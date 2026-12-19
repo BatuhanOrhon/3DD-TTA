@@ -1,0 +1,45 @@
+{
+  "run_id": "20261219T103000Z_scan_fps",
+  "head": "fps",
+  "session": "tta-scan-fps-a100-20261219-r2",
+  "boot": "5e713754-29ba-41bc-a189-75b93395e786",
+  "source": "aa09573e0d0cf5f0fa71ebb03beb83e9c55be378",
+  "package": "0a7764a1337d4d06999ca052d7d16ed88ccc8d53537ee8e15bb4f29d251d3d3c",
+  "launcher": "5ac1bcf3e8c3b9fd33f1e42c721a10efccf57ef7f68f29529479dd0ab59f3246",
+  "remote_base": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "status_sha256": "2f94db53330d9c5dc233b4cb5615959382b981135dd8dd7975f8da6e55921b33",
+  "cli": "0.8.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.1.2+cu121",
+  "cuda": "12.1",
+  "free_total_bytes": [
+    84505591808,
+    85094825984
+  ],
+  "local": "result/scanobjectnn_c/scan_fps_20261219/20261219T103000Z_scan_fps.zip",
+  "drive": "MyDrive/thesis/result/scan_fps_20261219/archives/20261219T103000Z_scan_fps_782525fbe4ba80699df6e4a6c79b7864ed4d1bb3c7648bf59c006aa694328c7f.zip",
+  "sha256": "782525fbe4ba80699df6e4a6c79b7864ed4d1bb3c7648bf59c006aa694328c7f",
+  "bytes": 2656950,
+  "entries": 788,
+  "blocks": 384,
+  "observations": 3072,
+  "logits_vectors": 27648,
+  "batch": 1,
+  "seconds": 563.5509252800052,
+  "milliseconds_per_batch_p95": 190.36377289992288,
+  "peak_mib": 168.03662109375,
+  "observations_per_second": 5.451148888582962,
+  "start_epoch": 1797679617.371049,
+  "last_block": "2026-12-19T11:36:48Z",
+  "metrics": {
+    "summary.csv": "3b4fececeade6d836a8cf3857fd4c627e3dd28ea37e58b23e7e18a5e1216cb45",
+    "per_corruption.csv": "2dadd2b556e5822326825971c14a201bfb025f350707299ec9d5a236e0804267"
+  },
+  "mean_fps_changed_positions": [
+    961.6015625,
+    962.9055989583334,
+    962.8658854166666,
+    962.8271484375
+  ],
+  "csv_format": "Hashes describe the archived bytes. Published CSV line endings are LF."
+}
