@@ -1,5 +1,8 @@
 ## 19 Aralık 2026 · Kaynak doğruları ve PCA girdisi
 
+- [x] [Oturum devri](scan_handoff_20261219.md). Yedi arşiv ve dokuz türetilmiş CSV yeniden doğrulandı. Önceki L4 fazı tamamlandı. A100 için yalnız kaynak bilgisi okundu.
+- [ ] [Bir sonraki çalışma](scan_handoff_20261219.md#sıradaki-testler). 120 satırda eski 11 koşulun anahtarlarını koruyarak D ve sıfır kararlarını eşleştir. İlk t80 tahmini ve ilk SCD sonrası PCA kollarının t50'de uygulanacağı yeni sürümü ve kontrollerini hazırla.
+
 - [x] [CF30 ve sıfır başlangıç](scan_retention_20261219.md#kaynağın-doğru-bildiği-nesneler). 240 temiz ve aynı 60 nesnede 15 bozulma. Düzeltme ile kayıp oranları farklı paydalardan hesaplandı. CF30'un da temiz kaybı var.
 - [x] [Gözlem ve t50](scan_retention_20261219.md#f-ile-d-karşılaştırmaları). ModelNet40-C tek tohumda birbirine yakın. Scan eğitim panelinde F yalnız Rotation, Background ve temiz girdide sınandı. Varsayılan değişmedi.
 - [ ] [İlk ağ tahmini PCA'yı iyileştiriyor mu?](plans/submission_20261218.md#ilk-deneyde-pca-girdisini-başlangıç-gürültüsünden-ayır) İlk t80 SCD öncesini, sonrasını ve t50 önerisini gözleme karşı iki başlangıçta ayır. Uygulama zamanı sabit kalsın.

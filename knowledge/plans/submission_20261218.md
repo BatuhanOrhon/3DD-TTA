@@ -143,6 +143,8 @@ P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numara
 
 ## Sonraki çalışma için başlangıç talimatı
 
+[User report/Plan, 19 Aralık 2026] Önce [devir kaydından](../scan_handoff_20261219.md) tahsisi, arşivleri ve kod sürümünü kontrol et. Bu planın ilk t80 kestirimini içeren bölümü çalıştırılmayı bekliyor.
+
 [Run/Decision, 19 Aralık 2026] [On beş tür, temiz kayıp, birleşik koşul ve dönüş kontrolü](../scan_corruptions_20261219.md). İlk üç tanı adımı tamamlandı. Yarım hareket ve sıfır başlangıç birlikte genel kazanç sağlamadı. Sıfırın 15 türdeki ortalaması D'den yüksek, gürültü dışı 11 türde kaynak altında. Sürüm henüz kilitlenmedi. Üç modeldeki sıfır başlangıç sonuçlarını ve olumsuz bulguları birlikte koru. D'nin 5–30° aralığı, t50 ve geç PM'i deneylerde karşılaştırma için tut.
 
 1. **Önce kaynak doğrularının hangi adımda kaybolduğunu ölç.** 120 eğitim satırında mevcut Rotation kayıtları sıfır kolu için t20'den başlıyor. Yeni çalışmada aynı satırlarda ilk t80 ve t50'nin SCD öncesi/sonrası bulutlarını al, t20/t10/t0 ve PM ile aynı nesnede eşleştir. Üç sınıflandırıcıda kaynakta doğruyken yanlış olanları, geri kazanımları ve sınıf geçişlerini bildir. Özellikle 18 kaybın oluştuğu zamanı ve ortak yastık tahminlerinin başladığı noktayı ara. Nesne veya sınıf kimliğini karara sokma. Bozulmasız, gürültülü ve arka planlı girdileri karşılaştırma olarak ekle. Girdiden yer değiştirmeyi ve bilinen dönüşle geometri farkını sınıf değişiminden ayrı incele.

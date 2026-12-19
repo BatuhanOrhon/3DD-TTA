@@ -191,3 +191,12 @@ def test_source_control_weights_two_distributions_equally():
     np.testing.assert_array_equal(predictions(np.log(p)),[[0],[1],[0]])
     q = np.array([[[.50,.01,.49]], *[[[.01,.50,.49]]]*3])
     np.testing.assert_array_equal(predictions(np.log(q)),[[0],[1],[2]])
+
+def test_replay_reports_all_missing_inputs_and_rejects_changed_results(tmp_path):
+    from knowledge.evidence.scan_development_20261219 import replay
+    with pytest.raises(FileNotFoundError) as exc:
+        replay.replay(tmp_path)
+    assert str(exc.value).count(' <- MyDrive/') == 7
+    assert not list(tmp_path.iterdir())
+    with pytest.raises(ValueError, match='Replay differs'):
+        replay.check('matched_effects.csv', b'changed')

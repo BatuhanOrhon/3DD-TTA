@@ -273,6 +273,8 @@ python scripts/prepare_scan_completion.py "$d/sources" "$d/completion/new.zip" |
 
 ## Yeniden sayma
 
+[Code] [Yeni sohbetin tek komutlu doğrulaması](scan_handoff_20261219.md#kod-ve-ham-veriye-erişim) yedi arşivi ayrı bir çalışma ağacından okuyabilir. Aşağıdaki adımlar tek tek inceleme ve grafik üretimi için tutuldu.
+
 [Code] Depo kökünde pilot, tekrar, deformasyon, birleşik kontrol, ek iki tohum, 15 türe tamamlama ve dönüş makbuzlarındaki `local` yollarına doğrulanmış ZIP'leri yerleştir. Yerel kod, yalnız arşivlenmiş çıktıları okur. `SCAN_DEV_PANEL` varsayılan olarak pilot olmalı. Bu komutlar raporları geçici dizine üretir. Renk tablosu `plot_corruptions.py` ile yayımlanan iki CSV'den çizilir. Betikler yeni dosya ister.
 
 ```bash
