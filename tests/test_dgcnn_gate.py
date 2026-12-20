@@ -18,6 +18,14 @@ class TimingChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(r)
 
+    def test_modelnet_head(self):
+        r = self.example()
+        r['label'] = 39
+        r['trials']['XYZ_PM']['pred'] = 39
+        validate(r, 40)
+        with self.assertRaises(ValueError):
+            validate(r, 15)
+
     def test_paired_report(self):
         kinds = ['original'] + list(range(15))
         rows = [dict(self.example(),kind=k,id=25) for k in kinds]

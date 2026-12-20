@@ -10,7 +10,6 @@ from types import SimpleNamespace
 import numpy as np
 
 METHODS = ('CF30_native', 'XYZ_PM', 'XYZ_t0', 'LION_G', 'conditional')
-NAMES = ('clean', 'all15')
 
 
 def validate(row, nclasses=15):
@@ -59,24 +58,48 @@ def run(dest, boot, cutoff, meta):
     core = s.e.run
     guard = lambda: core.guard(boot, cutoff)
     guard()
-    panel, data = s.inputs(core.ROOT/'sample.zip')
-    assert panel['archive'] == meta['data']
+    mn = meta.get('modelnet')
+    if mn:
+        assert s.g.report.file_sha(dest/'sample.zip') == meta['data'] == mn['archive']
+        with np.load(dest/'sample.zip',allow_pickle=False) as bundle:
+            data = dict(bundle)
+        assert list(s.KINDS) == mn['conditions'] and data['ids'].tolist() == mn['ids']
+        assert data['labels'].tolist() == mn['labels'] and len(set(mn['labels'])) == 16
+    else:
+        panel, data = s.inputs(core.ROOT/'sample.zip')
+        assert panel['archive'] == meta['data']
     core.initialize(boot,cutoff,None)
     xyz, heads = core.DATA[:2]
     assets = paths.p.prepare(xyz)
     assert s.HEADS[1] == 'dgcnn' and paths.p.states(assets,heads) == meta['states']
-    model = heads[1]
+    if mn:
+        from scripts import eval_multibackbone_source as classifier
+        from pointnet2_ops import pointnet2_utils
+        folder = Path(__file__).parent/'modelnet'
+        manifest = json.loads((folder/'confirm_dgcnn.json').read_bytes())
+        cfg = dict(manifest['config'],asset_root=str(folder))
+        model = classifier.load_classifier(cfg,manifest)
+        assert classifier.state_hash(model) == manifest['state'] == meta['model_state']
+
+        def fps(points, count):
+            idx = pointnet2_utils.furthest_point_sample(points.contiguous(), count)
+            return pointnet2_utils.gather_operation(points.transpose(1,2).contiguous(), idx).transpose(1,2).contiguous()
+
+        nclasses, stride, dataset = 40, 9840, mn['dataset']
+    else:
+        model = heads[1]
+        nclasses, stride, dataset = 15, 2309, 'ScanObjectNN_OBJ_BG_train'
     cf = control.pilot.cloudfixer(), torch.nn.DataParallel(xyz[0]), SimpleNamespace(**control.pilot.CF_OPTIONS)
     free,total = torch.cuda.mem_get_info()
     assert free > .2*total
     print('LOADED', free,total,flush=True)
     unit = xyz[2]['scale_to_unit_cube_torch']
     kinds = list(s.KINDS)
-    indices = np.random.default_rng(20261222).choice(s.N,16,replace=False).tolist()
+    indices = list(range(16)) if mn else np.random.default_rng(20261222).choice(s.N,16,replace=False).tolist()
     ids = data['ids'][indices].tolist()
     rng = np.random.default_rng(20261223)
     config = dict(meta, conditions=kinds, ids=ids, index=indices, labels=data['labels'][indices].tolist(),
-                  dataset='ScanObjectNN_OBJ_BG_train', seed=0, batch=1, severity=5, keys='2309*kind + row',
+                  dataset=dataset, seed=0, batch=1, severity=5, keys=f'{stride}*kind + row',
                   order_seed=20261223, model='dgcnn', cf=control.pilot.CF_OPTIONS, headroom=free/total,
                   policy=control.pilot.POLICY, methods=METHODS, pm=[20,10,0], pose=50,
                   extra_noise=0, posterior='mu_z then conditional mu_h', use_ema=False,
@@ -91,13 +114,16 @@ def run(dest, boot, cutoff, meta):
     def trial(kind, j, method):
         n = data[kind].shape[1]
         raw, y = data[kind][j:j+1], data['labels'][j:j+1]
-        key = kinds.index(kind)*2309+int(data['ids'][j])
+        key = kinds.index(kind)*stride+int(data['ids'][j])
         def read(q, native=False):
             if not native:
                 q = latency.align(q,n,unit)
-            # Native Scan DGCNN consumes the prepared points directly.
-            logits = model(q.transpose(1,2).contiguous()).cpu().numpy()
-            if logits.shape != (len(q),15) or not np.isfinite(logits).all():
+            if mn:
+                points, features = classifier.preprocess(q.contiguous(),cfg,fps)
+                logits = model(points,features=features).cpu().numpy()
+            else:
+                logits = model(q.transpose(1,2).contiguous()).cpu().numpy()
+            if logits.shape != (len(q),nclasses) or not np.isfinite(logits).all():
                 raise ValueError('Invalid DGCNN output')
             return int(s.g.probabilities(logits).mean(0).argmax())
         def lion():
@@ -141,15 +167,17 @@ def run(dest, boot, cutoff, meta):
                 row = dict(kind=k,id=ids[ix],label=int(data['labels'][j]),trials=results)
                 if ix==0:
                     row['cf_repeat']=warm['CF30_native']
-                validate(row)
+                validate(row,nclasses)
                 block.append(row)
                 if ix % 4 == 3:
                     print('TIMED',k,ix+1,flush=True)
             assert paths.p.states(assets,heads)==meta['states'] and torch.cuda.mem_get_info()[0] > total*.2
+            if mn:
+                assert classifier.state_hash(model) == manifest['state']
             save(k+'.json',block)
             rows.extend(block)
             print('SEALED',k,len(rows),flush=True)
-    for name,body in zip(('summary.csv','per_corruption.csv'),tables(rows,kinds,ids)):
+    for name,body in zip(('summary.csv','per_corruption.csv'),tables(rows,kinds,ids,nclasses)):
         save(name,body)
     print('B1_VERIFIED',len(rows),flush=True)
 
