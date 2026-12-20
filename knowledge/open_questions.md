@@ -1,3 +1,10 @@
+## 20 Aralık 2026 18.02 UTC · DGCNN ile karar
+
+- [x] [Tek nesnede iki hız pilotu](dgcnn_gate_20261220.md). Koşullu XYZ t0 + LION G her iki eğitim örnekleminde ortalamada hızlı. LiDAR'da her ikisinde yavaş. Kararlar 512/512 girdide her zaman iki önselin de çalıştırıldığı kuralla eşleşti.
+- [x] [384 Scan taramasında doğrudan karşılaştırma](evidence/dgcnn_gate_20261220/scan_pairs.csv). Koşullu eksi PM +1,36 [+0,60, +2,15] puan. Gürültüde −2,67. [Tek nesne yürütümünde](evidence/dgcnn_gate_20261220/scan_sensitivity.csv) farklılık var. Gözlenen bozuk doğruluğu aynı yürütümde tekrar ölç.
+- [ ] [İki veri kümesinde son karşılaştırma](plans/finish_20261220.md). Önerilen birincil aday koşullu yöntem. XYZ PM, XYZ t0, D, ham kaynak ve yerel CF30 ile tek bir sabit protokolde sınanmalı. B1 hızındaki başarı iki kümede doğruluk hedefini henüz karşılamıyor.
+- [ ] Seçimden sonra aynı kimliklerde VAE, LION G ve XYZ'nin düzeltme ve kayıplarını, çağrılmayan örnekleri de dahil ederek incele. Önsel eğitim verisi ve girdi işlemi farklarının etkisini mimariyle karıştırma.
+
 ## 20 Aralık 2026 16.34 UTC · Tezi bitirmeye yönelik karar
 
 - [x] [XYZ t0 eksi PM](scan_preserve_20261220.md) yeni 384 eğitim taramasında +0,18 [−0,22, +0,60] puan. Eski keşif doğrulanmadı. Eğitim satırları ayrık, sahne bağımsızlığı açık.

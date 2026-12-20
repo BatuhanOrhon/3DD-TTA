@@ -1,5 +1,7 @@
 # DGCNN ile son değerlendirme öncesi hız kontrolü
 
+**[Run/Decision, 20 Aralık 2026 18.02 UTC]** İki eğitim örnekleminde DGCNN ile üç aday da yerel CloudFixer'dan hızlı. 384 Scan taramasında koşullu yöntem doğrulukta önde, iki küçük hız örnekleminde üç aday da doğrulukta geride. D referans olarak kaldı. Öncelikli sınama önerisi koşullu yöntem. [Grafik](evidence/dgcnn_gate_20261220/speed.png) · [Eşli sayımlar](evidence/dgcnn_gate_20261220/scan_pairs.csv) · [Son değerlendirme önerisi](#karar-ve-tam-sınama-önerisi).
+
 [User report/Plan, 20 Aralık 2026 17.29 UTC] Kullanıcı iki veri kümesinde sıfır XYZ PM, sıfır XYZ t0 ve koşullu XYZ + LION'u sınamayı, karşılaştırma öncesi gerekliyse kısa deneyleri ve LION/XYZ davranış incelemesini sordu. Bu devam işi için kurulu, açık L4'ü atadı. Oturumu kapatma izni yok. Önceki ajanın [iki arşivi ve bitiş kaydı](scan_preserve_20261220.md#cloudfixer-ile-eşli-sonuçlar) bütünleştirildi. Yeni görev sahibi bu çalışmayı yürüten Codex. research/dgcnn-gate-20261220, 3DD-TTA-worktrees/dgcnn-gate-20261220, taban 5ce3829. Ayrı çalışma alanı kullanılıyor.
 
 [Run/Plan] 17.28–17.29 UTC. Colab CLI 0.8.1. Tek atama tta-scan-preserve-l4-20261220-r1, gpu-l4-s-ass1a0-uqbj3fv12f51. 2,73 CU/saat ve 378,58 CU. İki çekirdek boş, parmak izleri 2a408db82ef6 ve 67cedb888945. Son tamamlanan görev 9ced8c7. Yeni bir VM yok. Önce salt okunur kurulum, eğitim dosyası, yerel süreç ve donanım kontrolü. result/preparation/dgcnn_gate_20261220 içinde colab exec -s tta-scan-preserve-l4-20261220-r1 -f inspect_vm.py --timeout 120. Kimlik, çakışma, veri veya ortam sorunu varsa ölçüme geçme. Önceki çalışma alanı ve resmî testler korunacak.
@@ -74,3 +76,42 @@
 [Code/Plan] XYZ PM, t20/10/0 sınıf olasılıklarını ortalar. LION'un posterior ortalaması ise VAE'de önce global μz, sonra bu değere koşullu yerel μh seçer. G ikisini de kullanır. Koşullu yöntem önce kaynak ve XYZ t0 kararlarını alır. Uyuşurlarsa biter. Uyuşmazlarsa LION G kaynağı doğruladığında kaynağa döner, aksi durumda t0'ı korur. Üçü ayrı sınıf dediğinde de sonuç t0'dır.
 
 [Plan] Mimari incelemeyi ana karşılaştırmanın ardından, aynı kimliklerde ve yalnız anlaşmazlık alt kümesine düşmeden yap. Eşlenmiş girdi, interpolasyon, ortalamalı VAE yeniden üretimi, PCA'sız ve PCA'lı LION, t0 ve geç olasılık ortalaması, sıfır XYZ, CF30 ve rastgele başlangıçlı D ayrımını koru. Kayıtlarda eksik olan PCA'sız veya SCD'siz koşullar için ayrı katkı iddiasında bulunma. Doğrudan sınıf kararı, doğruyu bozma ve düzeltme sayıları ile başla. Gerekirse daha önce saklanan veya baştan seçilmiş dengeli bir küçük örneklemde geometri değişimini incele. [Önsel kökenleri](scan_priors_20261220.md) XYZ için ModelNet40, LION için ShapeNet all55. Eğitim verisi, temsil, ağ, örnekleme ve normalizasyon değişkenleri birlikte değişiyor. Mimari nedensellik iddiası için bunlara ayrı kontrol gerekir.
+
+## ModelNet40 B1 sonucu
+
+[Run, 18.01.33 UTC] [Makbuz](evidence/dgcnn_gate_20261220/modelnet_receipt.json) · [özet](evidence/dgcnn_gate_20261220/modelnet_summary.csv) · [türler](evidence/dgcnn_gate_20261220/modelnet_per_corruption.csv) · [iki kümede hız grafiği](evidence/dgcnn_gate_20261220/speed.png). Kayıtta 17.48.02–18.01.33 UTC, yaklaşık 13 dk 31 sn ve 0,62 CU. Çıkış 0, B1_VERIFIED 256, FINISHED, 16 blok, iki ayrı CLI indirmesi ve yeniden sayım geçti. 24.099.501 bayt, SHA-256 e847b22a86ff48e8ba31286be7ddc9a6f18f1dadf682735f687bbae8e5a9104d. 18.02.08 UTC tek L4 açık ve iki çekirdek boş, bakiye 377,66 CU. Aynı tarife 2,73 CU/saat. 17.28–18.02 için duvar saatinden yaklaşık 1,55 CU. Görünen 0,92 CU bakiye farkı ile bu tahmin örtüşmüyor, kesin fatura olarak kullanma. Oturum kapatılmadı.
+
+| DGCNN 40 sınıf | Ortalama ms | Medyan | p95 | Hız oranı ve %95 aralık | Temiz ortalama |
+|---|---:|---:|---:|---:|---:|
+| Yerel CF30 | 824 | 734 | 1878 | 1,00 | 733 |
+| Sıfır XYZ PM | 266 | 235 | 588 | 3,09 [3,08, 3,10] | 233 |
+| Sıfır XYZ t0 | 255 | 223 | 565 | 3,23 [3,21, 3,25] | 221 |
+| LION G | 899 | 898 | 922 | 0,92 [0,91, 0,92] | 903 |
+| Koşullu | 513 | 242 | 1173 | 1,60 [1,34, 1,93] | 232 |
+
+[Run] Koşullu yöntem ile her zaman iki önseli de kullanan aynı kuralın kararı 256/256 eşleşti. Bozukta 66/240 LION çağrısı, 16/240 t0 kararında değişim. Çağrısız 272 ms, çağrılı 1151 ms, temizde 0/16 çağrı. 175/240 girdide CF30'dan hızlı. Impulse 0,99× ve LiDAR 0,91×. Her iki XYZ kolu da 240/240 daha hızlı. CF30'un 16 ilk nesne tekrarında sınıf değişimi yok.
+
+[Run] 240 bozuk kararda CF30 178 (%74,17), PM 175 (%72,92), t0 173 (%72,08), koşullu 172 (%71,67), G 166 (%69,17) ve eşlenmiş kaynak 155 (%64,58). Temizde bütün yöntemler ve kaynak 15/16. Koşullu CF30'a göre 8 hatayı düzeltip 14 doğruyu bozuyor. 16 eğitim nesnesinden yalnız birinde 15 türde toplam doğru sayısı artıyor, sekizinde azalıyor, yedisinde eşit. Özellikle background 4 net kayıp, density 3 net düzeltme. Kamera koşullarındaki 1/16 değerleri ve bu küçük örnekteki hatalar baştan seçilmiş 16 sınıf ile sentetik girdi sürecine koşullu.
+
+[Run/Inference] Sonradan incelenen B1 eksi CF30 doğruluk farkları. Hızla aynı 20261225 tohumlu 10.000 çekimde her nesnenin 15 doğru göstergesinin eşli ortalama farkını alıp %2,5 ve %97,5 yüzdeliklerini hesapladım. Bunlar az sayıda eğitim nesnesinin örnekleme duyarlılığını anlatır. Koşullu yöntemde Scan için −2,08 [−6,67, +2,08], ModelNet'te −2,50 [−5,42, +1,25] puan. PM için −0,42 [−3,75, +2,92] ve −1,25 [−5,42, +2,92]. t0 için −2,92 [−7,50, +0,83] ve −2,08 [−5,42, +2,08]. Üç yöntem de iki küçük ölçümde sayısal olarak geride. Bu sonuçlar eşdeğerlik veya üstünlük göstermiyor. 240 satırın temelinde 16 nesne var.
+
+## Karar ve tam sınama önerisi
+
+[Inference/Decision] D tarihsel referans olarak korunuyor. Saat 16.34'teki CurveNet'e dayalı hız öncelikli PM önerisi [önceki notta](scan_preserve_20261220.md) duruyor. Bu aşamada tek nesnede ortalama hız, doğruluk ve temiz koruma birlikte aranıyor. DGCNN'de iki hız pilotu ve iki Scan eğitim paneli nedeniyle **koşullu XYZ t0 + LION G** birincil aday önerim. Temiz koruma ve 384 nesnede CF30'a göre fark bu öneriyi destekliyor. Hız sınaması geçildi, doğruluk açık. **Sıfır XYZ PM** hızlı tek önsel karşılaştırması, **t0** okuma kontrolü. t0 ortalamada PM'den 11–12 ms hızlı. Geniş Scan panelinde doğruluk farkı belirsiz. Nihai referans bu aşamada değiştirilmedi. ModelNet40'taki küçük örneklemin olumsuz yönü ve partiler arası karar farkları karşılaştırmada gizlenmemeli.
+
+[Plan] Başka bir yöntem veya geniş tarama ekleme. Denoising adımlarına duyarlılık mutlaka incelenecekse onu seçimden önce, yalnız geliştirme örneklerinde yap. Son kod, nokta sırası, FPS, normalizasyon, sınıf sırası, ağırlıklar, ortak kart, tek nesne, şiddet 5, 15 tür ve temiz, tohumlar, tekrarlar ve birincil farkı değerlendirmeden önce kaydet. Ham kaynak, yerel tek oylu CF30, D ve üç aday birlikte raporlansın. Kayıtları ortak kimliklerle tut. t0 ve PM aynı XYZ izini paylaşabilir, hızda her yöntemi ayrı çalıştır. CF30 aynı tohum tekrarlarını ve imkân varsa 0/1/2 tohum duyarlılığını ayrı ver. Koşullu çağrı oranı ve p95'i raporla. Resmî testler bu pilotta çalıştırılmadı.
+
+[Plan] Her kümede ayrı olmak üzere CF30'a karşı 15 türde eşli ortalama doğruluk farkının %95 alt sınırı pozitif, önerilen temiz fark alt sınırı −1 puanın üstünde ve ortalama B1 hızı yüksekse ortak üstünlük iddiasını değerlendir. Ham kaynakla kıyası ayrıca ver. Ölçütlerden biri sağlanmazsa sonucu hız/doğruluk dengesi olarak açıkla. İkincil yöntem testte daha yüksek çıkarsa gözlemi bildir, sonradan seçilen kazananın bağımsız doğrulaması olduğunu yazma. [Önceki test erişimi](scan_publication_audit_20261219.md) nedeniyle bağımsız aktarım iddiasını sınırla.
+
+[Inference] Ölçek hesabı her veri kümesinde nesne sayısı × (15 × bozulmuş ortalama + temiz ortalama). Scan 581 ve ModelNet 2.468 nesnede 48.784 girdi. L4'te ayrı B1 geçişlerinde CF30 11,07, PM 3,58, t0 3,43 ve koşullu 6,60 saat. Bu dört kol bir tohum için yaklaşık 24,68 GPU saati ve 67,4 CU. Yalnız CF30 ve koşullu 17,67 saat ve 48,2 CU. Bunlar planlama tahmini. Ham kaynak, D, tekrarlar, ortam, doğrulama, aktarım ve gerçek testteki çağrı oranları maliyeti değiştirir. Tek kesintisiz oturum varsayma.
+
+## Kanıtı yeniden denetleme
+
+[Code] Ham ZIP'leri makbuzlardaki yerel yollarda tut. Aynı Drive klasöründeki ham dosya adları makbuzlarda. Değiştirilmemiş arşivlerde başlatıcı ve o fazda kullanılan işçi dosyası, bilimsel kaynak paketi, komutlar, girişler, ortam, veri özetleri, ham kararlar, süreler ve CSV'ler yer alıyor. Doğrulayıcı ZIP içeriğini çalıştırmaz. İlk iki komut için NumPy, üçüncüde eski deneyin Python bağımlılıkları ve önceki çalışma alanındaki iki ham arşivle sample.zip gerekli.
+
+```sh
+python -m knowledge.evidence.dgcnn_gate_20261220.verify result/scanobjectnn_c/dgcnn_gate_20261220/20261220T173200Z_dgcnn_scan.zip 02b5cf1676f609ddf03aca93bb018adea1b75a2aa3afb725b7eea87780546c98
+python -m knowledge.evidence.dgcnn_gate_20261220.verify result/modelnet40_c/dgcnn_gate_20261220/20261220T174300Z_dgcnn_mn.zip e847b22a86ff48e8ba31286be7ddc9a6f18f1dadf682735f687bbae8e5a9104d
+SCAN_DEV_PANEL=repeat python -m knowledge.evidence.dgcnn_gate_20261220.scan_pairs ../scan-pca-20261219
+python -m knowledge.evidence.dgcnn_gate_20261220.plot
+```
