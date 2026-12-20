@@ -171,3 +171,37 @@ def test_voxel_repetitions_retain_exact_controls_and_expose_changes():
     trace[0,1,0,6]='f'*64
     with pytest.raises(AssertionError):
         v.validate(row)
+
+
+def test_scd_probe_is_scoped_to_lion_and_keeps_voxel_ordered(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    import third_party
+    import lion_surface_pm as surface
+    from knowledge.evidence.scan_scd_20261220 import scd
+    from knowledge.evidence.scan_voxel_20261220 import voxel as v
+    ops = SimpleNamespace(avg_voxelize=None)
+    lib = SimpleNamespace(functional=ops)
+    monkeypatch.setattr(third_party,'pvcnn',lib,raising=False)
+    monkeypatch.setitem(sys.modules,'third_party.pvcnn',lib)
+    monkeypatch.setitem(sys.modules,'third_party.pvcnn.functional',ops)
+    def correction(x,*,tau):
+        return x+tau*torch.are_deterministic_algorithms_enabled()
+    monkeypatch.setattr(surface,'correct',correction)
+    vae = SimpleNamespace(encode=lambda x:x)
+    def item(assets):
+        assert ops.avg_voxelize is v.ordered
+        for _ in range(3):
+            vae.encode(None)
+        for _ in range(24):
+            value = surface.correct(torch.zeros(1),tau=1)
+        return value.numpy(),[False],[1.],[[],[],[]]
+    monkeypatch.setattr(v.p,'item',item)
+    before = torch.are_deterministic_algorithms_enabled()
+    try:
+        torch.use_deterministic_algorithms(False)
+        frames,_,_,_ = scd.item((None,SimpleNamespace(vae=vae)))
+        np.testing.assert_array_equal(frames,[0,0,1,1])
+        assert surface.correct is correction and ops.avg_voxelize is None
+    finally:
+        torch.use_deterministic_algorithms(before)

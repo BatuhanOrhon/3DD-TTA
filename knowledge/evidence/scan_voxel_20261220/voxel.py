@@ -1,5 +1,6 @@
 """Same-VM diagnostic of repeated native and deterministic voxel averaging."""
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
@@ -41,11 +42,19 @@ def ordered(features,coords,r):
     return out.view(b,c,r,r,r)
 
 
-def one_pass(assets,args,stable):
+def one_pass(assets,args,stable,correction=False):
     import third_party.pvcnn.functional as ops
     from legacy_trajectory import rng_hash
     vae = assets[1].vae
-    encode, native = vae.encode,ops.avg_voxelize
+    encode = vae.encode
+    target,name,fixed = ops,'avg_voxelize',ordered
+    if correction:
+        import lion_surface_pm
+        target,name = lion_surface_pm,'correct'
+        def fixed(*args,**kwargs):
+            with p.a.v.p.deterministic_proximal():
+                return native(*args,**kwargs)
+    native = getattr(target,name)
     rng,probe = [],[]
     calls = 0
 
@@ -55,25 +64,29 @@ def one_pass(assets,args,stable):
         rng.append([before,rng_hash()])
         return value
 
-    def pool(features,coords,r):
+    def probe_call(*inputs,**options):
         nonlocal calls
         calls += 1
         if calls!=1:
-            return (ordered if stable else native)(features,coords,r)
-        a,b = native(features,coords,r),ordered(features,coords,r)
+            return (fixed if stable else native)(*inputs,**options)
+        a,b = native(*inputs,**options),fixed(*inputs,**options)
         probe.extend(float((u-v).abs().max()) for u,v in
-                     [(a,native(features,coords,r)),(b,ordered(features,coords,r)),(a,b)])
+                     [(a,native(*inputs,**options)),(b,fixed(*inputs,**options)),(a,b)])
         return b if stable else a
 
-    with patch.object(vae,'encode',record),patch.object(ops,'avg_voxelize',pool):
+    with ExitStack() as stack:
+        if correction:
+            stack.enter_context(patch.object(ops,'avg_voxelize',ordered))
+        stack.enter_context(patch.object(vae,'encode',record))
+        stack.enter_context(patch.object(target,name,probe_call))
         frames,flags,metrics,trace = p.item(assets,*args)
-    if len(rng)!=3 or not calls or len(probe)!=3:
-        raise ValueError('Missing voxel or encoder diagnostic')
+    if len(rng)!=3 or not calls or len(probe)!=3 or (correction and calls!=24):
+        raise ValueError('Missing operator or encoder diagnostic')
     return frames,flags,[*metrics,calls,*probe],[t+s for t,s in zip(trace,rng)]
 
 
-def item(assets,*args):
-    out = [one_pass(assets,args,k.startswith('ordered')) for k in PASSES]
+def item(assets,*args,correction=False):
+    out = [one_pass(assets,args,k.startswith('ordered'),correction) for k in PASSES]
     frames,flags,metrics,trace = zip(*out)
     return np.concatenate(frames),np.concatenate(flags),np.concatenate(metrics),trace
 

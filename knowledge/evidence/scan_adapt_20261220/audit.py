@@ -12,6 +12,7 @@ from knowledge.evidence.scan_pca_20261219.replay import archive
 from knowledge.evidence.scan_priors_20261220 import priors
 from knowledge.evidence.scan_shared_20261220 import shared
 from knowledge.evidence.scan_voxel_20261220 import voxel
+from knowledge.evidence.scan_scd_20261220 import scd
 from . import experiment as e, local
 
 
@@ -180,7 +181,7 @@ def recount(z,parent,exp,root=Path('.'),descriptive=False):
             raise ValueError('Archive report differs from scores')
     if exp is shared:
         files.update(joint_tables(z,parent,result,data,root,descriptive))
-    elif exp is voxel:
+    elif exp in (voxel,scd):
         files.update(diagnostics(z))
     else:
         files.update(tables(result,data,exp))
@@ -213,7 +214,7 @@ if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root',type=Path,default=Path('.'))
     cli.add_argument('--descriptive',action='store_true')
-    experiments = dict(adapt=local,priors=priors,shared=shared,voxel=voxel)
+    experiments = dict(adapt=local,priors=priors,shared=shared,voxel=voxel,scd=scd)
     cli.add_argument('experiment',choices=experiments)
     args = cli.parse_args()
     replay(args.root,experiments[args.experiment],args.descriptive)
