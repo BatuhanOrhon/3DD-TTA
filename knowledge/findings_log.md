@@ -10719,3 +10719,5 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run/Inference, 20 Aralık 2026 18.55 UTC] [LION çağrıları ve tekrarlar](paired_final_20261220.md#lionun-ek-katkısı-ve-sürelerin-sınırı). Temiz Scan testinde t0'a göre net +16 ve +8 doğru. Hız örneğinde LION 0/16, 581 girdinin tamamında 92 ve 94 çağrı. CurveNet CF30 tekrarlarında 3/16 farklı karar, toplam doğruluk değişmedi. Bozuk set için çağrı sıklıkları ve tekrarlar ayrıca değerlendirilecek.
 
 [Code/Run, 20 Aralık 2026 18.58 UTC] [Yerel kurtarma kontrolü](paired_final_20261220.md#önceki-arşivlerin-doğrulanması). Önceki sürümde göz ardı edilen PRIOR_ARCHIVE ayrı sayılıyor. Gerçek 35bfe232 arşivi ve geçici bir deneme kimliğiyle 581 kayıt doğru, dört uyumsuz plan reddedildi. Gerçek oturum ve çalışma değişmedi.
+
+[Run/Open, 20 Aralık 2026 19.17 UTC] [Uniform](paired_final_20261220.md#scanobjectnn-c-uniform-şiddet-5), 948ec006, 581/581 kimlik ve iki mimari. Sıfır XYZ PM eksi yerel CF30 +2,75 ve +3,44 puan, koşullu −4,30 ve −0,34 puan. Koşullu yöntemde t0'a karşı temizdeki artışın yönü değişti. Bu aşamada tam ortalama veya seçim yok. Gaussian başladı.

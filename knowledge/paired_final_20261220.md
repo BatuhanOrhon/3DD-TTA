@@ -58,3 +58,24 @@
 [Code, 18.58 UTC] Yerel yeniden başlatma denetiminde eski toplayıcının PRIOR_ARCHIVE satırını atladığı görüldü. Bu, kesinti sonrası zaten tamamlanmış koşulları son toplamdan eksiltip yerel sonuç hesabını bekletebilirdi. [Toplayıcı](evidence/paired_final_20261220/collect.py) artık bu satırları ayrıca sayar. [Doğrulayıcı](evidence/paired_final_20261220/verify.py) kayıtlı plan_r1.json ile eski arşivi, yeni planla ortak çalışma kimliğini, dosya konumunu, paket ve durum özetlerini, son saati ve tüm bilimsel ayarları denetler. İkinci VM kopyası alınamayan kurtarma ayrı işaretlenir. Önceki yerel plan dosyalarını sakla. Her yeni bilimsel koşul için normal VM ve Drive çift kontrolü sürer.
 
 [Code/Run] Gerçek temiz ZIP üzerinde ağsız ve geçici r2 kimliğiyle 581/581 nesne doğrulandı. Değiştirilmiş paket, son saat, önceki sıra ve farklı tohum reddedildi. Yalnız Drive kopyası kalması durumu geçici klasörde iki kez denendi. Gerçek bir VM kesintisi ya da r2 başlatması olmadı. Çalışan GPU kodu, parametreler ve r1 izleyicisi aynı.
+
+## ScanObjectNN-C Uniform, şiddet 5
+
+[Run, 20 Aralık 2026 19.17 UTC] [12 sonuç ve eşli farklar](evidence/paired_final_20261220/scan_uniform.csv) · [Arşiv kaydı](evidence/paired_final_20261220/scan_uniform_receipt.json). İkinci tamamlanan koşul. result/scanobjectnn_c/paired_final_20261220/20261220T182000Z_paired_final_scan_uniform.zip, 1.785.793 bayt, SHA-256 948ec0063b6d371758c51656b38bb25e982d99de460d541733a5b4751323503c. VM ve Drive kopyaları birebir. Blokların hesap süresi 1583,67 sn, 19/19 blok, 581 nesne.
+
+| Yöntem | DGCNN % | CurveNet % | DGCNN ort. ms | CurveNet ort. ms |
+|---|---:|---:|---:|---:|
+| Ham kaynak | 49,57 | 44,75 | 5,09 | 130,44 |
+| CF30 | 69,02 | 67,81 | 723,40 | 850,61 |
+| Eşlenmiş D | 57,49 | 54,56 | 225,63 | 345,60 |
+| Sıfır XYZ PM | 71,77 | 71,26 | 225,15 | 343,54 |
+| Sıfır XYZ t0 | 69,36 | 71,08 | 212,66 | 340,71 |
+| Koşullu XYZ t0 + LION G | 64,72 | 67,47 | 566,28 | 990,69 |
+
+[Run/Inference] Sıfır XYZ PM eksi CF30 farkı DGCNN'de +2,75 [−0,17, +5,68], CurveNet'te +3,44 [+0,52, +6,20] puan. Koşullu eksi CF30 aynı sırayla −4,30 [−7,40, −1,38] ve −0,34 [−3,10, +2,41]. Bu aralıklar yalnız bu tür için açıklayıcıdır. 10.000 tekrarda 581 kimliğin eşli farkları kullanıldı. Çoklu karşılaştırma düzeltmesi uygulanmadı. Ana sınama bozuk 15 koşulu birlikte ele alacak.
+
+[Run] Eşlenmiş kaynakla t0 uyuşmadığında LION G, DGCNN'de 239/581 kez çağrıldı. 84 t0 kararı değişti. 10 yanlış düzeldi, 37 doğru bozuldu. CurveNet'te LION 250/581 kez çağrıldı, 57 değişiklikte 7 düzeltme ve 28 kayıp var. Böylece t0'a göre net −27 ve −21 doğru. Temiz koşulun tersine, kaynağı tekrar seçmek bu bozulmada zararlıydı. Bu gözlem tek başına VAE'nin geometrik başarısını ölçmez.
+
+[Run] 16 zamanlı örnekte LION 6 ve 8 kez çağrıldı. PM'nin CF30'a göre ortalama hız oranları 3,21× ve 2,48×, koşullu yöntemin 1,28× ve 0,86×. İki mimaride de CF30 ikinci geçişinde bir doğru kaybedildi. Kalan yöntemlerin zamanlı tekrarlarında sınıf değişmedi. Koşullu p95 DGCNN 1151,45 ms, CurveNet 1529,20 ms. CF30 p95 sırasıyla 737,56 ve 870,30 ms. Süre örneği küçük.
+
+[Open] Gaussian ilk bloğu geçti. İki koşul 1.162 girdi ve 13.944 ana karar içeriyor. İki koşulun ortalama hesap maliyeti 2,55 sn/girdi. Tüm girdiler bu hızda olsaydı 34,6 saat gerekirdi. Nokta sayısı, LION çağrıları ve ikinci kümenin farklı olması nedeniyle 34–60 saatlik aralık korunuyor. Ne birincil yöntem değişti ne de nihai baseline kararı verildi.
