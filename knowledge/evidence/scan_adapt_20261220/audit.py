@@ -1,5 +1,6 @@
 """Recount both A100 training panels and pair comparisons by object, never by seed."""
 import argparse
+import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,6 +10,7 @@ import numpy as np
 from knowledge.evidence.scan_guard_20261220 import analysis as old
 from knowledge.evidence.scan_pca_20261219.replay import archive
 from knowledge.evidence.scan_priors_20261220 import priors
+from knowledge.evidence.scan_shared_20261220 import shared
 from . import experiment as e, local
 
 
@@ -46,15 +48,17 @@ def effects(src,ref,candidate,resamples):
                 **{f'draw{i}_pp':val for i,val in enumerate([*per_seed]+['']*(3-len(per_seed)))})
 
 
-def tables(result,data,exp):
+def tables(result,data,exp,common=False):
     cfg,scores,metrics,flags,_ = result
     rows,geometry,rotation = [],[],[]
     for c,kinds in e.a.KINDS.items():
         y = data[c][0]
         resamples = np.random.default_rng(20261220).integers(len(y),size=(10000,len(y)))
-        groups = old.groups(c)
-        if c=='pilot':
+        groups = shared.groups() if common else old.groups(c)
+        if c=='pilot' and not common:
             groups['other14'] = tuple(k for k in groups['all15'] if k!='rotation')
+        if common:
+            kinds = shared.EXTRA if c=='repeat' else ()
         for k in kinds:
             points = metrics[c,k]
             f = flags[c,k]
@@ -78,13 +82,35 @@ def tables(result,data,exp):
                     src = 'source' if exp is local or method=='aligned' or base=='native' else 'aligned'
                     diff = effects(correct(src),correct(base),correct(method),resamples)
                     rows.append(dict(cohort=c,head=h,group=group,method=method,versus=base,anchor=src,**diff))
+            if common:
+                continue
             for j,ident in enumerate(e.a.IDS[c]):
                 rotation.append(dict(cohort=c,head=h,id=ident,label=y[j],
                          **{k:scores[c,'rotation',h,k][j] for k in (*exp.VIEWS,*exp.ARMS)}))
-    return {k+'.csv':e.g.csv_bytes(v) for k,v in [('paired',rows),('geometry',geometry),('rotation',rotation)]}
+    return {k+'.csv':e.g.csv_bytes(v) for k,v in [('paired',rows),('geometry',geometry),('rotation',rotation)] if v}
 
 
-def recount(z,parent,exp):
+def joint_tables(z,parent,result,data,root):
+    source = json.loads(Path(priors.__file__).with_name('receipt.json').read_bytes())
+    with archive(root,source) as base:
+        original,previous = recount(base,parent,priors)
+        if {k:e.g.sha(v) for k,v in original.items()}!=source['outputs']:
+            raise ValueError('Prior replay changed')
+        if result[0]['boot']!=previous[0]['boot'] or result[0]['states']!=previous[0]['states']:
+            raise ValueError('Different runtime or models')
+        with np.load(io.BytesIO(e.g.checked(base.read,shared.CONTROL)),allow_pickle=False) as old_row, \
+             np.load(io.BytesIO(e.g.checked(z.read,shared.CONTROL)),allow_pickle=False) as new_row:
+            for key in ('ids','labels','keys','raw_sha','trace','logits','accepted','metrics'):
+                np.testing.assert_array_equal(old_row[key],new_row[key])
+    combined = [result[0]]
+    for old_values,new_values in zip(previous[1:],result[1:]):
+        if old_values.keys() & new_values.keys():
+            raise ValueError('An observation was counted twice')
+        combined.append({**old_values,**new_values})
+    return tables(combined,data,priors,common=True)
+
+
+def recount(z,parent,exp,root=Path('.')):
     with TemporaryDirectory() as tmp:
         for cohort,name in [('repeat','pilot'),('pilot','training_pilot'),('completion','training_completion')]:
             key = 'proof/'+name+'.zip'
@@ -92,13 +118,13 @@ def recount(z,parent,exp):
             if raw!=parent.read(key):
                 raise ValueError('Training archive changed')
             (Path(tmp)/(cohort+'.zip')).write_bytes(raw)
-        data = e.a.inputs(Path(tmp))
+        data = e.a.inputs(Path(tmp),shared.EXTRA if exp is shared else ())
     result = e.recount(z.read,data,parent.read,exp)
     files = e.reports(result,data,exp)
     for f,b in files.items():
         if e.g.checked(z.read,f)!=b:
             raise ValueError('Archive report differs from scores')
-    files.update(tables(result,data,exp))
+    files.update(joint_tables(z,parent,result,data,root) if exp is shared else tables(result,data,exp))
     return {k:b.replace(b'\r\n',b'\n') for k,b in files.items()},result
 
 
@@ -107,7 +133,7 @@ def replay(root,exp):
     folder = Path(exp.__file__).parent
     receipt = json.loads((folder/'receipt.json').read_bytes())
     with archive(root,e.REF) as parent, archive(root,receipt) as z:
-        outputs,result = recount(z,parent,exp)
+        outputs,result = recount(z,parent,exp,root)
         cfg = result[0]
         if (cfg['run_id']!=receipt['run_id'] or cfg['boot']!=receipt['boot'] or
                 cfg['package']!=receipt['sha'] or e.g.sha(z.read('proof/science.zip'))!=receipt['sha']
@@ -123,6 +149,7 @@ def replay(root,exp):
 if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root',type=Path,default=Path('.'))
-    cli.add_argument('experiment',choices=['adapt','priors'])
+    experiments = dict(adapt=local,priors=priors,shared=shared)
+    cli.add_argument('experiment',choices=experiments)
     args = cli.parse_args()
-    replay(args.root,local if args.experiment=='adapt' else priors)
+    replay(args.root,experiments[args.experiment])

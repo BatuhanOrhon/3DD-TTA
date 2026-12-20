@@ -89,3 +89,45 @@ def test_tables_include_both_protocols_and_different_condition_groups():
         assert len(rows)==84*len(audit.comparisons(exp))
         assert all(float(v['pp'])==0 for v in rows)
         assert {int(v['n']) for v in rows if v['group']=='other14'}=={840}
+
+
+def test_completion_checks_control_but_counts_only_missing_rows(tmp_path):
+    import csv
+    from knowledge.evidence.scan_adapt_20261220 import audit
+    from knowledge.evidence.scan_shared_20261220 import shared
+    a, e, store = p.a, p.e, p.a.g.store
+    plan = shared.config('mock','sha','vm')
+    jobs = list(e.jobs(plan))
+    assert len(jobs)==21 and jobs[0][-1]==shared.CONTROL
+    assert len({j[-1] for j in jobs})==21
+    assert len(shared.groups()['all10'])==10 and len(shared.groups()['other6'])==6
+    y = np.repeat(np.arange(15),8)
+    data = {'repeat':(y,{k:np.zeros((120,3,3),np.float32) for k in shared.COMMON})}
+    cfg = store.seal_json(tmp_path,'config.json',plan)
+    blocks = {}
+    parent = tmp_path/'parent'
+    parent.mkdir()
+    for job in jobs:
+        c,k,take,name = job
+        n = len(y[take])
+        trace = np.tile(np.array(['1'*64,'2'*64,'3'*64])[None,:,None],(n,1,6))
+        trace[:,:,0]='0'*64
+        row = dict(a.identity(job,data),config=cfg,producer_boot='vm',seconds=1.,peak_mib=2.,
+                   logits=np.zeros((3,len(p.VIEWS),n,15),np.float32),accepted=np.zeros((n,4),bool),
+                   metrics=np.tile([1024,1,1]+3*[1,1,1,0,0],(n,1)),trace=trace)
+        blob = store.scan.npz(**row)
+        store.sealed(tmp_path/name,blob)
+        blocks[name] = a.g.sha(blob)
+        if name==shared.CONTROL:
+            store.sealed(parent/name,store.scan.npz(**dict(row,producer_boot=e.REF['boot'])))
+    store.seal_json(tmp_path,'complete.json',dict(config=cfg,blocks=blocks))
+    def recount():
+        return e.recount(lambda k:(tmp_path/k).read_bytes(),data,lambda k:(parent/k).read_bytes(),shared)
+    result = recount()
+    assert set(result[2])=={('repeat',k) for k in shared.EXTRA}
+    report = e.reports(result,data,shared)
+    rows = list(csv.DictReader(report['summary.csv'].decode().splitlines()))
+    assert len(rows)==84 and {int(r['total_examples']) for r in rows}=={600}
+    (parent/shared.CONTROL).unlink()
+    with pytest.raises(FileNotFoundError):
+        recount()

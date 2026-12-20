@@ -18,14 +18,14 @@ METRICS = ('valid','clipped','points','radius_mean','original_rms','limited_rms'
 IDS = {name:np.asarray(v.metadata(name)['ids']) for name in KINDS}
 
 
-def schedule():
-    for name,kinds in KINDS.items():
+def schedule(conditions=KINDS):
+    for name,kinds in conditions.items():
         for k in kinds:
             for i in range(0,len(IDS[name]),32):
                 yield name,k,slice(i,min(i+32,len(IDS[name]))),f'{name}_{k}_{i:02}.npz'
 
 
-def inputs(root):
+def inputs(root, repeat_extra=()):
     panels = {}
     for name in ('pilot','completion','repeat'):
         m = v.metadata(name)
@@ -45,7 +45,8 @@ def inputs(root):
                 np.testing.assert_array_equal(y,panels['pilot'][0])
                 panels['pilot'][1].update({k:read(k) for k in EXTRA})
             else:
-                panels[name] = (y,{k:read(k) for k in m['conditions'] if k in KINDS[name]})
+                panels[name] = (y,{k:read(k) for k in m['conditions']
+                                   if k in KINDS[name] or (name=='repeat' and k in repeat_extra)})
     if set(IDS['pilot']) & set(IDS['repeat']) or len(KINDS['pilot'])!=16:
         raise ValueError('Invalid cohorts')
     return panels

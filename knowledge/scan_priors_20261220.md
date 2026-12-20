@@ -25,3 +25,43 @@
 [Run/Code, 20 Aralık 00.04 UTC] Başlangıç 19 Aralık 23.57 UTC, PID 91753/91765/37041/37426. 41.749.512.192/42.405.855.232 bayt boş/toplam, en ağır ısınma sonrası 31.974.686.720 bayt boş. Tepe 5.218,48 MiB. Rotation ilk 32/24 sırasıyla 79,52 ve 60,51 sn. Upsampling 32 için 93,15 sn. Yaklaşık 65–70 dakika daha bekleniyor. CLI 0.8.1 exec zaman aşımı son iletiden itibaren. Uzak süreç süre sınırı ve genel bütçe aynı. XYZ t80/70/60/50/40/30/20/10/0 için LION 67/58/49/40/31/22/13/5/0. σ/α başlangıçta 0,230750 ve 0,231494, dönüşte 0,142537 ve 0,143705, sonda 0,003162 ve 0,010001. Eşleme en yakın yerel adımlarla sınırlı.
 
 [Code] Arşiv başlatıcısının `notes.md` metni ilk deneyin şablonundan kalmış. Başlatıcıyı ölçüm sırasında değiştirme. Bu deneyde `config.json`, çalıştırılan `priors.py`, ham skorların sırası ve aşağıdaki açıklama geçerli. XYZ bir kez, LION ve kontrolleri üç ayrı çekimde. İlk hareket sınırı ve yerel ağırlık yok. Eksik metni orijinal ZIP'e dokunmadan arşive eşlik eden ayrı bir kayıtla düzelt.
+
+## Veri kökeni ve okuma denetimi
+
+[Code/Run] [XYZ ağırlığı](../scripts/run_scan_t50.py#L211) yayımlanan `diffusion_model_transformer_modelnet40.npy`. [LION](cloudfixer_scannet_scanobjectnn_lion_provenance_20261122.md) ShapeNet all55. [Üç Scan sınıflandırıcısı](gsd_scan_20261219.md) GSDTTA v1.0.0 ağırlıkları, bu deneye ait bir eğitim yapılmadı. Yüklenen model durumlarını [önceki A100 ölçümündeki](evidence/scan_guard_20261220/receipt.json) ilk dört özet ve [LION'un iki özetiyle](../cfgs/submit_scan.json) karşılaştırdık. Durum özetinin eşliği checkpoint'in üretiminde kullanılan tüm örneklerin kimliğini kanıtlamaz. H5 satırları tarama başlıklarının eğitiminde görülmüş olabilir. XYZ ve LION'un eğitim alanı, iç temsil ve girdi dönüşümleri de farklı. Buradan tek başına ModelNet40 kaynak alanı veya mimari etkisi çıkarılamaz.
+
+[Code/Plan, 20 Aralık 00.06 UTC] Girdiler [önceki seçim ve üretim](scan_development_20261219.md) ve [beş ek koşul](scan_corruptions_20261219.md) ile aynı. Sentetik LiDAR yerine koyarak örnekleniyor. FPS ile N çıktı noktası alındığında indekslerin tümü farklı olmayabilir. Önceden kaydedilen FPS kontrolüne ek olarak, 1606 numaralı satırın yüzey uyarısı için Occlusion ve LiDAR'da yalnız bu satırı sayım dışına alarak duyarlılığı hesapla. Bu iki tür tek başına ana sonucu taşıyor mu kontrol et. Tam panel ve başarı koşulları değişmez. Giriş nokta sayısını, seçilen farklı indeks sayısını ve farklı koordinat sayısını birbirine eşitleme.
+
+[Run, 20 Aralık 00.43 UTC] 34 blokta 60 satırın tüm koşulları ve ayrı 120 satırın ilk iki Rotation dilimi tamamlandı. Drive bloklarını indirip özetleri, eski A100 vektörlerini ve yeni veri kimliklerini denetledik. Birincil CurveNet LION eksi XYZ için 660 kararda üç çekimin ortalaması +12 doğru. Kesirli sayımda çok küçük yuvarlama görüldüğünden nesne başına üç çekimin **tam sayı** farklarını da topladık. Aynı 10.000 eşli çekimde toplanan farkın %2,5 ve %97,5 nicelikleri 0 ve 75. 1.980'e bölüp yüzdeye çevrilince [0,00, +3,79] puan. Alt sınır sıfıra eşit. 1.980 yalnız aritmetik payda, bağımsız birim sayısı 60. Eşik ve deney tanımı değişmedi. Tüm arşiv üzerinden tekrar kontrol edilecek.
+
+## İlk 60 eğitim satırı
+
+[Run] Doğru sayıları. İlk iki sütunda aynı kaynağın olağan ve ortak okuma düzenleri yer alıyor. Ortak düzen (`aligned`), merkezleme ve ölçekleme, gözlenen N noktaya FPS ve tekrar merkezleme ve ölçekleme içerir. Diğer dört sütunun hepsinde ortak düzen geçerli. Ara değerleme (`interp`) LION girdisini ve ters dönüşümü ağ kullanmadan uygular. VAE tek kodlama ve çözme yapar. XYZ ve LION t20/10/0 sınıf olasılıklarının ortalamasını kullanır. Kesirler üç çekimdeki doğru sayısının ortalamasıdır. Yeni nesne veya üç çekimin ortak sınıf kararı olarak sayılmadı.
+
+| Başlık | Grup | Karar | Kaynak | Ortak kaynak | Ara değerleme | VAE | XYZ | LION |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| CurveNet | Diğer 11 | 660 | 493 | 494 | 500,33 | 503,67 | 481 | 493 |
+| DGCNN | Diğer 11 | 660 | 484 | 478 | 494,67 | 489,33 | 474 | 478,67 |
+| PointNeXt | Diğer 11 | 660 | 466 | 472 | 466,33 | 466,33 | 447 | 457,67 |
+| CurveNet | Dört gürültü | 240 | 143 | 142 | 141,67 | 146,33 | 216 | 199 |
+| DGCNN | Dört gürültü | 240 | 168 | 169 | 176 | 175,33 | 203 | 197 |
+| PointNeXt | Dört gürültü | 240 | 103 | 99 | 93,67 | 96,67 | 191 | 173,67 |
+| CurveNet | Tüm 15 | 900 | 636 | 636 | 642 | 650 | 697 | 692 |
+| DGCNN | Tüm 15 | 900 | 652 | 647 | 670,67 | 664,67 | 677 | 675,67 |
+| PointNeXt | Tüm 15 | 900 | 569 | 571 | 560 | 563 | 638 | 631,33 |
+
+[Run] Üç başlıkta temiz sonuçlar aynı. Kaynak, ortak kaynak, ara değerleme, VAE ve LION 60/60. XYZ 59/60. CurveNet Rotation'da ortak kaynak 56, VAE 58, XYZ 51, LION 54,67. Background'da sırasıyla 16, 15,33, 21 ve 18,33. Rotation'daki düzelme Background'a taşınmadı.
+
+### Gürültü dışındaki koruma ne kadar güçlü?
+
+[Run] Birincil 11 türde CurveNet ortak kaynak %74,85, XYZ %72,88, LION %74,70. LION eksi XYZ +1,82 [0,00, +3,79] puan. Çekim bazında +1,67, +1,97 ve +1,82. Aynı kaynağa göre XYZ 30 doğru kaybetti, 17 yanlışı düzeltti. LION ortalama 20 doğru kaybetti, 19 yanlışı düzeltti. VAE 8 kayıp ve 17,67 düzeltme verdi. LION'un koruma koşulu sağlandı, pozitif alt sınır koşulu sağlanmadı. Diğer başlıklarda LION eksi XYZ, DGCNN +0,71 [−1,41, +2,88], PointNeXt +1,62 [−0,86, +4,24] puan.
+
+[Run] CurveNet'te 11 türde ara değerleme eksi ortak kaynak +0,96 [−0,30, +2,32], VAE eksi ara değerleme +0,51 [−0,30, +1,31], LION eksi VAE −1,62 [−3,54, +0,05] puan. VAE'nin üzerine eklenen [yerel DDIM yolu](../lion_surface_pm.py#L45) SCD, t50 dönüş ve üç geç çıktının okunmasını da içeriyor. Bu fark tek bir ağ çağrısının etkisini ayırmıyor. Son t0 tek başına XYZ'de 483, LION'da 496 doğru. Üç geç çıkış ile 481 ve 493. Ölçüm sırası ana kararı değiştirmek için kullanılmadı.
+
+[Run] CurveNet'te 15 türde olağan XYZ 692, ortak XYZ 697 doğru. Ortak okuma diğer 11'de XYZ'ye beş doğru ekledi. Bunların üçü LiDAR, biri Occlusion, biri Distortion RBF. Kaynakta aynı 11 türde 493 → 494. LION'u olağan XYZ ile karşılaştırmak, burada aynı düzenle ölçülen 12 doğru farkını 17 gibi gösterirdi. Tüm 15 türde LION eksi ortak XYZ CurveNet −0,56 [−2,52, +1,44], DGCNN −0,15 [−2,19, +1,93], PointNeXt −0,74 [−2,89, +1,44] puan. Üçünde de işaret eksi, aralıklar sıfırı içeriyor.
+
+[Run] Dört gürültü koşulunda LION eksi ortak XYZ CurveNet −7,08 [−12,22, −2,36], DGCNN −2,50 [−7,64, +2,50], PointNeXt −7,22 [−12,08, −2,77]. Bu ana karşılaştırma dışındaki aralıklar betimsel. Çoklu sınama düzeltmesi yok. Dört gürültü ve diğer 11 birlikte sayıldığında CurveNet'te XYZ'nin ortak kaynağa göre +61 doğrusu (+74 − 13) ve LION'un +56 doğrusu (+57 − 1) var. Gürültü grubu toplam farkı taşıyor.
+
+### Ayrı 120 eğitim satırı
+
+[Run, 20 Aralık 00.45 UTC] Rotation'da LION eksi XYZ farkı CurveNet +10,00 [+4,72, +15,83], DGCNN +5,00 [−0,56, +10,83], PointNeXt +8,06 [+2,78, +13,61] puan. CurveNet'te XYZ kaynağın 18 doğrusunu kaybedip dört yanlışı düzeltti. LION yedi kayıp ve beş düzeltme verdi. VAE ortalama 107, LION 106 doğru. Dönüşte daha çok kaynak doğrusunun korunması, kodlama sonrasındaki difüzyonun tek başına kazanç sağladığını göstermiyor.

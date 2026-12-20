@@ -33,16 +33,22 @@ def decisions(s,exp):
     return scores
 
 
+def jobs(plan):
+    if 'reference_block' in plan:
+        yield next(j for j in a.schedule() if j[-1]==plan['reference_block'])
+    yield from a.schedule(plan['conditions'])
+
+
 def recount(read,data,previous,exp=local):
     raw = g.checked(read,'config.json')
     cfg = json.loads(raw)
     if cfg!=json.loads(json.dumps(exp.config(cfg['run_id'],cfg['package'],cfg['boot']))):
         raise ValueError('Configuration mismatch')
     done = json.loads(g.checked(read,'complete.json'))
-    if done['config']!=g.sha(raw) or set(done['blocks'])!={j[-1] for j in a.schedule()}:
+    if done['config']!=g.sha(raw) or set(done['blocks'])!={j[-1] for j in jobs(cfg)}:
         raise ValueError('Incomplete panel')
     scores,metrics,poses,costs = {},{},{},{}
-    for job in a.schedule():
+    for job in jobs(cfg):
         c,k,take,name = job
         blob = g.checked(read,name)
         if done['blocks'][name]!=g.sha(blob):
@@ -52,7 +58,10 @@ def recount(read,data,previous,exp=local):
         exp.validate(row)
         for key,val in dict(a.identity(job,data),config=done['config'],producer_boot=cfg['boot']).items():
             np.testing.assert_array_equal(row[key],val)
-        check_parent(row,previous,name,exp)
+        if name==cfg.get('reference_block',name):
+            check_parent(row,previous,name,exp)
+        if name==cfg.get('reference_block'):
+            continue  # A repeated control is never a new measurement.
         n = len(a.IDS[c])
         metrics.setdefault((c,k),np.empty((n,len(exp.METRICS))))[take] = row['metrics']
         poses.setdefault((c,k),np.empty((n,row['accepted'].shape[1]),bool))[take] = row['accepted']
@@ -68,7 +77,7 @@ def recount(read,data,previous,exp=local):
 def reports(result,data,exp=local):
     cfg,scores,_,_,costs = result
     per,summary = [],[]
-    for c,kinds in a.KINDS.items():
+    for c,kinds in cfg['conditions'].items():
         y = data[c][0]
         for h in a.v.HEADS:
             for arm in (*exp.VIEWS,*exp.ARMS):
@@ -98,8 +107,9 @@ def execute(out,digest,boot,cutoff,archive,exp=local):
     if (out.parent.resolve()!=run.DRIVE/'MyDrive/thesis/result'/exp.DIR or
             boot==REF['boot'] or g.report.file_sha(archive)!=REF['sha256']):
         raise ValueError('Unexpected destination, boot or parent')
-    cfg = g.store.seal_json(out,'config.json',exp.config(out.name,digest,boot))
-    data = a.inputs(run.ROOT/'panels')
+    plan = exp.config(out.name,digest,boot)
+    cfg = g.store.seal_json(out,'config.json',plan)
+    data = a.inputs(run.ROOT/'panels',plan['conditions']['repeat'])
     run.initialize(boot,cutoff,None)
     xyz,heads,_,_,_,_ = run.DATA
     assets = exp.prepare(xyz)
@@ -147,14 +157,15 @@ def execute(out,digest,boot,cutoff,archive,exp=local):
     first = ('repeat_rotation_00.npz','repeat_rotation_96.npz','pilot_upsampling_00.npz')
     blocks = {}
     with ZipFile(archive) as old:
-        for job in sorted(a.schedule(),key=lambda j:first.index(j[-1]) if j[-1] in first else 3):
+        for job in sorted(jobs(plan),key=lambda j:first.index(j[-1]) if j[-1] in first else 3):
             run.guard(boot,cutoff)
             name = job[-1]
             meta = dict(a.identity(job,data),config=cfg)
             row,h = g.store.publish_block(out,name,meta,lambda:compute(job),exp.validate,producer_boot=boot)
             if g.sha(g.store.contents(out,name))!=h or row['producer_boot']!=boot:
                 raise ValueError('Different Drive block')
-            check_parent(row,old.read,name,exp)
+            if name==plan.get('reference_block',name):
+                check_parent(row,old.read,name,exp)
             if torch.cuda.mem_get_info()[0]<.2*total:
                 raise ValueError('Insufficient GPU headroom')
             blocks[name] = h
