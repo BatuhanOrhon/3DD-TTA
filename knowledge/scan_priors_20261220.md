@@ -65,3 +65,33 @@
 ### Ayrı 120 eğitim satırı
 
 [Run, 20 Aralık 00.45 UTC] Rotation'da LION eksi XYZ farkı CurveNet +10,00 [+4,72, +15,83], DGCNN +5,00 [−0,56, +10,83], PointNeXt +8,06 [+2,78, +13,61] puan. CurveNet'te XYZ kaynağın 18 doğrusunu kaybedip dört yanlışı düzeltti. LION yedi kayıp ve beş düzeltme verdi. VAE ortalama 107, LION 106 doğru. Dönüşte daha çok kaynak doğrusunun korunması, kodlama sonrasındaki difüzyonun tek başına kazanç sağladığını göstermiyor.
+
+[Run] Aynı sırada ortak okuma ile doğru sayıları. Buradaki beş tür Rotation ve dört gürültü. Bu arşiv 120 eğitim satırında Background içermiyor. Daha geniş koşul listesi için [tamamlayıcı kayıt](scan_shared_20261220.md).
+
+| Başlık | Grup | Karar | Kaynak | Ortak kaynak | Ara değerleme | VAE | XYZ | LION |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| CurveNet | Temiz | 120 | 120 | 120 | 120 | 120 | 119 | 119,33 |
+| DGCNN | Temiz | 120 | 120 | 120 | 120 | 119,67 | 119 | 118,67 |
+| PointNeXt | Temiz | 120 | 120 | 120 | 120 | 120 | 119 | 119 |
+| CurveNet | Rotation | 120 | 108 | 108 | 107,33 | 107 | 94 | 106 |
+| DGCNN | Rotation | 120 | 101 | 101 | 103,33 | 103,67 | 97 | 103 |
+| PointNeXt | Rotation | 120 | 78 | 81 | 81,67 | 83,67 | 74 | 83,67 |
+| CurveNet | Dört gürültü | 480 | 286 | 288 | 286,33 | 289,67 | 432 | 406,67 |
+| DGCNN | Dört gürültü | 480 | 346 | 348 | 354 | 355,67 | 427 | 412 |
+| PointNeXt | Dört gürültü | 480 | 221 | 209 | 198,33 | 196,67 | 396 | 348,33 |
+
+[Run] Dört gürültüde LION eksi XYZ CurveNet −5,28 [−8,19, −2,50], DGCNN −3,13 [−6,94, +0,69] ve PointNeXt −9,93 [−13,54, −6,46] puan. Beş bozulmada toplam doğru XYZ → LION, 600 kararda sırasıyla 526 → 512,67, 524 → 515 ve 470 → 432. Temizde olağan XYZ CurveNet 120/120. Ortak okuma bir doğru eksiltti. İlk 60 satırın 15 türünde ise beş doğru eklemişti. Tek bir okuma biçimini seçerek iki karşılaştırmanın iyi taraflarını birleştirme.
+
+[Run/Inference] LION eksi VAE, CurveNet dört gürültüde 60 satırda +21,94 [+15,55, +28,75], 120 satırda +24,38 [+19,72, +29,17] puan. 120 Rotation'da −0,83 [−4,44, +2,78] puan. Bu iki dilim birlikte, ek difüzyon yolunun en açık katkısının gürültü giderme olduğunu düşündürüyor. Rotation'da XYZ'den daha iyi görünmek VAE üzerine ek katkı için yeterli kanıt sağlamıyor. Sıfır başlangıç yalnız ek difüzyon gürültüsünü kapatır. VAE'nin posterior çekimi sürer.
+
+### 20 Aralık 01.11 UTC · Tam arşiv denetimi
+
+[Run] [Makbuz](evidence/scan_priors_20261220/receipt.json) · [Eşli etkiler](evidence/scan_priors_20261220/paired.csv) · [Geometri](evidence/scan_priors_20261220/geometry.csv) · [Rotation kararları](evidence/scan_priors_20261220/rotation.csv) · [Özet](evidence/scan_priors_20261220/summary.csv) · [Tür ve çekim bazında](evidence/scan_priors_20261220/per_corruption.csv). Kayıtlı kapsam tamamlandı. Sonuçlardaki `partial` alt küme kapsamıdır. 56/56 blok, 1.680 gözlem, 115.920 skor vektörü. İlk dört görünümde 20.160 kaynak ve XYZ vektörü, 1.680 t50 kararı önceki A100 ile birebir aynı. 23.57–01.11.07 UTC yaklaşık 74 dk, 11,84 CU. Kayıtlı ilk tahminden yaklaşık dört dakika uzun, 90 dakika sınırı içinde. Görülen bakiye 450,13 → 438,16 CU. Blok süresi 4.387,04 sn. Tepe 5.218,48 MiB. 135 girdilik, 34.414.415 baytlık ZIP. Üç çekim aynı gözlemden geldi. Aynı nesne ve koşul için yerel gizil örnek özetleri birbirinden farklı. Tam sayı aralıkları da ham veriden tekrar hesaplandı.
+
+[Run] SHA-256 `a157cb14c382263e3c8e73558b268b88894a7e548baef483a5292980f870e746`. Yerel `result/scanobjectnn_c/scan_priors_20261220/20261219T230200Z_scan_priors.zip`. Drive `MyDrive/thesis/result/scan_priors_20261220/archives/20261219T230200Z_scan_priors_a157cb14c382263e3c8e73558b268b88894a7e548baef483a5292980f870e746.zip`. Her iki arşivin yanında `20261219T230200Z_scan_priors_a157cb14c382263e3c8e73558b268b88894a7e548baef483a5292980f870e746_notes.txt` doğrulandı, SHA-256 `ec51e8d224ac96a8284b36d6f760fbaecb986aa766fc76e0fb0f63f4f4bc8010`. Bu açıklama ZIP içindeki eski notun yöntem ve çekim sayısı hatasını düzeltir. Özgün dosyalar korunuyor.
+
+[Run] 60 satırda LiDAR için FPS'den çıkan N indeksin ortalama farklı indeks oranı kaynakta %51,04, XYZ'de %78,12, ara değerlemede %98,41, VAE ve LION'da %100. Çıktı uzunluğu aynı kalırken nokta tekrarları değişebilir. 1606 numaralı nesneyi çıkardığımızda CurveNet Occlusion'da tüm doğru sayıları aynı. LiDAR'da ortak kaynak 6 → 5 ve XYZ 5 → 4, LION 6,67 olarak kaldı. İki kamera türü tamamen çıkarılırsa 9 türde LION eksi XYZ +2,35 [+0,49, +4,44] puan. Bu, veri üretimindeki uyarıya yönelik ikincil duyarlılıktır. Birincil 11 türdeki güven aralığının alt sınırı sıfır kalıyor.
+
+[Code] [Yeniden sayım](evidence/scan_adapt_20261220/audit.py) için bu ZIP ve [ortak A100 referansı](evidence/scan_guard_20261220/receipt.json) makbuzlardaki konumlarda olmalı. Kökten `SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_adapt_20261220.audit priors`. Beş tablonun tümü eşleşti. Bağımsız SciPy sayımında 1.848 tür satırı ve 672 karşılaştırma geçti.
+
+[Decision] LION'u genel varsayılan yapma. Yerel kural ve kısıtlanmamış sıfır başlangıç gibi bu karşılaştırma da geliştirme verisine ait. İlk grupta diğer 11 türdeki koruma artışının güven aralığı sınırda. Geniş bir fayda için aynı nesnede kodlama sonrasındaki kazanımı ve gürültü dışındaki kaynak kayıplarını ayrıca göster. Doğrulanmış sahne eşlemesi veya bağımsız gerçek tarama kanıtı olmadan genelleme iddiası kurma.
