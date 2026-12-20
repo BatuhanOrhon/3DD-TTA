@@ -1,0 +1,128 @@
+{
+  "sha": "52d7c4808f21c7e27f7bc723b8bc7b0743d4f9f743b66869f03389535ea6e1c7",
+  "launcher": "launch_mean_52d7c4808f21c7.py",
+  "launch_sha": "a2e09843ce6b1967b337815733c4393bd9223b5273aa9b820f5b07ee063fa591",
+  "entry": "e4357bea63d830e264700a4265104831ed074076a3e879aac4993093ceb798c2",
+  "source": "9ced8c7bccf4d4ae95e7733351139523f91eaa50",
+  "run_id": "20261220T142000Z_scan_cf_b1",
+  "deadline": 1797792600,
+  "sha256": "77e82445bd549d18b0510c95c543f08bd3b34159c8964e0d8e0853e41cfc142f",
+  "boot": "d099084c-b5b4-4be1-af98-3660fac13adb",
+  "session": "tta-scan-preserve-l4-20261220-r1",
+  "endpoint": "gpu-l4-s-ass1a0-uqbj3fv12f51",
+  "paired_sha": "c47c107c5e0f409a66eb8cbe67b87cfc014bb829387967e2dfd76d08237e8c50",
+  "bytes": 85145146,
+  "entries": 413,
+  "drive": "MyDrive/thesis/result/scan_preserve_20261220/archives/20261220T142000Z_scan_cf_b1_77e82445bd549d18b0510c95c543f08bd3b34159c8964e0d8e0853e41cfc142f.zip",
+  "local": "result/scanobjectnn_c/scan_preserve_20261220/20261220T142000Z_scan_cf_b1.zip",
+  "dataset": "ScanObjectNN_OBJ_BG_train",
+  "data": "86a05beee5c9ff2d03817278be6355d294bb98ba9d1869591b2d272f5b2c322a",
+  "train": "d334dd3e44556606b0c38560a6a2ed6b191c2e2fe6588f22e3f154d5cbdf3cb1",
+  "root": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "start": 1797776461.2461567,
+  "gpu": "NVIDIA L4",
+  "cuda": "12.1",
+  "torch": "2.1.2+cu121",
+  "states": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367",
+    "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+    "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e"
+  ],
+  "blocks": 192,
+  "objects": 384,
+  "observations": 6144,
+  "raw_logit_vectors": 73728,
+  "seconds": 5429.757560070009,
+  "peak_mib": 5238.48974609375,
+  "profile": [
+    {
+      "batch": 1,
+      "by_view": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          0,
+          0,
+          5,
+          3
+        ]
+      ],
+      "first": [
+        3,
+        [
+          "gradient"
+        ]
+      ],
+      "flips": 16,
+      "kind": "upsampling",
+      "max_abs": 3.083101987838745,
+      "peak_mib": 5238.44287109375,
+      "seconds": [
+        69.92646466400038,
+        68.94373547899886
+      ]
+    },
+    {
+      "batch": 1,
+      "by_view": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "first": [
+        2,
+        [
+          "gradient"
+        ]
+      ],
+      "flips": 5,
+      "kind": "rotation",
+      "max_abs": 2.547243118286133,
+      "peak_mib": 2958.44287109375,
+      "seconds": [
+        27.715432443999816,
+        27.43547487000069
+      ]
+    }
+  ],
+  "batch": 1,
+  "setup": "2a48e81b73316da6246b4a0801f9e47fd3a5c946d2740440630b9bdaf0eacc13",
+  "tables": {
+    "cf_estimates.csv": "41bd23721aca291cdfa42919567267ad41b8b446ff64b64f3adec74eb5fb8412",
+    "cf_paired.csv": "8719727cc86f1117be93e68875505387ce1a620288815effe5692311ba7e7e01",
+    "lion_calls.csv": "56e55218de6b39f9ef4db7ebfb2f9e1f4b0fbabc03ecd270f519792356b7e805",
+    "cf_repeats.csv": "54c099e119765403e6c968f42b6e78d57673da1459e80c131e1cc2d7adeaa605",
+    "latency.csv": "98acfb59840c2b03a8f708d82fc2c5c902635a65116ec025efd4baf5474a1f50",
+    "timing_sensitivity.csv": "b73f79f89de31be8b707cd14a918c247cd21e9bb8bde565e39ff7d45a77b8229",
+    "summary.csv": "e4863e7641eedbcb6ca8610aa6d28574d8786ff03e38954b75cae6bcf2233a23",
+    "per_corruption.csv": "a57d99505fd785444d85fdfff03b1daf593e778ec84e0b0a1bd4f651afc87752"
+  }
+}

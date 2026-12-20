@@ -1,3 +1,11 @@
+## 20 Aralık 2026 16.34 UTC · Tezi bitirmeye yönelik karar
+
+- [x] [XYZ t0 eksi PM](scan_preserve_20261220.md) yeni 384 eğitim taramasında +0,18 [−0,22, +0,60] puan. Eski keşif doğrulanmadı. Eğitim satırları ayrık, sahne bağımsızlığı açık.
+- [x] Kaynağa dönme kuralı +0,68 puan, gürültüde −3,56. [Süre](evidence/scan_preserve_20261220/latency.csv) tam birleşimde 1841 ms, koşullu yürütüm 973 ms, yerel CF30 1051 ms, XYZ PM 473 ms. [Tekrarlar](evidence/scan_preserve_20261220/cf_repeats.csv) özgün CF30 yeniden üretiminde aynı tohumun aynı sınıfı garanti etmediğini gösterdi.
+- [x] [Temiz farklar](evidence/scan_preserve_20261220/cf_paired.csv) XYZ PM eksi yerel CF30, CurveNet −1,07, DGCNN −1,58 ve PointNeXt +0,44 puan. 1 puanlık önerilen sınır güvenle sağlanmadı.
+- [ ] [Son doğrulama](plans/finish_20261220.md). Aynı mimaride, tek aday, iki kümede 15 tür ve temiz, ham kaynak, CF30, D, eşli aralıklar ve B1 hız. D referans. Yeni sonuç görmeden hangi karşılaştırmanın birincil olacağını ve hangi iddiadan ne zaman vazgeçileceğini belirle. Eski test kullanımını açıkça raporla.
+- [ ] Yöntem seçimine girmemiş taramalara ve kullanıcı izinleri çerçevesinde sahne kimliklerine erişim mümkün mü? Yoksa iddiayı mevcut veri ve protokolle sınırla.
+
 ## 20 Aralık 2026 · LION posterior ortalaması
 
 - [x] [15 tür ve temiz, önceki 240 satırdan ayrık 384 tarama](scan_mean_20261220.md). 60 sınıf ve ön plan tabakasının tümü temsil edildi. CurveNet G eksi D −0,07 [−0,44, +0,30]. Yalnız VAE'nin genel üstünlüğü de desteklenmedi.

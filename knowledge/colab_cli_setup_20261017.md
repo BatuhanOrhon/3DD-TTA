@@ -1,3 +1,7 @@
+## 20 Aralık 2026 · A100 kaybı ve kullanıcının atadığı L4
+
+[Run] [Geliştirme paneli ve CF30 kontrolü](scan_preserve_20261220.md). A100 kaydı sunucudan düştü. Ardışık 12 yeni A100 isteği HTTP 503 döndürdü. Kullanıcının açtığı ve bu işe atadığı L4'te CLI 0.8.1, tek NVIDIA L4 23.034 MiB. İlk istemci bağlantısı hücre 1 çalışmadan takıldı. Aynı VM'de yokluk kontrolü ve yeniden başlatma sonrası 11.20.46–12.00.12 UTC'de on hücre tamamlandı. Hücre 1 tek başına ve aynı boot, 2'de yalnız fastrlock, 3'te kullanıcı onayı ve geçerli Drive makbuzu. 4–8 CUDA 12.1, GCC 11.4, mimari 8.9, beş derleme makbuzu. 9 ve 10 veri, ağırlıklar ve yerel uzantılar geçti. Hücre 10 için yalnız cihaz koşulu bu L4'e uyarlandı. Kurulum defteri değişmedi. Ayrı eğitim H5, 16 parça ve altı model durumu ayrıca doğrulandı. [Makbuz](evidence/scan_preserve_20261220/receipt.json).
+
 ## 20 Aralık 2026 · Kullanıcının yeni A100 oturumu
 
 [Run] [384 taramalık LION deneyi](scan_mean_20261220.md). CLI 0.8.1, A100-SXM4-40GB, on hücre ve aynı boot denetimi geçti. Hücre 2 yalnız fastrlock ertelendi. İlk Drive onayı ve hücre 3 geçti. 4–8 beş derleme makbuzu ve 10 CUDA/yerel bileşenler, veri, ağırlık doğrulaması geçti. Kurulum 33 dk 40 sn. OpenPoints için önceki üç bağımlılık araştırma başlatıcısında kuruldu. Kurulum SHA-256 60def4e9fa3fe54f22d81b8bc463ad9b271e606270d28abc360e8e4a2b02bc85.

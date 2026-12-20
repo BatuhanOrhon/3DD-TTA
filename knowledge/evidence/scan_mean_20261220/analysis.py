@@ -33,14 +33,18 @@ def weights(meta,t,repeats=10000):
     return point,boot
 
 
-def sensitivity(data,ok):
+CAMERAS = ([98,294,1805], dict(lidar=[376,1169,1239],occlusion=[1167]))
+
+
+def sensitivity(data,ok,cameras=CAMERAS):
+    warnings, expected = cameras
     rows = []
     for k in ('occlusion','lidar'):
         sparse = [int(i) for i,q in zip(data['ids'],data[k]) if len(np.unique(q,axis=0))<64]
-        if sparse!=dict(lidar=[376,1169,1239],occlusion=[1167])[k]:
+        if sparse!=expected[k]:
             raise ValueError('Camera diagnostics changed')
         j = s.KINDS.index(k)
-        for group,ids in [('poisson',[98,294,1805]),('sparse',sparse),('either',[98,294,1805]+sparse)]:
+        for group,ids in [('poisson',warnings),('sparse',sparse),('either',warnings+sparse)]:
             keep = ~np.isin(data['ids'],ids)
             for m,a in ok.items():
                 rows.append(dict(kind=k,exclude=group,method=m,n=int(keep.sum()),
@@ -48,7 +52,7 @@ def sensitivity(data,ok):
     return rows
 
 
-def tables(result,meta,data):
+def tables(result,meta,data, *, methods=METHODS, pairs=PAIRS, cameras=CAMERAS):
     cfg,scores,_,poses = result
     y = data['labels']
     w,boot = weights(meta,data['strata'])
@@ -58,9 +62,9 @@ def tables(result,meta,data):
         for arm,flag in zip(s.paths.POSES,accepted):
             angles.append(dict(kind=k,arm=arm,n=len(y),accepted=int(flag.sum())))
     for head in s.HEADS:
-        ok = {key:np.stack([scores[head,m]==y for m in names]).mean(0) for key,names in METHODS.items()}
+        ok = {key:np.stack([scores[head,m]==y for m in names]).mean(0) for key,names in methods.items()}
         source=ok['source']
-        for r in sensitivity(data,ok):
+        for r in sensitivity(data,ok,cameras):
             checks.append(dict(head=head,**r))
         for cls,name in enumerate(meta['balance']['classes']):
             mask = y==cls
@@ -80,9 +84,9 @@ def tables(result,meta,data):
                 estimates.append(dict(head=head,group=group,method=key,decisions=part.size,
                     avg_correct=part.sum(),avg_losses=losses,avg_fixes=fixes,raw_pct=acc.mean()*100,
                     standardized_pct=acc@w*100,class_balanced_pct=acc@equal*100))
-            diffs=np.stack([per_object[m]-per_object[base] for m,base in PAIRS])
+            diffs=np.stack([per_object[m]-per_object[base] for m,base in pairs])
             intervals = np.quantile((boot@diffs.T)*100,[.025,.975],axis=0)
-            for (m,base),diff,(lo,hi) in zip(PAIRS,diffs,intervals.T):
+            for (m,base),diff,(lo,hi) in zip(pairs,diffs,intervals.T):
                 contrasts.append(dict(head=head,group=group,method=m,base=base,raw_pp=diff.mean()*100,
                     pp=diff@w*100,lo=lo,hi=hi,class_balanced_pp=diff@equal*100))
     return {f'{key}.csv':s.g.csv_bytes(value).replace(b'\r\n',b'\n') for key,value in [

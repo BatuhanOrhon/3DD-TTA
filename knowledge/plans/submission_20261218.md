@@ -4,6 +4,8 @@
 
 ## 19 Aralık 2026 · Güncel sıra
 
+[Decision, 20 Aralık 2026] Aşağıdaki 19 Aralık sırası tarihsel kayıttır. Kullanıcının 1–2 haftalık bitirme hedefi için [daraltılmış plan](finish_20261220.md) ve [son karşılaştırma](../scan_preserve_20261220.md) önceliklidir. Mevcut D'yi yeni adayla karıştırma.
+
 [User report/Decision] [Dört arşivin yeniden sayımı ve makale karşılaştırması](../transfer_validity_20261219.md) bu sıranın dayanağı. 18 Aralık’taki önce tam tekrar alma önerisi değişti. **Sırada test dışı gerçek taramalarla geliştirme var. P1 en son deney.** [A100 örnekleme tanısı](../scan_fps_20261219.md), [yazar ağırlıklarıyla karşılaştırma](../gsd_scan_20261219.md) ve [15 türde işlem adımları](../scan_steps_20261219.md) tamamlandı. PointDA-10 için mevcut iki yönün arşivlerini kullan. Yeni dört yön son sürüme kadar kapalı kalacak.
 
 P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numaraları belge içi iş tanımlarıdır. 17 Aralık’ta “Scan P3” denilen 64 nesnelik deney bugünkü P5’in pilotudur. Batch 5 gönderim kararıdır.
@@ -142,6 +144,8 @@ P numaraları araştırma sorularını gösterir. Aşağıdaki eski Batch numara
 - **Out of scope** · Harici bir sisteme makale yüklemek.
 
 ## Sonraki çalışma için başlangıç talimatı
+
+[Run/Decision, 20 Aralık 2026] [İkinci 384 tarama ve hız deneyi](../scan_preserve_20261220.md) önceki t0 üstünlüğünü doğrulamadı. Tam birleşim süre bakımından elendi. Koşullu LION'da 256 girdinin tamamında aynı karar, ancak yerel CF30'a göre p95 daha yüksek. [Son çalışma takvimi](finish_20261220.md) ile ilerle. Son tabloda adayı seçmekten kaçın. Test kullanım geçmişini ve bağımsız sahne gereksinimini koru.
 
 [Run/Decision, 20 Aralık 2026 10.40 UTC] [LION A–G karşılaştırması](../scan_mean_20261220.md) 384 yeni eğitim satırında 15 tür ve temiz için tamamlandı. Deterministik voxel ve SCD ile iki 32'lik koşulun tekrarı geçti. 192 bloğun tamamı yeniden sayıldı. Tam çalışma farklı bir süreçte tekrarlanmadı. Ortalamalı VAE başlangıcı doğruluk artışı sağlamadı. XYZ sıfır referans, LION koşullu ortalama deneysel kalıyor. Gürültü dışı 11 türde kaynak kayıpları sürüyor. İlk iş, aşağıda tanımlanan bağımsız gerçek tarama kanıtını oluşturmak. Yalnız eğitimde görülen XYZ t0 avantajını yeni nesnelerde eşli kontrol olarak kilitle. Bu örneklemde yeniden ayar arama. Resmî taramaları son teyide sakla.
 

@@ -1,0 +1,13 @@
+run_id,dataset,method,seed,severity,n_corruptions,macro_accuracy,total_examples,total_correct,micro_accuracy,total_runtime_seconds,status
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,curvenet_source,0,5,15,0.737326389,5760,4247,0.737326389,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,curvenet_aligned,0,5,15,0.735243056,5760,4235,0.735243056,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,curvenet_CF30,0,5,15,0.784722222,5760,4520,0.784722222,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,curvenet_CF30_native,0,5,15,0.785416667,5760,4524,0.785416667,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,dgcnn_source,0,5,15,0.750173611,5760,4321,0.750173611,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,dgcnn_aligned,0,5,15,0.746527778,5760,4300,0.746527778,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,dgcnn_CF30,0,5,15,0.755555556,5760,4352,0.755555556,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,dgcnn_CF30_native,0,5,15,0.755729167,5760,4353,0.755729167,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,pointnext_source,0,5,15,0.663194444,5760,3820,0.663194444,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,pointnext_aligned,0,5,15,0.658506944,5760,3793,0.658506944,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,pointnext_CF30,0,5,15,0.700173611,5760,4033,0.700173611,5121.955529078,partial
+20261220T142000Z_scan_cf_b1,ScanObjectNN_OBJ_BG_train,pointnext_CF30_native,0,5,15,0.701909722,5760,4043,0.701909722,5121.955529078,partial

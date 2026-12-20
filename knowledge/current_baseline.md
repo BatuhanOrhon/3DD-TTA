@@ -1,5 +1,7 @@
 # Güncel tez baseline’ı — 29 Kasım 2026
 
+[Decision, 20 Aralık 2026] **D ana referans olarak kalıyor.** [Yeni eğitim paneli ve süre ölçümü](scan_preserve_20261220.md) sıfır başlangıçlı XYZ, LION ve koşullu kararın geliştirme denetimidir. D başlangıçta gürültü çekiyor. XYZ sıfırda bu çekim sıfırlanıyor. Son kararı t0'dan vermek ayrı bir değişiklik. Resmî teyit ve [tez bitirme planı](plans/finish_20261220.md) tamamlanmadan eski tablolardaki D sonuçlarını bu adayların hanesine yazma.
+
 [User report/Decision, 19 Aralık 2026] D ana referans olarak korunuyor. F, PCA’yı uyarlama öncesindeki bozuk gözlemde hesaplar. [8.715 girdide D ile F’nin kabul karşılaştırması](transfer_validity_20261219.md) ve [kayıp analizi](scan_mechanisms_20261219.md) tek başına bu değişikliğin Scan açığını kapatamayacağını gösteriyor. F ile nihai seçim bağımsız geliştirme verisine kaldı. [Güncel planda](plans/submission_20261218.md) önce aktarım geçerliliği, sonra sabit sürümle tam ModelNet40-C tekrarları var.
 
 [User report/Decision] Yeni tez karşılaştırmalarında **`pose_pca_surface_t50` + geç Probability Mean (PM)** kullanılacak. Önceki `cloudfixer_xyz_proximal_pm_n8_k80_late_v1` yüzey dönüşünün katkısını ölçen tarihsel SCD + PM kontrolüdür. Yazarın plain CloudFixer (vote1) sonucu ayrıca raporlanır. Seçim, aynı dondurulmuş sınıflandırıcı üzerinde, aynı bozulma ve özgün örnek kimlikleriyle karşılaştırma yapılmasını gerektirir.

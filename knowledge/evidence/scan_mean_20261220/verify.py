@@ -23,7 +23,7 @@ def check(z):
         raise ValueError('CRC mismatch')
 
 
-def audit(path,record):
+def audit(path,record, *, tabulate=analysis.tables, recount=s.recount, extra=()):
     if path.name!=record['run_id']+'.zip' or s.g.report.file_sha(path)!=record['sha256']:
         raise ValueError('Archive identity')
     with ZipFile(path) as z, TemporaryDirectory() as tmp:
@@ -41,12 +41,15 @@ def audit(path,record):
             assert len(code.namelist())==1+len(spec['sources'])
             assert all(s.g.sha(code.read(k))==v for k,v in spec['sources'].items())
             for name in ('paths.py','study.py','run.py','sample.json','panel.py'):
-                assert code.read('knowledge/evidence/'+s.DIR+'/'+name)==(FOLDER/name).read_bytes()
+                assert code.read('knowledge/evidence/'+FOLDER.name+'/'+name)==(FOLDER/name).read_bytes()
+            if s.HERE != FOLDER:
+                for name in ('run.py','panel.py','sample.json',*extra):
+                    assert code.read('knowledge/evidence/'+s.DIR+'/'+name)==(s.HERE/name).read_bytes()
             assert code.read('lion_surface_pm.py')==(s.e.run.ROOT/'lion_surface_pm.py').read_bytes()
         inputs = Path(tmp)/'sample.zip'
         inputs.write_bytes(read('proof/sample.zip'))
         meta,data = s.inputs(inputs)
-        result = s.recount(read,meta,data)
+        result = recount(read,meta,data)
         cfg,scores,timings,_ = result
         assert cfg['package']==record['sha'] and cfg['boot']==record['boot'] and cfg['run_id']==record['run_id']
         setup=json.loads(read('proof/setup_'+cfg['boot']+'.json'))
@@ -70,14 +73,14 @@ def audit(path,record):
         generated=s.reports(result,data['labels'])
         for name,blob in generated.items():
             assert s.g.checked(read,name)==blob
-        tables=analysis.tables(result,meta,data)
+        tables=tabulate(result,meta,data)
         tables.update({k:v.replace(b'\r\n',b'\n') for k,v in generated.items()})
         receipt=dict(record,bytes=path.stat().st_size,entries=len(z.namelist()),drive='MyDrive/thesis/result/'+s.DIR+
                      '/archives/'+record['run_id']+'_'+record['sha256']+'.zip',local=str(path),
                      dataset=cfg['dataset'],data=cfg['data'],train=cfg['train'],root=remote['root_commit'],
                      start=remote['start_time'],gpu=local['gpu'],cuda=local['cuda'],torch=local['torch'],
                      states=cfg['states'],blocks=len(expected),objects=s.N,observations=s.N*16,
-                     raw_logit_vectors=len(s.HEADS)*len(s.paths.VIEWS)*s.N*16,
+                     raw_logit_vectors=len(s.HEADS)*len(cfg['views'])*s.N*16,
                      seconds=sum(sec for t in timings.values() for sec,_ in t),
                      peak_mib=max(mem for t in timings.values() for _,mem in t),
                      profile=local['profile'],batch=local['chosen'],setup=s.g.sha(read('proof/setup_'+cfg['boot']+'.json')),
