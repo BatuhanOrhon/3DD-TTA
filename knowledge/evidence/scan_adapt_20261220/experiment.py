@@ -36,7 +36,9 @@ def decisions(s,exp):
 def jobs(plan):
     if 'reference_block' in plan:
         yield next(j for j in a.schedule() if j[-1]==plan['reference_block'])
-    yield from a.schedule(plan['conditions'])
+    for job in a.schedule(plan['conditions']):
+        if job[-1]==plan.get('only_block',job[-1]):
+            yield job
 
 
 def recount(read,data,previous,exp=local):
@@ -62,7 +64,7 @@ def recount(read,data,previous,exp=local):
             check_parent(row,previous,name,exp)
         if name==cfg.get('reference_block'):
             continue  # A repeated control is never a new measurement.
-        n = len(a.IDS[c])
+        n = len(cfg['ids'][c])
         metrics.setdefault((c,k),np.empty((n,len(exp.METRICS))))[take] = row['metrics']
         poses.setdefault((c,k),np.empty((n,row['accepted'].shape[1]),bool))[take] = row['accepted']
         costs.setdefault((c,k),[]).append((float(row['seconds']),float(row['peak_mib'])))
@@ -78,7 +80,7 @@ def reports(result,data,exp=local):
     cfg,scores,_,_,costs = result
     per,summary = [],[]
     for c,kinds in cfg['conditions'].items():
-        y = data[c][0]
+        y = data[c][0][:len(cfg['ids'][c])]
         for h in a.v.HEADS:
             for arm in (*exp.VIEWS,*exp.ARMS):
                 group = dict(run_id=cfg['run_id'],dataset=cfg['dataset']+'_'+c,method=h+'_'+arm,

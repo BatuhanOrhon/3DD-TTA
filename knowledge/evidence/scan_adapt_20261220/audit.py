@@ -11,6 +11,7 @@ from knowledge.evidence.scan_guard_20261220 import analysis as old
 from knowledge.evidence.scan_pca_20261219.replay import archive
 from knowledge.evidence.scan_priors_20261220 import priors
 from knowledge.evidence.scan_shared_20261220 import shared
+from knowledge.evidence.scan_voxel_20261220 import voxel
 from . import experiment as e, local
 
 
@@ -18,7 +19,7 @@ def comparisons(exp):
     if exp is local:
         return [('local','uniform'),('local','zero'),('local','limit'),('uniform','zero'),
                 ('limit','zero'),('local80','uniform80')]
-    if exp is priors:
+    if exp in (priors,shared):
         return [('lion','xyz'),('lion','vae'),('vae','interp'),('interp','aligned'),
                 ('lion','aligned'),('xyz','aligned'),('aligned','source'),('xyz','native')]
     raise ValueError('Unexpected protocol')
@@ -52,6 +53,8 @@ def tables(result,data,exp,common=False):
     cfg,scores,metrics,flags,_ = result
     rows,geometry,rotation = [],[],[]
     for c,kinds in e.a.KINDS.items():
+        if exp is shared and c!='repeat':
+            continue
         y = data[c][0]
         resamples = np.random.default_rng(20261220).integers(len(y),size=(10000,len(y)))
         groups = shared.groups() if common else old.groups(c)
@@ -59,6 +62,9 @@ def tables(result,data,exp,common=False):
             groups['other14'] = tuple(k for k in groups['all15'] if k!='rotation')
         if common:
             kinds = shared.EXTRA if c=='repeat' else ()
+        if exp is shared:
+            kinds = shared.EXTRA
+            groups = {k:v for k,v in shared.groups().items() if k in (*kinds,'extra5')}
         for k in kinds:
             points = metrics[c,k]
             f = flags[c,k]
@@ -82,7 +88,7 @@ def tables(result,data,exp,common=False):
                     src = 'source' if exp is local or method=='aligned' or base=='native' else 'aligned'
                     diff = effects(correct(src),correct(base),correct(method),resamples)
                     rows.append(dict(cohort=c,head=h,group=group,method=method,versus=base,anchor=src,**diff))
-            if common:
+            if common or exp is shared:
                 continue
             for j,ident in enumerate(e.a.IDS[c]):
                 rotation.append(dict(cohort=c,head=h,id=ident,label=y[j],
@@ -90,7 +96,44 @@ def tables(result,data,exp,common=False):
     return {k+'.csv':e.g.csv_bytes(v) for k,v in [('paired',rows),('geometry',geometry),('rotation',rotation)] if v}
 
 
-def joint_tables(z,parent,result,data,root):
+def repeated(left,right):
+    for k in ('ids','labels','keys','raw_sha'):
+        np.testing.assert_array_equal(left[k],right[k])
+    np.testing.assert_array_equal(left['trace'][:,:,:2],right['trace'][:,:,:2])
+    keep = [j for j,v in enumerate(priors.VIEWS) if not v.startswith(('vae','lion'))]
+    np.testing.assert_array_equal(left['logits'][:,keep],right['logits'][:,keep])
+    info = dict(trace_differences=(left['trace']!=right['trace']).sum((0,1)).tolist(),
+                accept_differences=int(np.sum(left['accepted']!=right['accepted'])),
+                max_metric_changes=np.max(abs(left['metrics']-right['metrics']),axis=0).tolist(),
+                exact_logits=bool(np.array_equal(left['logits'],right['logits'])))
+    rows = []
+    for h,a,b in zip(e.a.v.HEADS,left['logits'],right['logits']):
+        x,y = e.decisions(a,priors),e.decisions(b,priors)
+        for arm in (*priors.VIEWS,*priors.ARMS):
+            delta = abs(a[priors.VIEWS.index(arm)]-b[priors.VIEWS.index(arm)]) if arm in priors.VIEWS else None
+            rows.append(dict(head=h,arm=arm,n=len(x[arm]),changed=int(np.sum(x[arm]!=y[arm])),
+                             before=int(np.sum(x[arm]==left['labels'])),after=int(np.sum(y[arm]==left['labels'])),
+                             max_logit_delta=float(delta.max()) if delta is not None else ''))
+    return info,rows
+
+
+def diagnostics(z):
+    with np.load(io.BytesIO(e.g.checked(z.read,shared.CONTROL)),allow_pickle=False) as block:
+        row = dict(block)
+    metrics = row['metrics'].reshape(32,4,-1)[:,:,-len(voxel.PROBES):]
+    meta = {name:dict(nonzero=int(np.count_nonzero(m)),minimum=float(m.min()),maximum=float(m.max()))
+            for name,m in zip(voxel.PROBES,metrics.transpose(2,0,1))}
+    meta['rng_identical'] = bool((row['trace'][:,:,:,6:]==row['trace'][:,:1,:,6:]).all())
+    rows = []
+    for a,b in [(0,1),(2,3),(0,2)]:
+        info,changes = repeated(voxel.part(row,a),voxel.part(row,b))
+        tag = voxel.PASSES[a]+'_'+voxel.PASSES[b]
+        meta[tag] = info
+        rows.extend(dict(comparison=tag,**r) for r in changes)
+    return {'diagnostics.json':(json.dumps(meta,indent=2)+'\n').encode(),'changes.csv':e.g.csv_bytes(rows)}
+
+
+def joint_tables(z,parent,result,data,root,descriptive):
     source = json.loads(Path(priors.__file__).with_name('receipt.json').read_bytes())
     with archive(root,source) as base:
         original,previous = recount(base,parent,priors)
@@ -100,17 +143,28 @@ def joint_tables(z,parent,result,data,root):
             raise ValueError('Different runtime or models')
         with np.load(io.BytesIO(e.g.checked(base.read,shared.CONTROL)),allow_pickle=False) as old_row, \
              np.load(io.BytesIO(e.g.checked(z.read,shared.CONTROL)),allow_pickle=False) as new_row:
-            for key in ('ids','labels','keys','raw_sha','trace','logits','accepted','metrics'):
-                np.testing.assert_array_equal(old_row[key],new_row[key])
+            if descriptive:
+                info,changes = repeated(dict(old_row),dict(new_row))
+                if info['exact_logits']:
+                    raise ValueError('Expected the documented LION mismatch')
+            else:
+                for key in ('ids','labels','keys','raw_sha','trace','logits','accepted','metrics'):
+                    np.testing.assert_array_equal(old_row[key],new_row[key])
     combined = [result[0]]
     for old_values,new_values in zip(previous[1:],result[1:]):
         if old_values.keys() & new_values.keys():
             raise ValueError('An observation was counted twice')
         combined.append({**old_values,**new_values})
-    return tables(combined,data,priors,common=True)
+    common = tables(combined,data,priors,common=True)
+    if not descriptive:
+        return common
+    # The primary five-condition estimate uses only the new run. The joint table failed parity.
+    return dict(tables(result,data,shared),**{
+        'sensitivity.csv':common['paired.csv'],'control.csv':e.g.csv_bytes(changes),
+        'control.json':(json.dumps(info,indent=2)+'\n').encode()})
 
 
-def recount(z,parent,exp,root=Path('.')):
+def recount(z,parent,exp,root=Path('.'),descriptive=False):
     with TemporaryDirectory() as tmp:
         for cohort,name in [('repeat','pilot'),('pilot','training_pilot'),('completion','training_completion')]:
             key = 'proof/'+name+'.zip'
@@ -124,16 +178,25 @@ def recount(z,parent,exp,root=Path('.')):
     for f,b in files.items():
         if e.g.checked(z.read,f)!=b:
             raise ValueError('Archive report differs from scores')
-    files.update(joint_tables(z,parent,result,data,root) if exp is shared else tables(result,data,exp))
+    if exp is shared:
+        files.update(joint_tables(z,parent,result,data,root,descriptive))
+    elif exp is voxel:
+        files.update(diagnostics(z))
+    else:
+        files.update(tables(result,data,exp))
     return {k:b.replace(b'\r\n',b'\n') for k,b in files.items()},result
 
 
-def replay(root,exp):
+def replay(root,exp,descriptive=False):
     e.a.p.require_repeat()
     folder = Path(exp.__file__).parent
     receipt = json.loads((folder/'receipt.json').read_bytes())
     with archive(root,e.REF) as parent, archive(root,receipt) as z:
-        outputs,result = recount(z,parent,exp,root)
+        if descriptive:
+            if exp is not shared:
+                raise ValueError('Only for the documented cross-run discrepancy')
+            print('LION_CONTROL_MISMATCH: combined results are descriptive only')
+        outputs,result = recount(z,parent,exp,root,descriptive)
         cfg = result[0]
         if (cfg['run_id']!=receipt['run_id'] or cfg['boot']!=receipt['boot'] or
                 cfg['package']!=receipt['sha'] or e.g.sha(z.read('proof/science.zip'))!=receipt['sha']
@@ -149,7 +212,8 @@ def replay(root,exp):
 if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--root',type=Path,default=Path('.'))
-    experiments = dict(adapt=local,priors=priors,shared=shared)
+    cli.add_argument('--descriptive',action='store_true')
+    experiments = dict(adapt=local,priors=priors,shared=shared,voxel=voxel)
     cli.add_argument('experiment',choices=experiments)
     args = cli.parse_args()
-    replay(args.root,experiments[args.experiment])
+    replay(args.root,experiments[args.experiment],args.descriptive)

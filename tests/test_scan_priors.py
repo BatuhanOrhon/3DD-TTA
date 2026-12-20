@@ -131,3 +131,43 @@ def test_completion_checks_control_but_counts_only_missing_rows(tmp_path):
     (parent/shared.CONTROL).unlink()
     with pytest.raises(FileNotFoundError):
         recount()
+    group = audit.tables(result,data,shared)
+    paired = list(csv.DictReader(group['paired.csv'].decode().splitlines()))
+    assert {r['cohort'] for r in paired}=={'repeat'} and len(paired)==144
+    assert {r['n'] for r in paired if r['group']=='extra5'}=={'600'}
+
+
+def test_voxel_mean_matches_cell_order_and_restores_torch_state():
+    from knowledge.evidence.scan_voxel_20261220 import voxel as v
+    before = torch.are_deterministic_algorithms_enabled()
+    features = torch.tensor([[[1.,3.,-2.],[2.,4.,5.]]])
+    coords = torch.tensor([[[0,0,1],[1,1,0],[0,0,1]]],dtype=torch.int32)
+    expected = torch.zeros(1,2,2,2,2)
+    expected[0,:,0,1,0] = torch.tensor([2.,3.])
+    expected[0,:,1,0,1] = torch.tensor([-2.,5.])
+    torch.testing.assert_close(v.ordered(features,coords,2),expected)
+    assert torch.are_deterministic_algorithms_enabled()==before
+
+
+def test_voxel_repetitions_retain_exact_controls_and_expose_changes():
+    from knowledge.evidence.scan_adapt_20261220 import audit
+    from knowledge.evidence.scan_voxel_20261220 import voxel as v
+    plan = v.config('mock','sha','vm')
+    assert [job[-1] for job in p.e.jobs(plan)]==['repeat_rotation_00.npz']
+    trace = np.tile(np.array(['1'*64,'2'*64,'3'*64])[None,None,:,None],(32,4,1,8))
+    trace[:,:,:,0] = '0'*64
+    row = dict(ids=np.arange(32),labels=np.zeros(32,int),keys=np.arange(32),raw_sha='x',
+               trace=trace,seconds=1.,peak_mib=2.,logits=np.zeros((3,len(v.VIEWS),32,15),np.float32),
+               accepted=np.zeros((32,16),bool),metrics=np.tile([1024,1,1]+3*[1,1,1,0,0]+[1,1,0,1],(32,4)))
+    row['logits'][0,v.VIEWS.index('nativeB_lion0_10'),0,1]=3.
+    v.validate(row)
+    info,changes = audit.repeated(v.part(row,0),v.part(row,1))
+    assert not info['exact_logits']
+    assert sum(r['changed'] for r in changes if r['arm']=='lion0')==1
+    assert len(p.e.reports((plan,{('repeat','rotation',h,a):np.zeros(32,int)
+                                   for h in p.a.v.HEADS for a in (*v.VIEWS,*v.ARMS)},
+                                {},{},{('repeat','rotation'):[(1,2)]}),
+                          {'repeat':(np.zeros(120,int),{})},v)['summary.csv'].splitlines())==328
+    trace[0,1,0,6]='f'*64
+    with pytest.raises(AssertionError):
+        v.validate(row)
