@@ -68,3 +68,19 @@
 [Code/Run] Kökten bu arşiv, [önsel arşivi](evidence/scan_priors_20261220/receipt.json) ve [A100 referansı](evidence/scan_guard_20261220/receipt.json) ile `SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_adapt_20261220.audit shared` ilk denetimde 576 izden 384'ü farklı olduğu için durur. Bu sonuç korunuyor. `SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_adapt_20261220.audit shared --descriptive` ayrı beş türü, farkları ve duyarlılık hesabını yeniden üretir. Yedi türetilen kayıt birebir geçti. Ayrı SciPy sayımında 420 tür satırı, 144 birincil ve yardımcı karşılaştırma ile 720 betimsel satır, CurveNet için tam sayı aralıkları doğrulandı.
 
 [Decision] Beş koşulda genel LION üstünlüğü desteklenmedi. Aynı çalıştırmanın içindeki B ve C karşılaştırmalarını ayrı raporla. [Aynı A100'de sayısal tanı](scan_voxel_20261220.md) çözülmeden arşivleri aynı gizil yörüngeyi verdiği varsayımıyla birleştirme. Bu kontrolün sonucu ne olursa olsun 120 satır dış doğrulama sayılmaz.
+
+## 01.44 UTC · Aynı 120 eğitim satırı için L4 ve A100
+
+[Run] [Doğrudan sınıf karşılaştırması](evidence/scan_shared_20261220/devices.py) · [Her koşul ve toplam](evidence/scan_shared_20261220/devices.csv) · [Önceki L4 kaydı](evidence/scan_development_20261219/repeat/receipt.json). Aynı kimlikler, nokta dizisi, etiketler, başlıklar, ilk dört durum özeti ve XYZ ayarlarıyla olağan kaynak ve sıfır başlangıç kararları karşılaştırıldı. Ortak FPS kontrolü ve LION bu hesapta yok. İki A100 koşusunun 32 satırlık kontrolünde de bu yollar birebir eşleşmişti. Temiz dahil edilmeden ortak on koşul. Başlık başına 1.200 karar.
+
+| Sıfır başlangıç | L4 doğru | A100 doğru | Değişen sınıf | Kaybedilen doğru | Yeni doğru | A100 − L4, puan |
+|---|---:|---:|---:|---:|---:|---:|
+| CurveNet | 1.018 | 1.017 | 1 | 1 | 0 | −0,08 |
+| DGCNN | 987 | 987 | 2 | 1 | 1 | 0,00 |
+| PointNeXt | 938 | 936 | 3 | 2 | 0 | −0,17 |
+
+[Run] Kaynağın 3.600 sınıf kararı birebir aynı, üç başlıkta 891, 920 ve 785 doğru. Sıfır başlangıçta CurveNet Density Increase, DGCNN Cutout, PointNeXt Upsampling ve Density Increase birer doğru kaybetti. DGCNN Uniform'da bir doğru kazandı. PointNeXt Rotation'da bir yanlış farklı bir yanlışa dönüştü. Temiz 120 × 3 satırda iki yöntem de cihazlar arasında aynı sınıfları verdi. Bütün değişen kararların özeti, son noktada sınıf tahminine ait. Ham skorların aynı olduğu çıkarılamaz.
+
+[Inference] Bu gözlenen koşular arası fark düşük. Önceki çok puanlı tarihsel açığı tek başına açıklamaz. Çalıştırılan paket ve donanım da değiştiğinden salt GPU etkisi veya başka deneyler için üst sınır sayılmamalı. [Aynı A100'de sayısal tekrar](scan_voxel_20261220.md) ayrı bir kontrol.
+
+[Code] Kökten `SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_shared_20261220.devices --root . --legacy ../scan-development-20261219`. Son seçenek önceki L4 ağacını belirtir. 72 satırın yeniden sayımı `DEVICE_COUNTS_MATCH` verdi.
