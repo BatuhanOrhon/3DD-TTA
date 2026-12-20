@@ -188,9 +188,10 @@ def recount(z,parent,exp,root=Path('.'),descriptive=False):
     return {k:b.replace(b'\r\n',b'\n') for k,b in files.items()},result
 
 
-def replay(root,exp,descriptive=False):
+def replay(root,exp,descriptive=False,*,folder=None):
     e.a.p.require_repeat()
-    folder = Path(exp.__file__).parent
+    if folder is None:
+        folder = Path(exp.__file__).parent
     receipt = json.loads((folder/'receipt.json').read_bytes())
     with archive(root,e.REF) as parent, archive(root,receipt) as z:
         if descriptive:

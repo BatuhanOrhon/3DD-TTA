@@ -151,6 +151,7 @@ def test_voxel_mean_matches_cell_order_and_restores_torch_state():
 
 def test_voxel_repetitions_retain_exact_controls_and_expose_changes():
     from knowledge.evidence.scan_adapt_20261220 import audit
+    from knowledge.evidence.scan_scd_20261220.processes import differences
     from knowledge.evidence.scan_voxel_20261220 import voxel as v
     plan = v.config('mock','sha','vm')
     assert [job[-1] for job in p.e.jobs(plan)]==['repeat_rotation_00.npz']
@@ -164,6 +165,8 @@ def test_voxel_repetitions_retain_exact_controls_and_expose_changes():
     info,changes = audit.repeated(v.part(row,0),v.part(row,1))
     assert not info['exact_logits']
     assert sum(r['changed'] for r in changes if r['arm']=='lion0')==1
+    assert differences((row,2),(row,3))['exact']
+    assert differences((row,0),(row,1))['pm_changes']['curvenet']==1
     assert len(p.e.reports((plan,{('repeat','rotation',h,a):np.zeros(32,int)
                                    for h in p.a.v.HEADS for a in (*v.VIEWS,*v.ARMS)},
                                 {},{},{('repeat','rotation'):[(1,2)]}),
