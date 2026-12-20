@@ -1,4 +1,7 @@
+import io
 import unittest
+from zipfile import ZipFile
+from knowledge.evidence.dgcnn_gate_20261220.verify import check, paired
 from knowledge.evidence.dgcnn_gate_20261220.timing import METHODS, tables, validate
 
 
@@ -25,6 +28,17 @@ class TimingChecks(unittest.TestCase):
         validate(r, 40)
         with self.assertRaises(ValueError):
             validate(r, 15)
+
+    def test_archive_and_paired_speed(self):
+        r = self.example()
+        r['trials']['CF30_native']['ms'] = 2
+        stats = paired([r]*240)
+        self.assertEqual(stats['speedup_95']['conditional'],[2.0,2.0])
+        self.assertEqual(stats['lion_calls'],240)
+        with ZipFile(io.BytesIO(),'w') as z:
+            z.writestr('../invalid','')
+            with self.assertRaises(ValueError):
+                check(z)
 
     def test_paired_report(self):
         kinds = ['original'] + list(range(15))

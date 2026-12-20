@@ -1,0 +1,11 @@
+method,group,n,changed,net_correct
+CF30_native,clean,16,0,0
+CF30_native,all15,240,15,1
+XYZ_PM,clean,16,0,0
+XYZ_PM,all15,240,0,0
+XYZ_t0,clean,16,0,0
+XYZ_t0,all15,240,0,0
+LION_G,clean,16,0,0
+LION_G,all15,240,11,-1
+conditional,clean,16,0,0
+conditional,all15,240,5,-3

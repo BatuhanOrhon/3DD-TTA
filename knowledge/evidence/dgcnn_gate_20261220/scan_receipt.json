@@ -1,0 +1,100 @@
+{
+  "run_id": "20261220T173200Z_dgcnn_scan",
+  "session": "tta-scan-preserve-l4-20261220-r1",
+  "boot": "d099084c-b5b4-4be1-af98-3660fac13adb",
+  "source": "b9ce065bc60c67fdf9c3fa6ab992c96d65137883",
+  "root": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "worker_sha": "12f86133724b6d612fb466907d63f4abded082d002d69e55786771ff1da87568",
+  "source_bundle": "52d7c4808f21c7e27f7bc723b8bc7b0743d4f9f743b66869f03389535ea6e1c7",
+  "data": "86a05beee5c9ff2d03817278be6355d294bb98ba9d1869591b2d272f5b2c322a",
+  "train": "d334dd3e44556606b0c38560a6a2ed6b191c2e2fe6588f22e3f154d5cbdf3cb1",
+  "states": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367",
+    "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+    "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e"
+  ],
+  "sha256": "02b5cf1676f609ddf03aca93bb018adea1b75a2aa3afb725b7eea87780546c98",
+  "bytes": 66409652,
+  "entries": 30,
+  "local": "result/scanobjectnn_c/dgcnn_gate_20261220/20261220T173200Z_dgcnn_scan.zip",
+  "drive": "MyDrive/thesis/result/dgcnn_gate_20261220/20261220T173200Z_dgcnn_scan.zip",
+  "launch_sha": "9eb4d5add827e63f7190817d2e5b57e97cd0404ee8db3104517ec7164e9edc9a",
+  "start": 1797788057.2498927,
+  "gpu": "NVIDIA L4",
+  "cuda": "12.1",
+  "dataset": "ScanObjectNN_OBJ_BG_train",
+  "ids": [
+    455,
+    144,
+    1154,
+    103,
+    1666,
+    1291,
+    2308,
+    1098,
+    2032,
+    2086,
+    984,
+    844,
+    979,
+    1861,
+    1064,
+    971
+  ],
+  "observations": 256,
+  "methods": [
+    "CF30_native",
+    "XYZ_PM",
+    "XYZ_t0",
+    "LION_G",
+    "conditional"
+  ],
+  "peak_mib": 1106.14404296875,
+  "repeat_changed": [
+    "lidar"
+  ],
+  "corrupt": {
+    "bootstrap_seed": 20261225,
+    "draws": 10000,
+    "unit": "training object, all 15 corruptions together",
+    "speedup_95": {
+      "CF30_native": [
+        1.0,
+        1.0
+      ],
+      "XYZ_PM": [
+        3.042566109936871,
+        3.0810395922454923
+      ],
+      "XYZ_t0": [
+        3.186717187278658,
+        3.228634248528343
+      ],
+      "LION_G": [
+        0.9031958986505808,
+        0.9088143873669009
+      ],
+      "conditional": [
+        1.614755031313665,
+        1.9668844174958586
+      ]
+    },
+    "faster": {
+      "CF30_native": 0,
+      "XYZ_PM": 240,
+      "XYZ_t0": 240,
+      "LION_G": 16,
+      "conditional": 194
+    },
+    "source_correct": 173,
+    "changes_from_terminal": 20,
+    "lion_calls": 52,
+    "ms_by_call": {
+      "False": 255.916816468132,
+      "True": 1198.102305807809
+    }
+  }
+}
