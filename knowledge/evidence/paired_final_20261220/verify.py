@@ -56,7 +56,15 @@ def verify(path,plan,ds,k,h):
         index=doc('index.json')
         assert (index['run'],index['dataset'],index['kind'],index['config'])==(plan['run_id'],ds,k,cfg)
         assert doc('config.json')==plan['frozen']
-        assert doc('attempt.json')==plan
+        recorded=doc('attempt.json')
+        if recorded['attempt']!=plan['attempt']:
+            key=recorded['attempt']
+            assert key.startswith('r') and key[1:].isdigit() and 0<int(key[1:])<int(plan['attempt'][1:])
+            previous=json.loads((PREP/('plan_'+key+'.json')).read_bytes())
+            for field in ('run_id','out','frozen','sha','states','cutoff'):
+                assert previous[field]==plan[field]
+            plan=previous
+        assert recorded==plan
         assert doc('environment.txt')['boot']==plan['boot']==doc('backend.json')['backend']['boot']
         assert doc('setup.json')['status']=='passed'
         assert z.read('notes.md').decode()==plan['frozen']['notes']

@@ -9,7 +9,10 @@ import tempfile
 import time
 
 import numpy as np
-from verify import PREP, HERE, verify, p
+if __package__:
+    from .verify import PREP, HERE, verify, p
+else:
+    from verify import PREP, HERE, verify, p
 
 
 def get(session,source,dest,digest=None):
@@ -37,21 +40,30 @@ def get(session,source,dest,digest=None):
                 time.sleep(15)
 
 
-def collect(plan,ds,k,name,h,size):
+def collect(plan,ds,k,name,h,size=None):
     rid=plan['run_id']
     attempt=plan['attempt']
     assert ds in p.SETS and k in p.KINDS and name==rid+'_'+ds+'_'+k+'.zip'
     folder={'scan':'scanobjectnn_c','modelnet':'modelnet40_c'}[ds]
     dest=HERE.parents[2]/'result'/folder/HERE.name/name
     drive=PREP/'drive'/name
-    get(plan['session'],plan['out']+'/archives/'+name,drive,h)
-    get(plan['session'],'/content/'+rid+'_'+attempt+'/'+name,dest,h)
-    assert dest.stat().st_size==drive.stat().st_size==int(size)
+    remote=plan['out']+'/archives/'+name
+    prior=size is None
+    if prior:
+        # A replacement VM only has the sealed Drive archive from the previous attempt.
+        get(plan['session'],remote,dest,h)
+        size=dest.stat().st_size
+    else:
+        get(plan['session'],remote,drive,h)
+        get(plan['session'],'/content/'+rid+'_'+attempt+'/'+name,dest,h)
+        assert dest.stat().st_size==drive.stat().st_size==int(size)
     blocks=verify(dest,plan,ds,k,h)
     receipt=dict(name=name,run=rid,dataset=ds,kind=k,sha256=h,bytes=int(size),
                  n=sum(len(b['ids']) for b in blocks),blocks=len(blocks),
-                 local=str(dest.relative_to(HERE.parents[2])),drive=plan['out']+'/archives/'+name)
+                 local=str(dest.relative_to(HERE.parents[2])),drive=remote)
     file=PREP/(ds+'_'+k+'_verified.json')
+    if prior and (not file.exists() or 'recovered' in json.loads(file.read_bytes())):
+        receipt['recovered']='prior archive, no second VM copy'
     if not file.exists():
         with file.open('xb') as f:
             f.write(p.dump(receipt))
@@ -90,7 +102,7 @@ def aggregate(plan,ds,parts):
     print('DATASET_RECOUNT_VERIFIED',ds,len(ordered),flush=True)
 
 
-def pending(log):
+def pending(log,rid):
     blocks={}
     archives={}
     for line in log.splitlines():
@@ -101,6 +113,11 @@ def pending(log):
             blocks[tuple(fields[1:4])]=int(fields[4])
         if fields[0]=='ARCHIVE_VERIFIED' and len(fields)==6:
             archives[tuple(fields[1:3])]=fields[3:]
+        if fields[0]=='PRIOR_ARCHIVE' and len(fields)==3:
+            name,h=fields[1:]
+            assert name.startswith(rid+'_') and name.endswith('.zip')
+            ds,k=name[len(rid)+1:-4].split('_',1)
+            archives[ds,k]=[name,h]
     return blocks,archives
 
 
@@ -123,7 +140,7 @@ def watch(attempt):
             latest=snapshot.read_text(errors='replace')
         if len(latest)>len(log):
             log=latest
-        blocks,archives=pending(log)
+        blocks,archives=pending(log,plan['run_id'])
         for (ds,k),info in archives.items():
             if k not in parts[ds]:
                 parts[ds][k]=collect(plan,ds,k,*info)

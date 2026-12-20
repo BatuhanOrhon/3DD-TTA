@@ -1,6 +1,19 @@
 import numpy as np
 import pytest
 from knowledge.evidence.paired_final_20261220 import protocol as p
+from knowledge.evidence.paired_final_20261220.collect import pending
+
+
+def test_resume_counts_prior_and_new_archives_once():
+    rid='run_paired_final'
+    previous=f'{rid}_scan_distortion_rbf_inv.zip'
+    current=f'{rid}_scan_lidar.zip'
+    lines=[f'PRIOR_ARCHIVE {previous} abc',f'ARCHIVE_VERIFIED scan lidar {current} xyz 42']
+    log='\n'.join(lines+[lines[0],'2026-12-20T18:40:00Z '+lines[1]])
+    _,archives=pending(log,rid)
+    assert archives=={('scan','distortion_rbf_inv'):[previous,'abc'],('scan','lidar'):[current,'xyz','42']}
+    with pytest.raises(AssertionError):
+        pending(log,'other_run')
 
 
 def test_condition_is_terminal_unless_lion_confirms_source():
