@@ -1,0 +1,92 @@
+{
+  "sha": "a38b0273096ffb22affe415491452d9f63150b3af7e0462ea6869d9efe1b6732",
+  "launcher": "launch_mean_a38b0273096ffb.py",
+  "launch_sha": "85757114dccbd46a274a660b0fb351d497feb3fdcfca5fdebbf9b05f7efa780b",
+  "entry": "8c22b9f4ef9f115a394fdefc57df391bb4f4d85f8a961a5f03113d5c96cb7321",
+  "source": "3ec7e7b5861a3684f2e05403097fdccdf51e0fd1",
+  "run_id": "20261220T080500Z_scan_mean",
+  "deadline": 1797780000,
+  "sha256": "2a755f4af3dfe584e8871f1f95c93b9f879cc0a0be83b693c66c448e8acd9587",
+  "boot": "04710747-4f6b-4f0f-a855-b2c33a955a7e",
+  "session": "tta-scan-mean-a100-20261220-r1",
+  "endpoint": "gpu-a100-s-usc1f0-q784z6iv6srb",
+  "bytes": 103010559,
+  "entries": 407,
+  "drive": "MyDrive/thesis/result/scan_mean_20261220/archives/20261220T080500Z_scan_mean_2a755f4af3dfe584e8871f1f95c93b9f879cc0a0be83b693c66c448e8acd9587.zip",
+  "local": "result/scanobjectnn_c/scan_mean_20261220/20261220T080500Z_scan_mean.zip",
+  "dataset": "ScanObjectNN_OBJ_BG_train",
+  "data": "85d5a6c93180f51e6d1423c5586fa1a48f33095b07460cbd6c8c9475c879db54",
+  "train": "d334dd3e44556606b0c38560a6a2ed6b191c2e2fe6588f22e3f154d5cbdf3cb1",
+  "root": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "start": 1797755307.7831483,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "cuda": "12.1",
+  "torch": "2.1.2+cu121",
+  "states": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367",
+    "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+    "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e"
+  ],
+  "blocks": 192,
+  "objects": 384,
+  "observations": 6144,
+  "raw_logit_vectors": 479232,
+  "seconds": 7567.828558706003,
+  "peak_mib": 11667.8359375,
+  "profile": [
+    {
+      "batch": 1,
+      "free": 40719810560,
+      "peak": 1038918656,
+      "rate": 0.21685082328165484,
+      "reserved": 1084227584,
+      "seconds": 4.611465083999974
+    },
+    {
+      "batch": 4,
+      "free": 39620902912,
+      "peak": 2119136256,
+      "rate": 0.6544714905566188,
+      "reserved": 2183135232,
+      "seconds": 6.111801747999834
+    },
+    {
+      "batch": 8,
+      "free": 38140313600,
+      "peak": 3558643712,
+      "rate": 0.9754025966444906,
+      "reserved": 3663724544,
+      "seconds": 8.201741545000004
+    },
+    {
+      "batch": 16,
+      "free": 35168649216,
+      "peak": 6438979072,
+      "rate": 1.2348355644201912,
+      "reserved": 6635388928,
+      "seconds": 12.957190787999934
+    },
+    {
+      "batch": 32,
+      "free": 29269360640,
+      "peak": 12199813120,
+      "rate": 1.417755619814618,
+      "reserved": 12534677504,
+      "seconds": 22.570885667999846
+    }
+  ],
+  "batch": 32,
+  "setup": "60def4e9fa3fe54f22d81b8bc463ad9b271e606270d28abc360e8e4a2b02bc85",
+  "tables": {
+    "estimates.csv": "ad5cba7517692ae748cc99f0dcadf8c0da51fd554c811b4df8a2eca3348afce1",
+    "paired.csv": "49e48f9bc463d6826cf0993ac8c69dd4abfef5176747c77ba85b6065d92c6b87",
+    "classes.csv": "b122a9971db398967566b6e478b9f310bfe959234b8bc4b7a721ecec11be875b",
+    "poses.csv": "ebcd6a08490a1b9c022b92cb3446dc458ef2f5a10e4a796019e5b1246a9f67e1",
+    "cameras.csv": "a0c70461a25eb69f6d1f863f484eba06678d40c9871ec6b737ae2dc0fb215b13",
+    "summary.csv": "988ef0369d70367801314418c40787bcdbeb234becff71cb82f6e22526a76116",
+    "per_corruption.csv": "d55fceacef75456821fd3f1e6766baeabc5021f2744f80d70274ad6430d11d06"
+  }
+}

@@ -1,3 +1,9 @@
+## 20 Aralık 2026 · LION posterior ortalaması
+
+- [x] [15 tür ve temiz, önceki 240 satırdan ayrık 384 tarama](scan_mean_20261220.md). 60 sınıf ve ön plan tabakasının tümü temsil edildi. CurveNet G eksi D −0,07 [−0,44, +0,30]. Yalnız VAE'nin genel üstünlüğü de desteklenmedi.
+- [x] İki deterministik işlem ile aynı A100'de ilk 32 Rotation ve Upsampling taraması tekrarlandı. İki tam geçişin skorları ve dönüş kararları eşit. Aşağıdaki tam paneli iki kez çalıştırma maddesi açık kalır.
+- [ ] [Son adım okuması](evidence/scan_mean_20261220/readout.py). Bağımsız gerçek tarama ve kilitli bir protokolle XYZ için t0 ile geç PM farkını yeniden ölç. Bu örneklemde CurveNet −0,61 puanlık PM farkı sonradan incelendi. Kaynak ve yöntem seçimi bağımsızlığı hâlâ açık.
+
 ## 20 Aralık 2026 · İlk hareket ve kalan aktarım sorusu
 
 - [x] [Yerel mesafe sınırı](scan_guard_20261220.md). CurveNet'te 60 satırda temiz kayıp 1 → 0, Rotation kaybı 5 → 3, diğer 11 türde +2,27 puan. Dört gürültüde −3,33 puan. Başarı koşullarının biri karşılanmadı. Üç tohumlu A100 referans tekrarı bu nedenle açılmadı.

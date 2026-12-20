@@ -58,6 +58,14 @@ def test_noise_matched_grid_and_true_native_terminal(monkeypatch, n_classes):
     assert logits.shape == (1, 3, n_classes) and decisions == [0.0]
     assert calls == indices and flags == [False, False, True]
 
+    def unexpected_pose(*args):
+        pytest.fail("Disabled PCA must not call the intermediate decoder")
+
+    off, degrees = sampler.sample_surface(
+        lion, state, observed, unexpected_pose, readout, num_classes=n_classes, use_pose=False
+    )
+    assert torch.equal(off, logits) and degrees == [0.0]
+
 
 def test_pose_transports_only_local_xyz_and_pm_averages_probabilities():
     h = torch.tensor([[[1.0, 2.0, 3.0, 7.0], [4.0, 5.0, 6.0, 8.0]]])

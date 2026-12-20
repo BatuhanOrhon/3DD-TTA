@@ -42,7 +42,7 @@ def rotate_local(latent, pose):
 
 
 @torch.no_grad()
-def sample_surface(lion, state, observed, decode, readout, *, num_classes=40):
+def sample_surface(lion, state, observed, decode, readout, *, num_classes=40, use_pose=True):
     from diffusers import DDIMScheduler
     from legacy_trajectory import _restore_rng, isolated_probe
 
@@ -66,7 +66,7 @@ def sample_surface(lion, state, observed, decode, readout, *, num_classes=40):
     )
     _restore_rng(state["rng_after_prepare"])
     saved = []
-    decisions = []
+    decisions = [] if use_pose else [0.0] * len(h)
     for step, (level, index) in enumerate(zip(CF_LEVELS, indices)):
         t = h.new_full((len(h),), index + 1)
         eps = lion.priors[1](x=noisy, t=t, condition_input=style, clip_feat=None)
@@ -82,7 +82,7 @@ def sample_surface(lion, state, observed, decode, readout, *, num_classes=40):
             points[..., :3].contiguous(), reference, mask, tau=0.1, retained=0.95
         )
         corrected = torch.cat((xyz, points[..., 3:]), dim=-1).reshape_as(h)
-        if level == 50:
+        if level == 50 and use_pose:
             with isolated_probe([lion.vae]):
                 decoded = decode(clean, z)
             poses = []

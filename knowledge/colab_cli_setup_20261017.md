@@ -1,3 +1,7 @@
+## 20 Aralık 2026 · Kullanıcının yeni A100 oturumu
+
+[Run] [384 taramalık LION deneyi](scan_mean_20261220.md). CLI 0.8.1, A100-SXM4-40GB, on hücre ve aynı boot denetimi geçti. Hücre 2 yalnız fastrlock ertelendi. İlk Drive onayı ve hücre 3 geçti. 4–8 beş derleme makbuzu ve 10 CUDA/yerel bileşenler, veri, ağırlık doğrulaması geçti. Kurulum 33 dk 40 sn. OpenPoints için önceki üç bağımlılık araştırma başlatıcısında kuruldu. Kurulum SHA-256 60def4e9fa3fe54f22d81b8bc463ad9b271e606270d28abc360e8e4a2b02bc85.
+
 ## 19 Aralık 2026 20.36 UTC · PCA çalışması için A100
 
 [Run] [Kurulum ve doğrulama kayıtları](scan_pca_20261219.md). CLI 0.8.1, aynı A100, tek tek on hücre. İlk hücreden sonra yeniden bağlantı başarılı. Hücre 2'de yalnız bilinen fastrlock hatası ertelendi. 3'te ikinci kullanıcı onayıyla Drive doğrulandı. 9'un CLI bağlantısı koptuğunda uzak tamamlanma işareti okunarak 10'da yerel uzantı, veri ve ağırlık doğrulaması yapıldı. Bütün kontroller geçti. Scan eğitim paneli, önceki Drive makbuzu ve dört donuk model ayrıca kontrol edildi.
