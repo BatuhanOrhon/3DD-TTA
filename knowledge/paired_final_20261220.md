@@ -27,3 +27,28 @@
 [Code/Run] [Arşiv aktarım süreci](evidence/paired_final_20261220/collect.py) 18.29.16 UTC yerel PID 39595. Sadece CLI dosya aktarımı, bütünlük ve sayım yapar. Çekirdekte hücre başlatmaz. Hazırlık klasörü result/preparation/paired_final_20261220/ içinde progress_r1.json, run_r1.log, collector_r1.log, plan_r1.json ve iki etiket dosyası. Her arşiv için Drive ve VM kopyası, denetim ve iki farklı küme için hazırlık altında recount/ dizini. Uzak komut zaman aşımı, kota veya atama kaybı olursa toplayıcı kendiliğinden GPU isteyemez. Yalnız CLI zaman aşımı/bağlantı kaybı durumunda çalışan hesaplamayı kesme. Kernel, Drive günlükleri, çıkış kaydı ve en son blok SHA-256 kontrolünü yap. İlk adım colab sessions ve colab usage ile süreçlerin ve günlüklerin durumunu ayrı kontrol etmek. Bu çalışmanın sahibi bu Codex görevidir. Başka bir çalışma bu oturumu kullanmamalı.
 
 [Plan] R1 bitmeden başka değerlendirme açma. Aktarım süreci durur ve aynı r1 tahsisi çalışıyorsa, yerel ağ/çıktı hatasını düzeltip depo kökünde python -B -u knowledge/evidence/paired_final_20261220/collect.py r1 ile tekrar denetle. Aynı atama yoksa yeni VM'nin 10 hücreli kurulumunu, interaktif Drive iznini, aynı L4 ortam ve veri doğrulamasını tamamla. Önce arşivleri eski oturumun Drive klasöründen kurtar. Yeni deneme kimliğiyle build.py kullan, önceki sabit CFG özetinin aynı olduğunu doğrula. Kaybolan VM'nin eski arşivleri için iki farklı VM indirmesi bekleme, daha önce kaydedilen makbuz ve güncel Drive kopyası ile gerçek durumu ayrıca belgele. Önceki tamamlanmış bloklar yeniden hesaplanmaz. Kısmi dosyanın veya yanlış SHA'nın üzerine yazma. Yeni ajan veya kullanıcı yeni karar vermedikçe test sonuçlarına göre ayar değiştirme.
+
+## ScanObjectNN-C temiz test bölümü
+
+[Run, 20 Aralık 2026 18.49 UTC] [Temiz doğruluk ve farklar](evidence/paired_final_20261220/scan_clean.csv) · [Makbuz](evidence/paired_final_20261220/scan_clean_receipt.json). 19/19 blok, 581 ayrı test taraması, 6.972 ana sınıflandırma kararı. VM ve Drive'dan iki ayrı indirme, 1.730.033 bayt ve SHA-256 35bfe23277a62405497e89e21ad072cee74c63f905b2e43426512b3790224dd7 aynı. Ham arşiv result/scanobjectnn_c/paired_final_20261220/20261220T182000Z_paired_final_scan_original.zip. Blok hesap süreleri toplamı 1380,4 sn, soğuk başlatma ve arşiv hariç. İki mimari ve altı yöntem ile zamanlı bağımsız tekrarlar bu süreye dahil.
+
+| Temiz test, % | DGCNN | CurveNet |
+|---|---:|---:|
+| Kaynak | 77,28 | 78,83 |
+| CF30 | 75,04 | 75,22 |
+| Eşlenmiş D | 70,57 | 72,12 |
+| Sıfır XYZ PM | 74,01 | 75,22 |
+| Sıfır XYZ t0 | 75,22 | 75,73 |
+| Koşullu XYZ t0 + LION G | 77,97 | 77,11 |
+
+[Run/Inference] Koşullu yöntem eksi CF30, DGCNN +2,93 [+0,34, +5,51] ve CurveNet +1,89 [−0,52, +4,48] puan. Her ikisi de bu bölümde önceden seçilmiş −1 puan temiz alt sınırını karşılıyor. CurveNet'te aralık sıfırı içeriyor. Kaynağa göre DGCNN +0,69 ve CurveNet −1,72 puan. Karşılaştırmalar [rapor kodunda](evidence/paired_final_20261220/report.py) aynı 581 kimlik üstünde 10.000 nesne tekrarı, 20261227 seçimi, tek çıkarım tohumu. 384 eğitim taramasındaki temiz yüzdeler bu test satırlarının doğruluğu değildi. Bu tek bölümle bozulmalarda veya ModelNet40-C üzerinde bir sonuç çıkarılamaz.
+
+[Run/Open, 18.51 UTC] İlk bozuk koşul Uniform devam ediyor. Tam koşullar doğrulandıkça result/preparation/paired_final_20261220/report_r1.md güncelleniyor. Yalnız yerel dosyaları okuyan raporlama PID 40218, CLI 39149 ve yerel toplayıcı 39595. Tek seferlik bu yardımcılar aktif görevle sınırlı. Tam test karşılaştırması sonuçlanmadı. Yeni bir eşik, aday veya yöntem seçilmedi.
+
+### LION'un ek katkısı ve sürelerin sınırı
+
+[Run, 18.55 UTC] Aynı arşivde DGCNN için 581 girdide 92 anlaşmazlık oluştu. LION bunların 35'inde t0 kararını değiştirdi. 22 yanlış düzeldi, 6 doğru bozuldu, diğer 7 tarama iki kararda da yanlış. CurveNet'te 94 anlaşmazlık, 40 değişim, 18 düzeltme, 10 kayıp ve 12 yanlışın başka bir yanlışa dönüşmesi var. Böylece t0'a göre net artış 16 ve 8 doğru. Bu, öncelikle karar kuralının katkısını gösterir. LION tek başına denenmedi. Koşula giren eşlenmiş kaynak kararı, ham sınıflandırıcıdan DGCNN'de 2, CurveNet'te 8 nesnede ayrıldı.
+
+[Run/Inference] B1 için önceden çekilen **16 temiz nesnenin hiçbirinde LION çağrılmadı**. Koşullu ve CF30 ortalama süreleri DGCNN'de 225,41 ve 722,05 ms, CurveNet'te 478,13 ve 846,91 ms. Bu küçük örnek, koşullu yöntemin temiz kümenin tamamındaki LION maliyetini temsil etmiyor. Örnek seçimini değiştirmeden, bozuk 240 ölçümde de çağrı oranını tam küme ile karşılaştır. Bu süreleri genel hız kazancı diye kullanma.
+
+[Run/Code] Tekrarlarda DGCNN için 96 kararın tamamı ve CurveNet için 93/96 karar aynı. CurveNet CF30 ikinci geçişinde 31. kimlikte başka bir yanlış, 128'de doğru yerine yanlış, 379'da yanlış yerine doğru üretildi. Her iki geçiş 13/16 doğru. Nesne anahtarı ve NumPy/Torch tohumu [CF30 yolunda](evidence/scan_preserve_20261220/latency.py) yeniden kuruluyor. [Önceki kontrollü tekrar](scan_preserve_20261220.md) aynı rastgele durumla gradyan farklılıkları göstermişti. Bu koşuda ara gradyanlar saklanmadı, kesin sebep saptanmadı. Ana doğruluğa yalnız ilk karar girer. Eşli aralıklar aynı girdi ikinci kez işlendiğinde oluşabilecek oynaklığı kapsamaz.

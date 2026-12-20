@@ -1,0 +1,12 @@
+{
+  "blocks": 19,
+  "bytes": 1730033,
+  "dataset": "scan",
+  "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_scan_original.zip",
+  "kind": "original",
+  "local": "result/scanobjectnn_c/paired_final_20261220/20261220T182000Z_paired_final_scan_original.zip",
+  "n": 581,
+  "name": "20261220T182000Z_paired_final_scan_original.zip",
+  "run": "20261220T182000Z_paired_final",
+  "sha256": "35bfe23277a62405497e89e21ad072cee74c63f905b2e43426512b3790224dd7"
+}
