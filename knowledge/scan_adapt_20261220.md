@@ -29,3 +29,47 @@
 [Run, 23.31 UTC] PID 90674/90685/29187/29572. r2'de üç ek paket kuruldu. 23.28.32 başlangıcında görünen bakiye 454,13 CU, 9,59 CU/saat. Model yüklenince 41.749.512.192/42.405.855.232, en ağır ısınma sonrası 32.494.780.416/42.405.855.232 bayt boş/toplam. Tepe 4.790,93 MiB. İlk Rotation 32/24 sırasıyla 27,55 ve 21,29 sn, Upsampling 32 için 50,52 sn. 88 gözlemde 2.640 ham skor vektörü, iki ortak kabul ve hareket ölçüleri eski A100 ile birebir aynı. Kalan süre yaklaşık 25–30 dk. Aynı sınırlar geçerli.
 
 [Run/Plan, 23.37 UTC] İlk 60 satırda dört gürültü, Rotation ve Background blokları denetlendi. Yerel ve sabit nesne ağırlığı CurveNet'te bu üç özet için aynı doğru sayısına ulaştı. Kural ve başarı koşulları değişmedi. Yöntem gerçekten farklı hareket dağıtıyor mu sorusu için betimsel bir denetim eklendi. Her nesnede hareket uzunluklarının mutlak farklarını topla, ikiye ve toplam hareket uzunluğuna böl. Toplam hareket eşit olduğunda, bu oran bir noktadan diğerine dağıtılan miktarı gösterir. Bu sonradan eklenen ölçümü yöntem seçimi için kullanma.
+
+## 19 Aralık 23.56 UTC · Tamamlanan geliştirme karşılaştırması
+
+[Run] `20261219T225000Z_scan_adapt_r2` tamamlandı. [Makbuz](evidence/scan_adapt_20261220/receipt.json) · [Eşli etkiler](evidence/scan_adapt_20261220/paired.csv) · [Türlere göre](evidence/scan_adapt_20261220/per_corruption.csv) · [Özet](evidence/scan_adapt_20261220/summary.csv) · [Dönüş kararları](evidence/scan_adapt_20261220/rotation.csv) · [Geometri](evidence/scan_adapt_20261220/geometry.csv). Durum alanındaki kısmi kapsam, kayıtlı alt kümenin tam ölçüldüğünü belirtir. 60 ve 120 farklı eğitim satırında toplam 56/56 blok, 1.680 nesne ve koşul çifti, 90.720 sınıf skoru vektörü. Önceki A100 kaydındaki 50.400 ortak vektör, 3.360 kabul kararı ve altı hareket ölçüsü birebir eşleşti. İki ZIP kopyasının SHA-256 değeri `c549e8dc8b7498761d222a9645c3bb133ce6feb3f0fa000b5ed30c04d1945700`, 31.936.351 bayt, 136 girdi. Yerel `result/scanobjectnn_c/scan_adapt_20261220/20261219T225000Z_scan_adapt_r2.zip`. Drive `MyDrive/thesis/result/scan_adapt_20261220/archives/20261219T225000Z_scan_adapt_r2_c549e8dc8b7498761d222a9645c3bb133ce6feb3f0fa000b5ed30c04d1945700.zip`. 23.28.32–23.56.35 UTC, yaklaşık 4,48 CU. Bloklar 1.639,56 sn. Tepe 4.790,93 MiB. Yeni oturum hazırlığı ve ilk hata dahil 22.49–23.57 UTC yaklaşık 10,87 CU. Görülen bakiye 460,53 → 450,13 CU. İkinci deney aynı A100'de başladı.
+
+### Aynı hareketi farklı noktalara dağıtmak
+
+[Run] 60 OBJ_BG eğitim satırı × 15 bozulma, şiddet 5. Hücrelerde 900 karardan kaçının doğru olduğu verildi. Temiz koşul ayrıca ölçüldü. Eşit toplam kontrolünde (`uniform`) tüm noktalara aynı **katsayı** uygulanır. Yerel yöntemde (`local`) katsayı noktaya göre değişir. Son sütun yerel eksi eşit toplam, yüzde puan ve %95 eşli bootstrap aralığı. Dağılım birimi H5 satırı. Her çekimde aynı satırdaki bütün koşullar ve yöntemler birlikte tutuldu. 10.000 çekim, tohum 20261220.
+
+| Başlık | Kaynak | Sıfır | Sınırlı sıfır | Eşit toplam | Yerel | Yerel − eşit toplam |
+|---|---:|---:|---:|---:|---:|---:|
+| CurveNet | 636 | 692 | 699 | 695 | 701 | +0,67 [−0,33, +1,67] |
+| DGCNN | 652 | 679 | 671 | 687 | 685 | −0,22 [−1,11, +0,67] |
+| PointNeXt | 569 | 638 | 644 | 653 | 653 | 0,00 [−1,11, +1,00] |
+
+[Run] CurveNet'te kaynak %70,67, sıfır %76,89, sınırlı %77,67, eşit toplam %77,22 ve yerel %77,89. Yerel eksi sınırsız sıfır +1,00 [−0,33, +2,44], eksi sınırlı +0,22 [−0,78, +1,22] puan. Sıfır ve yerel 90'ar kaynak hatasını düzeltti. Kaynak doğrusundan kayıplar 34 → 25. Bu net farkın içinde 16 geri kazanım ve 7 yeni kayıp var. Eşit toplam 88 düzeltme, 29 kayıp verdi. Yerel eksi sıfır DGCNN'de +0,67 [−0,67, +2,00], PointNeXt'te +1,67 [0,00, +3,44] puan.
+
+| CurveNet, ilk 60 | Karar | Kaynak | Sıfır | Sınırlı | Eşit toplam | Yerel |
+|---|---:|---:|---:|---:|---:|---:|
+| Temiz | 60 | 60 | 59 | 60 | 60 | 60 |
+| Rotation | 60 | 56 | 51 | 53 | 52 | 52 |
+| Background | 60 | 16 | 21 | 25 | 23 | 23 |
+| Dört gürültü | 240 | 143 | 216 | 208 | 212 | 212 |
+| Diğer 11 | 660 | 493 | 476 | 491 | 483 | 489 |
+
+[Run] Diğer 11'de yerel eksi sıfır +1,97 [+0,45, +3,64] puan. Kaynaktan hâlâ dört doğru eksik. Dört gürültüde −1,67 [−4,17, +0,42] puan. Sıfıra göre temiz ve Rotation kaynak kaybı azaldı. Dört gürültüdeki avantaj korunmadı. Yerel eksi eşit toplam için birincil aralık sıfırı içerdi. Rotation ve Background diğer 11'in içinde.
+
+### Ayrı 120 satır
+
+[Run] Beş bozulma ve temiz koşul. Background yok. Buradaki beş tür ortalaması 15 tür ortalamasıyla doğrudan karşılaştırılamaz. Hücrelerde sırasıyla kaynak / sıfır / sınırlı / eşit toplam / yerel doğru sayısı.
+
+| Başlık | Temiz (120) | Rotation (120) | Dört gürültü (480) |
+|---|---|---|---|
+| CurveNet | 120 / 120 / 119 / 119 / 119 | 108 / 94 / 103 / 100 / 100 | 286 / 431 / 426 / 438 / 438 |
+| DGCNN | 120 / 119 / 119 / 119 / 119 | 101 / 97 / 104 / 101 / 106 | 346 / 428 / 430 / 430 / 429 |
+| PointNeXt | 120 / 119 / 118 / 118 / 117 | 78 / 72 / 82 / 81 / 79 | 221 / 395 / 364 / 378 / 375 |
+
+[Run] CurveNet Rotation'da sıfırın 18 kaynak kaybından yedisi yerel kararla düzeldi, biri yeni bozuldu. İki yöntem dört yanlış düzeltti. Sıfırdan yerele net +5,00 [+0,83, +10,00] puan. Aynı 100 doğruya eşit toplamla da ulaşıldı. Beş bozulmada sıfır → yerel CurveNet 525 → 538, DGCNN 525 → 535, PointNeXt 467 → 454. PointNeXt'in dört gürültüdeki 20 doğru kaybı −4,17 [−6,88, −1,67] puan. 19'u daha az düzeltme, biri ek kaynak kaybı. Yardımcı aralıklar çoklu sınama için düzeltilmedi.
+
+[Run/Inference] Hareket toplamları arasındaki en büyük mutlak fark 0,000007765. Yerel ve eşit toplam arasında t50 dönüş kabulü 1.680 gözlemin dördünde değişti. İlk 60 satırda sınırı aşan hareketin korunan ortalama payı temiz, Rotation, Uniform, Gaussian ve Upsampling için sırasıyla %16,59, %16,34, %40,95, %41,20 ve %37,54. Sonradan eklenen ölçüde toplam ilk hareketin yeniden dağıtılan payı aynı sırada %4,73, %5,01, %2,25, %2,29 ve %4,24. Yerel kural farklı miktarda hareket uyguluyor. Kazancın nokta seçimine özgü olduğu sonucuna varamıyoruz. Nesne genelinde ne kadar hareket edildiği de açıklama olabilir.
+
+[Decision/Open] Başarı koşulları karşılanmadı. Varsayılanı değiştirme, bu satırlarda katsayı tarama. Aynı toplamda yerel lehine pozitif alt sınır ve korunmuş gürültü kazancı ayrı örneklerde görülürse bu kararı yeniden incele. [Önsel karşılaştırmasında](scan_priors_20261220.md) iki yeni ağırlık da kapalı. Resmî test ve saklı aktarımlar açılmadı.
+
+[Code] [Yeniden sayım](evidence/scan_adapt_20261220/audit.py) için makbuzdaki ZIP ile [ortak ilk hareket arşivini](evidence/scan_guard_20261220/receipt.json) yerel yollarına koy. Proje kökünde `SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_adapt_20261220.audit adapt`. Python 3.11 ve NumPy 2.4.6 ile beş tablo ham kararlardan tekrar üretildi. İkinci sayımda 1.452 tür satırı ve 504 eşli karşılaştırma sağlandı. ZIP içindeki yapılandırma, komut, çalıştırılan kaynak, yama ve durum özetleri sürümün parçalarıdır.

@@ -1,0 +1,53 @@
+{
+  "sha": "308620d6ed89f27ff63b8eb32e5ea9b94ee3102216aba4b6d4ec64a094682f72",
+  "source": "d1b74a02e00d7ef438350e4bcfa9782125b55d73",
+  "run_id": "20261219T225000Z_scan_adapt_r2",
+  "launcher": "launch_adapt_308620d6ed89f2.py",
+  "launch_sha": "7c0d063d2f9290932abb74a33d175e034dc527afc03dc9ec8f8f8607e78e4d36",
+  "entry": "5b9ba9524ab59c7e6b3021bdb5f0ac133562301e8b176319cc144d8d219c6d29",
+  "deadline": 1797729600,
+  "sha256": "c549e8dc8b7498761d222a9645c3bb133ce6feb3f0fa000b5ed30c04d1945700",
+  "bytes": 31936351,
+  "local": "result/scanobjectnn_c/scan_adapt_20261220/20261219T225000Z_scan_adapt_r2.zip",
+  "drive": "MyDrive/thesis/result/scan_adapt_20261220/archives/20261219T225000Z_scan_adapt_r2_c549e8dc8b7498761d222a9645c3bb133ce6feb3f0fa000b5ed30c04d1945700.zip",
+  "boot": "6a32a600-3068-4ca9-a586-60a618a742aa",
+  "session": "tta-scan-adapt-a100-20261219-r1",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.1.2+cu121",
+  "cuda": "12.1",
+  "data": {
+    "completion": "3ab0638eaa7d77c781f58c85f5405af3b4fbe0888560221d6e67cdafbf01bf9f",
+    "pilot": "5e1e6e63ab9667a9180e64a92500b7a41436a222a2d0b7a33350835f82cd7612",
+    "repeat": "fb3fef671168edf655288ebf143b08a463b8ff0474ab1cb67aee29c60bc706b4"
+  },
+  "states": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367"
+  ],
+  "parent": "c5a3fe82c2c67017a69a929acb52f5dd58045c7de18f3f666d95940e274d53ef",
+  "blocks": 56,
+  "observations": 1680,
+  "root_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "git_patch_sha": "97f33acc5efbf03599e7433402d11fa5058a9fd4b061d8038daceedc6c7eae28",
+  "source_overrides": {
+    "scripts/build_cuda_extensions_colab.sh": "bd2baffb888de47e14f4119bd69df999450fd6d26d2ea2898e73d03c816a3bb6",
+    "scripts/verify_colab_environment.py": "fea7ad9702caa1a13c58f2f4549705b57ab95ad9a1f3e262c22aa95beb5a3b3f"
+  },
+  "setup_sha": "52ea2f791cb7476c5fd958a9fee2d382962dc0a876b75d90e9bccabb6b18c6e9",
+  "score_vectors": 90720,
+  "block_seconds": 1639.5614077119994,
+  "peak_mib": 4790.92626953125,
+  "warmup_free": 32494780416,
+  "warmup_total": 42405855232,
+  "warmup_seconds": 12.64618374299971,
+  "entries": 136,
+  "outputs": {
+    "summary.csv": "b90cf44223972757cf4aaa45097d1aa9ce7dbccaeacf61bd75ace9acc1fcf637",
+    "per_corruption.csv": "727beacf65f8546d86696658d2beae885738b6f8627336a054708282431cce1f",
+    "paired.csv": "5af875a9cee92fec2dbdd26bc08c57c4def327aa7cdea5ba52f868a4545b471d",
+    "geometry.csv": "5c99c41a51d4f1955e843fbe9803d8fb777d3a732d7ef54add0f7a03286d10ec",
+    "rotation.csv": "68b6ccfc1569d070f5becc1e6a87f327addbaf94fddff80c1a35edff19e66740"
+  }
+}

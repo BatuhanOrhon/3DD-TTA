@@ -10655,3 +10655,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run/Plan, 19 Aralık 2026 23.28 UTC] [İlk deneme](scan_adapt_20261220.md) OpenPoints multimethod eksikliğiyle ilk bloktan önce durdu. c97d445a arşivi iki yerde kontrol edildi. Önceki duman adımındaki üç sabit ek paketle aynı kaynak ve yeni dizin, r2.
 
 [Run, 19 Aralık 2026 23.31 UTC] [İkinci giriş](scan_adapt_20261220.md). OpenPoints ek paketleriyle başlangıç eşliği geçti. 88 girdide 2.640 ortak skor vektörü tam aynı. En ağır blok 4.790,93 MiB, 50,52 sn.
+
+[Run/Decision, 19 Aralık 2026 23.56 UTC] [Yerel hareket ile eşit toplamın karşılaştırması](scan_adapt_20261220.md). 56/56 blok, 50.400 ortak vektör tam aynı, arşiv c549e8dc iki yerde doğrulandı. 60 × 15 CurveNet yerel %77,89, eşit toplam %77,22. Fark +0,67 [−0,33, +1,67] puan. Sıfıra göre diğer 11 türde +13, dört gürültüde −4 doğru. Ayrı 120 satırda PointNeXt dört gürültüde −20 doğru. Varsayılan değişmedi. İkinci deney aynı A100'de başlatıldı.
+
+[Run/Code, 20 Aralık 2026 00.04 UTC] [XYZ ve LION](scan_priors_20261220.md). Üç başlık ve iki önsel, üç örnekleme, N8 σ/α eşlemesi doğrulandı. Isınma tepe belleği 5.218,48 MiB. İlk Rotation ve Upsampling dilimleri kaydedildi. Süre ve maliyet sınırları değişmedi. Başlatıcının sabit not metni önceki deneyi anlatıyor. İkinci deney için yapılandırma ve gerçek komut esas alınacak ve ayrıca açıklama saklanacak.
