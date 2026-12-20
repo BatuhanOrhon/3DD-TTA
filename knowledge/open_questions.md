@@ -5,6 +5,10 @@
 - [x] [Aynı hareket toplamında nokta seçimi](scan_adapt_20261220.md). CurveNet yerel eksi sabit nesne ağırlığı +0,67 [−0,33, +1,67] puan. Yerel ayırmanın katkısı gösterilemedi.
 - [x] [H5 çakışması ve kaynak kökeni](evidence/scan_priors_20261220/overlap.json). Girdi sırasından bağımsız tam nokta kümesi çakışması sıfır. Ham listelerde ortak 230 sahne var. İki eğitim panelinin satırları ayrık.
 - [x] [Ortak gözlemde XYZ ve LION](scan_priors_20261220.md). Üç başlık, yalnız ara değerleme, yalnız VAE ve ortak FPS kontrolleri tamamlandı. CurveNet diğer 11 türde LION − XYZ +1,82 [0,00, +3,79]. İlk kayıtlı başarı koşulu sağlanmadı.
+- [x] [İkinci 120 grubunun kalan beş türü](scan_shared_20261220.md). 600 kararda CurveNet'te XYZ %82,17 ve LION %82,06. Tek koşudaki beş tür için ayrı rapor var. Eski LION tekrar denetimi başarısız kaldığı için ortak 10 tür betimsel.
+- [x] [A100 ve L4](evidence/scan_shared_20261220/devices.csv). 3.600 kaynak kararı aynı, XYZ sınıfı altı kez farklı. En büyük gözlenen doğruluk farkı 0,17 puan.
+- [x] [Aynı A100'de iki işlem](scan_scd_20261220.md). Sabit voxel ortalaması yalnız kodlamayı ve VAE'yi eşitledi. SCD de sabitken 32 taramada dört kontrollü geçiş iki ayrı süreçte tam eşit.
+- [ ] LION ana karşılaştırmaya girecekse, önce aynı sürümde iki işlem sabitken farklı bozulmaları ve tam paneli iki kez doğrula. Önceki iki koşunun tam eşlik hatasını geriye dönük değiştirme. Bu bir ölçüm kontrolü. Üstünlük kanıtı için yeni nesneler gerekir.
 - [ ] [Dış gerçek tarama kanıtı](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı). 1.083 ham adayın H5 satırlarına güvenilir eşlemesini veya kimlikleri bağımsız yeni bir gerçek tarama kaynağını araştır. Kaynak başlıklarının eğitiminde görülmüş olabilecek satırları bağımsız doğrulama sayma. 581 tarihsel testini, saklı dört PointDA yönünü ve P1'i yöntem kilitlenene kadar kapalı tut.
 
 ## 19 Aralık 2026 · İlk tahmin deneyi

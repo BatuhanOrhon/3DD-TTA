@@ -1,0 +1,119 @@
+{
+  "calls": {
+    "nonzero": 128,
+    "minimum": 24.0,
+    "maximum": 24.0
+  },
+  "native_max": {
+    "nonzero": 128,
+    "minimum": 1.1920928955078125e-07,
+    "maximum": 4.76837158203125e-07
+  },
+  "ordered_max": {
+    "nonzero": 0,
+    "minimum": 0.0,
+    "maximum": 0.0
+  },
+  "cross_max": {
+    "nonzero": 128,
+    "minimum": 2.384185791015625e-07,
+    "maximum": 4.76837158203125e-07
+  },
+  "rng_identical": true,
+  "nativeA_nativeB": {
+    "trace_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      96
+    ],
+    "accept_differences": 0,
+    "max_metric_changes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      3.189733341457668e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.07293963980065499,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.07310947586641348,
+      0.0
+    ],
+    "exact_logits": false
+  },
+  "orderedA_orderedB": {
+    "trace_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "accept_differences": 0,
+    "max_metric_changes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "exact_logits": true
+  },
+  "nativeA_orderedA": {
+    "trace_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      96
+    ],
+    "accept_differences": 0,
+    "max_metric_changes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.010704761707824417,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.04125390629982917,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0006763631438246875,
+      0.0
+    ],
+    "exact_logits": false
+  }
+}

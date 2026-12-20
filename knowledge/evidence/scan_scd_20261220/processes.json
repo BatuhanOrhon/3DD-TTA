@@ -1,0 +1,163 @@
+{
+  "workers": [
+    67799,
+    71044
+  ],
+  "first": {
+    "trace_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "accept_differences": 0,
+    "max_metric_changes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "exact_logits": true,
+    "pm_changes": {
+      "curvenet": 0,
+      "dgcnn": 0,
+      "pointnext": 0
+    },
+    "max_abs_logit": 0.0,
+    "exact": true
+  },
+  "second": {
+    "trace_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "accept_differences": 0,
+    "max_metric_changes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "exact_logits": true,
+    "pm_changes": {
+      "curvenet": 0,
+      "dgcnn": 0,
+      "pointnext": 0
+    },
+    "max_abs_logit": 0.0,
+    "exact": true
+  },
+  "controlled_across": {
+    "trace_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "accept_differences": 0,
+    "max_metric_changes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "exact_logits": true,
+    "pm_changes": {
+      "curvenet": 0,
+      "dgcnn": 0,
+      "pointnext": 0
+    },
+    "max_abs_logit": 0.0,
+    "exact": true
+  },
+  "native_across": {
+    "trace_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      96
+    ],
+    "accept_differences": 0,
+    "max_metric_changes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0025414132377754584,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.07146012717381112,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0013292772682689247,
+      0.0
+    ],
+    "exact_logits": false,
+    "pm_changes": {
+      "curvenet": 0,
+      "dgcnn": 0,
+      "pointnext": 0
+    },
+    "max_abs_logit": 1.9465527534484863,
+    "exact": false
+  },
+  "all_controlled_equal": true
+}

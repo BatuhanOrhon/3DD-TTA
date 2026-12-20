@@ -127,3 +127,5 @@ SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_guard_20261220.replay --
 [Code] Son işaret `SCAN_GUARD_REPLAY_VERIFIED`. Yeniden sayım yalnız arşiv materyalini doğrular. Bu görev için kullanılan süre sınırını veya oturum kimliğini sonraki deneylere taşıma. Kullanıcının araştırmaya devam talebi kapsamında yeni fazın maliyetini, sınırlarını, çalışma kimliğini ve kurtarma adımını ayrıca kaydet. Oturumu kapatma izni yok.
 
 [Run, 19 Aralık 2026 22.45 UTC] tta-scan-pca-a100-20261219-r1 artık Colab sunucu listesinde yok. Önceki açık tahsis kaydı 22.04 UTC'ye aitti. Ajan kapatma komutu vermedi. Nedeni bilinmiyor. Yerel r2 arşivi c5a3fe82 tekrar doğrulandı. Yeni GPU işi için tahsis ve ortam hazırlığını baştan kontrol et.
+
+[Run, 20 Aralık 2026] Devamında [eşit toplam hareket kontrolü](scan_adapt_20261220.md) ile yerel dağıtımın katkısı ayrıştırıldı. [Önsel karşılaştırmasında](scan_priors_20261220.md) eski XYZ vektörleri birebir eşleşti. [120 satırın eksik beş türü ve L4](scan_shared_20261220.md) ile [LION işlem tekrarı](scan_scd_20261220.md) sonraki kayıtlardır. İlk hareket sınırı varsayılan yapılmadı.
