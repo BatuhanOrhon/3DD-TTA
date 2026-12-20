@@ -1,0 +1,42 @@
+import numpy as np
+import pytest
+from knowledge.evidence.paired_final_20261220 import protocol as p
+
+
+def test_condition_is_terminal_unless_lion_confirms_source():
+    a=np.zeros((4,2,len(p.VIEWS),15),np.float32)
+    a[:,:,1,1]=1
+    a[:3,:,9,2]=1
+    a[3,:,9,1]=1
+    a[0,:,10:,1]=1
+    a[1,:,10:,2]=1
+    a[2,:,10:,3]=1
+    pred,call=p.decisions(a)
+    assert pred[:,0,-1].tolist()==[1,2,2,1]
+    assert np.array_equal(pred[:,0],pred[:,1])
+    assert call[:,0].tolist()==[True,True,True,False]
+
+
+@pytest.mark.parametrize('ds',p.SETS)
+def test_complete_ids_and_timed_subset(ds):
+    n,c=p.SETS[ds]
+    labels=np.arange(n)%c
+    js=[]
+    blocks=[]
+    for start in range(0,n,p.BLOCK):
+        ix=np.arange(start,min(n,start+p.BLOCK))
+        t=np.isin(ix,p.selection(ds))
+        scores=np.zeros((len(ix),2,len(p.VIEWS),c),np.float32)
+        pred,call=p.decisions(scores)
+        b=dict(dataset=ds,kind='original',config='abc',ids=ix,labels=labels[ix],keys=ix,timed=t,
+               logits=scores,pred=pred,call=call,poses=np.zeros((len(ix),2)),seconds=1,peak=1,
+               ms=np.ones((t.sum(),2,6)),standalone=pred[t],standalone_calls=call[t])
+        p.validate(b,ds,'original',start,labels,'abc')
+        blocks.append(b)
+        js.extend(ix[t])
+    assert sorted(js)==sorted(p.selection(ds)) and len(set(js))==16
+    rows=p.report(blocks,ds,['original'],'test')
+    assert len(rows)==12 and all(r['n']==n and r['b1_n']==16 for r in rows)
+    b['keys']=ix+1
+    with pytest.raises(AssertionError):
+        p.validate(b,ds,'original',start,labels,'abc')
