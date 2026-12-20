@@ -23,3 +23,48 @@
 [Run] 32 gözlemde H5 kimlikleri, etiketler, anahtarlar, fiziksel girdi, gözlem ve ara değerleme çıktılarının özetleri aynı. İlk sekiz görünüm ve üç ara değerleme kontrolünün 1.056 skor vektörü birebir aynı. Üçer çekimin 96'sında da ilk ayrışma küresel gizil temsilde gözlendi. Yerel temsil, çözülmüş VAE ve geç noktaların özetleri de farklı. VAE'nin 288 sınıf kararının hepsi eşit. LION'un üç geç olasılığını ortalayan 288 son kararın beşi farklı. CurveNet üçüncü çekim 28 → 27, DGCNN ilk çekim 23 → 23, üçüncü 26 → 27 doğru. PointNeXt değişmedi. Başlık ve çekimler birlikte net fark sıfır olsa da kaymalar birbirini götürüyor. Dönüş kabulleri aynı, en büyük açı farkı 0,0411°. En büyük ham logit farkı 1,6539. Tekrar sapmasını farklı GPU'lara bağlamak için kanıt yok. [Sayısal tanı planı](scan_voxel_20261220.md).
 
 [Code/Plan, 01.18 UTC] İlk ek koşulun son bloğu gelmeden analiz ayrıldı. Asıl beş türün 600 kararı aynı çalıştırmada üretildi. Birincil hesap yalnız bu kayıttan yapılacak. B ile ortak 10 tür hesabı eşlik koşulunu geçemedi. Varsayılan denetimde `joint_tables` aynı eşitliği aramaya devam eder. `--descriptive` ile önceki denetimin neden başarısız olduğu açıkça kaydedilir. Değişen LION kararları ve çekim özetleri, ayrı olarak betimsel duyarlılık hesabı, ilk beş tür için ise yalnız yeni puanlar verilir. Önceki kaynak, XYZ, ortak FPS ve ara değerleme eşliği zorunludur. İlk 32 Rotation satırını seçici olarak değiştirip ana bulgu üretme.
+
+## 01.40 UTC · Beş koşulun sonucu
+
+[Run] [Yeni beş koşulun eşli farkları](evidence/scan_shared_20261220/paired.csv) · [Türler](evidence/scan_shared_20261220/per_corruption.csv) · [Özet](evidence/scan_shared_20261220/summary.csv) · [Geometri](evidence/scan_shared_20261220/geometry.csv). Tek çalıştırmada 120 satır × 5 koşul. Ortak örneklemede yüzde doğruluk ve yüzde puan farkı. Çekimler doğruluk üzerinden ortalandı. Aralıklar aynı satırın beş koşulunu ve üç çekimini bir arada tutar. İlk 32 kontrol gözlemi bu tabloya girmedi.
+
+| Başlık | Kaynak | Ortak kaynak | Ara değerleme | VAE | XYZ | LION | LION − XYZ, %95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CurveNet | 82,83 | 82,17 | 83,50 | 83,50 | 82,17 | 82,06 | −0,11 [−2,00, +1,83] |
+| DGCNN | 78,83 | 78,17 | 82,11 | 81,00 | 76,83 | 77,06 | +0,22 [−2,44, +3,11] |
+| PointNeXt | 81,00 | 82,00 | 81,94 | 81,39 | 78,67 | 78,78 | +0,11 [−2,28, +2,61] |
+
+[Run] Birincil CurveNet sonucunda XYZ ortak kaynağın 31 doğrusunu kaybetti ve 31 yanlışı düzeltti. LION ortalama 21,33 doğru kaybetti ve 20,67 yanlışı düzeltti. Üç çekimin farkı +0,50, −0,67 ve −0,17 puan. Düşük kaynak kaybı tek başına daha yüksek doğruluk getirmedi. Başarı koşulu karşılanmadı.
+
+| CurveNet, her koşulda 120 karar | Ortak kaynak | XYZ | LION | LION − XYZ, puan |
+|---|---:|---:|---:|---:|
+| Background | 31 | 49 | 36,33 | −10,56 |
+| Shear | 116 | 113 | 116,33 | +2,78 |
+| Cutout | 115 | 111 | 113,33 | +1,94 |
+| Density | 113 | 106 | 107,67 | +1,39 |
+| Density Increase | 118 | 114 | 118,67 | +3,89 |
+
+[Run/Inference] Background'da XYZ 24 düzeltme ve 6 kayıp, LION 12,33 düzeltme ve 7 kayıp verdi. Fark −10,56 [−17,50, −3,61] puan. Başlıca neden daha az yanlışın düzeltilmesi. Diğer dört türdeki 12 net doğru avantajı Background'daki ortalama 12,67 doğru farkını kapatmadı. LION eksi VAE beş türde CurveNet −1,44 [−3,22, +0,17], DGCNN −3,94 [−5,89, −2,06], PointNeXt −2,61 [−4,72, −0,61]. Son iki aralık ikincil. Çoklu karşılaştırma düzeltmesi yok.
+
+### Ortak on koşulun duyarlılık hesabı
+
+[Run/Open] [Tekrar farkları](evidence/scan_shared_20261220/control.json) · [Tek tek karar sayımları](evidence/scan_shared_20261220/control.csv) · [Betimsel tablo](evidence/scan_shared_20261220/sensitivity.csv). Bu özetin 60 satırı ilk önsel koşusundan. 120 satır için önceki Rotation ve dört gürültü koşuluna yalnız beş eksik tür eklendi. LION eşlik denetimi geçmediği için ikincisini yalnız duyarlılık hesabı olarak oku. Ortak kaynak, XYZ ve LION doğrulukları yüzde. Diğer altı türün farkı LION eksi XYZ, puan.
+
+| Grup | Başlık | Ortak kaynak, 10 | XYZ, 10 | LION, 10 | Diğer 6, fark |
+|---|---|---:|---:|---:|---:|
+| 60 | CurveNet | 73,83 | 84,83 | 83,72 | +2,87 |
+| 120 | CurveNet | 74,08 | 84,92 | 83,75 | +1,57 |
+| 60 | DGCNN | 76,83 | 83,17 | 81,61 | −0,93 |
+| 120 | DGCNN | 76,50 | 82,08 | 81,44 | +1,02 |
+| 60 | PointNeXt | 65,67 | 78,00 | 76,11 | +1,67 |
+| 120 | PointNeXt | 65,17 | 78,50 | 75,39 | +1,44 |
+
+[Inference] Bu altı tür Rotation ve yukarıdaki beş koşul. Üç deformasyon, Occlusion ve LiDAR burada yok. İki grubun 10 tür sonuçları 15 tür testiyle veya birbirleriyle birleştirilmemeli. Üç başlıkta iki grupta da 10 tür ortalaması XYZ lehine. CurveNet'te ayrı 120 satırın altı türünde LION'un XYZ'ye avantajı +1,57 [−0,37, +3,61] puan. Rotation çıkarıldığında −0,11 puan. Bu yüzden dönüşe özgü daha iyi korumayı genel fayda sayma.
+
+### Kanıt ve yeniden sayım
+
+[Run] [Makbuz](evidence/scan_shared_20261220/receipt.json). 01.11.33–01.40.09 UTC, 28 dk 36 sn, yaklaşık 4,57 CU. Bakiye 438,16 → 433,35 CU. 20 ölçüm bloğu 1.578,68 sn, 41.400 skor vektörü. Kontrol 80,07 sn, 2.208 ayrı vektör. Ölçüm tepesi 3.046,78 MiB. Yedi çıktı, 65 girdi ve 29.673.148 bayt. SHA-256 `ba5506e6b3979a97e84b3568746e5f63bf7fe89d01c653667e995964e5df34b1`. Yerel `result/scanobjectnn_c/scan_shared_20261220/20261220T005200Z_scan_shared.zip`. Drive `MyDrive/thesis/result/scan_shared_20261220/archives/20261220T005200Z_scan_shared_ba5506e6b3979a97e84b3568746e5f63bf7fe89d01c653667e995964e5df34b1.zip`.
+
+[Code/Run] Kökten bu arşiv, [önsel arşivi](evidence/scan_priors_20261220/receipt.json) ve [A100 referansı](evidence/scan_guard_20261220/receipt.json) ile `SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_adapt_20261220.audit shared` ilk denetimde 576 izden 384'ü farklı olduğu için durur. Bu sonuç korunuyor. `SCAN_DEV_PANEL=repeat python -m knowledge.evidence.scan_adapt_20261220.audit shared --descriptive` ayrı beş türü, farkları ve duyarlılık hesabını yeniden üretir. Yedi türetilen kayıt birebir geçti. Ayrı SciPy sayımında 420 tür satırı, 144 birincil ve yardımcı karşılaştırma ile 720 betimsel satır, CurveNet için tam sayı aralıkları doğrulandı.
+
+[Decision] Beş koşulda genel LION üstünlüğü desteklenmedi. Aynı çalıştırmanın içindeki B ve C karşılaştırmalarını ayrı raporla. [Aynı A100'de sayısal tanı](scan_voxel_20261220.md) çözülmeden arşivleri aynı gizil yörüngeyi verdiği varsayımıyla birleştirme. Bu kontrolün sonucu ne olursa olsun 120 satır dış doğrulama sayılmaz.

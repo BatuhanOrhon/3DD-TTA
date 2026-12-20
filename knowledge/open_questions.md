@@ -2,7 +2,10 @@
 
 - [x] [Yerel mesafe sınırı](scan_guard_20261220.md). CurveNet'te 60 satırda temiz kayıp 1 → 0, Rotation kaybı 5 → 3, diğer 11 türde +2,27 puan. Dört gürültüde −3,33 puan. Başarı koşullarının biri karşılanmadı. Üç tohumlu A100 referans tekrarı bu nedenle açılmadı.
 - [x] [Background ve ayrı Rotation satırları](evidence/scan_guard_20261220/paired.csv). Background'da ilk ve son sınıf geçişleri 60 satırda sayıldı. Ayrı 120 satırda Rotation için 94 → 103 doğru, kaynak 108. İlk tahmin ve son karardaki hatalar kısmen örtüşüyor.
-- [ ] [Çakışma ve eşli önsel kontrolü](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı). Eğitim nesne ve sahnelerini ayır. Aynı fiziksel taramada XYZ ve LION'u dondurulmuş üç başlıkla eşleştir. Girdi ile yalnız kodlama ve çözme işlemi arasındaki kaybı da ölç. 581 tarihsel testine, saklı aktarımlara veya P1'e henüz dönme.
+- [x] [Aynı hareket toplamında nokta seçimi](scan_adapt_20261220.md). CurveNet yerel eksi sabit nesne ağırlığı +0,67 [−0,33, +1,67] puan. Yerel ayırmanın katkısı gösterilemedi.
+- [x] [H5 çakışması ve kaynak kökeni](evidence/scan_priors_20261220/overlap.json). Girdi sırasından bağımsız tam nokta kümesi çakışması sıfır. Ham listelerde ortak 230 sahne var. İki eğitim panelinin satırları ayrık.
+- [x] [Ortak gözlemde XYZ ve LION](scan_priors_20261220.md). Üç başlık, yalnız ara değerleme, yalnız VAE ve ortak FPS kontrolleri tamamlandı. CurveNet diğer 11 türde LION − XYZ +1,82 [0,00, +3,79]. İlk kayıtlı başarı koşulu sağlanmadı.
+- [ ] [Dış gerçek tarama kanıtı](plans/submission_20261218.md#sonraki-çalışma-için-başlangıç-talimatı). 1.083 ham adayın H5 satırlarına güvenilir eşlemesini veya kimlikleri bağımsız yeni bir gerçek tarama kaynağını araştır. Kaynak başlıklarının eğitiminde görülmüş olabilecek satırları bağımsız doğrulama sayma. 581 tarihsel testini, saklı dört PointDA yönünü ve P1'i yöntem kilitlenene kadar kapalı tut.
 
 ## 19 Aralık 2026 · İlk tahmin deneyi
 

@@ -1,0 +1,102 @@
+{
+  "sha": "a4a8bba97b2947214654fa346f16ef0a04ff4c005a65600aa55343e947ed1aaf",
+  "source": "7276cc18259d30beeae5e21f84e94be1397e1d6f",
+  "run_id": "20261220T005200Z_scan_shared",
+  "launcher": "launch_shared_a4a8bba97b2947.py",
+  "launch_sha": "210f318d3080aeab9e131681d13175e8e4eb2629595d93eab7b2b5329b99ece1",
+  "entry": "86a4b49891474291b71a8bd0efc9c27bef0c5ef236db99116c75866741f391ec",
+  "deadline": 1797734700,
+  "sha256": "ba5506e6b3979a97e84b3568746e5f63bf7fe89d01c653667e995964e5df34b1",
+  "bytes": 29673148,
+  "local": "result/scanobjectnn_c/scan_shared_20261220/20261220T005200Z_scan_shared.zip",
+  "drive": "MyDrive/thesis/result/scan_shared_20261220/archives/20261220T005200Z_scan_shared_ba5506e6b3979a97e84b3568746e5f63bf7fe89d01c653667e995964e5df34b1.zip",
+  "boot": "6a32a600-3068-4ca9-a586-60a618a742aa",
+  "session": "tta-scan-adapt-a100-20261219-r1",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.1.2+cu121",
+  "cuda": "12.1",
+  "data": {
+    "completion": "3ab0638eaa7d77c781f58c85f5405af3b4fbe0888560221d6e67cdafbf01bf9f",
+    "pilot": "5e1e6e63ab9667a9180e64a92500b7a41436a222a2d0b7a33350835f82cd7612",
+    "repeat": "fb3fef671168edf655288ebf143b08a463b8ff0474ab1cb67aee29c60bc706b4"
+  },
+  "states": [
+    "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+    "e89d524b98aca51ed328284126982dee3ec9b0e33ef17efe0003c4e9500be97e",
+    "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+    "1e82dac461d7da0d3c3958da2211ab8e434deab96897fe0ddc9cf28ae85e3367",
+    "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+    "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e"
+  ],
+  "parent": "c5a3fe82c2c67017a69a929acb52f5dd58045c7de18f3f666d95940e274d53ef",
+  "blocks": 20,
+  "observations": 600,
+  "root_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "git_patch_sha": "f2456e8dcac4721230edb82f96a637557fa835e0ced6b0af798d3c7b628fa864",
+  "source_overrides": {
+    "scripts/build_cuda_extensions_colab.sh": "bd2baffb888de47e14f4119bd69df999450fd6d26d2ea2898e73d03c816a3bb6",
+    "scripts/verify_colab_environment.py": "fea7ad9702caa1a13c58f2f4549705b57ab95ad9a1f3e262c22aa95beb5a3b3f"
+  },
+  "setup_sha": "52ea2f791cb7476c5fd958a9fee2d382962dc0a876b75d90e9bccabb6b18c6e9",
+  "score_vectors": 41400,
+  "block_seconds": 1578.6834876060057,
+  "peak_mib": 3046.77978515625,
+  "warmup_free": 31974686720,
+  "warmup_total": 42405855232,
+  "warmup_seconds": 16.778396138999597,
+  "entries": 65,
+  "outputs": {
+    "summary.csv": "edfe1b97962a115cac392134c6b9f9ae2a71126d406450bb194ea80fffcca637",
+    "per_corruption.csv": "69de5333d1ee9d30eba25cdc037cc0ad4ecd7a960a129f687220b1c036351928",
+    "paired.csv": "11e86d58599b76e4bf8d5f2228b070ab309e99706ff13b766b1579e060e8f6ce",
+    "geometry.csv": "0a8840016c250b2568dd6aea621bc1302a089107a1025c2ad4231b8da2fe36bb",
+    "sensitivity.csv": "030fa85fa195aba522ba6ffc11b14992278adf85fc26ca34fb292b6e8c4d8883",
+    "control.csv": "4ca588152491714a1922452ad0a7308ad1961e68d87e1a71797c483af933824f",
+    "control.json": "38aac42296a95a4980e703157a29109e4030b5aadf720e509603a9cac470420d"
+  },
+  "lion_grid": {
+    "indices": [
+      67,
+      58,
+      49,
+      40,
+      31,
+      22,
+      13,
+      5,
+      0
+    ],
+    "native": [
+      0.23149435222148895,
+      0.20201708376407623,
+      0.17277036607265472,
+      0.14370474219322205,
+      0.11475881189107895,
+      0.08583832532167435,
+      0.05673011392354965,
+      0.029988138005137444,
+      0.010001329705119133
+    ],
+    "target": [
+      0.23074958589555247,
+      0.20098093309753384,
+      0.1715932282194002,
+      0.14253715988945379,
+      0.11372745555339507,
+      0.08514146315053751,
+      0.05672474495502689,
+      0.028468933436032722,
+      0.0031622932402794123
+    ]
+  },
+  "control": {
+    "file": "repeat_rotation_00.npz",
+    "n": 32,
+    "peak_mib": 2932.47998046875,
+    "seconds": 80.06563240899959,
+    "vectors": 2208
+  },
+  "paired_parent": "a157cb14c382263e3c8e73558b268b88894a7e548baef483a5292980f870e746",
+  "lion_control": "failed_exact_parity",
+  "combined": "sensitivity_only"
+}
