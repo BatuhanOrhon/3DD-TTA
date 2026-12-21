@@ -10729,3 +10729,13 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run/Open, 21 Aralık 2026 04.45 UTC] [Temiz ModelNet40-C sınaması](paired_final_20261220.md#modelnet40-c-temiz-test-bölümü). 2.468 kimlik, d8c8238e. Koşullu iki ağda %89,87, CF30 %89,26 ve %89,55. Koşullu için iki veri kümesinin iki ağında da temiz farkın %95 alt sınırı −1 puandan yüksek. Bu, sonuçların temiz veride istatistiksel olarak daha yüksek olduğu anlamına gelmiyor. Bozuk ModelNet40-C başladı.
 
 [Run/Code/Open, 21 Aralık 2026 08.09 UTC] [r1 CLI bağlantı kaybı](paired_final_20261220.md#cli-bağlantı-kaybı-ve-aynı-oturumdan-izleme). 39149 sonlandı. Uzak 128991 aynı oturumda çalışıyor, 542 → 543 → 544 blok. Yalnız yerel aktarım süreci yenilendi. 59068 toplayıcı, 40218 raporlama. Drive ve çalışma durumu doğrulanmadan ikinci bir iş başlatma. ModelNet40-C'de üç koşul doğrulandı.
+
+[Run/Plan, 21 Aralık 2026 09.13 UTC] [r1 kaybı ve yeni L4](paired_final_20261220.md#r1-kaybı-ve-r2-kurtarma). CLI yedek günlük son 584 doğrulanmış blok ve 19 tam arşiv. Atama beklenmedik biçimde kayboldu, etkin makine sıfır, 336,26 CU. Önceki bütçe ve süre içinde kurtarma yapılacak.
+
+[Run/Open, 21 Aralık 2026 09.27 UTC] [İkinci L4 kurulumu](paired_final_20261220.md#r1-kaybı-ve-r2-kurtarma). Geçici kapasite hatalarının ardından 09.25.10 tek L4, tta-paired-final-l4-20261221-r2, gpu-l4-s-ut-asso1c0-n2chn4479uc1. Kurulum izleyicisi 61117. Hücre 1 ve aynı VM Conda bağlantısı geçti, hücre 2 çalışıyor. Önceki süre ve 210 CU üst sınırı geçerli. Kalan kurulum izni ve doğrulamalar olmadan değerlendirme devam etmeyecek.
+
+[Run/Open, 21 Aralık 2026 09.34 UTC] r2 ilk iki hücre ve aynı boot doğrulandı. Hücre 2'de yalnız ertelenebilir fastrlock. Üçüncü hücrede kullanıcı Google Drive izni bekleniyor. Sunucu ve 61117 kurulum süreci korunuyor.
+
+[Run/Open, 21 Aralık 2026 10.01 UTC] İlk Drive onayının süresi doldu. Aynı L4, aynı ilk iki hücre. [Yeni kullanıcı başlatmalı izin penceresi](paired_final_20261220.md#r1-kaybı-ve-r2-kurtarma), yerel süreç 62797, Terminal 62835, hücre 3 bekleniyor. Önceki hata kaydı ve oturum korundu.
+
+[Run/Open, 21 Aralık 2026 10.20 UTC] [Son durum ve iki ModelNet40-C türü](paired_final_20261220.md#modelnet40-c-ara-sonuçları-ve-son-durum). Drive izni beklenen r2 ataması da kayboldu. 0 etkin makine ve 333,85 CU. Kullanıcının Drive erişimi olmadan kurtarma tamamlanamıyor. 19 çift doğrulanmış ZIP ve en az 46 Impulse bloğu. ModelNet40-C Uniform ve Gaussian ortalaması PM %89,51 ve %89,57, yerel CF30 %87,95 ve %88,29. Kalan 13 tür açık, baseline seçilmedi.
