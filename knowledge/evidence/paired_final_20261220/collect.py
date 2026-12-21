@@ -102,10 +102,11 @@ def aggregate(plan,ds,parts):
     print('DATASET_RECOUNT_VERIFIED',ds,len(ordered),flush=True)
 
 
-def pending(log,rid):
+def pending(log,rid,remote=''):
     blocks={}
     archives={}
-    for line in log.splitlines():
+    # CLI heartbeats inflate its byte length. An overlapping Drive snapshot can be newer and smaller.
+    for line in (log+'\n'+remote).splitlines():
         fields=line.split()
         if not fields:
             continue
@@ -133,19 +134,18 @@ def watch(attempt):
     print('COLLECTOR_STARTED',os.getpid(),attempt,flush=True)
     while time.time()<plan['cutoff']+900:
         log=file.read_text(errors='replace')
-        if time.time()-file.stat().st_mtime>270 and time.time()-backup_time>300:
+        lost='RuntimeError: Connection was lost.' in log
+        if (lost or time.time()-file.stat().st_mtime>270) and time.time()-backup_time>300:
             backup_time=int(time.time())
             snapshot=PREP/('remote_'+str(backup_time)+'.log')
             get(plan['session'],plan['out']+'/attempts/'+attempt+'/stdout.log',snapshot)
             latest=snapshot.read_text(errors='replace')
-        if len(latest)>len(log):
-            log=latest
-        blocks,archives=pending(log,plan['run_id'])
+        blocks,archives=pending(log,plan['run_id'],latest)
         for (ds,k),info in archives.items():
             if k not in parts[ds]:
                 parts[ds][k]=collect(plan,ds,k,*info)
         for ds in p.SETS:
-            if len(parts[ds])==16 and ds not in complete and ('DATASET_VERIFIED '+ds+' ') in log:
+            if len(parts[ds])==16 and ds not in complete and ('DATASET_VERIFIED '+ds+' ') in (log+latest):
                 aggregate(plan,ds,parts[ds])
                 complete.add(ds)
         record=dict(run=plan['run_id'],attempt=attempt,at=time.time(),verified_blocks=len(blocks),
@@ -154,7 +154,7 @@ def watch(attempt):
         tmp=progress.with_suffix('.part')
         tmp.write_bytes(p.dump(record))
         tmp.replace(progress)
-        if len(complete)==2 and ('FINAL_MATRIX_VERIFIED '+plan['run_id']+' 48784') in log:
+        if len(complete)==2 and ('FINAL_MATRIX_VERIFIED '+plan['run_id']+' 48784') in (log+latest):
             marker=PREP/('exit_'+attempt+'.json')
             get(plan['session'],plan['out']+'/attempts/'+attempt+'/exit.json',marker)
             result=json.loads(marker.read_bytes())

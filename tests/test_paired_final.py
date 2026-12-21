@@ -16,6 +16,16 @@ def test_resume_counts_prior_and_new_archives_once():
         pending(log,'other_run')
 
 
+def test_shorter_drive_log_after_cli_disconnect():
+    first='BLOCK_VERIFIED modelnet impulse 0 32 70 0.45 1024 abc'
+    second=first.replace(' 0 32 ',' 32 32 ')
+    cli=first+'\n'+('2026-12-21T08:05:56Z '+first+'\n')*3
+    remote=first+'\n'+second+'\nARCHIVE_VERIFIED modelnet impulse test_modelnet_impulse.zip xyz 42'
+    assert len(remote)<len(cli)
+    blocks,archives=pending(cli,'test',remote)
+    assert sum(blocks.values())==64 and ('modelnet','impulse') in archives
+
+
 def test_condition_is_terminal_unless_lion_confirms_source():
     a=np.zeros((4,2,len(p.VIEWS),15),np.float32)
     a[:,:,1,1]=1

@@ -134,3 +134,26 @@
 python -B knowledge/evidence/paired_final_20261220/audit.py scan r1
 python -B -m knowledge.evidence.paired_final_20261220.plot scan
 ```
+
+## ModelNet40-C temiz test bölümü
+
+[Run, 21 Aralık 2026 04.45 UTC] [Temiz farklar](evidence/paired_final_20261220/modelnet_clean.csv) · [Arşiv makbuzu](evidence/paired_final_20261220/modelnet_clean_receipt.json). 78/78 blok, 2.468 nesne, 29.616 karar. Ham result/modelnet40_c/paired_final_20261220/20261220T182000Z_paired_final_modelnet_original.zip, 8.007.868 bayt, SHA-256 d8c8238ef8e1ca8e784d572f052a8d524d114827e5ff0b93b61b3422452b9bd5. VM ve Drive kopyaları doğrulandı. Blok süreleri toplamı 5.418,49 sn. r1 348,31 CU ve 2,73 CU/saat. Uniform başladı.
+
+| Temiz test, % | DGCNN | CurveNet |
+|---|---:|---:|
+| Ham kaynak | 89,87 | 89,95 |
+| CF30 | 89,26 | 89,55 |
+| Eşlenmiş D | 89,18 | 89,10 |
+| Sıfır XYZ PM | 88,98 | 88,65 |
+| Sıfır XYZ t0 | 88,53 | 88,53 |
+| Koşullu XYZ t0 + LION G | 89,87 | 89,87 |
+
+[Run/Inference] Koşullu eksi CF30 +0,61 [−0,12, +1,38] ve +0,32 [−0,49, +1,13] puan. İkisi de önceden seçilen −1 puan alt sınırını geçti. Aralıklar sıfırı içeriyor. Kaynağa göre DGCNN ile aynı doğru sayısı, CurveNet'te iki doğru daha az. LION çağrıları 192 ve 214, t0'a göre net +33 ve +33 doğru. Zaman örneklerinde 5 ve 4 çağrı. CF30 16 ek tekrarın 2'sinde DGCNN kararı farklı. Kalan kararlar aynı. Sıfır XYZ PM ve t0 için CF30 fark alt sınırı her iki mimaride −1'in altında. 15 bozulma ve hız sonuçları açık.
+
+## CLI bağlantı kaybı ve aynı oturumdan izleme
+
+[Run, 21 Aralık 2026 08.07 UTC] tta-scan-preserve-l4-20261220-r1, gpu-l4-s-ass1a0-uqbj3fv12f51 ve iki çekirdek aynı. 339,22 CU, 2,73 CU/saat. Yerel CLI 39149 çıkış 1, Connection was lost. run_r1.log son doğrulaması ModelNet40-C Impulse başlangıç 96, 542 blok. CLI durum bilgisi IDLE gösterse de asıl çekirdek 2a408db82ef6 meşgul. Aynı oturuma CLI üzerinden attempts/r1/pid.txt ve stdout.log indirmeleri 08.07.24 ve 08.08.46 UTC'de sabit PID 128991 ile 543 ve 544 blok verdi. Uzak çalışmanın sürdüğü doğrulandı. Yeni çalışma, GPU veya hücre açılmadı. Yerel incelemeler result/preparation/paired_final_20261220/inspect_r1_20261221T080724Z/ ve inspect_r1_20261221T080846Z/.
+
+[Code/Run] Yerel CLI günlüğü yinelenen durum satırlarıyla 256.661 bayt, daha ilerideki Drive günlüğü 89.212 bayt. Yedek kopyayı dosya uzunluğuyla seçmek ilerlemeyi gizliyordu. [Toplayıcı](evidence/paired_final_20261220/collect.py) artık çalışma anahtarı ve blok/koşul kimliğiyle birleştiriyor. 542+543 kayıttan 543 farklı blok ve 19 arşiv doğrulandı. Yalnız bu görevdeki yerel dosya toplayıcı 39595, 08.08 UTC'de yenisiyle değiştirildi. Yeni PID 59068. Aynı günlük ve kilitle python -B -u knowledge/evidence/paired_final_20261220/collect.py r1. Yerel raporlama 40218 sürüyor. Son durum için remote_*.log içindeki en yeni uzak günlük görüntüsüne ve progress_r1.json dosyasına bak. Aktarım üç yüz saniyeden biraz uzun aralıklarla yapılıyor. Bir VM kesintisi veya yeni atama olmadı.
+
+[Run/Open] 19 arşivde 16 Scan koşulu, ModelNet temiz ve Uniform 34b910d2 ile Gaussian c621264d doğrulandı. ModelNet Uniform'da DGCNN ve CurveNet için PM %88,98 ve %89,47, CF30 %87,84 ve %88,65. Gaussian'da PM %90,03 ve %89,67, CF30 %88,05 ve %87,93. Impulse sürüyor. Kalan koşulları tamamlamadan birincil karşılaştırmayı yorumlama.

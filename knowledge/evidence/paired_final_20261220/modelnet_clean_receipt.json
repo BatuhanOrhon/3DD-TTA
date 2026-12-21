@@ -1,0 +1,12 @@
+{
+  "blocks": 78,
+  "bytes": 8007868,
+  "dataset": "modelnet",
+  "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_modelnet_original.zip",
+  "kind": "original",
+  "local": "result/modelnet40_c/paired_final_20261220/20261220T182000Z_paired_final_modelnet_original.zip",
+  "n": 2468,
+  "name": "20261220T182000Z_paired_final_modelnet_original.zip",
+  "run": "20261220T182000Z_paired_final",
+  "sha256": "d8c8238ef8e1ca8e784d572f052a8d524d114827e5ff0b93b61b3422452b9bd5"
+}
