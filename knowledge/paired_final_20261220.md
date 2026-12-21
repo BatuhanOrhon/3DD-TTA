@@ -79,3 +79,58 @@
 [Run] 16 zamanlı örnekte LION 6 ve 8 kez çağrıldı. PM'nin CF30'a göre ortalama hız oranları 3,21× ve 2,48×, koşullu yöntemin 1,28× ve 0,86×. İki mimaride de CF30 ikinci geçişinde bir doğru kaybedildi. Kalan yöntemlerin zamanlı tekrarlarında sınıf değişmedi. Koşullu p95 DGCNN 1151,45 ms, CurveNet 1529,20 ms. CF30 p95 sırasıyla 737,56 ve 870,30 ms. Süre örneği küçük.
 
 [Open] Gaussian ilk bloğu geçti. İki koşul 1.162 girdi ve 13.944 ana karar içeriyor. İki koşulun ortalama hesap maliyeti 2,55 sn/girdi. Tüm girdiler bu hızda olsaydı 34,6 saat gerekirdi. Nokta sayısı, LION çağrıları ve ikinci kümenin farklı olması nedeniyle 34–60 saatlik aralık korunuyor. Ne birincil yöntem değişti ne de nihai baseline kararı verildi.
+
+## Dört gürültü türünde genelleme
+
+[Run, 20 Aralık 2026 21.41 UTC, Türkiye 21 Aralık 00.41] [Ara sonuçlar](evidence/paired_final_20261220/scan_noise4.csv) · [Dört arşiv ve kimlikleri](evidence/paired_final_20261220/scan_noise4_receipts.json). Uniform, Gaussian, Impulse ve Upsampling kümesi [önceki analizdeki](evidence/scan_mean_20261220/analysis.py) noise4. Her koşulda 581 aynı test nesnesi, toplam 2.324 karar/yöntem/ağ, hız için 16 kimliğin dörder görünümü. 76 blok, 4 ZIP, iki kopya doğrulandı. Ham veri result/scanobjectnn_c/paired_final_20261220/ altında. Tek çıkarım tohumu. Dört görünümü birlikte tutarak 581 nesne üzerinde 10.000 eşli bootstrap çekimi (20261227). Bozuk 15 türün birincil sonuç tablosu bekleniyor.
+
+| Yöntem | DGCNN % | CurveNet % | DGCNN ms | CurveNet ms |
+|---|---:|---:|---:|---:|
+| Ham kaynak | 53,18 | 43,50 | 5,92 | 198,01 |
+| Yerel CF30 | 68,98 | 68,50 | 1011,42 | 1206,09 |
+| Eşlenmiş D | 58,73 | 55,98 | 321,20 | 509,53 |
+| Sıfır XYZ PM | 70,31 | 70,74 | 322,64 | 508,06 |
+| Sıfır XYZ t0 | 68,80 | 69,58 | 305,15 | 497,99 |
+| Koşullu XYZ t0 + LION G | 65,62 | 66,14 | 588,44 | 1204,95 |
+
+[Run/Inference] Aynı PM okumasında rastgele ek başlangıcı kaldırmanın D'ye göre farkı DGCNN +11,57 [9,25, 13,86] ve CurveNet +14,76 [12,22, 17,21] puan. Yerel CF30'a karşı PM +1,33 [−0,22, +2,97] ve +2,24 [+0,30, +4,17] puan. PM hız oranları 3,13× ve 2,37×. Temizde PM eksi CF30 alt sınırları −3,79 ve −2,75. Dolayısıyla önceden seçilmiş −1 puanın üstünde kalmayı gösteremedi. Hız ve doğruluk hedeflerini karşılayan nihai aday henüz yok.
+
+[Run/Inference] Koşullu eksi CF30 −3,36 [−5,16, −1,59] ve −2,37 [−4,35, −0,43] puan. DGCNN'de 885 LION çağrısında t0'a göre 47 düzeltme ve 121 kayıp, CurveNet'te 1.049 çağrıda 39 düzeltme ve 119 kayıp. Zaman ölçümlerinde 19/64 ve 29/64 çağrı. CF30 ikinci geçişte 4/64 ve 5/64 farklı karar verdi. Diğer kolların tüm tekrarlı kararları aynı.
+
+[Inference] [Önceki 384 eğitim nesnesinde](evidence/scan_preserve_20261220/cf_estimates.csv) aynı dört türde PM'nin yerel CF30'a farkı sırasıyla +1,41 ve +0,76 puandı. PM'nin iki ağdaki yönü teste taşındı. Önceki koşullu yöntemin farkı bu dört türde −1,27 ve −4,29, kalan 11 türde ise +3,31 ve +2,93 puandı. Eğitim paneli tabakalı ağırlık ve farklı yürütme düzeni kullandı. Sonuçlar bağımsız tekrar veya nedensel aktarım kanıtı sayılmaz. Tüm bozulmalar ve ModelNet40-C tamamlanmadan seçim yapılmayacak.
+
+[User report/Open] Kullanıcı ModelNet40-C kapsamını teyit etti ve aynı planla devam edilmesini istedi. Tek L4 çalışmasında Scan tamamlanınca ModelNet40-C 2.468 × 16 giriş otomatik sırada. Aynı altı yöntem ve iki ağ, veri kümesine özgü dondurulmuş 40 sınıflı ağırlıklar. Background çalışıyor.
+
+## ScanObjectNN-C tamamlandı
+
+[Run, 21 Aralık 2026 03.11 UTC] [Özet](evidence/paired_final_20261220/scan_summary.csv) · [Türler](evidence/paired_final_20261220/scan_per_corruption.csv) · [Eşli farklar](evidence/paired_final_20261220/scan_paired.csv) · [Süre duyarlılığı](evidence/paired_final_20261220/scan_timing.csv) · [16 arşiv makbuzu](evidence/paired_final_20261220/scan_receipts.json). 304 blok, 581 test taramasının her birinde 15 bozulma ve temiz, 9.296 girdi, 111.552 ana karar, 3.072 ayrı B1 zamanlaması. Tüm ZIP'ler result/scanobjectnn_c/paired_final_20261220/ içinde. Toplam 28.457.819 bayt, her birinin SHA-256 özeti VM ve Drive ile aynı. 30.725,24 sn blok hesap süresi, en yüksek ayrılmış GPU belleği 1.178.052.096 bayt. DATASET_VERIFIED scan 9296 ve DATASET_RECOUNT_VERIFIED scan 304. Drive tabloları yerel hesapla uyuştu. Tek tohum, sınıflandırıcı ve nesne eşlemeli yerel CF30, önceki test erişimleri ve seçilen üç aday için çoklu karşılaştırma sınırlamaları geçerli.
+
+| Yöntem | DGCNN bozuk % | Temiz % | B1 ms | CurveNet bozuk % | Temiz % | B1 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Ham kaynak | 55,07 | 77,28 | 5,24 | 53,08 | 78,83 | 216,76 |
+| CF30 | 57,51 | 75,04 | 815,09 | 57,84 | 75,22 | 1029,03 |
+| Eşlenmiş D | 52,04 | 70,57 | 262,24 | 51,43 | 72,12 | 469,31 |
+| Sıfır XYZ PM | 58,28 | 74,01 | 262,26 | 58,55 | 75,22 | 467,81 |
+| Sıfır XYZ t0 | 57,91 | 75,22 | 250,73 | 58,67 | 75,73 | 463,74 |
+| Koşullu XYZ t0 + LION G | **58,57** | **77,97** | 514,95 | **59,12** | 77,11 | 1014,76 |
+
+[Run] **Önceden belirlenen karşılaştırma.** Her nesne tüm 15 türüyle birlikte 10.000 kez eşli yeniden örneklendi. Koşullu eksi CF30, DGCNN +1,06 [+0,09, +2,05] ve CurveNet +1,27 [+0,23, +2,32] puan. 8.715 karar içinde 637 düzeltme ve 545 kayıp ile 663 düzeltme ve 552 kayıp. Temizde +2,93 [+0,34, +5,51] ve +1,89 [−0,52, +4,48]. İki ağ da temiz koruma ölçütünü karşılıyor. Ham kaynağa göre temizde +0,69 ve −1,72 puan. Bozulmuş girdilerde ham kaynağa göre +3,50 ve +6,04 puan.
+
+[Run/Inference] Aynı PM okumasında rastgele ek başlangıcın kaldırılması eşlenmiş D'ye göre DGCNN'de +6,24 [+4,75, +7,75], CurveNet'te +7,13 [+5,61, +8,62] puan getirdi. Sıfır XYZ PM ve sıfır XYZ t0 için CF30'a karşı bozuk doğruluk aralıkları iki ağda da sıfırı içeriyor. Koşullu ile PM arası farklar +0,29 [−0,49, +1,08] ve +0,56 [−0,20, +1,34]. Koşullu ile t0 arası +0,65 [0,00, +1,30] ve +0,45 [−0,15, +1,06]. İlk alt sınırdaki yaklaşık 1,7 × 10⁻¹⁶ sayısal yuvarlamayı sıfır değerlendir. Koşullu en yüksek gözlenen doğruluğu sağlıyor. Bu sonuç tek başına LION eklemenin sıfır XYZ kollarını kesin geçtiğini göstermiyor.
+
+![15 bozulma ve temiz testte doğruluk farkları](evidence/paired_final_20261220/scan_difference.png)
+
+[Run/Inference] İlk dört gürültü türünde koşullu kural, t0'a göre 74 ve 80 doğru kaybetti. Kalan 11 türde DGCNN 259 düzeltme ve 128 kayıp, CurveNet 246 düzeltme ve 127 kayıp. Bu grupta koşullu eksi CF30 +2,66 ve +2,60 puan. Geçerli 15 tür toplamında t0'a göre net +57 ve +39 doğru. Density'de CF30 karşısında +8,95 ve +8,61 puan kazanırken Background'da −5,68 ve −7,06 puan kaybediyor. Occlusion ve LiDAR'da tüm yöntemlerin doğruluğu %13'ün altında. Koşullu kural, bozulma türünü kullanmadı. Ayrıntılar kaybı anlamak için, testte tür bazında bir yöntem seçilmeyecek.
+
+[Run] CF30 tekrarlarında her iki ağda da 17/240 karar değişti. DGCNN net +1, CurveNet net −3 doğru. Diğer yöntemlerde değişiklik yok. Bozukta koşullu LION çağrısı DGCNN 2.807/8.715, CurveNet 2.939/8.715. Zamanlananlarda oranlar 67/240 ve 69/240. LION çağrılarının zaman örnekleminde daha seyrek olması hız tahminini iyimser yapabilir.
+
+[Run/Inference] Ortalama B1 hız oranı DGCNN 1,58× ve CurveNet 1,014×. Koşullu yöntem sırasıyla 175/240 ve 171/240 ölçümde hızlı. p95, DGCNN 1857,23 → 1206,53 ve CurveNet 2262,22 → 2321,04 ms. Ek duyarlılık kontrolünde zamanlanan 16 nesneyi, her nesnenin 15 türünü koruyarak 10.000 kez eşli yeniden örnekledik. Tohum 20261227. Oranların %95 aralığı 1,34–1,91 ve 0,94–1,09. Saf XYZ kolları her iki ağda 240/240 ölçümde CF30'dan hızlı. PM 3,11× ve 2,20×, t0 3,25× ve 2,22×. Zaman güven aralıkları açıklayıcı, ön kayıtta karar eşiği olarak yalnız ortalama vardı.
+
+[Decision/Open] **Koşullu yöntem ScanObjectNN-C'de üç ön ölçütü de iki mimaride sayısal olarak geçti.** CurveNet'te hız artışı belirsiz ve p95 daha yüksek. DGCNN'de ölçülen hız avantajı daha güvenilir. Genelleme kazanımı bu Scan protokolünde var. Tek tohum, belirli sınıflandırıcı ağırlıkları ve 16 nesnelik süre örneği bütün gerçek tarama alanlarına genelleme iddiasını sınırlar. ModelNet40-C tarafı aynı r1 içinde 03.11 UTC öncesinde ısınma ve ilk bloğu geçti. Son karar için orada da aynı ölçütleri uygula. Yerel tek oylu CF30'un tüm CloudFixer raporlarıyla eşdeğer olduğu varsayılmayacak.
+
+[Code] [Arşiv denetimi](evidence/paired_final_20261220/audit.py) özgün deneme planı ve etiketler, doğrulanmış ZIP ve recount/ sonuçları yerindeyken yeniden çalıştırılabilir. Grafik doğrulanmış CSV'lerden üretilir.
+
+```sh
+python -B knowledge/evidence/paired_final_20261220/audit.py scan r1
+python -B -m knowledge.evidence.paired_final_20261220.plot scan
+```

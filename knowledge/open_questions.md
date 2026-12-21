@@ -2,7 +2,8 @@
 
 - [x] [Ön kayıt ve ilk çalışma](paired_final_20261220.md). 139 Drive parçası, 34 dizi, sınıflandırıcı ve önsel kontrolleri, ısınma ile ilk bloğun bağımsız kararı doğrulandı.
 - [x] [581 temiz Scan test nesnesi](paired_final_20261220.md#scanobjectnn-c-temiz-test-bölümü) tamamlandı. Koşullu yöntem CF30'a göre temiz veri sınırını iki mimaride de karşıladı. CurveNet ham kaynak karşısında −1,72 puan.
-- [ ] İki veri kümesi, her birinde 16 koşul, toplam 1.552 blok. Her arşivi doğrula. Her ağ ve veri kümesinde CF30 doğruluk farkı, temiz koruma, kaynak farkı, B1 süre, p95 ve bağımsız tekrar sapmasını raporla. Yöntem seçimini tam sonuçtan önce sabit tut.
+- [x] [ScanObjectNN-C tam 304 blok](paired_final_20261220.md#scanobjectnn-c-tamamlandı). Koşullu ilgili üç ölçütü karşıladı. CurveNet ortalama hız artışı zayıf, p95 yükseldi. Önceki ilk dört tür sonucu tam ortalamayı temsil etmedi.
+- [ ] ModelNet40-C kalan 1.248 blok, 16 arşiv, tam sayım ve hız. İki kümede 1.552 bloğu, bitişi ve kaynakları doğrula. Sonuçlar başka bir yöntemi desteklese de birincil karşılaştırmayı değiştirme.
 
 ## 20 Aralık 2026 18.02 UTC · DGCNN ile karar
 

@@ -1,0 +1,50 @@
+[
+  {
+    "blocks": 19,
+    "bytes": 1785793,
+    "dataset": "scan",
+    "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_scan_uniform.zip",
+    "kind": "uniform",
+    "local": "result/scanobjectnn_c/paired_final_20261220/20261220T182000Z_paired_final_scan_uniform.zip",
+    "n": 581,
+    "name": "20261220T182000Z_paired_final_scan_uniform.zip",
+    "run": "20261220T182000Z_paired_final",
+    "sha256": "948ec0063b6d371758c51656b38bb25e982d99de460d541733a5b4751323503c"
+  },
+  {
+    "blocks": 19,
+    "bytes": 1798310,
+    "dataset": "scan",
+    "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_scan_gaussian.zip",
+    "kind": "gaussian",
+    "local": "result/scanobjectnn_c/paired_final_20261220/20261220T182000Z_paired_final_scan_gaussian.zip",
+    "n": 581,
+    "name": "20261220T182000Z_paired_final_scan_gaussian.zip",
+    "run": "20261220T182000Z_paired_final",
+    "sha256": "6622293f736296dc294ea22a05924eb2475233292d6b5354fc73fb6bb9dc4c5e"
+  },
+  {
+    "blocks": 19,
+    "bytes": 1784780,
+    "dataset": "scan",
+    "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_scan_impulse.zip",
+    "kind": "impulse",
+    "local": "result/scanobjectnn_c/paired_final_20261220/20261220T182000Z_paired_final_scan_impulse.zip",
+    "n": 581,
+    "name": "20261220T182000Z_paired_final_scan_impulse.zip",
+    "run": "20261220T182000Z_paired_final",
+    "sha256": "4040ce9717385813b181fa7e4cb2cbe8f80e285353dcb24aea4521a8c244974e"
+  },
+  {
+    "blocks": 19,
+    "bytes": 1775449,
+    "dataset": "scan",
+    "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_scan_upsampling.zip",
+    "kind": "upsampling",
+    "local": "result/scanobjectnn_c/paired_final_20261220/20261220T182000Z_paired_final_scan_upsampling.zip",
+    "n": 581,
+    "name": "20261220T182000Z_paired_final_scan_upsampling.zip",
+    "run": "20261220T182000Z_paired_final",
+    "sha256": "945062a6d2524776d0fc8368d2ef9928d96135321ef0aa78c5a8de66bc8b1d64"
+  }
+]
