@@ -1,5 +1,7 @@
 # CloudFixer görsel-dil temel modellerinde nasıl karşılaştırıldı?
 
+**[Paper/Inference/Open, 22 Aralık 2026]** [Yeni hücre denetimi](../cloudfixer_frozen_review_20261222.md) iki sıralamayı açık bırakıyor. ModelNet40-C'de 3DD-TTA basılı %56,06, hücrelerden %56,6087. ShapeNet-C'de CF† basılı %57,24, hücrelerden %55,0293. Her iki veri kümesinde de 3DD-TTA ile CF† arasındaki sıralama tersine dönüyor. Aşağıdaki eski farklar basılı ortalamaları koruyor. Uni-Adapter ve Point-Cache için farkın yönü değişmiyor.
+
 **[Paper/Inference] Uni-Adapter, CloudFixer’ın yalnızca girdiyi düzelten sürümünü, aynı Uni3D-Large sınıflandırıcıyla yapılan üç deneyde de geçiyor.** ModelNet40-C’de yayımlanan fark **+13,61 yüzde puan**, ScanObjectNN-C’de **+11,90 puan**. ShapeNet-C’de yön aynı, büyüklük belirsiz. Yazarların ortalama sütunu **+5,17 puan**, yayımlanan 15 bozulmaya eşit ağırlık verilince **+7,38 puan** veriyor. Üç veri kümesinin her birinde CloudFixer’ın kazandığı iki bozulma da var. Point-Cache aynı üç tabloda CloudFixer’ın üzerinde. Bu karşılaştırmanın kaynağı Tamjidi ve arkadaşlarının deneyidir. [AAAI 2026, Tablo 1–3](https://ojs.aaai.org/index.php/AAAI/article/download/37888/41850#page=5)
 
 ## Aynı sınıflandırıcı, aynı bozulmalar

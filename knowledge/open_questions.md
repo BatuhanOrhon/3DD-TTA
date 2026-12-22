@@ -3468,3 +3468,9 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 [Run, 14.11 UTC] Yukarıdaki PointDA karşılaştırması tamamlandı. Aynı standartlaştırmada t50, ModelNet kaynağında 2,09 puan geride, ShapeNet kaynağında 1,58 puan ileride. ShapeNet yönündeki net 28 doğru kazancın 23'ü sandalyede; makro recall’da t50 −0,32 puan. Seed’ler arası kararlılık ve özgün yayınla ham tahmin eşlemesi açık. [Doğrudan karşılaştırma](pointda_plain_cf_20261202.md)
 
 [Run/Open, 15.10 UTC] ScanObjectNN-C sınıflandırma öncesi çerçeve etkisi 75/75 koşulda ölçüldü. Yalnız fiziksel merkezi ve yarıçapı geri vermek farkı 0,43 puan daralttı. Geriye kalan 6,81 puanlık açığın yörünge, gözleme uygulanan düzeltme veya prior kaynaklı payları açık. [Tam sınıflandırıcı paneli](evidence/scan_native_frame_replay_20261202/full_results.md)
+
+## 22 Aralık 2026 · Kaynak parametreleri sabitken en güçlü karşılaştırıcı
+
+- [x] [Paper/Inference] [CloudFixer taraması](cloudfixer_frozen_review_20261222.md) genel liderlik iddiasını desteklemiyor. DDA, Point-MAE ve PointDA-10'da daha yüksek ortalama bildiriyor. Bellek açıkken Uni-Adapter, Uni3D-Large üzerinde CF†'ı üç kümede de geçiyor.
+- [ ] [Open] Aynı Point2Vec kaynağı, tüm 15 tür ve eşit bütçede düz CF ile beş oylu CF'yi hangi bağımsız yöntem geçiyor? Tek ve çoklu okuma, BN durumu ve test belleği ayrı tutulmalı.
+- [ ] [Open] Uni-Adapter T1'de 3DD-TTA ve T2'de CF† için basılı ortalamayla hücre toplamı arasındaki farkın kaynağı ne? Özgün tahminler veya yazar düzeltmesi sıralamayı belirler. CloudFixer yazarlarının 3B DDA çalıştırma sürümü ve SATOR'un kullanılan BN/grup ayarları da doğrulanmalı.
