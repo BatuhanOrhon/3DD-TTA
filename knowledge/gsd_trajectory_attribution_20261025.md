@@ -5,6 +5,47 @@ Review base: `gsd-multibackbone-study@ee8d218a923259ac8695e94df5aabd492fd242e2`.
 Scope: literature/provenance review only; no new numerical experiment or Colab
 allocation. Existing results and immutable raw artifacts are unchanged.
 
+## 22 Aralık 2026 · Güncel PM için atıf kararı
+
+**[User report/Decision]** Tez ve makalede PM ilk anlatıldığında DDA, CloudFixer Voting, TEDM ve Li vd. (2025) ile ilişkiyi açıkla ve bu dört çalışmaya atıf ver. Tek yörüngeden ara kararları kullanma tartışmasında Wang vd. de yer almalı. Aşağıdaki Ekim metni tarihsel LION/GSD deneyine ait. Güncel [D yöntemi](current_baseline.md) donmuş XYZ önseli kullanıyor.
+
+| [Paper] Kaynak | Ortak işlem | [Code/Inference] D'den farkı |
+|---|---|---|
+| [Gao vd., DDA, CVPR 2023, §3.3, s. 4–5](https://openaccess.thecvf.com/content/CVPR2023/papers/Gao_Back_to_the_Source_Diffusion-Driven_Adaptation_To_Test-Time_Corruption_CVPR_2023_paper.pdf#page=5) ve [Shim vd. 3B DDA kodu](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/adapt.py#L347-L350) | Donmuş sınıflandırıcının iki tahminine eşit ağırlık. | Bu iki tahmin ham girdiye ve uyarlanmış son çıktıya ait. 3B kod iki softmax vektörünü ortalıyor. D'de ham girdi sınıf tahmini yok. |
+| [Shim vd., CloudFixer, ECCV 2024, Voting](https://arxiv.org/html/2407.16193v1) | Aynı nesne için sınıf olasılıklarının ortalaması. | K farklı stokastik dönüşüm üretiyor. Bu oylama ile aynı depodaki DDA karşılaştırması ayrı yöntemler. |
+| [Rosnati vd., TEDM, ML4H 2023, §4, Denklem 9](https://proceedings.mlr.press/v225/rosnati23a/rosnati23a.pdf#page=5) | Birden çok difüzyon zamanından tahmin ortalama. | Farklı zamanlardaki özelliklerden piksel bazında segmentasyon haritaları üretiyor. |
+| [Li vd., NeurIPS 2025, Ek B.4](https://papers.nips.cc/paper_files/paper/2025/file/9a3b1949b6da9b8facfdc28e1b4722ed-Paper-Conference.pdf#page=28) | Zamanlar arası görsel sınıflandırma. | Beş ayrı doğrusal sınıflandırıcının logitlerini ortalıyor. Logit ortalaması ve softmax sonrası ortalama genel olarak farklı karar verebilir. |
+| [Wang vd., 2025, §4.1, Denklem 4](https://arxiv.org/html/2508.09138v3) | Tek ters yörüngenin ara çıktılarından karar. | Dil modelinin ayrık yanıtlarını oyluyor. |
+
+[Code] [D protokolünde](../scripts/cloudfixer_surface_four_runtime.py#L28) donmuş sınıflandırıcıyı t20 ve t10'daki [SCD öncesi temiz XYZ tahminlerine ve gerçek t0'a](../cloudfixer_diffusion.py#L134-L176) ayrı ayrı uygula. [Her tahmini softmax ile olasılığa çevir, eşit ortalamadan sonra argmax al](../scripts/cloudfixer_surface_four_runtime.py#L96-L118). Ek ters yörünge gerekmiyor. t0'a göre iki ek sınıflandırma var. [Aynı yörüngede t0 kontrolü](submit_controls_20261217.md#tam-modelnet40-c-sonuçları) PM'nin faydasını ölçüyor. Bu tarihsel kontrol DDA tarzı giriş + t0 ortalamasını sınamamıştı. Aşağıda bu karşılaştırmanın yeni sayımı var.
+
+[Inference/Open] Ortalama işlemi ve zamanlar arasında tahmin birleştirme biliniyor. [11 Ekim tarihli öneri](gsd_trajectory_selection_20261011.md#user-proposal-and-priority) doğrudan DDA aktarımı göstermiyor. Tarihli kayıt bağımsız keşfi veya önceliği ispatlamaz. Belgelenmemiş bir esin kaynağı atfetme. Entropiyle seçim ayrıca anlatılırsa [Purge-Gate §3.3.1](https://arxiv.org/html/2509.09785v1) ilgili öncüldür. Güncel eşit PM entropiyle seçim yapmıyor.
+
+[Inference] Makale için öneri, kaynaklardan alıntı değildir.
+
+> DDA combines predictions before and after adaptation (Gao et al., 2023), while CloudFixer averages predictions across stochastic transformations (Shim et al., 2024). Prediction aggregation across diffusion timesteps has also been studied in segmentation and visual classification (Rosnati et al., 2023, Li et al., 2025). We evaluate a frozen point-cloud classifier on two late clean estimates and the terminal reconstruction from one reverse trajectory and average the three class-probability vectors.
+
+### Aynı yörüngede DDA tarzı kararla karşılaştırma
+
+**[Run/Inference, 22 Aralık 2026]** DDA'nın birleştirme kuralını D'nin kaydedilmiş olasılıklarına uyguladım. Aynı sabit sınıflandırıcı ve D yörüngesinde yalnız karar girdileri değişti. DDA'nın difüzyon, filtreleme veya yönlendirme algoritması çalıştırılmadı. Başlıkta bu koşul için “input + terminal probability mean” kullan. Tam DDA adıyla sonuç raporlama.
+
+[Code] [Giriş ve çıktıların sırası](evidence/paired_final_20261220/protocol.py#L11-L17) ve [çıkarım](evidence/paired_final_20261220/inference.py#L84-L148) denetlendi. **Giriş** yörüngeyle aynı sınıflandırıcı ön işlemesine getirilen uyarlama öncesi gözlem (`aligned`). Tek t0 son çıktı. Giriş + t0, DDA tarzı eşit ortalama. t10 + t0 aynı sayıda sınıflandırma ile giriş tahminini ara tahminle değiştiriyor. PM, t20'yi de ekliyor. Tüm ortalamalar softmax sonrası. İki tahminli kontrollerde sınıflandırıcı çağrılarının sayısı aynı. Kaydedilen puanlardan hesaplanan alternatiflerin gecikmeleri ayrıca ölçülmedi.
+
+| [Run] Veri / model | t0 % | Giriş + t0 % | t10 + t0 % | PM % | PM − (giriş + t0), puan [%95] | (t10 + t0) − (giriş + t0), puan |
+|---|---:|---:|---:|---:|---:|---:|
+| ModelNet40-C / DGCNN | 71,40 | 70,93 | 71,65 | 71,93 | +1,00 [+0,70, +1,29] | +0,72 |
+| ModelNet40-C / CurveNet | 74,49 | 73,96 | 74,59 | 74,77 | +0,82 [+0,53, +1,11] | +0,63 |
+| ScanObjectNN-C / DGCNN | 51,97 | 56,49 | 51,80 | 52,04 | −4,45 [−5,47, −3,48] | −4,69 |
+| ScanObjectNN-C / CurveNet | 51,12 | 54,89 | 51,31 | 51,43 | −3,47 [−4,45, −2,49] | −3,58 |
+
+[Run] [Tam sayım](evidence/pm_geometry_cost_20261222/full.csv), [türler](evidence/pm_geometry_cost_20261222/correct.csv), [yöntem ve arşivler](evidence/pm_geometry_cost_20261222/README.md). Tohum 0, şiddet 5, 15 tür, 2.468 ve 581 nesne. Temiz örnekler dışarıda. Tüm türleriyle birlikte nesne düzeyinde 10.000 eşli yeniden örnekleme, tohum 20261222. Aralıklar deney tohumuna koşullu ve çoklu test düzeltmesiz. Ham kaynak yolunu (`source`) kullanınca PM farkları aynı sırayla +1,25 / +0,66 / −4,49 / −3,55 puan. Sıfır başlangıçtaki XYZ PM'yi kendi giriş + terminaliyle karşılaştırınca farklar +0,48 / +0,26 / −0,81 / −0,06 puan.
+
+[Run] [Önceki tek örnekli üç panelin yeni sayımı](evidence/pm_geometry_cost_20261222/readouts.csv) daha küçük ve ayrı bir denetimdir. Panel başına 64 nesne, 15 tür, 0/1/2 tohumları. PM eksi giriş + t0 farkı A100 Point2Vec pilotunda +1,46 [−0,49, +3,61], L4 Point2Vec'te 0,00 [−1,22, +1,18], L4 DGCNN'de −0,10 [−1,22, +1,01] puan. Son iki panel aynı 64 nesneyi paylaşıyor. Tam test bu nesneleri de içeriyor. Bağımsız tekrar olarak toplama.
+
+[Inference/Open] Aynı çağrı sayısında yönün korunması, hangi tahminlerin birleştirildiğinin önemli olduğunu gösteriyor. PM'nin her dağılımda üstün olduğu iddiası veriye aykırı. Bu sonradan yapılan incelemede veri kümesine özel kural seçilmedi. Farkın bağımsız veri ve yeni deney tohumlarında korunması açık. [Geometrik bileşenlerin katkı sınırı](geometry_originality_20261222.md).
+
+[Code/Run] [Tekrar sayımı ve veri kimlikleri](evidence/pm_geometry_cost_20261222/README.md). Aşağıdaki Ekim araştırma kaydı önceki yöntem ve o günkü bilgiyi koruyor.
+
 ## Reading list requested by the user — 2026-10-25
 
 [User report/Paper] Preserve these full titles and primary links for the user's

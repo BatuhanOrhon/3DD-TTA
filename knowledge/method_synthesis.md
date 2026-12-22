@@ -1,3 +1,7 @@
+## 22 Aralık 2026 · Makalede katkı ve atıf sınırları
+
+[Paper/Code/Run/Inference] [PM](gsd_trajectory_attribution_20261025.md) için DDA, CloudFixer Voting, TEDM ve Li vd. (2025) ana atıflar. Tek yörüngede oylama tartışılırken Wang vd. de anılmalı. Eşlenmiş D'de giriş + t0 ortalamasına karşı geç PM, ModelNet'te önde, Scan'de geride. [Proximal SCD ve PCA](geometry_originality_20261222.md) için 3DD-TTA, proksimal çözümler, Li vd. (2021) ve yerel normal literatürü doğrudan ilgili. Yüzey puanı 24 çerçeveyi birbirinden ayıramaz. Gereksiz dönüşleri engelleme en güçlü deneysel ayrım. [Bellekli yöntemler](adapter_accuracy_speed_20261222.md) ek bilgi kullanıyor. Aynı model, erişim ve cihaz olmadan doğrudan sıralama yapma.
+
 ## 15 Aralık 2026 — yüzey kontrolünün katkı sınırı
 
 [Paper/Code/Run/Inference] Ara tahminden tek poz önerisi, bozuk gözlemden yüzey onayı ve aynı dönüşün zincire aktarımı birlikte araştırma katkısı adayı. Eşli 512 nesnede Rotation +18,49, kalan 14 tür +0,01 puan. Bu testte karşılaştırıcı dönüşsüz SCD + PM. Yüzey kontrolü ile zincire taşımanın ayrı faydaları açık. [Öncüller, güncel kanıt ve ayırt edici deneyler](publication_readiness_20261215.md)

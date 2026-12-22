@@ -3474,3 +3474,12 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [x] [Paper/Inference] [CloudFixer taraması](cloudfixer_frozen_review_20261222.md) genel liderlik iddiasını desteklemiyor. DDA, Point-MAE ve PointDA-10'da daha yüksek ortalama bildiriyor. Bellek açıkken Uni-Adapter, Uni3D-Large üzerinde CF†'ı üç kümede de geçiyor.
 - [ ] [Open] Aynı Point2Vec kaynağı, tüm 15 tür ve eşit bütçede düz CF ile beş oylu CF'yi hangi bağımsız yöntem geçiyor? Tek ve çoklu okuma, BN durumu ve test belleği ayrı tutulmalı.
 - [ ] [Open] Uni-Adapter T1'de 3DD-TTA ve T2'de CF† için basılı ortalamayla hücre toplamı arasındaki farkın kaynağı ne? Özgün tahminler veya yazar düzeltmesi sıralamayı belirler. CloudFixer yazarlarının 3B DDA çalıştırma sürümü ve SATOR'un kullanılan BN/grup ayarları da doğrulanmalı.
+
+## 22 Aralık 2026 · Atıf, özgünlük ve maliyet
+
+- [x] [Paper/Code] [DDA ve diğer PM öncülleri](gsd_trajectory_attribution_20261025.md) ile [proximal SCD ve PCA eşleşmelerini](geometry_originality_20261222.md) yöntem düzeyinde ayır. Yüzey denetimi eksen işaret ve sıralamasını çözemiyor.
+- [x] [Run] [Giriş + terminal, t10 + terminal, eşit PM](evidence/pm_geometry_cost_20261222/full.csv) aynı D üzerinde sayıldı. ModelNet ve Scan sonuçlarının yönü ters. İki ağda ve tam 15 türde karşılaştırma yapıldı.
+- [x] [Paper/Run] [Uni-Adapter, Point-Cache, TDA ve BayesMM](adapter_accuracy_speed_20261222.md) için hız, doğruluk, kaynak, bellek ve deney koşullarını ayır.
+- [ ] [Decision] Makale yazılırken DDA ve CloudFixer Voting'i, TEDM ve Li vd. (2025) ile birlikte PM anlatımına ekle. Tek yörünge tartışmasında Wang vd. de yer almalı. Geometri bölümünde 3DD-TTA, DiffPIR, Guess & Guide/Spin ve PCA için Li vd. (2021), yerel normal, düzlemsellik ve Manhattan çerçevesi kaynaklarını kullan. İlgili çalışmalarda PointDPS ve CanDO ile ayrımı belirt. Yazı ve kaynakça henüz bu notlarla güncellenmedi.
+- [ ] [Open] Aynı XYZ önseli ve bütçede düzeltmesiz, tek gradyan adımı ve sabit komşuluk çözümü ayrışıyor mu? Eşit kabul sayısında yüzey denetiminin avantajı sürüyor mu? Yeni tohumlarda giriş + t0 kontrolüyle fark ne?
+- [ ] [Open] Aynı Uni3D ve GPU'da her örnekte sıfırlanan, tür başına sıfırlanan ve karışık akış belleğiyle sonuçlar ne kadar değişiyor? Doğruluk artışı, ortalama, p95 ve bellek birlikte ölçülmeli.

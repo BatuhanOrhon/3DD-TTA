@@ -1,5 +1,7 @@
 # Yüzey normaliyle onaylanan t50 PCA dönüşü — atıf ve özgünlük incelemesi
 
+[Code/Run/Inference, 22 Aralık 2026] [Güncel denklem ve kontrol incelemesi](geometry_originality_20261222.md) yüzey puanının 24 işaret ve eksen seçeneğinde aynı olduğunu gösteriyor. Harekete maksimum iz karar verir. Yüzey onayı gereksiz hareketleri sınırlıyor. Tüm testte t50'den üretilen PCA önerisinin gözlemden üretilen öneriye üstünlüğü gösterilemedi.
+
 **28 Kasım 2026.** İncelenen yöntem `pose_pca_surface_t50`. Point2Vec tam testinin bilimsel tanımı, `b9261c4` paylaşım anındaki kod ve 21–24 Kasım kararları esas alındı. **[Inference]** Yöntemin akademik katkı adayı, bilinen PCA ve yüzey geometrisini belirli bir test-zamanı denoising kararında birleştirmesi ve bu kararın fayda/maliyet sınırlarının ölçülmesidir. Özellikle 24 PCA pozu, yerel PCA normali, düzlemsellik formülü ve ortogonal eksen uyumu güçlü öncüllere sahiptir. İncelenen kaynaklarda aşağıda tanımlanan uçtan uca birleşimin aynısını bulamadık. Bu inceleme bilimsel öncelik belgesi veya bütün dış kaynak kodlarının satır karşılaştırması değildir. [Çalışan yöntemin adım adım tarifi](cloudfixer_surface_walkthrough_20261128.md) · [Aktarılabilir BibTeX](papers/surface_pca_references_20261128.bib)
 
 ## 1. Hangi fikir nereden geldi?

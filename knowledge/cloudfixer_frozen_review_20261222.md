@@ -1,5 +1,7 @@
 # Kaynak sınıflandırıcı sabitken CloudFixer hâlâ en iyi yöntem mi?
 
+[Paper/Run, 22 Aralık 2026] [PM ve DDA atıfları](gsd_trajectory_attribution_20261025.md) · [Proximal SCD ve PCA](geometry_originality_20261222.md) · [Uni-Adapter hızları ve iki tam yerel test](adapter_accuracy_speed_20261222.md). Bu rapordaki DDA, yayımlanmış uyarlama yöntemidir. Yeni PM kontrolünde yalnızca birleştirme kuralı aynı D yörüngesine taşındı.
+
 **22 Aralık 2026 · 3B nokta bulutlarında nesne sınıflandırması**
 
 **[Inference] CloudFixer için genel bir SOTA iddiası desteklenmiyor.** Kaynak modelin öğrenilmiş parametrelerini sabit tutan yöntemler arasında CloudFixer'ı geçen doğrudan karşılaştırmalar var. Kaynak modelin iç işleyişi de sabit kaldığında, test örnekleri arasında bilgi taşınmadığında ve düzeltme yalnızca geometri üzerinden yapıldığında dahi liderlik omurgaya bağlı. **ModelNet40-C, şiddet 5, Point2Vec ve örnek başına girdi uyarlamasında CloudFixer çok güçlü bir referans.** Taranan yayınlarda aynı kaynak ve protokolde tek düzeltmede %78,23, beş oyda %79,09 düzeylerini aşan bağımsız bir yöntem doğrulayamadım. Bu, bütün omurgalar için bir rekor tespiti sağlamıyor. [CloudFixer, T1](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04603.pdf#page=9) · [Ek I1–I4](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04603-supp.pdf#page=7)
