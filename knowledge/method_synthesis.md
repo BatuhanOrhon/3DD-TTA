@@ -1,3 +1,7 @@
+## 23 Aralık 2026 · Kısa difüzyon zincirinde poz ve maliyet
+
+[Code/Run/Inference] [Yayın değerlendirmesi](publication_risk_20261223.md) aynı sayıda ve benzer açılarda dönüşle ölçülen seçim etkisini, daha az difüzyon çağrısının sağladığı süreden ayırıyor. 15 türde D, eşlenmiş rastgele dönüşlere göre üç panelde +0,53 ile +1,02 puan. Türü bilen kontrolle fark küçülüyor. Dönüşün ne zaman yapılacağı katkı adayı. Genel poz çözümü ve yeni proksimal çözücü iddiaları desteklenmiyor. [Eski N8 LION ölçümünde](lion_guidance_uniform_horizon_results_20261108.md) gradyanlı kola göre %27,67 zaman tasarrufu var. Güncel XYZ'de proksimal adımın tekil hız etkisi açık. Yöntem ve eşikler korunuyor.
+
 ## 22 Aralık 2026 · Makalede katkı ve atıf sınırları
 
 [Paper/Code/Run/Inference] [PM](gsd_trajectory_attribution_20261025.md) için DDA, CloudFixer Voting, TEDM ve Li vd. (2025) ana atıflar. Tek yörüngede oylama tartışılırken Wang vd. de anılmalı. Eşlenmiş D'de giriş + t0 ortalamasına karşı geç PM, ModelNet'te önde, Scan'de geride. [Proximal SCD ve PCA](geometry_originality_20261222.md) için 3DD-TTA, proksimal çözümler, Li vd. (2021) ve yerel normal literatürü doğrudan ilgili. Yüzey puanı 24 çerçeveyi birbirinden ayıramaz. Gereksiz dönüşleri engelleme en güçlü deneysel ayrım. [Bellekli yöntemler](adapter_accuracy_speed_20261222.md) ek bilgi kullanıyor. Aynı model, erişim ve cihaz olmadan doğrudan sıralama yapma.

@@ -3483,3 +3483,11 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [ ] [Decision] Makale yazılırken DDA ve CloudFixer Voting'i, TEDM ve Li vd. (2025) ile birlikte PM anlatımına ekle. Tek yörünge tartışmasında Wang vd. de yer almalı. Geometri bölümünde 3DD-TTA, DiffPIR, Guess & Guide/Spin ve PCA için Li vd. (2021), yerel normal, düzlemsellik ve Manhattan çerçevesi kaynaklarını kullan. İlgili çalışmalarda PointDPS ve CanDO ile ayrımı belirt. Yazı ve kaynakça henüz bu notlarla güncellenmedi.
 - [ ] [Open] Aynı XYZ önseli ve bütçede düzeltmesiz, tek gradyan adımı ve sabit komşuluk çözümü ayrışıyor mu? Eşit kabul sayısında yüzey denetiminin avantajı sürüyor mu? Yeni tohumlarda giriş + t0 kontrolüyle fark ne?
 - [ ] [Open] Aynı Uni3D ve GPU'da her örnekte sıfırlanan, tür başına sıfırlanan ve karışık akış belleğiyle sonuçlar ne kadar değişiyor? Doğruluk artışı, ortalama, p95 ve bellek birlikte ölçülmeli.
+
+## 23 Aralık 2026 · Yayına engel olabilecek itirazlar
+
+- [x] [Run] 22 Aralık'taki eşit kabul sayısı sorusu [arşivde sınandı](evidence/publication_risk_20261223/README.md). Üç temel panelde sayı ve açı eşitken fark var. Tür bilgisi de verilince ve büyük açılı çift yönlü panellerde net avantaj gösterilmedi.
+- [x] [Run/Inference] [Hızın kaynağını](publication_risk_20261223.md) eski LION N8, güncel XYZ B1 ve tam B96 için ayrı değerlendir. İki ağla tam ModelNet ve Scan sonuçları [yerel 7118875 üzerinden doğrulandı](evidence/pm_geometry_cost_20261222/README.md). 20 Aralık'taki kısmi durum ve kurtarma maddeleri bu iki ağ için tarihsel.
+- [ ] [Open] Aynı XYZ üzerinde düzeltmesiz yol ve sabit katsayılı gradyan kontrolüne karşı proksimal güncelleme, çağrı sayısı ve okumalar eşitken ne kazandırıyor?
+- [ ] [Open] Bozulma adını ve testteki kabul sayısını kullanmadan çalışan basit bir açı ve kararlılık kuralı yüzey onayı kadar iyi sonuç veriyor mu? Yöntem seçiminde kullanılmamış nesnelerde ve sabit bir adayla sınanmalı.
+- [ ] [Decision] Gönderim metninde önceki test erişimi, birincil karşılaştırma, Scan kaybı, temiz ölçüt ve çağrı sayıları [değerlendirmedeki sınırlarla](publication_risk_20261223.md) birlikte verilmeli.
