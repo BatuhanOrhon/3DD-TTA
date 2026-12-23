@@ -94,6 +94,30 @@ def test_session_totals():
         assert index[ds, 'paired2', 'original']['CF30_pct'] is not None
 
 
+def test_readout_audit():
+    data = list(compare.read(compare.HERE / 'readout_audit.csv'))
+    audit = {(r['dataset'], r['group'], r['head']): r for r in data}
+    assert len(audit) == len(data) == 2 * 17 * 6
+    for ds in p.SETS:
+        for folder in (compare.HERE.parent / 'paired_final_20261220', compare.HERE):
+            for r in compare.read(folder / (ds + '_summary.csv')):
+                if r['method'] in ('XYZ_PM', 'XYZ_t0', 'conditional'):
+                    row = audit[ds, 'clean' if r['group'] == 'original' else 'all15', r['head']]
+                    key = 'terminal' if r['method'] == 'XYZ_t0' else r['method']
+                    assert row[key] == r['correct']
+                    if key == 'conditional':
+                        assert row['calls'] == r['calls']
+        for group in ('clean', 'all15', *p.KINDS[1:]):
+            total = audit[ds, group, 'all5']
+            for k in ('n', 'aligned', 'terminal', 'XYZ_PM', 'conditional', 'XYZ0',
+                      'input_XYZ0', 'calls', 'switches', 'fixes', 'losses'):
+                assert int(total[k]) == sum(int(audit[ds, group, h][k]) for h in compare.HEADS)
+                if group == 'all15':
+                    assert int(total[k]) == sum(int(audit[ds, t, 'all5'][k]) for t in p.KINDS[1:])
+            assert int(total['fixes']) + int(total['losses']) <= int(total['switches']) <= int(total['calls'])
+            assert int(total['conditional']) - int(total['terminal']) == int(total['fixes']) - int(total['losses'])
+
+
 def test_package(tmp_path,monkeypatch):
     from knowledge.evidence.xyz_three_20261222 import build
     import io,json,zipfile

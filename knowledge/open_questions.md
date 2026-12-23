@@ -1,3 +1,9 @@
+## 23 Aralık 2026 · [Yazım ve kararların ayrıştırılması](plans/xyz_next_20261223.md)
+
+- [x] Kayıtlı skorlar üzerinden beş ağda XYZ t0, PM ve koşullu kararın etkisini ayır. [Yeniden sayım](evidence/xyz_three_20261222/readout_audit.csv) temiz ve bozuk girdileri ayırır. Üç ek ağda t0 süresi açık.
+- [ ] Sıfır XYZ PM, aynı dokuz gürültü giderici çağrısına sahip CF9 karşısında doğruluk, temiz koruma ve tekil süre bakımından nasıl sonuç veriyor? Eski D pilotu bu soruyu yanıtlamıyor.
+- [ ] Yöntem seçiminde kullanılmamış nesne ve sahnelerde, bozulma etiketine erişmeden temiz kaybı azaltırken dört gürültü türündeki kazancı korumak mümkün mü?
+
 ## 22 Aralık 2026 · [Üç ek kaynak model](xyz_three_20261222.md)
 
 - [x] [İki çalışmanın tamamını yeniden say](xyz_five_20261223.md#arşiv-denetimi). 64 ZIP ve 878.112 karar doğrulandı. Üç ek modeldeki eski CF30/D ölçümleri ve zamanlama tekrarları ayrı tutuldu.
