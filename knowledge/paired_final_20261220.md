@@ -1,5 +1,7 @@
 # İki veri kümesinde üç aday ve üç kontrol
 
+[Run, 23 Aralık 2026] [İki çalışmanın nihai sonuçları ve bağımsız yeniden sayım](xyz_five_20261223.md) · [Ara toplamlar dahil tam sayılar](evidence/xyz_three_20261222/session_totals.csv). Aşağıdaki tarihli ilerleme ve oturum kayıtları geçmiş durumu gösterir. 64 arşiv doğrulandı. 06.29 UTC kontrolünde etkin Colab oturumu yoktu.
+
 **[22 Aralık 2026 · Nihai sonuçlar ve grafikler](#iki-veri-kümesinde-nihai-karşılaştırma)**. İki veri kümesi tamamlandı. Aşağıdaki ara kayıtlar o sıradaki kapsamı gösterir.
 
 [User report/Plan, 20 Aralık 2026 18.12 UTC] Kullanıcı [DGCNN hız çalışmasından](dgcnn_gate_20261220.md) sonraki altı kollu değerlendirmeyi ve seçilecek ikinci bir kaynak ağı onayladı. Bu işi yürüten Codex, research/paired-final-20261220, 3DD-TTA-worktrees/paired-final-20261220, başlangıç 705d586. Önceki ve bu görev için atanmış aynı hazır tta-scan-preserve-l4-20261220-r1, gpu-l4-s-ass1a0-uqbj3fv12f51. d099084c-b5b4-4be1-af98-3660fac13adb, iki boş çekirdek 2a408db82ef6 ve 67cedb888945. 377,21 CU, 2,73 CU/saat. Oturum kapatma izni yok. Yalnız salt okunur durum, dosya kimlikleri, Drive makbuzu ve kaynak kontrolü. result/preparation/paired_final_20261220/preflight.py, colab exec -s tta-scan-preserve-l4-20261220-r1 -f preflight.py --timeout 180. Yeni GPU işi başlamadan önce kimlik ve kapsam kaydedilecek.

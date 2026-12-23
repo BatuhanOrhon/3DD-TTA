@@ -1,5 +1,7 @@
 ## 22 Aralık 2026 · [Üç ek kaynak model](xyz_three_20261222.md)
 
+- [x] [İki çalışmanın tamamını yeniden say](xyz_five_20261223.md#arşiv-denetimi). 64 ZIP ve 878.112 karar doğrulandı. Üç ek modeldeki eski CF30/D ölçümleri ve zamanlama tekrarları ayrı tutuldu.
+
 - [x] Önceki sonuçlar ve yeni referans seçimini ayır. Eski A100 oturumu etkin değil.
 - [x] L4 ve ilk iki hücreyi doğrula. Aynı VM üzerinde Conda tekrar bağlandı. [Tarihsel sayımlar](xyz_three_20261222.md#tarihsel-referanslar) ayrıştırıldı.
 - [x] Telefonla Drive izni ve aynı makinede üçüncü hücre. Drive ve VM kopyalarının SHA-256 değerleri eşleşti.

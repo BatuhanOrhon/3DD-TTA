@@ -1,5 +1,7 @@
 # Güncel tez baseline’ı — 23 Aralık 2026
 
+[Run] [Beş ağın tam sonuçları](xyz_five_20261223.md) · [Temiz veri ve 15 tür](xyz_five_20261223.md#temiz-veri) · [Arşiv ve karar denetimi](xyz_five_20261223.md#arşiv-denetimi). 23 Aralık'taki yeniden sayım referans seçimini değiştirmedi.
+
 [Run/Decision] Referans Sıfır XYZ PM. [Beş modelde 15 bozulma](xyz_three_20261222.md#son-doğrulama-ve-karar) tamamlandı. ScanObjectNN-C'de %55,29 ve ModelNet40-C'de %73,09. Yerel CF30'a göre +1,67 ve −0,44 puan. Koşullu XYZ t0 + LION G %55,64 ve %71,41. Üç ek modelde D ve CF30 tarihsel, iki yöntem doğrudan eşli. [Ayrıntılı sonuçlar](evidence/xyz_three_20261222/comparison.csv).
 
 [User report/Decision] **Sıfır başlangıçlı XYZ PM** yeni çalışma referansıdır. [Üç ek kaynak modeldeki çalışma](xyz_three_20261222.md) bu kararı izler. Önceden tamamlanan [iki ağlı testin](paired_final_20261220.md#iki-veri-kümesinde-nihai-karşılaştırma) birincil adayı koşullu yöntemdi. Ön kayıt ve eski sonuçlar korunur.

@@ -74,6 +74,26 @@ def test_archives():
     assert tuple(round(r[k]*r['n']/100) for k in ('XYZ_N8_s2_pct','D_s2_pct','CF30_s2_pct'))==(27748,28261,28596)
 
 
+def test_session_totals():
+    from knowledge.evidence.xyz_three_20261222.session_totals import rows
+    data = list(rows())
+    assert compare.csv_bytes(data) == (compare.HERE/'session_totals.csv').read_bytes()
+    index = {(r['dataset'], r['scope'], r['group']): r for r in data}
+    assert len(index) == len(data) == 496
+    for ds, net in [('scan', 728), ('modelnet', -820)]:
+        all15 = index[ds, 'all5', 'all15']
+        assert all15['XYZ_PM_correct'] - all15['CF30_correct'] == net
+        for m in compare.ARMS:
+            key = m + '_correct'
+            assert all15[key] == sum(index[ds, 'all5', k][key] for k in ('without_background', 'background'))
+            assert all15[key] == sum(index[ds, h, 'all15'][key] for h in ('paired2', 'new3'))
+            for i, k in enumerate(p.KINDS[2:-1], 2):
+                assert index[ds, 'all5', 'through_'+k][key] == sum(index[ds, 'all5', j][key] for j in p.KINDS[1:i+1])
+        assert index[ds, 'all5', 'original']['CF30_pct'] is None
+        assert index[ds, 'new3', 'original']['D_pct'] is None
+        assert index[ds, 'paired2', 'original']['CF30_pct'] is not None
+
+
 def test_package(tmp_path,monkeypatch):
     from knowledge.evidence.xyz_three_20261222 import build
     import io,json,zipfile
