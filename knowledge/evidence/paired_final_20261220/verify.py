@@ -66,9 +66,12 @@ def verify(path,plan,ds,k,h):
             plan=previous
         assert recorded==plan
         assert doc('environment.txt')['boot']==plan['boot']==doc('backend.json')['backend']['boot']
-        assert doc('setup.json')['status']=='passed'
+        setup=doc('setup.json')
+        assert setup['status']=='passed'
+        assert setup['gpu']==plan.get('gpu','NVIDIA L4')==doc('backend.json')['backend']['gpu']
         assert z.read('notes.md').decode()==plan['frozen']['notes']
-        assert '/run.py' in z.read('command.txt').decode()
+        entry='/a100.py' if 'scheduler_sha' in plan else '/run.py'
+        assert z.read('command.txt').decode().strip().endswith(entry)
         for name,expected in [('package.zip',plan['sha']),('science.zip',plan['frozen']['science'])]:
             data=z.read(name)
             assert p.sha(data)==expected

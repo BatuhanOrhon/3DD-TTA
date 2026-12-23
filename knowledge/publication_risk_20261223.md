@@ -1,6 +1,6 @@
 # Proksimal SCD, yüzey onayı ve geç PM için yayın kararı
 
-23 Aralık 2026 · [Güncel yöntem D](current_baseline.md) · [Yedi arşivin tekrar hesabı](evidence/publication_risk_20261223/README.md) · [Sayısal sonuçlar](evidence/publication_risk_20261223/panels.csv)
+23 Aralık 2026 · [İncelenen D ve güncel çalışma referansı](current_baseline.md) · [Yedi arşivin tekrar hesabı](evidence/publication_risk_20261223/README.md) · [Sayısal sonuçlar](evidence/publication_risk_20261223/panels.csv)
 
 **[Inference] Yazıma devam edilebilir. Mevcut hâliyle yeni bir çözücü ve genel hız liderliği iddiasıyla göndermeyi önermiyorum.** İncelediğim kaynaklarda D'nin tüm karar dizisini aynen kullanan daha önceki bir çalışma saptamadım. Buna rağmen bilinen bileşenlerin kolayca bir araya getirildiği yönünde ciddi hakem riski var. En güçlü araştırma sorusu, az sayıda difüzyon çağrısı varken hangi girdilerde poz düzeltmesinin yararlı olduğunu ve doğruluk karşılığında ne kadar süre harcandığını ölçmek. ModelNet40-C deneyleri bu soruya kısmi bir yanıt veriyor. Gerçek taramalara genelleme ve kazancı yalnızca proksimal adıma bağlama açık kalıyor.
 

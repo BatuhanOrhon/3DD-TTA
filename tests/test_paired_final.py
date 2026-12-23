@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from knowledge.evidence.paired_final_20261220 import protocol as p
+from knowledge.evidence.paired_final_20261220 import a100, protocol as p
 from knowledge.evidence.paired_final_20261220.collect import pending
 
 
@@ -38,6 +38,35 @@ def test_condition_is_terminal_unless_lion_confirms_source():
     assert pred[:,0,-1].tolist()==[1,2,2,1]
     assert np.array_equal(pred[:,0],pred[:,1])
     assert call[:,0].tolist()==[True,True,True,False]
+
+
+def test_a100_dispatch_keeps_order_and_isolates_timed_blocks(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    calls=[]
+    def batch(ids,worker):
+        calls.append(worker)
+        return dict(ids=ids,labels=ids,keys=ids,timed=np.isin(ids,p.selection('modelnet')),
+                    logits=ids,pred=ids,poses=ids,call=ids,peak=len(ids),seconds=1.)
+    def serial(env,ds,k,x,y,ix,cfg,guard):
+        return batch(ix,'parent')
+    def submit(fn,kind,ids):
+        assert fn is a100.part
+        return SimpleNamespace(result=lambda:batch(ids,'worker'))
+    def evaluate():
+        timed=p.selection('modelnet')[0]//p.BLOCK*p.BLOCK
+        for start in (0,timed,2464):
+            ix=np.arange(start,min(start+32,2468))
+            calls.clear()
+            b=run.model.compute(None,'modelnet','impulse',None,None,ix,'cfg',None)
+            assert np.array_equal(b['ids'],ix) and np.array_equal(b['pred'],ix)
+            assert calls==(['parent'] if start==timed else ['parent','worker','worker'])
+    run=SimpleNamespace(p=p,model=SimpleNamespace(compute=serial),main=evaluate)
+    monkeypatch.setitem(sys.modules,'run',run)
+    monkeypatch.setattr(a100,'calibrate',lambda *args:[SimpleNamespace(submit=submit)]*2)
+    a100.main()
+    assert run.model.compute is serial
 
 
 @pytest.mark.parametrize('ds',p.SETS)

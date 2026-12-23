@@ -10769,3 +10769,83 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Code/Decision] Kaynak `research/publication-risk-20261223`, taban `origin/thesis-integration@7c2945b`. Yalnız inceleme, bağlantılar, yeniden hesap ve küçük sonuç tablosu seçildi. Arşivler ve modeller kaynak konumlarında. Tamamlanmamış ek deneyler, başka dallardaki düzenlemeler ve önceki ortam işleri bu kapsamın dışında. Yeni GPU çalışması, yöntem değişikliği veya aday seçimi yok.
 
 [Run/Verification] Belgelenen komut yedi doğrulanmış ZIP’ten 101 sonuç satırını bayt düzeyinde yeniden üretti. Ayrı bir hesap A/B/D doğru sayılarını, dört rastgele kontrolün beklentisini ve değiştirilebilir hareket sayılarını, zaman ortalamaları ve oranlarını doğruladı. Üç temel panelde D ve CF30 önceki PM tablosuyla uyuştu. Yeni 51 yerel bağlantı ve başlık denetlendi. Bu kayıt ve dayanakların bütünleştirme sürümü `git log -1 --diff-filter=A -- knowledge/publication_risk_20261223.md` ile bulunur.
+
+[User report/Plan, 21 Aralık 2026 10.52 UTC] [A100 kurtarması](paired_final_20261220.md#a100-ile-r3-kurtarması). Aynı research/paired-final-20261220 @ f354172, 19 ZIP ve Impulse 46 blok kanıtı. Kullanıcı tek yeni A100 ve telefondan Drive izniyle devam istedi. tta-paired-final-a100-20261221-r3, kurulum ve Drive denetimi bekleniyor. Yeni sonuç yok.
+
+[Run/Open, 21 Aralık 2026 11.02 UTC] [Oturum durumu](paired_final_20261220.md#a100-ile-r3-kurtarması). r3 A100'de ilk hücre ve aynı boot doğrulandı, hücre 2 kesildi ve atama kayboldu. Kullanıcının istediği tek L4 isteği reddedildi. Adsız yeni standart A100'e işlem yapılmadı. 19 arşiv ve son 46 Impulse bloğu değişmedi. Yeni ölçüm yok.
+
+[User report/Run, 21 Aralık 2026 11.05 UTC] [r5 A100 40 GB](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). Kullanıcı A100'ü doğruladı ve bellek verimliliği istedi. tta-paired-final-a100-20261221-r5, CLI 0.8.1. İlk hücre ve aynı boot bağlantısı geçti, hücre 2 sürüyor. Gecikme ölçümlerini tekli tutarak bağımsız B1 hız ve bellek denetimi yapılacak. Yeni sonuç yok.
+
+[Run/Open, 21 Aralık 2026 11.21 UTC] [r5 aynı A100](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). İlk iki hücre tamamlandı. İlk mobil onaydan sonra üçüncü hücre CLI yanıtını alamadı. Yalnız bekleyen hücreyi kestik. Kayıt ve çekirdek doğrulaması sonrası aynı hücreye özel yeni istek, operatör 67667. Yeni araştırma sonucu henüz yok. Zaman raporu artık deneme ve GPU bazında ayrılıyor.
+
+[Run/Open, 21 Aralık 2026 11.29 UTC] [r5 A100](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). Kullanıcının isteğiyle Drive bağlantısı yenilendi. Üçüncü hücre telefondan Google onayında, PID 68252 ve 68270. Önceki iki kurulum adımı korundu.
+
+[Run/Open, 21 Aralık 2026 11.43 UTC] [r5 A100](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). Yerel izin istemi kapanmış, kullanıcı yeni bağlantı istedi. Aynı VM ve hazırlık kayıtlarıyla dördüncü Drive isteği ayrı terminalde 68713.paired-r5-drive4. Kullanıcının Google onayı bekleniyor.
+
+[User report/Run, 21 Aralık 2026 11.44 UTC] [r5 A100 Drive bağlandı](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). Telefondaki yeni onayla yetki aktarımı 200, gerçek bağlama, KNN okuma, üçüncü hücre ve config.json e9950b75 doğrulandı. Dördüncü hücre başladı. 19 arşivin yanında r1 günlüğünde görülen 46 bloğa ek bir Impulse bloğu bulundu.
+
+[Run, 21 Aralık 2026 11.46 UTC] [Kurtarılan Impulse](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). r1'e ait 47 blok ve 1.504 sıra yerel doğrulamadan geçti. Toplam 585/1.552 blok ve 18.204/48.784 girdi. Sonraki başlangıç 1504. Bunlar önceki çalışmanın sonuçları.
+
+[Run, 21 Aralık 2026 11.59 UTC] [r5 A100](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5) kurulumunda CUDA/GCC, EMD ve Chamfer için sunucu ve günlük işaretleri doğrulandı. Altı adım tamam, yedinci aşama çalışıyor.
+
+[Run, 21 Aralık 2026 12.12 UTC] [r5 doğrulama](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). Aynı A100'de 10 kurulum adımı, beş derleme işareti, CUDA/GPU işlemleri, veriler ve ağırlıklar doğrulandı. setup_r5/canonical_verified.json b08ffb91. Eski arşiv ve kurtarma paketi denetimi başladı.
+
+[Run, 21 Aralık 2026 12.13 UTC] [r5 deney başlangıcı](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). Aynı ayarlar ve kurtarma paketi, Drive'da 19 arşiv ve 47 Impulse bloğu, ortam ve ek bağımlılıklar geçti. A100 CLI 70784 ve aktarım 70809 başladı. Kaynaklar ve ağırlıklar doğrulandı. A100'de ilk yeni blok henüz bekleniyor.
+
+[Run, 21 Aralık 2026 12.21 UTC] [A100 ve önceki kayıtların yeniden doğrulanması](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5). 34 girdi dosyası, kaynak, model ve yeni yazılan Drive kayıtları eşleşti. Scan 9.296 girdi, 304 blok yeniden sayıldı. Yerel 1.26.4 yuvarlama farkından sonra üç CSV'yi tam yeniden üreten NumPy 2.4.6 ile yalnız aktarım yeniden açıldı, PID 71394. Deney 36093 çalışıyor.
+
+[Run/Open, 21 Aralık 2026 12.29 UTC] [r5 A100 ölçümü](paired_final_20261220.md#r5-a100-ölçümü). Dört bağımsız B1 işlemi kalibrasyonda 0,4327 girdi/sn, tek işleme göre %40,09 artış ve %83,76 boş bellek, aynı kararlar. Zaman örneği içeren bloklar tek işlem. Yeni 1504, 1536 ve 1568 blokları Drive'dan yerelde doğrulandı. Toplam 588 blok, 18.300 girdi. Saat 03.59.14 UTC 22 Aralık aktif süre sınırı. İlk kaba tahmin kalan süreyi aşıyor. CLI 70784 ve izleyiciler 71394, 71131 mevcut. Çalışma sürüyor.
+
+[Run/Open, 21 Aralık 2026 13.34 UTC] [ModelNet40-C Impulse ve ilk üç tür](paired_final_20261220.md#impulse-tamamlandı-ve-upsampling-başladı). Impulse arşivi 1a856266, 47 L4 ve 31 A100 bloğu doğrulandı. İlk üç türde koşullu eksi CF30, DGCNN −1,43 ve CurveNet −0,53 puan. Sıfır XYZ PM +1,46 ve +1,16 puan. 12 tür henüz eksik. A100 r5 Upsampling'e geçti, 637 blok, 19.840 girdi. İkinci çalışma başlatılmadı.
+
+[Run/Open, 21 Aralık 2026 15.00 UTC] [ModelNet40-C dört tür](paired_final_20261220.md#modelnet40-c-ilk-dört-gürültü-türü). Upsampling tam ZIP 2ae18650, 78 ek blok ve iki kopya doğrulandı. Koşullu yöntemin Upsampling farkları +0,77 ve +0,24 puan. Dört türde −0,88 ve −0,33, PM +1,25 ve +0,73. 11 tür tamamlanmadan genel karar yok. 21 arşiv, 694 blok. A100 r5 kullanılıyor.
+
+[Run, 21 Aralık 2026 16.44 UTC] [Background'da kaynağa dönüş](paired_final_20261220.md#background-kararlarının-denetimi). 22 arşiv tamamlandı. CurveNet koşullu seçim t0 karşısında 4 doğru kazandı ve 575 doğru kaybetti. 2.202/2.468 tahmin tek etikette. DGCNN de 199 net doğru kaybetti. İlk beş türde PM ve koşullu CF30 gerisinde. Aynı A100'de Rotation başladı.
+
+[Run/Open, 21 Aralık 2026 18.13 UTC] [Rotation ve altı tür](paired_final_20261220.md#rotation-ve-ilk-altı-bozulma). Rotation'da da PM, t0 ve koşullu iki ağda geride. Altı tür ortalamasında PM −1,56 ve −3,13 puan. Koşullu −4,38 ve −7,63 puan. Background koşullu net kaybın DGCNN'de 480/648, CurveNet'te 1.007/1.130 kadarını açıklıyor. A100 r5 Shear çalışıyor.
+
+[Run/Open, 21 Aralık 2026 20.52 UTC] [Sekiz bozulma](paired_final_20261220.md#shear-ve-sonraki-modelnet40-c-arşivleri). Koşullu Shear'da iki ağda da önde ve Cutout'ta geride. Background dahil 8 türde PM −0,94 ve −2,72, t0 −1,22 ve −2,71, koşullu −3,21 ve −5,79 puan. A100 r5 Density başladı. 25 tam arşiv.
+
+[Run/Open, 21 Aralık 2026 23.35 UTC] [10 bozulma](paired_final_20261220.md#shear-ve-sonraki-modelnet40-c-arşivleri). DGCNN'de PM 8 koşulda CF30 önünde. Büyük iki kayıpla ortalaması −0,38 [−0,87, +0,11] puan. CurveNet'te PM −2,08 puan. Koşullu −2,52 ve −4,18. 27 arşiv ve 36.476 girdi. A100 r5 Distortion başladı.
+
+[Run/Open, 22 Aralık 2026 02.18 UTC] [12 tür](paired_final_20261220.md#distortion-ailesi) ve [süre sonu planı](paired_final_20261220.md#aynı-a100-üzerinde-kalan-blokların-planı). PM −0,21 ve −1,73, t0 −0,48 ve −1,80, koşullu −1,97 ve −3,27 puan. A100 r5 çalışıyor. 7.372 girdi ve yaklaşık 41 CU kaldı. İlk süre sonundan sonra yalnız doğrulanmış aynı atamada boş bloklarla devam planı.
+
+[Run/Open, 22 Aralık 2026 04.00 UTC] [A100 süre sonu ve kurtarma](paired_final_20261220.md#aynı-a100-üzerinde-kalan-blokların-planı). 13 türde PM −0,21 ve −1,62 puan, koşullu −1,85 ve −2,92. r5 timeout 124, aynı makine boş, önceki kilit çöp toplama sonrası serbest. 44.424 girdi ve 1.414 blok doğrulandı. Kalan 4.360 girdi için r6 kaydı planlandı.
+
+[Run/Open, 22 Aralık 2026 04.08 UTC] [A100 r6](paired_final_20261220.md#aynı-a100-üzerinde-kalan-blokların-planı). Aynı ayarlar ve makine, 30 arşiv ve 1.414 önceki blok eşleşti. Dört paralel B1 süreci kalibrasyonda +%40,59, %83,76 bellek boş. Occlusion 576–607 ilk yeni blok. 44.456 girdi. Yerel denetim, farklı çalışmalardaki süreleri ayrı raporlayacak.
+
+[Run/Open, 22 Aralık 2026 05.18 UTC] [Occlusion ve 14 tür](paired_final_20261220.md#occlusion-tamamlandı). 31 arşiv, 46.316 girdi. PM −0,28 ve −1,59 puan, koşullu −1,75 ve −2,69 puan. Aynı A100'de son koşul LiDAR.
+
+[Run/Inference, 22 Aralık 2026 06.58 UTC] [İki veri kümesinde nihai sonuç](paired_final_20261220.md#iki-veri-kümesinde-nihai-karşılaştırma). r6 kod 0, 1.552 blok, 48.784 girdi, 32 ZIP ve 585.408 karar doğrulandı. Koşullu yöntem CF30'a karşı Scan'de +1,06 ve +1,27, ModelNet'te −2,04 ve −2,73 puan. Sıfır XYZ PM ModelNet'te −0,63 ve −1,78. Background'ta CurveNet koşullu kaybı 1.007 doğru, tüm türlerde net 1.011. Tamamlanan sınamada iki veri kümesinde birden üstün aday yok. A100 açık, deney ve aktarım bitti.
+
+[Code/Run, 22 Aralık 2026 08.25 UTC] [D ve Sıfır XYZ PM](paired_final_20261220.md#d-ve-sıfır-xyz-pm). İlk dört tür ortalamasında PM iki kümede ve iki ağda birinci. Tam ModelNet40-C DGCNN'de D'nin 427 net doğru üstünlüğünün 453'ü Cutout ve LiDAR'dan geliyor. Diğer 13 türde PM 26 doğru önde. Sunucu envanteri iki kez boş, tarife 0 CU/saat. Tüm arşivler önceden doğrulandı.
+
+[User report/Plan, 22 Aralık 2026 09.19 UTC] [Üç ek kaynak model](xyz_three_20261222.md). Sıfır XYZ PM yeni referans, koşullu yöntem ikinci aday. 48.784 girdi, eski CF30 ve D ölçümleri korunuyor. L4 planı, 133,13 CU başlangıç bakiyesi.
+
+[Run/Open, 22 Aralık 2026 09.42 UTC] [Üç ek ağ](xyz_three_20261222.md). Önceki iki ağ ve tarihsel CF30 ile D sayımları 150 tür/model eşleşmesinde denetlendi. L4 23.034 MiB. İlk iki hücreden sonra Drive onayı bekleniyor. Yeni doğruluk ölçümü yok.
+
+[Run, 22 Aralık 2026 09.44 UTC] [Tarihsel referanslar](xyz_three_20261222.md#tarihsel-referanslar) CF30/D yanında önceki XYZ N8 ve Point-MAE LION sonuçlarını da ayrı tohum ve yöntemlerle kapsıyor. Ek 7 arşiv toplamı yerel olarak doğrulandı. Yeni GPU ölçümü beklemede.
+
+[Run/Open, 22 Aralık 2026 10.23 UTC] [Drive erişimi](xyz_three_20261222.md#drive-erişimini-kurtarma). İlk izin istemi süre sonunda başarısızdı. Mevcut L4 korunarak yalnız bu işe ait askıda kalan ikinci istek kesildi. Üçüncü deneme yeni mobil izni bekliyor. 131,09 CU, 2,73 CU/saat. Bilimsel ölçüm henüz başlamadı.
+
+[Run, 22 Aralık 2026 10.52 UTC] [Drive bağlantısı doğrulandı](xyz_three_20261222.md#drive-erişimini-kurtarma). Aynı L4, yeni kullanıcı izni gerekmedi. Hücre 3 iki işaret, bağlı dosya sistemi, Drive ve VM'deki dosyaların aynı SHA-256 değeriyle doğrulandı. Dördüncü hücrenin ilk bağlantısı koptu. Sunucuyla durum eşleştirilip yeniden gönderildi.
+
+[Run, 22 Aralık 2026 11.19 UTC] [Üç modelin kurulumu](xyz_three_20261222.md#kurulumun-devamı). 00a7743 üzerinde aynı L4'te ilk yedi hücre tamamlandı. result/preparation/xyz_three_20261222/setup_r1/resume6.log ve next6.log. CLI 4, 6 ve 7 gönderimlerinde bağlantı kaybetti. Uzak makbuzlar ve boş çekirdek teyidinden sonra devam edildi. Yeni model doğruluğu henüz ölçülmedi.
+
+[Run, 22 Aralık 2026 11.29 UTC] [Sıfır XYZ PM ve koşullu yöntem için L4](xyz_three_20261222.md#kurulumun-devamı). b7c9cdc, on hücre doğrulandı. result/preparation/xyz_three_20261222/setup_r1/canonical_verified.json bcd7d13c. ModelNet40-C temiz, 15 tür ve etiketler önceki 17 dosya ile aynı. Scan ve ek ağların hazırlığına geçildi.
+
+[Run, 22 Aralık 2026 11.54 UTC] [Ek ortam ve deney başlangıcı](xyz_three_20261222.md#ek-ortam-ve-deney-başlangıcı). 1718d3d. Her iki veri kümesinde 17/17 dizi, üç kaynak okuyucusu ve ek ortam doğrulandı. result/preparation/xyz_three_20261222/{plan_r1.json,run_r1.log,collect_r1.log}. L4 kalibrasyonu başladı. Sonuç tablosu henüz doğrulanmadı.
+
+[Run, 22 Aralık 2026 12.08 UTC] [İlk Scan temiz sonuçları](xyz_three_20261222.md#scanobjectnn-c-ilk-kayıtlar). Çalışan paket 1718d3d, dört B1 işçisi. result/preparation/xyz_three_20261222/scan_original_verified.json. 581 temiz örnekte üç ağ ortalaması Sıfır XYZ PM %71,08, koşullu %74,30. Point-MAE düşüyor. 15 tür ortalaması ve karşılaştırma bekleniyor.
+
+[Run, 22 Aralık 2026 13.54 UTC] [Scan 9/15](xyz_three_20261222.md#scanobjectnn-c-ilk-kayıtlar). 1718d3d. Background dahil, temiz hariç. Beş modelin aynı dokuz türünde XYZ PM %61,17, koşullu %60,20, geçmiş CF30 %59,18 ve D %48,18. Üç ek modelde tarihsel kıyas, eşli çıkarım yalnız yeni iki yöntem arasında. Kalan türler bekleniyor.
+
+[Run, 22 Aralık 2026 15.03 UTC] [ScanObjectNN-C nihai sonuçları](xyz_three_20261222.md#scanobjectnn-c-nihai-sonuçları). 1718d3d, tohum 0, B1, 16 ZIP, 304 blok ve 55.776 yeni karar. Beş kaynakta Background dahil 15 türde XYZ PM %55,29, koşullu %55,64, tarihsel ve eşli CF30 %53,62, D %45,28. XYZ PM beş modelde de önde. Koşullu Point-MAE'de CF30'un 0,36 puan altında. Son üç modelin CF30 kayıtları tarihsel. result/scanobjectnn_c/xyz_three_20261222/. ModelNet40-C başladı.
+
+[Run, 22 Aralık 2026 17.35 UTC] [ModelNet 3/15](xyz_three_20261222.md#modelnet40-c-başlangıcı). 1718d3d, üç gürültü türünde beş ağın eşleşen sonuçları Sıfır XYZ PM %90,26, koşullu %87,59, CF30 %88,52, D %89,56. Arşivler yerel olarak doğrulandı. Henüz tam küme sonucu yok.
+
+[Run, 22 Aralık 2026 19.24 UTC] [Background etkisi](xyz_three_20261222.md#modelnet40-c-başlangıcı). 1718d3d, beş ağla ModelNet40-C 4 türe Background eklendiğinde XYZ PM − CF30 +1,74'ten −0,59 puana döndü. Bu ara karşılaştırma 5/15, temiz ayrı. On tür daha bekleniyor.
+
+[Run/Decision, 23 Aralık 2026 01.18 UTC] [Üç ek ağda iki yöntem tamamlandı](xyz_three_20261222.md#son-doğrulama-ve-karar). 1718d3d, tek L4, tohum 0, B1, 32 ZIP ve 292.704 karar. result/{scanobjectnn_c,modelnet40_c}/xyz_three_20261222/ ile result/preparation/xyz_three_20261222/recount/. 15 tür ve beş ağ, temiz hariç. Scan'de XYZ PM %55,29, koşullu %55,64, CF30 %53,62 ve D %45,28. ModelNet'te %73,09 / %71,41 / %73,53 / %74,05. [Background](xyz_three_20261222.md#background-etkisi) dahil XYZ PM farkı −0,44 puan, hariç +0,23. Üç yeni ağın D ve CF30 değerleri tarihsel. Sıfır XYZ PM referans kalıyor. Geçmiş test erişimi nedeniyle nedensel çıkarım yok. L4 açık, işler bitti.
+
+[Code/Run, 23 Aralık 2026] Ortak kayıt research/paired-final-20261220 dalındaki 7d57c48'den seçildi. Taban origin/thesis-integration 26a5e94. Önceki iki sınıflandırıcının [A100'de tamamlanan ölçümleri](paired_final_20261220.md#iki-veri-kümesinde-nihai-karşılaştırma) ve [üç ek model](xyz_three_20261222.md#son-doğrulama-ve-karar) aynı hesapta kullanıldığından ikisinin de gerekli başlatıcı, doğrulama, test ve kanıt dosyaları eklendi. Mevcut yayın değerlendirmesindeki D korunuyor. Güncel referans Sıfır XYZ PM. Önceki devir notlarının tekrarları, yerel oturum yardımcıları, ham günlükler, ağırlıklar ve ZIP'ler ortak depoya alınmadı. İki deney için 11 test geçti.

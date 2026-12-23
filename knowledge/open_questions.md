@@ -1,16 +1,42 @@
+## 22 Aralık 2026 · [Üç ek kaynak model](xyz_three_20261222.md)
+
+- [x] Önceki sonuçlar ve yeni referans seçimini ayır. Eski A100 oturumu etkin değil.
+- [x] L4 ve ilk iki hücreyi doğrula. Aynı VM üzerinde Conda tekrar bağlandı. [Tarihsel sayımlar](xyz_three_20261222.md#tarihsel-referanslar) ayrıştırıldı.
+- [x] Telefonla Drive izni ve aynı makinede üçüncü hücre. Drive ve VM kopyalarının SHA-256 değerleri eşleşti.
+- [x] Hücre 4–7 için CUDA, EMD, Chamfer ve PointNet++ derleme kayıtlarını doğrula.
+- [x] Hücre 8–10 için GPU işlevleri, ModelNet40-C ve model makbuzlarını doğrula.
+- [x] ScanObjectNN-C arşivini ve ek modellerin ayrı ortamını doğrula.
+- [x] ScanObjectNN-C üç ek ağda 16 koşul ve 55.776 karar. [Beş model ve tarihsel eşleşmeler](xyz_three_20261222.md#scanobjectnn-c-nihai-sonuçları) doğrulandı.
+- [x] [ModelNet40-C ve beş modelin sonuçları](xyz_three_20261222.md#modelnet40-c-nihai-sonuçları) 23 Aralık 2026. 32 ZIP, 1.552 blok ve 292.704 yeni karar doğrulandı.
+- [ ] [Background farkının](xyz_three_20261222.md#background-etkisi) hangi kısmı ortak ağırlık, okuyucu, B1 ve tohumla bağımsız veride tekrarlanır? Bu karşılaştırmada yeni CF30 çalıştırılmadı.
+
 ## 20 Aralık 2026 18.30 UTC · İki sınıflandırıcıyla sınama
 
 - [x] [Ön kayıt ve ilk çalışma](paired_final_20261220.md). 139 Drive parçası, 34 dizi, sınıflandırıcı ve önsel kontrolleri, ısınma ile ilk bloğun bağımsız kararı doğrulandı.
 - [x] [581 temiz Scan test nesnesi](paired_final_20261220.md#scanobjectnn-c-temiz-test-bölümü) tamamlandı. Koşullu yöntem CF30'a göre temiz veri sınırını iki mimaride de karşıladı. CurveNet ham kaynak karşısında −1,72 puan.
 - [x] [ScanObjectNN-C tam 304 blok](paired_final_20261220.md#scanobjectnn-c-tamamlandı). Koşullu ilgili üç ölçütü karşıladı. CurveNet ortalama hız artışı zayıf, p95 yükseldi. Önceki ilk dört tür sonucu tam ortalamayı temsil etmedi.
 - [x] ModelNet40-C temiz ve [iki bozulma](paired_final_20261220.md#modelnet40-c-ara-sonuçları-ve-son-durum) tamamlandı. İki yerel kopya ve tekrar hesapları doğrulandı.
-- [ ] Kullanıcı Drive izni verebildiğinde yeni L4 kurulumu ve r1 blok kurtarması. Son görüntüde 584/1.552 blok ve 19 tam arşiv. En çok 968 blok kaldı. ModelNet40-C'nin 13 türünü, süreleri, tekrarları, bitişi ve iki kümede önceden belirlenen karşılaştırmayı doğrula.
+- [x] [r5 A100 ve Drive](paired_final_20261220.md#kullanıcının-atadığı-a100-ile-r5) kimliğini, ilk 3 hücreyi ve önceki yapılandırmayı doğrula.
+- [x] Hücreler 4–10, 19 arşiv ve 47 Impulse dosyası doğrulandı. Kurtarılan 585 blok ve 18.204 girdi.
+- [x] [A100 kalibrasyonu, ilk iki süreli ve ilk paralel blok](paired_final_20261220.md#r5-a100-ölçümü) doğrulandı. 588/1.552 blok.
+- [x] [Impulse, 78 blok](paired_final_20261220.md#impulse-tamamlandı-ve-upsampling-başladı) için arşivler, r1/r5 kimlikleri ve ayrı B1 süreleri doğrulandı.
+- [x] [Upsampling ve ortak dört tür](paired_final_20261220.md#modelnet40-c-ilk-dört-gürültü-türü) tam doğrulandı.
+- [x] [Background kararları ve arşiv](paired_final_20261220.md#background-kararlarının-denetimi) doğrulandı.
+- [x] [Rotation ve altı tür](paired_final_20261220.md#rotation-ve-ilk-altı-bozulma) için sıralar, kararlar ve Background katkısı doğrulandı.
+- [x] [Shear ve Cutout](paired_final_20261220.md#shear-ve-sonraki-modelnet40-c-arşivleri) ve ilk sekiz tür ortalaması doğrulandı.
+- [x] [Density ve Density Inc](paired_final_20261220.md#shear-ve-sonraki-modelnet40-c-arşivleri) ve ilk on tür ortalaması doğrulandı.
+- [x] [Distortion ve Distortion RBF](paired_final_20261220.md#distortion-ailesi) ve 12 tür doğrulandı. Aynı A100'de kalan süre ve maliyet yeniden hesaplandı.
+- [x] Distortion RBF Inv ve [r5 planlı süre sonu](paired_final_20261220.md#aynı-a100-üzerinde-kalan-blokların-planı) doğrulandı. 30 arşiv ve 18 Occlusion bloğu.
+- [x] [r6 kalibrasyonu ve 1.415. blok](paired_final_20261220.md#aynı-a100-üzerinde-kalan-blokların-planı) aynı atamada doğrulandı.
+- [x] [Occlusion](paired_final_20261220.md#occlusion-tamamlandı) iki çalışma ve 78 blok olarak doğrulandı.
+- [x] [LiDAR ve iki veri kümesinde nihai karşılaştırma](paired_final_20261220.md#iki-veri-kümesinde-nihai-karşılaştırma) tamamlandı. 32 ZIP, 48.784 girdi, ayrı süreler, son çıkış ve tam sayım doğrulandı. Her iki kümede ortak üstünlük yok.
+- [ ] Yeni bir yöntem çalışması açılırsa Background ve LiDAR kayıplarını eğitimden ayrılmış veride incele, test sonuçlarına göre ayar seçme. Bu çalışma için yeni GPU işi planlanmadı.
 
 ## 20 Aralık 2026 18.02 UTC · DGCNN ile karar
 
 - [x] [Tek nesnede iki hız pilotu](dgcnn_gate_20261220.md). Koşullu XYZ t0 + LION G her iki eğitim örnekleminde ortalamada hızlı. LiDAR'da her ikisinde yavaş. Kararlar 512/512 girdide her zaman iki önselin de çalıştırıldığı kuralla eşleşti.
 - [x] [384 Scan taramasında doğrudan karşılaştırma](evidence/dgcnn_gate_20261220/scan_pairs.csv). Koşullu eksi PM +1,36 [+0,60, +2,15] puan. Gürültüde −2,67. [Tek nesne yürütümünde](evidence/dgcnn_gate_20261220/scan_sensitivity.csv) farklılık var. Gözlenen bozuk doğruluğu aynı yürütümde tekrar ölç.
-- [ ] [İki veri kümesinde son karşılaştırma](plans/finish_20261220.md). Önerilen birincil aday koşullu yöntem. XYZ PM, XYZ t0, D, ham kaynak ve yerel CF30 ile tek bir sabit protokolde sınanmalı. B1 hızındaki başarı iki kümede doğruluk hedefini henüz karşılamıyor.
+- [x] [İki veri kümesinde son karşılaştırma](plans/finish_20261220.md) [22 Aralık'ta tamamlandı](paired_final_20261220.md#iki-veri-kümesinde-nihai-karşılaştırma). Altı yöntem aynı sabit protokolde sınandı. Koşullu yöntem ScanObjectNN-C'de başarılı oldu, ModelNet40-C'de bozuk doğruluk ölçütünü geçemedi.
 - [ ] Seçimden sonra aynı kimliklerde VAE, LION G ve XYZ'nin düzeltme ve kayıplarını, çağrılmayan örnekleri de dahil ederek incele. Önsel eğitim verisi ve girdi işlemi farklarının etkisini mimariyle karıştırma.
 
 ## 20 Aralık 2026 16.34 UTC · Tezi bitirmeye yönelik karar

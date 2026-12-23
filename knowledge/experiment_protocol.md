@@ -1,6 +1,10 @@
 # Experiment and Reproducibility Protocol
 
-## Current operational baseline — 2026-11-29
+## Current operational baseline — 2026-12-22
+
+[User report/Decision] Use [zero-initial-noise XYZ PM](current_baseline.md) for the [three additional classifiers](xyz_three_20261222.md). Preserve the existing t50 surface check and late probability mean. Keep the conditional t0 + LION G rule fixed. Retain previously registered primary outcomes. Distinguish the historical random-initialization D and CF30 controls by checkpoint, input processing, sample identities, batch and seed. Keep cross-protocol comparisons descriptive.
+
+## Historical operational baseline — 2026-11-29
 
 [User report/Decision/Code] Use `pose_pca_surface_t50` with late PM for new thesis comparisons. Report PM and actual t0 separately, with correct counts and denominators. Report Rotation, the other 14 corruptions and all 15. Match original IDs, severity, checkpoint and preprocessing. Identify the seed and batch schedule on both sides. For the four-head run, count surface acceptance and shared geometry time once per object–corruption pair. Keep plain CloudFixer and the prior SCD + PM separately identified. [Fixed settings, dataset coverage and commands](current_baseline.md)
 

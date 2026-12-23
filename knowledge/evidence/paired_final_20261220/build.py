@@ -46,12 +46,27 @@ def build(attempt,boot,session,endpoint):
                 ast.parse(data.decode(),feature_version=(3,8))
             z.writestr(ZipInfo(name),data,compress_type=ZIP_DEFLATED)
     launcher=(HERE/'launch.py').read_text()
+    if endpoint.startswith('gpu-a100-'):
+        scheduler=(HERE/'a100.py').read_text()
+        ast.parse(scheduler,feature_version=(3,8))
+        launcher+='\nA100_SOURCE='+repr(scheduler)+'\n'
     ast.parse(launcher,feature_version=(3,8))
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     plan=dict(run_id=RUN,attempt=attempt,frozen=cfg,session=session,endpoint=endpoint,
               cutoff=int(datetime.datetime.fromisoformat('2026-12-23T18:30:00+00:00').timestamp()),
               out='/content/drive/MyDrive/thesis/result/'+HERE.name+'/'+RUN,
               boot=boot,source=commit,states=old['states'],sha=p.sha(b.getvalue()),launch_sha=p.sha(launcher.encode()))
+    if endpoint.startswith('gpu-a100-'):
+        folder=PREP/('setup_'+attempt)
+        owner=json.loads((folder/'owner.json').read_bytes())
+        vm=json.loads((folder/'vm.json').read_bytes())
+        assert (owner['session'],owner['endpoint'],owner['boot'],vm['boot'])==(session,endpoint,boot,boot)
+        plan.update(gpu=vm['gpu'].split(',')[0],active_until=min(owner['deadline_epoch'],plan['cutoff']))
+        plan['scheduler_sha']=p.sha(scheduler.encode())
+        assert plan['gpu'] in ('NVIDIA A100-SXM4-40GB','NVIDIA A100-SXM4-80GB')
+        prior=json.loads((PREP/'plan_r1.json').read_bytes())
+        for key in ('run_id','out','frozen','sha','states','cutoff'):
+            assert p.dump(plan[key])==p.dump(prior[key]),key
     cell=("def execute_paired():\n    import base64\n    ns={}\n    launcher="+repr(launcher)+
           "\n    exec(compile(launcher,'launch.py','exec'),ns)\n    ns['launch']("+repr(plan)+
           ",base64.b64decode("+repr(base64.b64encode(b.getvalue()))+"),launcher)\nexecute_paired()\n")

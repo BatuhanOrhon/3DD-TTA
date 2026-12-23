@@ -1,4 +1,14 @@
-# Güncel tez baseline’ı — 29 Kasım 2026
+# Güncel tez baseline’ı — 23 Aralık 2026
+
+[Run/Decision] Referans Sıfır XYZ PM. [Beş modelde 15 bozulma](xyz_three_20261222.md#son-doğrulama-ve-karar) tamamlandı. ScanObjectNN-C'de %55,29 ve ModelNet40-C'de %73,09. Yerel CF30'a göre +1,67 ve −0,44 puan. Koşullu XYZ t0 + LION G %55,64 ve %71,41. Üç ek modelde D ve CF30 tarihsel, iki yöntem doğrudan eşli. [Ayrıntılı sonuçlar](evidence/xyz_three_20261222/comparison.csv).
+
+[User report/Decision] **Sıfır başlangıçlı XYZ PM** yeni çalışma referansıdır. [Üç ek kaynak modeldeki çalışma](xyz_three_20261222.md) bu kararı izler. Önceden tamamlanan [iki ağlı testin](paired_final_20261220.md#iki-veri-kümesinde-nihai-karşılaştırma) birincil adayı koşullu yöntemdi. Ön kayıt ve eski sonuçlar korunur.
+
+[Code] [XYZ yürütümü](evidence/scan_priors_20261220/priors.py) t80'de gözlenen bulutun ölçekli halini kullanır. Ek Gauss gürültüsü sıfırdır. Sekiz ters adım, %95 seçici Chamfer, τ=0,1 ve t50 yüzey denetimli PCA korunur. [PM](evidence/paired_final_20261220/protocol.py) t20, t10 ve t0 sınıf olasılıklarını eşit ağırlıkla ortalar. İkinci yöntem koşullu XYZ t0 + LION G'dir. Hizalı kaynak ve t0 ayrışırsa LION G kaynağı doğruladığında kaynak, diğer durumlarda t0 kullanılır.
+
+[Inference] D'nin ek gürültülü başlangıcı tarihsel kontrol olarak tutuldu. Önceki test erişimi bütün ilgili yöntemlerin yorumunu sınırlar. D'nin ModelNet40-C'deki avantajının ne kadarının bundan kaynaklandığı ölçülmedi. Tarihsel komutlar özgün davranışlarıyla saklandı.
+
+## Önceki referans kararları
 
 [Decision, 20 Aralık 2026] **D ana referans olarak kalıyor.** [Yeni eğitim paneli ve süre ölçümü](scan_preserve_20261220.md) sıfır başlangıçlı XYZ, LION ve koşullu kararın geliştirme denetimidir. D başlangıçta gürültü çekiyor. XYZ sıfırda bu çekim sıfırlanıyor. Son kararı t0'dan vermek ayrı bir değişiklik. Resmî teyit ve [tez bitirme planı](plans/finish_20261220.md) tamamlanmadan eski tablolardaki D sonuçlarını bu adayların hanesine yazma.
 

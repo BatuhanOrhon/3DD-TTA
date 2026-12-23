@@ -31,7 +31,8 @@ def launch(plan, package, launcher):
     work=home/(plan['run_id']+'_'+attempt)
     source=work/'source'
     assert out==drive/'MyDrive/thesis/result/paired_final_20261220'/plan['run_id']
-    assert drive.is_mount() and time.time()<plan['cutoff']-600 and shutil.disk_usage(home).free>5*1024**3
+    limit=min(plan['cutoff'],plan.get('active_until',plan['cutoff']))
+    assert drive.is_mount() and time.time()<limit-600 and shutil.disk_usage(home).free>5*1024**3
     assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==plan['boot']
     assert not (work.exists() or proof.exists())
     assert sha(package)==plan['sha'] and sha(launcher.encode())==plan['launch_sha']
@@ -41,7 +42,9 @@ def launch(plan, package, launcher):
     assert git('rev-parse','HEAD')==cfg['root']
     setup=home/'cli_setup_verification.json'
     a=json.loads(setup.read_bytes())
-    assert a['status']=='passed' and a['gpu']=='NVIDIA L4' and a['torch_cuda']=='12.1'
+    gpu=plan.get('gpu','NVIDIA L4')
+    assert a['status']=='passed' and a['gpu']==gpu and a['torch_cuda']=='12.1'
+    assert subprocess.check_output(['nvidia-smi','--query-gpu=name','--format=csv,noheader'],text=True).splitlines()==[gpu]
     assert a['modelnet_corruption_arrays']==15 and {'FPS','KNN','EMD finite output','Chamfer identical input'}<=set(a['native_checks'])
     for n in ('prepare','emd','chamfer','pointnet2','pvcnn-smoke'):
         assert (root/'.colab_setup/native'/(n+'.complete')).is_file()
@@ -88,6 +91,12 @@ def launch(plan, package, launcher):
             for k,h in spec['sources'].items():
                 b=safe(sci,k)
                 assert sha(b)==h
+                if k=='knowledge/evidence/scan_preserve_20261220/run.py' and gpu!='NVIDIA L4':
+                    # The archived context manager sets the device checked by initialize().
+                    assert gpu in ('NVIDIA A100-SXM4-40GB','NVIDIA A100-SXM4-80GB')
+                    assert b.count(b"'NVIDIA L4'")==1
+                    b=b.replace(b"'NVIDIA L4'",repr(gpu).encode())
+                    print('DEVICE_BINDING',k,h,sha(b),gpu,flush=True)
                 put(source/k,b)
         for k,v in json.loads((source/'assets.json').read_bytes()).items():
             key='pilot.zip' if k=='pilot' else 'model/'+k+'.npz'
@@ -138,10 +147,16 @@ def launch(plan, package, launcher):
         assert sha(b)==entry['sha256'] and len(b)==entry['bytes']
         put(work/'modelnet'/name,b)
     print('BENCHMARK_INPUTS_VERIFIED',len(meta['scan']),len(meta['modelnet']),flush=True)
+    entry=work/'run.py'
+    if 'scheduler_sha' in plan:
+        assert sha(A100_SOURCE.encode())==plan['scheduler_sha']
+        entry=work/'a100.py'
+        put(entry,A100_SOURCE.encode())
+        put(proof/'a100.py',A100_SOURCE.encode())
     params=dict(PYTHONPATH=str(source)+':'+str(root),SCAN_DEV_PANEL='repeat',PYTHONNOUSERSITE='1',
                 OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',CUBLAS_WORKSPACE_CONFIG=':4096:8')
-    cmd=['timeout',str(int(plan['cutoff']-time.time())),'conda','run','--no-capture-output','-n',
-         '3dd_tta_env','python','-B','-u',str(work/'run.py')]
+    cmd=['timeout',str(int(limit-time.time())),'conda','run','--no-capture-output','-n',
+         '3dd_tta_env','python','-B','-u',str(entry)]
     assert int(cmd[1])>300
     info=dict(boot=plan['boot'],start=time.time(),cli='0.8.1',source=plan['source'],root=git('rev-parse','HEAD'),
               status=git('status','--porcelain','--untracked-files=no'),params=params,

@@ -1,0 +1,13 @@
+dataset,conditions,head,method,n,correct,acc,net_cf,background_net_cf,pp_cf,lo,hi
+modelnet,"uniform,gaussian,impulse,upsampling,background",dgcnn,source,12340,7948,64.40842787682334,-2123,-753,-17.20421393841167,-18.136345218800646,-16.280388978930304
+modelnet,"uniform,gaussian,impulse,upsampling,background",dgcnn,CF30,12340,10071,81.61264181523501,0,0,0.0,0.0,0.0
+modelnet,"uniform,gaussian,impulse,upsampling,background",dgcnn,D,12340,9847,79.79740680713128,-224,-276,-1.8152350081037274,-2.4392220421393835,-1.1831442463533222
+modelnet,"uniform,gaussian,impulse,upsampling,background",dgcnn,XYZ_PM,12340,9915,80.3484602917342,-156,-279,-1.2641815235008105,-1.9045786061588328,-0.6320907617504048
+modelnet,"uniform,gaussian,impulse,upsampling,background",dgcnn,XYZ_t0,12340,9881,80.07293354943273,-190,-281,-1.539708265802269,-2.123176661264181,-0.9481361426256075
+modelnet,"uniform,gaussian,impulse,upsampling,background",dgcnn,conditional,12340,9504,77.01782820097245,-567,-480,-4.594813614262561,-5.210696920583469,-3.9708265802269045
+modelnet,"uniform,gaussian,impulse,upsampling,background",curvenet,source,12340,7451,60.380875202593195,-2514,-1126,-20.372771474878444,-21.2965964343598,-19.464951377633707
+modelnet,"uniform,gaussian,impulse,upsampling,background",curvenet,CF30,12340,9965,80.75364667747164,0,0,0.0,0.0,0.0
+modelnet,"uniform,gaussian,impulse,upsampling,background",curvenet,D,12340,9562,77.48784440842788,-403,-438,-3.26580226904376,-3.8654781199351698,-2.658022690437601
+modelnet,"uniform,gaussian,impulse,upsampling,background",curvenet,XYZ_PM,12340,9613,77.90113452188007,-352,-424,-2.852512155591572,-3.5332252836304696,-2.179902755267423
+modelnet,"uniform,gaussian,impulse,upsampling,background",curvenet,XYZ_t0,12340,9591,77.7228525121556,-374,-436,-3.0307941653160455,-3.646677471636953,-2.414910858995137
+modelnet,"uniform,gaussian,impulse,upsampling,background",curvenet,conditional,12340,8925,72.3257698541329,-1040,-1007,-8.427876823338735,-9.043760129659644,-7.80388978930308

@@ -1,0 +1,5 @@
+dataset,head,n,cf,raw,aligned,pm,t0,conditional,calls,changes,fixes,losses,unchanged_error,top_label,top_count,label_n,raw_top,t0_top,aligned_top,cf_top,replay_changed
+scan,dgcnn,581,218,164,162,194,198,185,180,79,17,30,32,9,313,54,323,309,325,253,0
+scan,curvenet,581,216,145,145,204,208,175,260,103,10,43,50,4,132,78,163,111,157,127,0
+modelnet,dgcnn,2468,1357,604,606,1078,1076,877,1367,597,48,247,302,8,555,100,574,556,574,406,0
+modelnet,curvenet,2468,1238,112,112,814,802,231,1387,1168,4,575,589,26,2202,100,2405,1045,2405,448,0

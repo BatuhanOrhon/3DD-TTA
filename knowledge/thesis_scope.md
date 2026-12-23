@@ -1,4 +1,12 @@
-## 29 Kasım 2026 — yeni karşılaştırmaların referansı
+## 23 Aralık 2026 — iki veri kümesi ve beş model
+
+[Run/Decision] [Beş ağ karşılaştırması](xyz_three_20261222.md#son-doğrulama-ve-karar) tamamlandı. Sıfır XYZ PM referans olarak kalır. Bir veri kümesinde CF30'un önünde, diğerinde geride. [ModelNet40-C'de Background](xyz_three_20261222.md#background-etkisi) ana ortalamada korunur. İki yeni yöntem aynı örneklerde, üç ek ağın CF30 ve D kontrolleri ise önceki kayıtlardan.
+
+## 22 Aralık 2026 — karşılaştırma kararı
+
+[User report/Decision] [Sıfır XYZ PM](current_baseline.md) yeni referans. Koşullu XYZ t0 + LION G ile birlikte [kalan üç kaynak model](xyz_three_20261222.md) üzerinde ölçülecek. Kullanıcının talebi doğrultusunda D ve tek oylu CloudFixer için geçmiş sonuçlar ve protokol farkları korunuyor.
+
+## 29 Kasım 2026 — tarihsel referans
 
 [User report/Decision] Tez yönteminin yeni referansı yüzey onaylı t50 PCA + geç PM’dir. ModelNet40-C üzerinde beş donmuş sınıflandırıcının tam sonuçları vardır. Diğer veri kümelerine ve seed’lere genelleme açık bir araştırma sorusudur. [Kapsam, sonuçlar ve tarihsel kontroller](current_baseline.md)
 

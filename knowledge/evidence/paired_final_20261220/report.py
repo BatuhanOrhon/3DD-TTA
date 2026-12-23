@@ -55,6 +55,12 @@ def render(plan,progress,cache):
                 cache[ds,kind]=p.report(blocks,ds,[kind],plan['run_id'])
                 if kind=='original':
                     cache[ds,'clean']=clean(ds,blocks)
+                else:
+                    # A recovered condition may contain timings from two different GPUs.
+                    groups=cache.setdefault((ds,'timing'),{})
+                    for b in blocks:
+                        if len(b['ms']):
+                            groups.setdefault((str(b['attempt']),str(b['boot'])),[]).append(b['ms'])
         for h,label in zip(p.HEADS,['DGCNN','CurveNet']):
             lines.extend(['### '+label,'','| Koşul · doğruluk (%) | '+' | '.join(NAMES)+' |',
                           '|---|'+'---:|'*len(NAMES)])
@@ -73,12 +79,24 @@ def render(plan,progress,cache):
                 with (folder/'paired.csv').open() as f:
                     pair=next(r for r in csv.DictReader(f) if r['head']==h and r['group']=='all15' and
                               r['method']==p.PRIMARY and r['base']=='CF30')
-                lines.extend(['| 15 bozulma | Doğruluk (%) | B1 ms | p95 ms | Hız oranı |',
-                              '|---|---:|---:|---:|---:|'])
+                lines.extend(['| 15 bozulma | Doğruluk (%) |','|---|---:|'])
                 for m,r in zip(NAMES,rows):
-                    lines.append('| '+m+' | '+' | '.join(fmt(float(r[k])) for k in ('accuracy_pct','mean_ms','p95_ms','speedup'))+' |')
+                    lines.append('| '+m+' | '+fmt(float(r['accuracy_pct']))+' |')
                 lines.extend(['',f"Koşullu yöntemin bozukta CloudFixer farkı {fmt(float(pair['pp']))} puan "
                               f"(%95 eşli aralık [{fmt(float(pair['lo']))}, {fmt(float(pair['hi']))}]).",''])
+                for (attempt,boot),parts in cache[ds,'timing'].items():
+                    assert attempt.startswith('r') and attempt[1:].isdigit()
+                    source=json.loads((PREP/f'plan_{attempt}.json').read_bytes())
+                    assert source['attempt']==attempt and source['run_id']==plan['run_id']
+                    assert source['boot']==boot and source['frozen']==plan['frozen']
+                    ms=np.concatenate(parts)[:,p.HEADS.index(h)]
+                    mean=ms.mean(0)
+                    gpu=source.get('gpu','NVIDIA L4')
+                    lines.extend([f'**{gpu} · {attempt} · {len(ms)} tek nesne ölçümü/yöntem**','',
+                                  '| Yöntem | B1 ms | p95 ms | Hız oranı |','|---|---:|---:|---:|'])
+                    for m,avg,p95 in zip(NAMES,mean,np.quantile(ms,.95,axis=0)):
+                        lines.append(f'| {m} | {fmt(avg)} | {fmt(p95)} | {fmt(mean[1]/avg)} |')
+                    lines.append('')
     lines.extend(['## Okuma notu','',
                   'Koşullu XYZ t0 + LION birincil aday, DGCNN birincil ağdır. Tam doğruluk tüm test kimliklerini, '
                   'süreler önceden belirlenmiş 16 nesnenin bağımsız tekil tekrarlarını kullanır. '
@@ -88,6 +106,7 @@ def render(plan,progress,cache):
 
 
 def watch(attempt):
+    assert attempt.startswith('r') and attempt[1:].isdigit()
     plan=json.loads((PREP/('plan_'+attempt+'.json')).read_bytes())
     output=PREP/('report_'+attempt+'.md')
     cache={}

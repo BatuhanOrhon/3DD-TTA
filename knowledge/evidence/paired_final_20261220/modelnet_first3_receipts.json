@@ -1,0 +1,38 @@
+[
+  {
+    "blocks": 78,
+    "bytes": 8216946,
+    "dataset": "modelnet",
+    "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_modelnet_uniform.zip",
+    "kind": "uniform",
+    "local": "result/modelnet40_c/paired_final_20261220/20261220T182000Z_paired_final_modelnet_uniform.zip",
+    "n": 2468,
+    "name": "20261220T182000Z_paired_final_modelnet_uniform.zip",
+    "run": "20261220T182000Z_paired_final",
+    "sha256": "34b910d23c7cbf58e04f322b98f3d4710fe47a099d4420efb72c8d14d0c9094d"
+  },
+  {
+    "blocks": 78,
+    "bytes": 8318014,
+    "dataset": "modelnet",
+    "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_modelnet_gaussian.zip",
+    "kind": "gaussian",
+    "local": "result/modelnet40_c/paired_final_20261220/20261220T182000Z_paired_final_modelnet_gaussian.zip",
+    "n": 2468,
+    "name": "20261220T182000Z_paired_final_modelnet_gaussian.zip",
+    "run": "20261220T182000Z_paired_final",
+    "sha256": "c621264d177408e49ac2231f24d531e87d44fe571963146d28a507fbcccabda4"
+  },
+  {
+    "blocks": 78,
+    "bytes": 8764810,
+    "dataset": "modelnet",
+    "drive": "/content/drive/MyDrive/thesis/result/paired_final_20261220/20261220T182000Z_paired_final/archives/20261220T182000Z_paired_final_modelnet_impulse.zip",
+    "kind": "impulse",
+    "local": "result/modelnet40_c/paired_final_20261220/20261220T182000Z_paired_final_modelnet_impulse.zip",
+    "n": 2468,
+    "name": "20261220T182000Z_paired_final_modelnet_impulse.zip",
+    "run": "20261220T182000Z_paired_final",
+    "sha256": "1a856266d41e2faf72145b907d62b18d49f4b91939e03bcb08f523e0110b65e5"
+  }
+]
