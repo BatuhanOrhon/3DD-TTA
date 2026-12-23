@@ -10857,3 +10857,13 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Code/Run] 23 Aralık 2026, kaynak research/paired-final-20261220 @ 1a46caf, ortak taban d614ff1. Yerel kapanış gözlemi, sonuç dizini, sayı tabloları ve sınamalar seçildi. Geçici denetim betiği, ham veriler ve kurulum dosyaları yerel kaldı.
 
 [Run/Inference, 23 Aralık 2026] [Beş ağda t0, PM ve koşullu karar](plans/xyz_next_20261223.md). Kaynak research/paired-final-20261220 @ cc5f789, ortak taban 90d8ad5. result/{scanobjectnn_c,modelnet40_c}/{paired_final_20261220,xyz_three_20261222}/ içindeki 64 ZIP. Tohum 0, şiddet 5, 15 tür, temiz ayrı. [204 satırlık sayım](evidence/xyz_three_20261222/readout_audit.csv). PM eksi t0 Scan +0,014 ve ModelNet +0,116 puan. Koşullu eksi t0 Scan +0,365 [−0,041, +0,785], ModelNet −1,561 [−1,736, −1,385] puan. ModelNet'te −2.889 net doğrunun −1.847'si Background. Üç ek ağın doğrulukları arşivden, tekil t0 süreleri ölçülmedi. Yeni GPU deneyi veya eşik değişikliği yok. Farklı nesneler ve aynı çağrı sayılı CF9 kontrolü önerilen yorumu değiştirebilir. Kaynak dalındaki 9411387 üzerinden analiz, kod, sayım ve sınama seçildi. Ham skorlar ve ZIP'ler yerelde korunuyor.
+
+## 2026-12-23 · DGCNN, CF9 ve bileşen kontrolleri
+
+[User report/Plan, 09.57 UTC] Kullanıcı aynı yeni L4'te iki çalışmayı istedi. [Ön kayıt ve kurtarma](cf9_components_20261223.md). Çalışma ağacı research/paired-final-20261220@3896b36, ilk talep tta-cf9-components-l4-20261223-r1, başlangıç 87,40 CU. Sonuç yok.
+
+[Paper/Code/Run, 10.09 UTC] [Proksimal SCD kökeni](proximal_scd_origin_20261223.md) ve [L4 oturum kaydı](cf9_components_20261223.md). Guess & Guide v1 esin kaynağı görüntü ölçümü. PointDPS v1 S1/S2 kontrollerinde doğrudan Chamfer var. Sabit komşu kapalı çözümünün genel SCD proksimalinden farklılığını CPU karşı örneği sınadı. L4 gpu-l4-s-ass1a1-rtjcxq01uc2s Conda sonrası aynı boot doğrulandı.
+
+[Paper/Code/Run, 10.13 UTC] [Bouzeid vd., IEEE SSP 2025, §2.2–2.3](https://www.tesa.prd.fr/documents/26/article_ssp.pdf#page=2) iki buluta Chamfer veri terimi ve denoiser uyguluyor. Açık gradyan ve dönüş için Gauss–Newton var. [Kaynak ve karşı örnek](proximal_scd_origin_20261223.md). fe6a9d2 ile 39 yerel test geçti. Sonraki çalışma süreci screen cf9r1next, PID 43919, kurulumun doğrulanmasını bekliyor. Henüz çıkarım veya yeni doğruluk ölçümü yok.
+
+[Code/Run] Araştırma kaynağı research/paired-final-20261220 @ 54087c6, ortak taban 3e2ac63. Kapsam kaynak incelemesi, cebirsel karşı örnek ve yerelde doğrulanan ön kayıtlı deney paketi. Geçici kurulum ve hesap erişimi dosyaları, ham veri ve ağırlıklar hariç tutuldu. Bu kayda ait yeni GPU doğruluğu veya hızı yok.

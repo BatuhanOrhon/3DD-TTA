@@ -1,3 +1,10 @@
+## 23 Aralık 2026 · [CF9 ve Sıfır XYZ PM'nin bileşenleri](cf9_components_20261223.md)
+
+- [x] [Proksimal SCD esin kaynağı, yakın Chamfer kontrolleri ve kesin çözümün sınırı](proximal_scd_origin_20261223.md) incelendi. Daha erken birebir uygulama bulunursa katkı iddiası yeniden değerlendirilmeli.
+- [ ] Aynı DGCNN üzerinde PM'nin CF9'a göre bozuk ve temiz farkları ve gecikmesi nedir?
+- [ ] Dönüşsüz, yüzey onaysız ve gözlemden PCA sonuçları ne kadar ayrışıyor?
+- [ ] SCD'yi kaldırınca ve sabit katsayılı gradyanla değiştirince sonuçlar nasıl değişiyor?
+
 ## 23 Aralık 2026 · [Yazım ve kararların ayrıştırılması](plans/xyz_next_20261223.md)
 
 - [x] Kayıtlı skorlar üzerinden beş ağda XYZ t0, PM ve koşullu kararın etkisini ayır. [Yeniden sayım](evidence/xyz_three_20261222/readout_audit.csv) temiz ve bozuk girdileri ayırır. Üç ek ağda t0 süresi açık.

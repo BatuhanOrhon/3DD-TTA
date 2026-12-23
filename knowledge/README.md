@@ -1,3 +1,7 @@
+**[Paper/Code/Run, 23 Aralık 2026] [Proksimal SCD'nin kökeni ve katkı sınırı](proximal_scd_origin_20261223.md)**. 7 Kasım kaydındaki Guess & Guide görüntü sadakati, 3DD-TTA seçici Chamfer, PointDPS ekindeki iki ADMM kontrolü ve sabit eşleşme sınırını gösteren örnek.
+
+**[Plan, 23 Aralık 2026] [DGCNN ile aynı bütçede CF9 ve Sıfır XYZ PM](cf9_components_20261223.md)**. Tek L4'te iki veri kümesi, bağımsız süre ölçümleri, t0, CF30, PCA, yüzey onayı ve proksimal SCD kontrolleri. Önceden erişilmiş test kümeleri.
+
 **[Run/Inference, 23 Aralık 2026] [Beş modelde t0, PM, koşullu karar ve sonraki adımlar](plans/xyz_next_20261223.md)**. [Arşivlerden hesaplanan kararlar](evidence/xyz_three_20261222/readout_audit.csv) üzerinden PM eksi t0, ScanObjectNN-C'de +0,01, ModelNet40-C'de +0,12 puan. Koşullu eksi t0 aynı sırayla +0,36 ve −1,56 puan. Öneri yazıma geçmek ve varsa ek deney bütçesini eşit çağrı sayısındaki CF9 karşılaştırmasına ayırmak. Sıfır XYZ PM çalışma referansı, önceki birincil sınama değişmedi.
 
 **[Run, 23 Aralık 2026 06.33 UTC] [Beş modelin tam sonuçları ve 64 arşivin denetimi](xyz_five_20261223.md)** · [496 satırlık sayım](evidence/xyz_three_20261222/session_totals.csv) · [15 tür](xyz_five_20261223.md#bozulma-türüne-göre-beş-model) · [Temiz](xyz_five_20261223.md#temiz-veri) · [Süreler](xyz_five_20261223.md#gecikme-ve-karar-değişimleri). İki deneyin toplam 878.112 kararı doğrulandı. Açık test veya bekleyen onay yok.
