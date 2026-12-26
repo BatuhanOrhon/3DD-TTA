@@ -3597,3 +3597,9 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 
 - [x] [Run] [Sıkı ağırlık yükleme, zaman dönüşümü, dikkat başlıkları ve gradyan kontrolü](flow_matching_guidance_20261226.md#9--cloudfixer-ağırlıklarını-hız-ağına-aktarma). Sentetik girdi denetimi, ağırlık güncellemesi yok.
 - [ ] [Open] Aynı ara zaman, kaynak, SCD ve çağrı bütçesinde son iki bloğa ve çıkışa ince ayar, donmuş çözücüye göre temiz kararları koruyarak başarıyı artırıyor mu? Rastgele başlangıcın aynı doğruluğa ulaşma maliyetini ve model seçimi geçmişini ayrıca raporla.
+
+## 26 Aralık 2026 · Eğitim verisi ve açısal hız
+
+- [x] [Run] [40 eğitim nesnesinde](flow_matching_training_20261226.md) bağımsız, tam OT ve hibrit eşleme, ayrıca temiz, X ve Z dönüşünde tek donmuş tahmin kontrol edildi.
+- [ ] [Open] Aynı eğitim bütçesinde hibrit eşleme bağımsız Gauss'a göre yeni hata üretmeden daha az adımda doğruluğu koruyor mu?
+- [ ] [Open] [Ortak açısal hız](flow_matching_training_20261226.md#açısal-hızla-dönüş-düzeltme) tek açı regresyonu ve PCA kontrolüne göre yeni bir yarar sağlıyor mu? Simetri, temiz sürüklenme, tek ve birleşik eksenler, yönü bilinen ve serbest nesneler ayrı ölçülmeli.
