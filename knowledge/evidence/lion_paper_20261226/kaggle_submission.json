@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-26",
+  "base": "afb7bdabe811a9f4357634b80858bd7737570b66",
+  "source": "6a07f72e780d4f69ed555cddf946ca745b5112fd",
+  "cli": "2.2.6",
+  "first_requests": [
+    {
+      "job": "batuhanorhon1/lion-t4-check-20261226/1",
+      "gpu": true,
+      "machine": "NvidiaTeslaT4",
+      "internet": true,
+      "sources": [],
+      "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "code_sha256": "05e9058928dcb53105c83528493235d77cefc1b6dd8917979ce35cca7f69067d",
+      "observed": "2.11.0+cpu",
+      "log_sha256": "06defc8afb7810c4ec0055b49ac473f9410911f7e88acac30d1d174a9679c0f1"
+    },
+    {
+      "job": "batuhanorhon1/lion-t4-notebook-20261226/1",
+      "gpu": true,
+      "machine": "NvidiaTeslaT4",
+      "internet": false,
+      "sources": [],
+      "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "code_sha256": "a12dc923616e0db64dfb12396571af873e7281999f5abf95929c69d337a9fc8a",
+      "observed": "2.11.0+cpu",
+      "log_sha256": "6a437e2b19faf7b559e9293f383228886eda0366cf9e138676b12906d824899f"
+    },
+    {
+      "job": "batuhanorhon1/lion-gpu-preflight-20261226/1",
+      "gpu": true,
+      "machine": "NvidiaTeslaT4",
+      "internet": true,
+      "sources": [],
+      "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+      "code_sha256": "ae17b9134ccef448b84a575f51384547acf77b9bcc635d5e3e743ce0a842295f",
+      "observed": "2.11.0+cpu",
+      "log_sha256": "e5da5e5400cc2cbd1b0ebf7460c080e5cafe285f18bc810e823b94cc68759a40"
+    }
+  ],
+  "input_audit": {
+    "job": "batuhanorhon1/lion-input-audit-20261226/1",
+    "gpu": false,
+    "machine": "None",
+    "internet": false,
+    "sources": [
+      "batuhanorhon1/lion-dev-inputs-20261226"
+    ],
+    "image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "code_sha256": "8232240691ccbb4525337b56c3f7b6fe1b1934ad259423dfb88fef91d3233f25",
+    "verified_sha256": "b3d01dbbe07f58fa29371625626b9b24ee63a0dfa0021f1b7f17026020eb4157",
+    "versions": {
+      "numpy": "2.1.3",
+      "torch": "2.11.0+cpu",
+      "diffusers": "0.42.0",
+      "timm": "1.0.30",
+      "torchvision": "0.26.0+cpu",
+      "einops": "0.8.2",
+      "easydict": "1.13",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "tabulate": "0.9.0"
+    },
+    "hashes": {
+      "modelnet40_c": [
+        "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+        "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e",
+        "7b212d65e82d3b20dc2476bdb99df30f4ab5d25d69b8cac24d7c2cf1f80b875e",
+        "8cbefb805cd7422d88f96c40d7fad45967810c2f2b2eeac9332dc0244314bfa1"
+      ],
+      "scanobjectnn_c": [
+        "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+        "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e",
+        "fa16d1ff6ce236cd346aca49ef651ed14ae3c27f53395d509fcf26ea8bd562e1",
+        "95e50111a0118af398b8066900f11b01f997ce293151bdbd38ccec74df4c3524"
+      ]
+    }
+  },
+  "preflight": {
+    "job": "batuhanorhon1/lion-gpu-preflight-20261226/2",
+    "gpu": true,
+    "machine": "NvidiaTeslaT4",
+    "internet": true,
+    "sources": [],
+    "image": null,
+    "code_sha256": "ae17b9134ccef448b84a575f51384547acf77b9bcc635d5e3e743ce0a842295f"
+  },
+  "submission": {
+    "job": "batuhanorhon1/lion-t4-uniform-20261226/1",
+    "gpu": true,
+    "machine": "NvidiaTeslaT4",
+    "internet": false,
+    "sources": [
+      "batuhanorhon1/lion-dev-inputs-20261226"
+    ],
+    "image": null,
+    "code_sha256": "9941c04be797e500551a2437aa48f0696a02d3e3898f245899c121e3a995001d",
+    "source_zip": "56707da7904bdee6b6880c076035f79916d8275b647b2a668e2d20cda8ceeb98",
+    "soft_seconds": 39600,
+    "timeout_seconds": 41400,
+    "devices": {
+      "0": "modelnet40_c",
+      "1": "scanobjectnn_c"
+    }
+  }
+}

@@ -324,3 +324,22 @@ def test_kaggle_offline_inputs_fail_closed(tmp_path, monkeypatch):
         job.stage(data)
     assert not (job.ROOT / "head.py").exists()
     compile(job.SMOKE, "gpu_smoke", "exec")
+
+
+def test_two_gpu_telemetry_requires_matching_samples_and_success(tmp_path):
+    from scripts.check_lion_kaggle import check, telemetry
+
+    rows = [
+        (stamp, str(i), "Tesla T4", str(util), "200", "15000", "60")
+        for stamp, values in (("a", (0, 50)), ("b", (100, 90)))
+        for i, util in enumerate(values)
+    ]
+    assert telemetry(rows) == dict(
+        samples=2, mean_utilization_pct=[50, 70], both_active_pct=50
+    )
+    for incomplete in ([], rows[:-1], rows + [rows[0]]):
+        with pytest.raises(AssertionError):
+            telemetry(incomplete)
+    (tmp_path / "exit.json").write_text('{"modelnet40_c":0,"scanobjectnn_c":1}')
+    with pytest.raises(AssertionError):
+        check(tmp_path)
