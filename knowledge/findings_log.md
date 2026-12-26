@@ -10939,3 +10939,9 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run] Temel `origin/thesis-integration@c287efc`. Kaynak `research/flow-guidance-20261226@c904926`. [CPU kontrolü](evidence/flow_matching_20261226/endpoint_check.py) ve [çıktı](evidence/flow_matching_20261226/endpoint_check.json). Level 0, tohum 0, B1, ShapeNet-C Gaussian şiddet 5 satır 0, t80 ve dört ters güncelleme, t0 dahil beş ε çağrısı. Yerel `result/preparation/flow_endpoint_20261226/` içinde `trace.log`, `cpu.log`, `cpu_verify.log` ve `endpoint_check.json`. İlk ve tekrarlanan JSON eşit. Düzeltme yönlerinin kosinüsü 0,723 ile 0,981 arasında. Sınıflandırıcı kararı ölçülmedi. ModelNet ve Scan için `result/preparation/paired_final_20261220/{modelnet,scan}_labels.npy` özgün test etiket dizileriyle eşleşti. Ham veri, paket ağırlıkları ve yinelenen günlükler dışarıda.
 
 [Open] Yeni FM eğitimi veya GPU deneyi yapılmadı. Eşit çağrı ve süre altında ek kazanç yoksa geçici yürütmeyi bırak. Sıfır XYZ PM ve önceki doğrulama kuralları korunuyor.
+
+## 26 Aralık 2026 · WFM klonunda checkpoint denetimi
+
+[User report/Code/Run] Kullanıcı tam klon üzerinden ağırlıkları denetlemeyi ve ince ayar kararını açıklamayı istedi. [Kapsam ve koşullu eğitim yolu](flow_matching_guidance_20261226.md#8--wfm-deposu-ve-ince-ayar-kararı). WFM `9a90030`, sekiz dal, 107 commit, 364 ayrı dosya içeriği. Git bütünlüğü geçti. Model yükleme işlevi var. ShapeNet ve ModelNet40 için WFM ağırlığı veya indirme bağlantısı doğrulanmadı. Defter ve eğitim imzası statik olarak karşılaştırıldı.
+
+[Code/Open] Tez tabanı `7c67316`, `research/flow-guidance-20261226@2e44a82`. Yalnız yöntem, soru ve denetim notları. Bağımsız klon tez ağacının dışında kaldı. Model koşusu, tohum veya yeni `result/` dizini yok. Ağırlık edinilirse önce sınıfsız donmuş önseli ölç. İnce ayarı ancak doğrulamada ek yarar gösterirse koru.
