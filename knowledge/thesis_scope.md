@@ -1,3 +1,9 @@
+## 26 Aralık 2026 · Flow Matching araştırmasının kapsamı
+
+[User report/Decision] [Sıfır XYZ PM](current_baseline.md) tez referansı olarak kalıyor. [Flow Matching çalışmasında](experiment_protocol.md#26-aralık-2026--flow-matching-kararları) kaynak verisiyle çevrimdışı ince ayar planlıyoruz. Testte hız ağı, sınıflandırıcı ve normalizasyon istatistikleri sabit kalacak. Uyarlama tek nesnenin koordinatları üzerinde yapılacak. Ek eğitim maliyetini ve sentetik bozuk–temiz çiftlerden alınan gözetimi ayrıca raporlayacağız.
+
+[Open] Aynı ağırlıklarla, açısal düzeltme ve proksimal SCD hangi koşullarda temiz örneklere zarar vermeden sınıflandırmayı iyileştiriyor? [Mevcut CPU kontrolünde](flow_matching_pilot_20261226.md#dönüş-ve-scd-için-cpu-kontrolü) gerçek ters dönüş biliniyordu. Öğrenilen açılarla bu soru açık.
+
 ## 23 Aralık 2026 — iki veri kümesi ve beş model
 
 [Run/Decision] [Beş ağ karşılaştırması](xyz_three_20261222.md#son-doğrulama-ve-karar) tamamlandı. Sıfır XYZ PM referans olarak kalır. Bir veri kümesinde CF30'un önünde, diğerinde geride. [ModelNet40-C'de Background](xyz_three_20261222.md#background-etkisi) ana ortalamada korunur. İki yeni yöntem aynı örneklerde, üç ek ağın CF30 ve D kontrolleri ise önceki kayıtlardan.

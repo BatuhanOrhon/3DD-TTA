@@ -3611,6 +3611,7 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 
 ## 26 Aralık 2026 · Tek eğitim için veri ve SCD
 
+- [x] [User report/Decision] [Tez kapsamı](thesis_scope.md#26-aralık-2026--flow-matching-araştırmasının-kapsamı) ve [deney protokolünde](experiment_protocol.md#26-aralık-2026--flow-matching-kararları) çevrimdışı ince ayar, testte sabit ağırlıklar, veri ayrımı ve sınanacak seçenekler kaydedildi.
 - [x] [Paper/Code] [15 ve 7 bozulmalı kıyasların farklı kuralları, MATE ve veri artırma](tta_augmentation_20261226.md) incelendi. Uni3D ön eğitimi ve Uni-Adapter test belleği ayrıldı.
 - [x] [Run] [Ters dönüşü bilinen 40 nesnede](flow_matching_pilot_20261226.md#dönüş-ve-scd-için-cpu-kontrolü) iki uç ve üç SCD seçeneği karşılaştırıldı. Temiz, X ve Z açısal sinyalleri kontrol edildi.
 - [ ] [Open] [Uzun eğitimden önceki kontroller](flow_matching_pilot_20261226.md#uzun-eğitimden-önce-geçilecek-kontroller) geçildi mi? Nesne bölümü, üretici bağımsızlığı, sabit kontroller, yön ve ölçek denetimi, temiz kayıp sınırı, iki başlık, kısa öğrenme ve devam denemesi henüz açık.

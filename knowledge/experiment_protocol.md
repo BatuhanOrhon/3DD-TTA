@@ -1,5 +1,19 @@
 # Experiment and Reproducibility Protocol
 
+## 26 Aralık 2026 · Flow Matching kararları
+
+[User report/Decision] Plan tek uzun ince ayar olasılığını gözetiyor. [Veri artırma taraması](tta_augmentation_20261226.md) ve [deney tasarımı](flow_matching_pilot_20261226.md) bu kararların gerekçesini ve sınırlarını içeriyor.
+
+| Aşama | Karar |
+|---|---|
+| Veri | Temiz ModelNet40 eğitim nesnelerini önce kimlikle ayır. Aynı nesnenin bütün türevlerini aynı bölümde tut. ModelNet40-C girdilerini, temiz test eşlerini, bozulma kodunu ve şiddet reçetelerini eğitim ve seçim dışında bırak. |
+| Örnek üretimi | Temiz, rastgele Gauss gürültülü, rastgele eğimli ve ikisini birleştiren örnekler kullan. Gürültü ve dönüşü bağımsız üret. Hedef temiz geometri. Gürültü ve dönüş ailelerinin eğitimde görüldüğünü bildir. |
+| İlk aday | CloudFixer XYZ Transformer üzerinde sınıf etiketi gerektirmeyen yerel hız ve nesne başına açısal hız öğren. Aynı rijit hareketi iki hedefe birden yazma. |
+| Test | Gerçek açı, temiz eş, sınıf, tür veya şiddet bilgisi vermeden aynı ağırlıklarla karşılaştır. Küçük açıda dönüşü bastırma ve büyük açıda SCD'yi atlama önerilerini, SCD kapalı ve referansı birlikte döndüren seçeneklerle sına. |
+| Genelleme | Yeni nesneyi, yeni şiddeti, bağımsız üreticiyi ve saklı bozulma ailesini ayrı raporla. Model ve eşikleri resmî değerlendirmeden önce sabitle. Temiz doğruluğu ve yeni hataları da göster. |
+
+[Open] Dört gruba eşit pay ve %80/%10/%10 veri bölümü ilk deneme önerileri. Gürültü ve açı aralıkları, güven ölçüsü, eşikler ve SCD adımları açık. [Uzun eğitim öncesi](flow_matching_pilot_20261226.md#uzun-eğitimden-önce-geçilecek-kontroller) üreticinin ve veri ayrımının denetlenmesi, kısa öğrenme deneyi ve kesintiden devam testi bekliyor. Kilitli iç sınama yalnız model ve karar kuralları sabitlendikten sonra açılacak. Eğitim başlatılmadı.
+
 ## 26 Aralık 2026 · Bağımsız LION makalesi
 
 [Run/Open] [Kaggle T4 gönderimi ve çıktı denetimi](lion_kaggle_20261226.md). Bu iki geliştirme paneli için önce mevcut Kaggle sürümlerini denetle. Veri ve model dosyaları özel Kaggle girdisi olarak doğrulandı. Google Drive bağlanmadı. Çıktı etiketsiz üretilir ve yerelde puanlanır.
