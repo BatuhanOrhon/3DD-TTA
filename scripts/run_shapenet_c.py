@@ -22,7 +22,7 @@ from research_artifacts import (PER_COLUMNS, SUMMARY_COLUMNS, SUPPORTED_INPUTS, 
                                 corruption_row, summarize)
 from scripts.eval_multibackbone_source import file_identity
 from scripts.run_cloudfixer_point2vec import CF_OPTIONS, model_hash
-from scripts.shapenet_assets import AUDIT, LABEL, ROOT, data_file, inventory
+from scripts.shapenet_assets import AUDIT, DRIVE_ZIP, LABEL, ROOT, data_file, inventory, stage_drive_zip
 from scripts.shapenet_inference import METHODS, POLICY, VIEWS, infer, load_models
 
 N = AUDIT["files"][LABEL]["shape"][0]
@@ -31,6 +31,7 @@ SOURCES = ("scripts/run_shapenet_c.py", "scripts/shapenet_inference.py", "script
            "scripts/run_pointda10_scannet_t50.py", "scripts/verify_multibackbone_pointmae_parity.py",
            "scripts/eval_multibackbone_source.py", "cfgs/dataset_configs/ShapeNetCore.yaml",
            "knowledge/evidence/paired_final_20261220/protocol.py", "knowledge/evidence/shapenet_20261226/audit.json",
+           "knowledge/evidence/shapenet_flow_20261226/smoke.json",
            "knowledge/evidence/scan_gap_20261202/prior_probe.py", "research_artifacts.py",
            "cfgs/tta_shapenet.yaml", "models_mate/Point_MAE.py", "utils_mate/misc.py",
            "cloudfixer_diffusion.py", "cloudfixer_rotation.py", "pointcloud_proximal.py",
@@ -39,7 +40,9 @@ SOURCES = ("scripts/run_shapenet_c.py", "scripts/shapenet_inference.py", "script
 
 def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--assets", type=Path, required=True, help="Verified ShapeNet-C directory")
+    parser.add_argument("--assets", type=Path, help="Local assets directory (default with --drive-zip: /content/shapenet_c)")
+    parser.add_argument("--drive-zip", nargs="?", type=Path, const=DRIVE_ZIP, metavar="PATH",
+                        help=f"Stage the verified ShapeNet-C ZIP from mounted Drive (default: {DRIVE_ZIP})")
     parser.add_argument("--cloudfixer-root", type=Path, help="Default: <assets>/official")
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--corruption", choices=SUPPORTED_INPUTS, default="gaussian")
@@ -48,6 +51,12 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--result-root", type=Path, default=ROOT / "result")
     args = parser.parse_args(argv)
+    if args.drive_zip is not None:
+        if args.cloudfixer_root is not None:
+            parser.error("--drive-zip uses the bundled CloudFixer source")
+        args.assets = args.assets or Path("/content/shapenet_c")
+    elif args.assets is None:
+        parser.error("Provide --assets or --drive-zip")
     if not 0 <= args.start < N or not 0 <= args.count <= N - args.start:
         parser.error(f"Range outside the {N} available rows")
     if not 0 <= args.seed < 2**32 // (N * len(KINDS)):
@@ -75,6 +84,10 @@ def evaluate(args: argparse.Namespace, bundle: RunBundle, config: dict) -> None:
         torch.set_num_threads(min(4, torch.get_num_threads()))
     torch.manual_seed(args.seed)
     root = args.assets.resolve()
+    if args.drive_zip is not None:
+        print("Verifying ShapeNet-C ZIP", args.drive_zip, flush=True)
+        config["archive"] = stage_drive_zip(args.drive_zip, root)
+        print("Verified archive", config["archive"], flush=True)
     official = (args.cloudfixer_root or root / "official").resolve()
     kind = args.corruption
     config["files"] = inventory(root, official, (kind,))

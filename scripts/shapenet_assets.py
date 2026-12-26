@@ -13,6 +13,8 @@ from scripts.eval_multibackbone_source import file_identity, verify_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = json.loads((ROOT / "knowledge/evidence/shapenet_20261226/audit.json").read_bytes())
+ARCHIVE = json.loads((ROOT / "knowledge/evidence/shapenet_flow_20261226/smoke.json").read_bytes())["archive"]
+DRIVE_ZIP = Path("/content/drive/MyDrive/thesis/dataset") / Path(ARCHIVE["path"]).name
 MAE = "checkpoints/shapenet_jt.pth"
 XYZ = "checkpoints/diffusion_model_transformer_shapenetcore.npy"
 LABEL = "data/shapenet_c/label.npy"
@@ -73,6 +75,27 @@ def unpack(archive: Path, assets: Path) -> None:
         inventory(stage, stage / "official", SUPPORTED_INPUTS)
         stage.rename(assets)
     print("Verified", len(sizes), "files in", assets)
+
+
+def stage_drive_zip(archive: Path, assets: Path) -> dict:
+    """Read the mounted ZIP once. Never replace or silently trust a previous extraction."""
+    if not archive.is_file():
+        raise FileNotFoundError(f"Missing ShapeNet-C ZIP. Check the Drive mount and path: {archive}")
+    if archive.stat().st_size != ARCHIVE["bytes"]:
+        raise ValueError(f"Unexpected ShapeNet-C ZIP size: {archive}")
+    reused = assets.exists()
+    if reused:
+        verified = verify_identity(archive, ARCHIVE)
+        inventory(assets, assets / "official", SUPPORTED_INPUTS)
+    else:
+        if shutil.disk_usage(assets.parent).free < ARCHIVE["bytes"] + ARCHIVE["expanded_bytes"]:
+            raise OSError(f"Not enough free space to stage ShapeNet-C under {assets.parent}")
+        with TemporaryDirectory(dir=assets.parent) as tmp:
+            local = Path(tmp) / archive.name
+            shutil.copyfile(archive, local)
+            verified = verify_identity(local, ARCHIVE)
+            unpack(local, assets)
+    return dict(path=str(archive), local_root=str(assets), reused=reused, **verified)
 
 
 if __name__ == "__main__":
