@@ -3582,3 +3582,8 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 ## 26 Aralık 2026 · FM ve bozulma altında 3B sınıflandırma
 
 - [x] [Paper/Open] [Üç veri kümesinin herhangi birinde doğrudan emsal taraması](flow_matching_20261226.md#üç-bozulma-kıyasına-odaklı-ek-tarama). Testte FM ile uyarlama ve bozulmuş nesne sınıflandırması sonucunu birleştiren çalışma doğrulanmadı. Makale gönderimi öncesinde sorguları yenile.
+
+## 26 Aralık 2026 · Veri kümesinden bağımsız 3B FM ve TTA taraması
+
+- [x] [Paper/Inference] [Görev ve veri kümesi kısıtı kaldırıldı](flow_matching_20261226.md#veri-kümesi-kısıtı-olmadan-3b-tta). UBone3D ve MRFM test örneğine göre akış çözümüne müdahale ediyor. FM ile dağılım kaymasına uyarlamayı doğrudan sınayan 3B nokta bulutu yayını doğrulanmadı.
+- [ ] [Open] [UBone3D ile ortak son şekil tahminini](flow_matching_20261226.md#5-ubone3d-ile-son-şekilden-hız-düzeltmesi) sabit tutunca yönlendirmesiz, Chamfer gradyanlı ve proksimal SCD'li çözümlerde kaç yanlış karar düzeliyor, kaç doğru karar kayboluyor ve gecikme nasıl değişiyor?

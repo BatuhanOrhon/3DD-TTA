@@ -6,7 +6,7 @@
 
 ## 01 · Araştırma kararı
 
-**3B nokta bulutlarında Flow Matching (FM) ile test anında uyarlama örnekleri var.** En açık örnekte [Shang, Torres ve Nguyen](https://arxiv.org/pdf/2611.20879#page=4) test bulutunun her yaması için integrasyon adımı sayısını geometrik bir amaçla optimize ediyor. Bu yöntem seyrek bir bulutu yoğunlaştırıyor. [Ni ve arkadaşları](https://arxiv.org/pdf/2612.10841#page=5) bozuk LiDAR ölçümünü düzelterek donmuş bir 3B segmentasyon ağını iyileştiriyor. Yazarlar, gerçek veri deneyini testte ek uyarlama yapılmadan aktarım olarak tanımlıyor. İki makale tez sorusunun farklı parçalarını karşılıyor.
+**[Paper/Inference/Open] Veri kümesi ve görev kısıtını kaldırınca iki ayrı sonuç çıkıyor.** 3B nokta bulutlarında test girdisine göre FM çözümünü değiştiren çalışmalar var. [UBone3D](https://arxiv.org/pdf/2609.11506#page=9) son şekli kestirip hız alanına gözlemden gelen bir düzeltme ekliyor. [MRFM](https://arxiv.org/pdf/2611.20879#page=4) yerel adım sayısını optimize ediyor. Önceki geniş “test anında uyarlama” ifadesi bu iki işlemi kapsıyordu. Dağılım kaymasını azaltmak için FM'yi doğrudan bir 3B nokta bulutu TTA yöntemi olarak değerlendiren çalışma doğrulanmadı. [Tarama ölçütleri ve sınırlar](#veri-kümesi-kısıtı-olmadan-3b-tta).
 
 **[Open] Tezdeki sınıflandırma deneyinin doğrudan bir emsalini bulamadım.** ModelNet40-C veya ScanObjectNN-C gibi yaygın bozulma testlerinde, etiketsiz tek nesnenin XYZ koordinatlarını öğrenilmiş FM hız alanı ve gözleme bağlı geometrik düzeltmeyle uyarlayan, sınıflandırıcısı ve normalizasyonu sabit, örnekler arasında durum taşımayan bir sınıflandırma çalışması aradım. Bu özellikleri tek çalışmada birleştiren bir deney bulamadım. Daha geniş 3B nesne sınıflandırması taramasında da FM temelli bir TTA sonucu doğrulayamadım. Özgünlük iddiası ancak bu kapsam belirtilerek tartışılabilir.
 
@@ -54,6 +54,14 @@
 **[Paper]** İki sözcük eşleşmesinde de FM atıf olarak geçiyor. [ProtoGDA](https://arxiv.org/abs/2604.03154) grafikler arasında alan uyarlıyor. [PointAlign](https://openaccess.thecvf.com/content/CVPR2026/papers/Su_PointAlign_Feature-Level_Alignment_Regularization_for_3D_Vision-Language_Models_CVPR_2026_paper.pdf#page=3) eğitimde özellikleri hizalıyor. [3DD-TTA, Tablo 1–3](https://arxiv.org/pdf/2411.14495#page=6) üç kıyası da difüzyon ve seçici Chamfer ile ele alıyor. [MRFM, Tablo 1](https://arxiv.org/pdf/2611.20879#page=6) testte FM adım sayısını PU1K ve PUGAN üzerinde nokta yoğunlaştırma için uyarlıyor. [AnchorFlowNet, Tablo 5](https://arxiv.org/pdf/2612.12213#page=7) ScanObjectNN test taramalarını seyrelterek yoğunlaştırmayı ölçüyor. Bu son deney ScanObjectNN-C sınıflandırmasına karşılık gelmiyor.
 
 **[Inference]** Savunulabilir araştırma sorusu, gözleme dayalı hız düzeltmesinin bu üç kıyasta doğruluk, temiz kararların korunması ve çağrı maliyetini nasıl etkilediği. Mevcut tarama öncelik ispatı sağlamıyor.
+
+### Veri kümesi kısıtı olmadan 3B TTA
+
+**[Open, 26 Aralık 2026]** Sınıflandırma, segmentasyon, tespit, kayıt, tamamlama ve yoğunlaştırma dahil olmak üzere kaynak ile test verisi arasındaki dağılım farkına karşı uyarlamayı aradık. Test örneğinden veya akışından gelen sinyal, öğrenilmiş FM ya da Rectified Flow aracılığıyla girdiyi, özellikleri, çözüm sürecini veya modeli uyarlamalı. Sınıf etiketi, belirli bir kıyas, ağ ağırlıklarının değişmesi veya makalede TTA kısaltmasının geçmesi şart koşulmadı. Gözleme bağlı üretim ve örnek başına optimizasyonu ayrıca işaretledik.
+
+**[Code/Paper]** [Üç OpenAlex başlık ve özet sorgusu](evidence/flow_matching_20261226/field_queries.csv) sırasıyla FM ve TTA, FM ile nokta bulutu veya LiDAR'da test zamanı, son olarak aynı 3B veride uyarlama veya dağılım kayması terimlerini aradı. 12 + 10 + 6 eşleşme, [26 tekil OpenAlex kimliği](evidence/flow_matching_20261226/field_records.csv). Bunlar arama sonuçları. İlgili adayların yöntemleri ve deneyleri arXiv, konferans ve ek tam metin aramalarıyla kontrol edildi. İndeks ve terim kapsamı sınırlı.
+
+**[Paper/Inference]** Üç sorgunun ortak kaydı [Generative Semantic Scene Completion, s. 1](https://arxiv.org/pdf/2608.26737#page=1) ek test uyarlaması uygulamadığını belirtiyor. Çoklu görüş işlemi test zamanı veri artırımı. [AGuide, s. 5](https://arxiv.org/pdf/2603.13919#page=5) hız ağlarını çıkarımda kaldırıyor. Ters yönden, [Hatem vd.](https://arxiv.org/abs/2308.16484) yoğunlaştırmada, [PointMAC](https://arxiv.org/abs/2510.10365) tamamlamada test örneğine meta-öğrenmeyle uyarlanıyor. Bu deneylerde FM kullanılmıyor.
 
 ## 03 · Flow Matching neyi öğreniyor?
 
@@ -113,7 +121,7 @@
 - [RA-VLA, §3.2](https://arxiv.org/pdf/2608.25585#page=3) erişilen örneklerle bir eylem politikası koşulluyor. [Verify, Act, Distill, s. 2](https://arxiv.org/pdf/2610.14885#page=2) başarılı denemeleri FM kaybıyla eylem modelinin LoRA parametrelerine aktarıyor. İkisi de robot eylemi üretiyor.
 - [SymmAdapt, Faz II–III](https://papers.miccai.org/miccai-2026-sat/paper/SASHIMI_013.pdf#page=4) etiketsiz hedef örnekleri ve sentetik kaynaklarla yeniden eğitim yapıyor. [Huang vd., §3](https://arxiv.org/pdf/2610.30685#page=3) ara alanlar üzerinden kademeli aktarım öğreniyor. Bu veri erişimi, bir defa görülen tek nesneden daha zengin.
 
-## 06 · 3B veride en yakın dört çalışma
+## 06 · 3B veride yakın çalışmalar
 
 ### 1. MRFM, test sırasında gerçekten bir değişken optimize ediyor
 
@@ -135,6 +143,14 @@
 ### 3. C-LaV ve 4. S2D2, düzeltmeyi farklı yerde yapıyor
 
 **[Paper]** [Cao vd.](https://github.com/USTC-SPIN/CLaV) LiDAR’ı kuşbakışı görüntüye dönüştürüyor. Donmuş DINOv2 tabanlı temsili koşullu FM ile temizleyip SALAD ile yer tanıyor. [CVPR eki](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Cao_C-LaV_Conditional_Latent_CVPR_2026_supplemental.pdf) ve yazar deposu incelendi. [Chen ve Ge, s. 7–8, 16](https://arxiv.org/pdf/2608.26737#page=7) S2D2 ile donmuş modelin voksel etiketlerinden doğru etiketlere bir düzeltme öğreniyor. Tek adımda SemanticKITTI gizli testinde 38,8 mIoU bildiriyorlar. Şekil 12’de yayaların silindiği örnek, sebep olabileceğimiz yeni hataları ayrıca saymamız için iyi bir gerekçe.
+
+### 5. UBone3D ile son şekilden hız düzeltmesi
+
+**[Paper]** [Chen vd., ECCV 2026](https://arxiv.org/abs/2609.11506) kısmi ultrason nokta bulutundan tam omur şekli üretiyor. [§3.5, Denklem 9–13](https://arxiv.org/pdf/2609.11506#page=9) akışın o andaki hızından son şekli `Q = x(t) + (1−t)v_cfg` ile kestiriyor. USimNet bu şeklin ultrasonda nasıl görüneceğini tahmin ediyor. Gözlemden bu tahmine yönlü Chamfer uzaklığının mevcut konuma göre gradyanı hesaplanıyor. Yazarlar gradyanı nokta başına sınırlayıp zamana bağlı ağırlıkla hızdan çıkarıyor ve Heun yöntemiyle ilerliyor. [§4.2](https://arxiv.org/pdf/2609.11506#page=10) 35 adımda `t < 0,5` için düzeltmeyi kapatıyor, sonrasında `λ(t) = 0,6 t³` kullanıyor.
+
+**[Paper/Inference]** [Tablo 4](https://arxiv.org/pdf/2609.11506#page=14) simülasyonda USimNet olmadan ve tam fizik modeliyle CD × 10³ değerini sırasıyla 49,196 ve 28,161 veriyor. Makale görülmemiş bakış açılarını ve gerçek taramaları da inceliyor. Bu ölçüm şekil tamamlama başarısını gösteriyor. Yazarlar işlemi testte fiziksel düzeltme olarak tanımlıyor. Dağılım kayması altında sınıflandırma başarısına veya proksimal SCD'nin etkisine ilişkin sonuç çıkarmıyoruz.
+
+**[Inference/Open]** [A ve B önerilerinden](flow_matching_guidance_20261226.md#6--son-şekli-iki-farklı-yoldan-tahmin-etme) A'nın son şekil tahmininin ve seçili zamanlarda hız yönlendirmesinin açık bir öncülü var. B kalan adımlarda hızları yeniden hesaplıyor. Araştırılacak fark, öğrenilmiş bir ölçüm simülatörü gerektirmeden doğrudan gözleme göre proksimal SCD uygulamanın donmuş sınıflandırıcıya etkisi. Aynı hız ağı ve adım düzeninde yönlendirmesiz çözümü, doğrudan Chamfer gradyanını ve proksimal SCD'yi karşılaştır. Geri yayılım, ek ağ çağrıları ve gecikmeyi ayrıca ölç.
 
 ## 07 · Nokta bulutu için hangi FM tasarımları aktarılabilir?
 
@@ -296,7 +312,7 @@ Yalnız hızda `q` yerine `q*` yazmak `s δ` kadar eksik düzeltir. Örneğin `s
 
 ## 15 · Tez için sonuç ve kanıt izleri
 
-**[Inference] Kullanılabilecek tez cümlesi.** “Akış eşleştirme daha önce görüntüde test zamanı uyarlaması, 3B nokta yoğunlaştırmada örneğe bağlı çözücü seçimi ve LiDAR algısı öncesi düzeltme için kullanılmıştır. Bu çalışma, tek ve etiketsiz bir nesneden elde edilen geometrik ölçümlerin, sabit bir 3B sınıflandırıcı önündeki az adımlı akışta doğruluk, temiz örneklerin korunması ve gecikme üzerindeki etkisini araştırır.”
+**[Inference] Kullanılabilecek tez cümlesi.** “Akış eşleştirme daha önce görüntüde test zamanı uyarlaması, 3B nokta yoğunlaştırmada örneğe bağlı çözücü seçimi, anatomik şekil tamamlamada gözleme bağlı hız yönlendirmesi ve LiDAR algısı öncesi düzeltme için kullanılmıştır. Bu çalışma, tek ve etiketsiz bir nesneden elde edilen geometrik ölçümlerin, sabit bir 3B sınıflandırıcı önündeki az adımlı akışta doğruluk, temiz örneklerin korunması ve gecikme üzerindeki etkisini araştırır.”
 
 **Hangi bulgu kararı değiştirir?** Aynı bozulma protokolünde FM ile etiket kullanmadan tek nesneyi düzelten, donmuş sınıflandırıcılı bir çalışma bulunursa dar boşluk yeniden yazılmalı. Mevcut ε ağının kısa zinciri aynı maliyet ve kaliteyi sunarsa yeni önsel eğitiminin gerekçesi azalır. Kazanç yalnız eğitimde görülen bozulmalardaysa sonuç dağılım dışı TTA’ya genellenemez.
 

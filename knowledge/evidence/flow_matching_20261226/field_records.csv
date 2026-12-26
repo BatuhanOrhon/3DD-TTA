@@ -1,0 +1,27 @@
+openalex,query_ids,title,doi,publication_date
+https://openalex.org/W7138025540,F03,AGuide: Guiding Air-Ground Feature Adaptation with Flow Matching,https://doi.org/10.48550/arxiv.2603.13919,2026-03-14
+https://openalex.org/W7213354383,F03,BLInD: Learning Driver Intent as a Distribution over Future Ego Trajectories,https://doi.org/10.48550/arxiv.2609.13941,2026-09-12
+https://openalex.org/W7222588374,F02,ControlFlow3D: Distilling Multi-View Knowledge into Latent Flow Matching for Point Cloud Upsampling,https://doi.org/10.48550/arxiv.2610.21190,2026-10-15
+https://openalex.org/W7239433097,F01,Flow-TTA: Manifold rectification for test-time adaptation of vision-language models,https://doi.org/10.1016/j.patcog.2026.115385,2026-11-24
+https://openalex.org/W7171653065,F03,Generative models as versatile tools for LHC physics,https://doi.org/10.7282/t3-qy8k-6w76,2026-07-29
+https://openalex.org/W7204558206,F01 F02 F03,Generative Semantic Scene Completion,https://doi.org/10.48550/arxiv.2608.26737,2026-08-27
+https://openalex.org/W7164036231,F02,KPGrasp: Scalable Keypoint Flow Matching for Dexterous Grasp Generation,https://doi.org/10.48550/arxiv.2606.09314,2026-06-08
+https://openalex.org/W7115823790,F01,Model Optimization for Federated Learning and Flow-Based Image Restoration,https://doi.org/10.71548/22055,2025-01-01
+https://openalex.org/W7236554185,F03,MoGen: Detailed Neuronal Morphology Generation via Point Cloud Flow Matching,,2026-04-20
+https://openalex.org/W4417095434,F01,MoiréXNet: Adaptive Multi-Scale Demoiréing with Linear Attention Test-Time Training and Truncated Flow Matching Prior,https://doi.org/10.48550/arxiv.2506.15929,2025-06-19
+https://openalex.org/W7235576055,F02,Multi-Rate Flow Matching for Point Cloud Upsampling,https://doi.org/10.48550/arxiv.2611.20879,2026-11-16
+https://openalex.org/W7253815981,F01,"Novel Algorithms and Model Architectures for DeepLearning in Intelligent Systems: A ComprehensiveSurvey of Methods, Evaluation, and ScalableDeployment",https://doi.org/10.21203/rs.3.rs-12185036/v1,2026-12-21
+https://openalex.org/W7214752209,F01,RecastVLA: From Past Interaction to Future Control with Adaptive Policy States,https://doi.org/10.48550/arxiv.2609.32155,2026-09-26
+https://openalex.org/W4416981898,F02,Register Any Point: Scaling 3D Point Cloud Registration by Flow Matching,https://doi.org/10.1007/978-3-032-37369-4_2,2026-09-10
+https://openalex.org/W7160887789,F01,Retrieve-then-Steer: Online Success Memory for Test-Time Adaptation of Generative VLAs,https://doi.org/10.48550/arxiv.2605.10094,2026-05-11
+https://openalex.org/W7254219140,F01,RhythmFlow: Adaptive and Uncertainty-Aware Remote Photoplethysmography with Flow Matching,https://doi.org/10.48550/arxiv.2612.38131,2026-12-23
+https://openalex.org/W7140173643,F02,SARe: Structure-Aware Generative 3D Fragment Reassembly,https://doi.org/10.48550/arxiv.2603.21611,2026-03-23
+https://openalex.org/W7168389541,F02,SeamGen: Artist-Aligned UV Seam Generation via Graph Flow Matching,https://doi.org/10.48550/arxiv.2607.12379,2026-07-14
+https://openalex.org/W7203670465,F02,Tactile Sim2Real without Tactile Simulation via Bottlenecked Latent Reconstruction,https://doi.org/10.48550/arxiv.2608.15897,2026-08-16
+https://openalex.org/W7165143065,F01,Test-Time Adaptation in Optical Coherence Tomography Using Trajectory-Aligned Time-Independent Flow,https://doi.org/10.1007/978-3-032-38072-2_52,2026-09-26
+https://openalex.org/W7196958469,F03,Towards foundational LiDAR world models with efficient latent flow matching,https://doi.org/10.52202/085713-5212,2025-01-01
+https://openalex.org/W7212291069,F02,UBone3D: Physics-Rectified Conditional Flow Matching for Anatomical 3D Shape Completion from Ultrasound,https://doi.org/10.1007/978-3-032-37520-9_28,2026-10-02
+https://openalex.org/W7221812268,F01,"Verify, Act, Distill: Turning Test-Time Compute into Test-Time Adaptation for Vision-Language-Action Models",https://doi.org/10.48550/arxiv.2610.14885,2026-10-10
+https://openalex.org/W7237047800,F01,VG-Steer: Visual-Geometric Policy Steering from In-Context Aligned Abstractions,https://doi.org/10.48550/arxiv.2611.25199,2026-11-18
+https://openalex.org/W7166027503,F01,VoiceTTA: Enhancing Zero-Shot Text-to-Speech via Reinforcement Learning-Based Test-Time Adaptation,https://doi.org/10.21437/interspeech.2026-1757,2026-09-27
+https://openalex.org/W7236866277,F02,VTF-Flow: Unified Terrain–Vehicle Kinematic Feasibility Guidance for Generative Trajectory Planning in Unstructured Off-Road Environments,https://doi.org/10.26599/jicv.2026.9210112,2026-11-19

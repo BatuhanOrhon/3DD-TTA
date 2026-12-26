@@ -859,3 +859,7 @@ confirmation was not run; current proximal N8+PM baseline remains unchanged.
 ## 26 Aralık 2026 · WFM'de ağ ve girdi güncellemesi
 
 [Code/Inference] [WFM eğitim kodu ve karar sırası](flow_matching_guidance_20261226.md#8--wfm-deposu-ve-ince-ayar-kararı). SCD testte girdi hızını değiştirir. Kaynakta ince ayar yalnız uyumlu ön eğitim ağırlığı ve ölçülmüş uyumsuzluk varsa değerlendirilecek. Mevcut kodda çıplak `train()` yeni ağ parametreleri oluşturur.
+
+## 26 Aralık 2026 · Son şekil kestirimiyle testte hız yönlendirmesi
+
+[Paper/Inference] [UBone3D, Denklem 10–13](flow_matching_20261226.md#5-ubone3d-ile-son-şekilden-hız-düzeltmesi) A kolundaki mevcut hızdan son şekli kestirme ve geç adımlarda gözlemle hızı düzeltme fikrine emsal. Fizik simülatörü üzerinden yönlü Chamfer gradyanı kullanıyor. MRFM'nin optimize ettiği değişken yama başına adım sayısı. Her iki çalışma için görevi ve testte değişeni belirt. [Dağılım kaymasında 3B TTA](flow_matching_20261226.md#veri-kümesi-kısıtı-olmadan-3b-tta) ayrı bir iddia. Proksimal SCD'nin sınıflandırmada ek yararı açık.
