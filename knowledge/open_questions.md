@@ -3608,3 +3608,10 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 
 - [x] [Paper/Code] [Uni-Adapter ve altı difüzyonsuz yaklaşımın](tta_training_20261226.md) eğitim, bellek ve test verisi ayrıldı. Resmî ModelNet40-C dosyalarının test kimliklerinden üretildiği doğrulandı.
 - [ ] [Open] Kaynak eğitim nesnelerinden farklı şiddetlerde üretilen eşli FM, aynı bütçede doğrudan artık regresyonu ve Gauss kontrolünü hem görülmeyen şiddetlerde hem de tümüyle saklanan ailelerde geçiyor mu? Her ikisinde de SCD katkısı ve temiz doğruluk ayrıca ölçülmeli.
+
+## 26 Aralık 2026 · Tek eğitim için veri ve SCD
+
+- [x] [Paper/Code] [15 ve 7 bozulmalı kıyasların farklı kuralları, MATE ve veri artırma](tta_augmentation_20261226.md) incelendi. Uni3D ön eğitimi ve Uni-Adapter test belleği ayrıldı.
+- [x] [Run] [Ters dönüşü bilinen 40 nesnede](flow_matching_pilot_20261226.md#dönüş-ve-scd-için-cpu-kontrolü) iki uç ve üç SCD seçeneği karşılaştırıldı. Temiz, X ve Z açısal sinyalleri kontrol edildi.
+- [ ] [Open] [Uzun eğitimden önceki kontroller](flow_matching_pilot_20261226.md#uzun-eğitimden-önce-geçilecek-kontroller) geçildi mi? Nesne bölümü, üretici bağımsızlığı, sabit kontroller, yön ve ölçek denetimi, temiz kayıp sınırı, iki başlık, kısa öğrenme ve devam denemesi henüz açık.
+- [ ] [Open] Gerçek açıyı bilmeden, büyük güvenilir dönüşte SCD kapalı ve hizalı SCD seçeneklerinden hangisi daha az doğru karar kaybediyor? Küçük veya kararsız dönüşte açısal kolu bastırma yararlı mı? Yeni üretici ve saklı aile sonuçlarını ayrı ver.

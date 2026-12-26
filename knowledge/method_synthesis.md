@@ -875,3 +875,7 @@ confirmation was not run; current proximal N8+PM baseline remains unchanged.
 ## 26 Aralık 2026 · Eğitimde sentetik onarım ve test anında uyarlama
 
 [Paper/Code/Inference] [Yedi difüzyonsuz yaklaşım ve eğitim çiftleri](tta_training_20261226.md). Uni-Adapter önceden eğitilmiş çok kipli modeli test akışında prototiplerle destekliyor. MATE ve SMART-PC yardımcı görevlerini temiz kaynakta öğreniyor. Kendi çalışmamızda bağımsız Gauss ve bozuk–temiz eşleri ayrı eğit. Aynı sınıflandırıcıda iki koşulu da proksimal SCD açık ve kapalı ölç. Eşli eğitimde ayrıca aynı veriden tek geçişli artık düzeltmeyi karşılaştır. Yalnızca görülen türde kazanmak yeni bozulmalara genelleme kanıtı sağlamaz.
+
+## 26 Aralık 2026 · Tek eğitim hakkı ve SCD referansı
+
+[User report/Paper/Run/Inference] [Veri artırma taraması](tta_augmentation_20261226.md) · [Tek eğitim ve çerçeve deneyi](flow_matching_pilot_20261226.md). Önceki çoklu eğitim önerisi bütçeye bağlı. Hazır Transformer üzerinde sınıfsız eşli onarım, temiz hedefe bağımsız Gauss, eğim ve birleşik örnekler ilk aday. ModelNet40-C'nin üreticisi ve verileri eğitim dışında. Aynı hedefe rijit hareketi iki kez yazma. [Geometri kontrolü](flow_matching_pilot_20261226.md#dönüş-ve-scd-için-cpu-kontrolü) gerçek ters dönüş verildiğinde ham gözlemle hizalanmış gözlem arasındaki farkı gösteriyor. SCD'yi sırf açı büyük diye kapatmadan önce referansı birlikte taşı. Karar eşiğini kalan açı ve alt örnek tutarlılığıyla, yalnız kaynaktan belirlemeyi sına. Sıfır XYZ PM referans.

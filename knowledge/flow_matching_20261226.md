@@ -4,6 +4,8 @@
 
 **[User report/Inference/Open] [26 Aralık tarihli yöntem eki](flow_matching_guidance_20261226.md)** seçili adımlarda proksimal SCD ile hız yönlendirmesini önceliklendiriyor. Bölüm 13'teki gürültü tahminini koruyan güncelleme karşılaştırma kolu olarak sürüyor. Ek, eğitilmiş modelleri ve CloudFixer'ın gerçek eğitim bölümünü de inceliyor. [Dört ek kaynak](evidence/flow_matching_20261226/guidance.bib) ilk 60 kayıttan ayrı tutuldu.
 
+**[User report/Inference, 26 Aralık 2026]** [Tek uzun eğitim kısıtında güncel sıra](flow_matching_pilot_20261226.md). Bölüm 12'deki C yolu, temiz eğitim nesnelerinden üretilen gürültü ve eğimle ilk ince ayar adayı oldu. B yolunun ayrı eğitimi kaynak bulunursa karşılaştırma için korunuyor.
+
 ## 01 · Araştırma kararı
 
 **[Paper/Inference/Open] Veri kümesi ve görev kısıtını kaldırınca iki ayrı sonuç çıkıyor.** 3B nokta bulutlarında test girdisine göre FM çözümünü değiştiren çalışmalar var. [UBone3D](https://arxiv.org/pdf/2609.11506#page=9) son şekli kestirip hız alanına gözlemden gelen bir düzeltme ekliyor. [MRFM](https://arxiv.org/pdf/2611.20879#page=4) yerel adım sayısını optimize ediyor. Önceki geniş “test anında uyarlama” ifadesi bu iki işlemi kapsıyordu. Dağılım kaymasını azaltmak için FM'yi doğrudan bir 3B nokta bulutu TTA yöntemi olarak değerlendiren çalışma doğrulanmadı. [Tarama ölçütleri ve sınırlar](#veri-kümesi-kısıtı-olmadan-3b-tta).

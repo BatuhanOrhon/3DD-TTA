@@ -10,6 +10,8 @@
 
 **[Run/Inference] [CloudFixer XYZ katman denetimi](#9--cloudfixer-ağırlıklarını-hız-ağına-aktarma)** sonrasında önerilen öncelik, donmuş kontrol ve ModelNet40 ağırlıklarından kısmi ince ayar. Sıfırdan FM eğitimi karşılaştırma kolu olarak kalıyor.
 
+**[User report/Inference, 26 Aralık 2026]** [Ortak açısal hız ve yerel hız birlikteyken](flow_matching_pilot_20261226.md#proksimal-scd-ile-birleşim) uç kestirimi ve gözlem aynı çerçeveye getirilir. Büyük açıda SCD'yi atlamak ve küçük açıda dönüşü bastırmak ayrı kontroller. Tek eğitim için bölüm 5 ve 9'daki çoklu eğitim sırası güncellendi.
+
 ## 1 · Hız vektörünü nerede ve nasıl değiştiriyoruz?
 
 **[Inference]** Zaman gürültüden veriye doğru artıyor. Şekil başına tek bir `s` değeri, her nokta için üç bileşenli ayrı bir hız kullanıyoruz. `s < s′ ≤ 1`, `h = s′ − s`. Doğrusal eğitim yolunda tek ağ çağrısı aşağıdaki iki ucu tahmin etmeye yeter.

@@ -2,6 +2,8 @@
 
 **26 Aralık 2026 · [Mimari ve yükleme](flow_matching_guidance_20261226.md#9--cloudfixer-ağırlıklarını-hız-ağına-aktarma) · [Önceki literatür](flow_matching_20261226.md) · [Tez referansı](current_baseline.md)**
 
+**[User report/Run/Open, 26 Aralık 2026] Güncel karar.** [Tek eğitim adayı ve doğrulama](flow_matching_pilot_20261226.md) · [Ayrı literatür taraması](tta_augmentation_20261226.md). Aşağıdaki bağımsız Gauss önceliği donmuş denetim için korunuyor. Tek uzun ince ayar bütçesinde önce temiz, gürültülü, eğik ve birleşik çiftleri içeren bir modeli değerlendir. Bu notun 40 nesnelik ölçümleri geliştirme verisidir.
+
 **[User report/Inference]** Amaç, sınıf etiketini girdi olarak almayan bir XYZ modeline hız öğretmek ve tek nesnedeki dönme hatasını açısal hızla düzeltebilmek. Öncelik, temiz kaynaktan her güncellemede üretilen bağımsız Gauss çifti ve ayrı bir rijit dönüş deneyi. İlkinde gözlemle bağ testte proksimal SCD üzerinden kurulur. İkincisinde eğitimde yapay dönüş bilgisi kullanılır. Bu iki bilgi koşulunu ayrı raporla.
 
 **[Paper/Inference, 26 Aralık 2026]** [Difüzyonsuz TTA ve bozulma şiddetiyle eğitim](tta_training_20261226.md). Bağımsız Gauss, hazır ε ağını sınamak için ilk kontrol olarak kalıyor. Farklı şiddetlerde eğitim nesnesinden üretilen `Y` ile temiz `X` çiftini ayrı bir onarım deneyi olarak ekle. Nokta eşliği varken hız hedefi `X−Y`. Resmî test nesnelerinin daha hafif sürümlerini eğitimde kullanma.

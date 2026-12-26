@@ -4,6 +4,8 @@
 
 **[User report/Inference]** Soru, farklı şiddetlerde bozulma üreterek sınıf etiketi vermeden temizlemeyi öğretmenin geçerliliği. Eşli eğitim geçerli bir deney. Bilinen bozulmayı geri çevirmek, yeni bozulmaya genellemek ve test sırasında gözleme uyarlanmak ayrı ölçümler gerektiriyor. Ana kıyasta temiz kaynak koşulunu koru. Eşli modeli aynı başlangıç ağırlıklarından ayrı eğit.
 
+**[Paper/Inference, 26 Aralık 2026] [TTA ve artırma protokolleri](tta_augmentation_20261226.md).** 15 türlük ModelNet40-C ile 7 türlük ModelNet-C'nin benzer artırma kuralları farklı. [Tek uzun eğitim önerisi](flow_matching_pilot_20261226.md) iki modeli ayrı eğitme planını bütçeye bağlı hale getiriyor. Bu projede resmî bozulma kodu ve hazır test girdileri eğitimde kullanılmayacak.
+
 ## Uni-Adapter hangi aşamada ne öğreniyor?
 
 1. **[Paper/Code] Temel model.** [Uni3D, s. 4–5](https://arxiv.org/pdf/2310.06773#page=5) nesnenin nokta bulutunu görüntü ve metin temsilleriyle hizalıyor. Makaledeki veri havuzu Objaverse, ShapeNet, 3D-FUTURE ve ABO. Yazarların [ön eğitim betiği](https://github.com/baaivision/Uni3D/blob/64e03c3c42c196e8cb5ed03857810af9fc9ac39c/scripts/pretrain.sh#L15-L25) `ensembled_embedding` yolunu seçiyor. [Yükleyici](https://github.com/baaivision/Uni3D/blob/64e03c3c42c196e8cb5ed03857810af9fc9ac39c/data/datasets.py#L356-L382) normalizasyon, rastgele ölçekleme, öteleme, küçük açı pertürbasyonu ve dikey eksende dönüş uyguluyor. Aynı yerde nokta düşürme kapalı. Bu dönüşümler aynı nesneyi tanımayı destekliyor. Kayıp fonksiyonu dönüşten önceki XYZ'yi hedeflemiyor. [Farklı ağırlık sürümleri](https://github.com/baaivision/Uni3D/blob/64e03c3c42c196e8cb5ed03857810af9fc9ac39c/README.md) var. Her sürümün kesin eğitim listesi ve test nesneleriyle olası kesişim doğrulanmadı.
