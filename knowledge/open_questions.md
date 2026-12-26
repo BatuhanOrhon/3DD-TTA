@@ -3578,3 +3578,7 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 
 - [x] [Code/Run] [Tam WFM klonu ve erişilebilir geçmiş](flow_matching_guidance_20261226.md#8--wfm-deposu-ve-ince-ayar-kararı) denetlendi. İki veri kümesi için kullanıma hazır ağırlık doğrulanmadı.
 - [ ] [Open] Güvenilir ağırlık edinilirse sınıfsız çıkarımı ve yeni Adam durumunun ilk adımdan önce aynı hızları verdiğini doğrula. Kaynak doğrulamasında ince ayar, donmuş önsele ek fayda sağlıyor mu?
+
+## 26 Aralık 2026 · FM ve bozulma altında 3B sınıflandırma
+
+- [x] [Paper/Open] [Üç veri kümesinin herhangi birinde doğrudan emsal taraması](flow_matching_20261226.md#üç-bozulma-kıyasına-odaklı-ek-tarama). Testte FM ile uyarlama ve bozulmuş nesne sınıflandırması sonucunu birleştiren çalışma doğrulanmadı. Makale gönderimi öncesinde sorguları yenile.
