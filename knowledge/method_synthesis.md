@@ -851,3 +851,7 @@ confirmation was not run; current proximal N8+PM baseline remains unchanged.
 [User report/Inference] [Aynı noktadan iki son şekil tahmini](flow_matching_guidance_20261226.md#6--son-şekli-iki-farklı-yoldan-tahmin-etme). Hızı kalan süre boyunca sabit tutmak önceki öneriyle aynı. Geçici bir kopyada kalan hızları yeniden hesaplamak farklı bir öneri. İkisinde de gözlemden gelen proksimal farkı hıza ekleyip tek adım uygula. Ek ağ çağrılarını ayrıca say. [Tek buluttaki yön farkı](evidence/flow_matching_20261226/endpoint_check.json) doğruluk etkisini belirlemiyor.
 
 [Open] Eğitim maliyetini sınırlamak için önce eldeki XYZ kontrolü. WFM için sınıfsız kullanımı doğrulanmış ağırlık bulunursa ModelNet40-C öncelikli. Hui'nin ayrı modelleri için sabit sandalye modeliyle üç veri kümesinde aktarım ve diğer sınıfları bozma riski birlikte ölçülmeli.
+
+## 26 Aralık 2026 · WFM'de ağ ve girdi güncellemesi
+
+[Code/Inference] [WFM eğitim kodu ve karar sırası](flow_matching_guidance_20261226.md#8--wfm-deposu-ve-ince-ayar-kararı). SCD testte girdi hızını değiştirir. Kaynakta ince ayar yalnız uyumlu ön eğitim ağırlığı ve ölçülmüş uyumsuzluk varsa değerlendirilecek. Mevcut kodda çıplak `train()` yeni ağ parametreleri oluşturur.

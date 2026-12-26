@@ -3573,3 +3573,8 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [x] [Run] [Tek ShapeNet-C izi](evidence/flow_matching_20261226/endpoint_check.json) üzerinde iki proksimal önerinin yönleri farklı çıkabiliyor. Etiketsiz geometri kontrolü tekrarlandı.
 - [ ] [Open] Eşit toplam hız değerlendirmesinde geçici son şekil tahmini, yerel tahmine göre daha az yeni hata ve temiz kayıp getiriyor mu? [Önerilen kontrol](flow_matching_guidance_20261226.md#6--son-şekli-iki-farklı-yoldan-tahmin-etme).
 - [ ] [Open] [Hazır model koşulları](flow_matching_guidance_20261226.md#7--hazır-ağırlıkla-başlama-kararı). WFM'nin eğitimli boş koşulu veya Hui'nin üretim önseli doğrulanırsa eğitim kimliklerini, normalizasyonu ve testte sınıf seçimi yapmadan aktarımı denetle.
+
+## 26 Aralık 2026 · WFM ağırlıklarının izlenmesi
+
+- [x] [Code/Run] [Tam WFM klonu ve erişilebilir geçmiş](flow_matching_guidance_20261226.md#8--wfm-deposu-ve-ince-ayar-kararı) denetlendi. İki veri kümesi için kullanıma hazır ağırlık doğrulanmadı.
+- [ ] [Open] Güvenilir ağırlık edinilirse sınıfsız çıkarımı ve yeni Adam durumunun ilk adımdan önce aynı hızları verdiğini doğrula. Kaynak doğrulamasında ince ayar, donmuş önsele ek fayda sağlıyor mu?
