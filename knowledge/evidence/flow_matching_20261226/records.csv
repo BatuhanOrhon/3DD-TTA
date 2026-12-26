@@ -1,0 +1,161 @@
+openalex,query_ids,title,doi,publication_date
+https://openalex.org/W7223810027,Q24,"3D Anomaly Detection for Sensor-Based Industrial Inspection: A Critical Survey of Methods, Benchmarks, and Deployment Constraints",https://doi.org/10.3390/s26216717,2026-10-23
+https://openalex.org/W7242244705,Q26,A data-centric approach to LiDAR-based perception for robust and reliable autonomous driving,https://doi.org/10.25926/buw/0-1103,2026-09-23
+https://openalex.org/W4391468387,Q13,A Survey on Generative Diffusion Models,https://doi.org/10.1109/tkde.2024.3361474,2024-02-02
+https://openalex.org/W7248827481,Q01 Q02 Q06 Q20 Q26,A2CFlow: Range-Aware Rectified Flow for Efficient Adverse-Weather LiDAR Restoration,https://doi.org/10.1109/lra.2026.3762839,2026-12-15
+https://openalex.org/W7242346194,Q06,Abductive Real-Crash Elicitation for Egocentric Safe Planning,https://doi.org/10.48550/arxiv.2612.03231,2026-12-02
+https://openalex.org/W4406122813,Q25,Advances in artificial intelligence: a review for the creative industries,https://doi.org/10.1007/s10462-026-11494-w,2026-01-24
+https://openalex.org/W7160216456,Q01 Q02 Q20,AffordDexGrasp: Open-Set Language-Guided Dexterous Grasp With Generalizable-Instructive Affordance,https://doi.org/10.1109/iccv51701.2025.01099,2025-10-19
+https://openalex.org/W7242566754,Q01,Agentic Geometric Perception,https://doi.org/10.48550/arxiv.2612.06322,2026-12-03
+https://openalex.org/W7134277404,Q01 Q06 Q20,Any to Full: Prompting Depth Anything for Depth Completion in One Stage,https://doi.org/10.1007/978-3-032-37464-6_24,2026-09-11
+https://openalex.org/W7253917277,Q01,"Artificial Intelligence in Industrial Human–Robot Collaboration: A Systematic Review of Research Trends, 2025–2026",https://doi.org/10.3390/computers15120976,2026-12-20
+https://openalex.org/W7164825138,Q06,AutoAWG: Adverse Weather Generation with Adaptive Multi-Controls for Automotive Videos,https://doi.org/10.1145/3805622.3810849,2026-06-15
+https://openalex.org/W7157088485,Q26,Automated Synthetic Traffic Dataset Generation via Diffusion-Based Inpainting Pipeline,https://doi.org/10.3390/ai7050153,2026-04-27
+https://openalex.org/W7154291064,Q06,BridgeSim: Unveiling the OL-CL Gap in End-to-End Autonomous Driving,https://doi.org/10.48550/arxiv.2604.10856,2026-04-12
+https://openalex.org/W7241839720,Q26,C-LaV: Conditional Latent Velocity Field Denoising for Weather-Robust LiDAR Place Recognition,https://doi.org/10.1109/cvpr54509.2026.00277,2026-06-01
+https://openalex.org/W7253787682,Q25,"C4RT: Complete 4D Reconstruction and Tracking, No Surface Left Behind",https://doi.org/10.48550/arxiv.2612.29812,2026-12-18
+https://openalex.org/W7161729172,Q01 Q06,CLAP: Contrastive Latent-space Prompt Optimization for End-to-end Autonomous Driving,https://doi.org/10.48550/arxiv.2605.17284,2026-05-17
+https://openalex.org/W7137946483,Q13,Class-Partitioned VQ-VAE and Latent Flow Matching for Point Cloud Scene Generation,https://doi.org/10.1609/aaai.v40i5.37352,2026-03-14
+https://openalex.org/W7224762102,Q24,COGS: A Diagnostic Benchmark for Attribute-Aware Object-Level 3D Gaussian Splatting Perception,https://doi.org/10.48550/arxiv.2610.39201,2026-10-29
+https://openalex.org/W7161832864,Q06,Composition of Memory Experts for Diffusion World Models,https://doi.org/10.48550/arxiv.2605.18813,2026-04-20
+https://openalex.org/W4402968904,Q02,"Computer Vision – ECCV 2024: 18th European Conference, Milan, Italy, September 29–October 4, 2024, Proceedings, Part LXXXII",https://doi.org/10.1007/978-3-031-73007-8,2024-09-30
+https://openalex.org/W7134896412,Q25,ConfCtrl: Enabling Precise Camera Control in Video Diffusion via Confidence-Aware Interpolation,https://doi.org/10.1007/978-3-032-37026-6_11,2026-09-10
+https://openalex.org/W7239413603,Q06,Coordinating Perception and Planning for Test-Time Adaptation in End-to-End Driving under Distribution Shifts,https://doi.org/10.48550/arxiv.2611.30739,2026-11-23
+https://openalex.org/W7157080755,Q01,Cross-modal flow matching for domain generalization,https://doi.org/10.26240/heal.ntua.32113,2026-01-01
+https://openalex.org/W7221151566,Q01,Deep Time-Series Forecasting in 10 Years: A Survey,https://doi.org/10.1109/tpami.2026.3742172,2026-10-09
+https://openalex.org/W4416964995,Q01,Deep unsupervised anomaly detection in structural brain MRI: large-scale benchmarking and bias analysis,https://doi.org/10.1038/s41746-026-03516-2,2026-12-12
+https://openalex.org/W7242636912,Q01 Q20,DemoPrior: Learning a One-Shot Demo-to-Action Policy for Unseen Robot Tasks,https://doi.org/10.48550/arxiv.2612.06043,2026-12-03
+https://openalex.org/W7129543199,Q01 Q06,Depth Completion as Parameter-Efficient Test-Time Adaptation,https://doi.org/10.48550/arxiv.2602.14751,2026-11-01
+https://openalex.org/W7213563835,Q01,DetAug: Obstacle-Blind Trajectory Augmentation for Zero-shot Obstacle Avoidance,https://doi.org/10.48550/arxiv.2609.18395,2026-09-16
+https://openalex.org/W7225301414,Q01 Q02,"Dexterous Robotic Hands in the Foundation-Model Era: A Full-Stack Survey of Hardware, Data, Cross-Embodiment Transfer, Learning, and Evaluation",https://doi.org/10.48550/arxiv.2611.06724,2026-11-04
+https://openalex.org/W7214702096,Q13,Diffusion models in robotics: a comprehensive review,https://doi.org/10.3389/frobt.2026.1905499,2026-09-29
+https://openalex.org/W7166526628,Q26,DIVER: Reinforced Diffusion Breaks Imitation Bottlenecks in End-to-End Autonomous Driving,https://doi.org/10.1109/tpami.2026.3708096,2026-06-29
+https://openalex.org/W7140216086,Q01,Dreaming the Unseen: World Model-regularized Diffusion Policy for Out-of-Distribution Robustness,https://doi.org/10.48550/arxiv.2603.21017,2026-03-22
+https://openalex.org/W7202248877,Q06,DriveVLA-M0: Failure-Aware Memory Augmentation for Autonomous Driving,https://doi.org/10.1145/3767308.3835233,2026-11-09
+https://openalex.org/W7128356427,Q26,DriveWorld-VLA: Unified Latent-Space World Modeling with Vision-Language-Action for Autonomous Driving,https://doi.org/10.48550/arxiv.2602.06521,2026-09-29
+https://openalex.org/W7164031055,Q02,EditSSC: Toward Editable Semantic Occupancy Scenes with Unconditional Diffusion Models,https://doi.org/10.48550/arxiv.2606.09273,2026-06-08
+https://openalex.org/W7242374339,Q01,Efficient and Trustworthy Execution of Embodied AI: A Cross-Layer Systems Survey,https://doi.org/10.20944/preprints202612.0221.v1,2026-12-02
+https://openalex.org/W4406880289,Q13,Efficient Point Clouds Upsampling via Flow Matching,https://doi.org/10.48550/arxiv.2501.15286,2025-01-25
+https://openalex.org/W7136753838,Q01 Q06,Embodied Foundation Models at the Edge: A Survey of Deployment Constraints and Mitigation Strategies,https://doi.org/10.20944/preprints202603.1293.v1,2026-03-17
+https://openalex.org/W4408633336,Q01 Q06 Q20,Embodied navigation,https://doi.org/10.1007/s11432-024-4303-8,2025-03-13
+https://openalex.org/W7125821273,Q13,EquiForm: Noise-Robust SE(3)-Equivariant Policy Learning from 3D Point Clouds,https://doi.org/10.48550/arxiv.2601.17486,2026-01-24
+https://openalex.org/W7222452337,Q01,Evo-DexBench: Benchmarking Generalization across Related Tasks for Dexterous Manipulation,https://doi.org/10.48550/arxiv.2610.21180,2026-10-15
+https://openalex.org/W7152375409,Q25,Evolution of Video Generative Foundations,https://doi.org/10.48550/arxiv.2604.06339,2026-04-07
+https://openalex.org/W4413925658,Q26,Fast LiDAR Data Generation with Rectified Flows,https://doi.org/10.1109/icra55743.2025.11127894,2025-05-19
+https://openalex.org/W7162766070,Q01,Fisher-Preserving Guidance: Training-Free Manifold Constraints for Safe Diffusion Control,https://doi.org/10.48550/arxiv.2605.29937,2026-09-29
+https://openalex.org/W7154964872,Q06,"Foundation Models in Robotics: A Comprehensive Review of Methods, Models, Datasets, Challenges and Future Research Directions",https://doi.org/10.48550/arxiv.2604.15395,2026-07-01
+https://openalex.org/W7238835371,Q26,Foundation-Model-Generated Adverse Weather Benchmark for 3D Object Detection Robustness,https://doi.org/10.1109/ojits.2026.3756099,2026-01-01
+https://openalex.org/W4414887515,Q26,GaussianFusion: Gaussian-Based Multi-Sensor Fusion for End-to-End Autonomous Driving,https://doi.org/10.52202/085713-1603,2025-01-01
+https://openalex.org/W7131319178,Q13,Generative 6d Pose Estimation via Conditional Flow Matching,https://doi.org/10.1109/icip61757.2026.11630417,2026-08-13
+https://openalex.org/W7134032821,Q26,Generative Artificial Intelligence to Tackle Visual Data Accessibility Challenges,https://doi.org/10.1007/978-3-032-10561-5_6,2026-03-07
+https://openalex.org/W7204558206,Q01 Q02 Q06 Q16 Q20,Generative Semantic Scene Completion,https://doi.org/10.48550/arxiv.2608.26737,2026-08-27
+https://openalex.org/W7223026668,Q01 Q02,GeoART: Geometry-Aware Refinement via Test-Time Scaling for Camera-Conditioned Video Diffusion,https://doi.org/10.48550/arxiv.2610.25273,2026-10-18
+https://openalex.org/W7161712951,Q01 Q02 Q20,GeoFlow: Enforcing Implicit Geometric Consistency in Video Generation,https://doi.org/10.48550/arxiv.2605.18365,2026-05-18
+https://openalex.org/W7212308282,Q26,GRADE: Single-Frame Generative Radar Depth Estimation Under Visual Degradation,https://doi.org/10.1145/3795866.3844478,2026-10-26
+https://openalex.org/W4417272685,Q13,Graph Transformers for Query Plan Representation: Potentials and Challenges,https://doi.org/10.14778/3773731.3773745,2025-09-01
+https://openalex.org/W7164900471,Q26,GraphBEV++: Multi-Modal Feature Alignment for Autonomous Driving,https://doi.org/10.1007/s11263-026-03065-x,2026-11-14
+https://openalex.org/W7164935292,Q26,GraphWorld: Long-Horizon Planning with World Models for End-to-End Autonomous Driving,https://doi.org/10.48550/arxiv.2606.16274,2026-06-15
+https://openalex.org/W7163130480,Q01,GraspGen-X: Cross-Embodiment 6-DOF Diffusion-based Grasping,https://doi.org/10.1109/cvpr54509.2026.01949,2026-06-01
+https://openalex.org/W7214380207,Q26,HelloWorld: Towards Practical Applications of Generative Driving World Models,https://doi.org/10.48550/arxiv.2609.28931,2026-09-24
+https://openalex.org/W7161831006,Q01 Q06,How Far Are We From True Auto-Research?,https://doi.org/10.48550/arxiv.2605.19156,2026-05-18
+https://openalex.org/W7212124933,Q06,How Safe Will I Be Given What I Saw? Calibrated Safety Prediction for Image-Controlled Autonomy,https://doi.org/10.2139/ssrn.7442924,2026-01-01
+https://openalex.org/W7148958615,Q01 Q06 Q16 Q20,IGLOSS: Image Generation for Lidar Open-vocabulary Semantic Segmentation,https://doi.org/10.48550/arxiv.2604.01361,2026-04-01
+https://openalex.org/W7242629177,Q26,Image-to-Map Absolute Visual Localization for UAVs: A Review of Advances and Approaches,https://doi.org/10.3390/app162312047,2026-12-04
+https://openalex.org/W7225145436,Q01 Q20,IMUdrape: Generating Garment-Mounted Virtual IMU Data from Text through Physics-Based Cloth Simulation,https://doi.org/10.48550/arxiv.2611.02393,2026-11-02
+https://openalex.org/W4417142208,Q01 Q02,Inferring Compositional 4D Scenes without Ever Seeing One,https://doi.org/10.1109/cvpr54509.2026.00038,2026-06-01
+https://openalex.org/W4386722101,Q13,InstaFlow: One Step is Enough for High-Quality Diffusion-Based Text-to-Image Generation,https://doi.org/10.48550/arxiv.2309.06380,2024-05-31
+https://openalex.org/W4395686867,Q26,Integration of Mixture of Experts and Multimodal Generative AI in Internet of Vehicles: A Survey,https://doi.org/10.48550/arxiv.2404.16356,2024-04-25
+https://openalex.org/W4404988044,Q01 Q06,Iris: Integrating Language into Diffusion-based Monocular Depth Estimation,https://doi.org/10.1109/cvpr54509.2026.03189,2026-06-01
+https://openalex.org/W7224827599,Q25,L3G-World: Real-Time Infinite World Generation with Latent 3D Gaussian Memory,https://doi.org/10.48550/arxiv.2610.40614,2026-10-29
+https://openalex.org/W7241768599,Q25,LaRP: Efficient Multi-View Inpainting with Latent Reprojection Priors,https://doi.org/10.1109/cvpr54509.2026.02031,2026-06-01
+https://openalex.org/W7164015017,Q01 Q02 Q20,Latent Diffusion Policy: Shaping Latent Spaces for Diffusion-Based Robotic Manipulation,https://doi.org/10.48550/arxiv.2606.08657,2026-06-07
+https://openalex.org/W7134975902,Q01 Q06,"Latent World Models for Automated Driving: A Unified Taxonomy, Evaluation Framework, and Open Challenges",https://doi.org/10.48550/arxiv.2603.09086,2026-03-10
+https://openalex.org/W7133861738,Q01 Q06,Learning to Model the World: A Survey of World Models in Artificial Intelligence,https://doi.org/10.20944/preprints202603.0739.v1,2026-03-05
+https://openalex.org/W7225692962,Q06,LIFT: Local Metric Alignment and Foundation-guided Propagation for Few-shot Depth Completion,https://doi.org/10.48550/arxiv.2611.10729,2026-11-07
+https://openalex.org/W4416432166,Q02,Linear Differential Vision Transformer: Learning Visual Contrasts via Pairwise Differentials,https://doi.org/10.52202/085713-2046,2025-01-01
+https://openalex.org/W7222013265,Q25,Long-horizon Video Generation with Slot Memory Addressed By Region Tokens,https://doi.org/10.48550/arxiv.2610.19257,2026-10-13
+https://openalex.org/W7151945940,Q25,LSRM: High-Fidelity Object-Centric Reconstruction via Scaled Context Windows,https://doi.org/10.1007/978-3-032-37447-9_15,2026-09-09
+https://openalex.org/W7106668714,Q25,LumiTex: Towards High-Fidelity PBR Texture Generation with Illumination Context,https://doi.org/10.48550/arxiv.2511.19437,2026-04-20
+https://openalex.org/W7154502205,Q25,Lyra 2.0: Explorable Generative 3D Worlds,https://doi.org/10.1145/3829340.3842309,2026-11-30
+https://openalex.org/W7250359089,Q01 Q06,MAGE: Metric Agentic Geometry Estimation using Accidental Rulers,https://doi.org/10.48550/arxiv.2612.17342,2026-12-10
+https://openalex.org/W7168348466,Q26,MAMMOTH: A Multi-Modal End-to-End Policy for Off-Road Mobility Robust to Missing Modality,https://doi.org/10.1109/iros61738.2026.11776268,2026-09-01
+https://openalex.org/W7252552769,Q25,MapSplat: Feed-Forward Geometry Beyond Visible Surfaces,https://doi.org/10.48550/arxiv.2612.25145,2026-12-15
+https://openalex.org/W7212031568,Q01 Q02,Marigold V2: Revisiting Diffusion Transformers for Monocular Depth Estimation,https://doi.org/10.1145/3842528,2026-11-09
+https://openalex.org/W7202192535,Q01 Q02 Q20,Marrying Optimal Transport and ODEs for Unified Continuous-Time 4D Reconstruction and Tracking,https://doi.org/10.48550/arxiv.2608.09613,2026-08-10
+https://openalex.org/W7117146498,Q25,Memorize-and-Generate: Towards Long-Term Consistency in Real-Time Video Generation,https://doi.org/10.48550/arxiv.2512.18741,2025-12-21
+https://openalex.org/W7125690968,Q25,Memory-V2V: Memory-Augmented Video-to-Video Diffusion for Consistent Multi-turn Editing,https://doi.org/10.1007/978-3-032-37324-3_5,2026-09-16
+https://openalex.org/W4405426168,Q02,MeTTA: Single-View to 3D Textured Mesh Reconstruction with Test-Time Adaptation,https://doi.org/10.48550/arxiv.2408.11465,2024-08-21
+https://openalex.org/W7204197592,Q01 Q06,MomADv2: Reliable Temporal Memory for End-to-End Autonomous Driving,https://doi.org/10.48550/arxiv.2608.23405,2026-08-24
+https://openalex.org/W7206151705,Q02,Monocular Depth Estimation from a Single Image: Progress and Opportunities,https://doi.org/10.48550/arxiv.2609.01172,2026-09-01
+https://openalex.org/W4416121998,Q01 Q06,Monocular Depth Estimation in the Foundation Model Era: A Survey,https://doi.org/10.36227/techrxiv.176287942.28438576/v1,2025-11-11
+https://openalex.org/W4417517068,Q01 Q06,Neural Brain: A Neuroscience-inspired Framework for Embodied Agents,https://doi.org/10.48550/arxiv.2505.07634,2025-05-12
+https://openalex.org/W4415971898,Q02,Neural-Driven Image Editing,https://doi.org/10.52202/085713-3362,2025-01-01
+https://openalex.org/W7225201830,Q01,Neuro Inspired Robotics: What Robot Learning Can Borrow from the Sensorimotor Brain,https://doi.org/10.48550/arxiv.2611.02510,2026-11-02
+https://openalex.org/W7248880587,Q01,Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models,https://doi.org/10.48550/arxiv.2612.12304,2026-12-08
+https://openalex.org/W7242542523,Q25,Nostos: Towards Place Permanence in Interactive World Generation,https://doi.org/10.48550/arxiv.2612.04759,2026-12-03
+https://openalex.org/W7215112955,Q01 Q06,"Occlusion-Aware, Quasi-Static, Stability-Oriented Trajectory Planning on Uneven Terrain",https://doi.org/10.48550/arxiv.2609.39105,2026-09-30
+https://openalex.org/W7248798303,Q24,"OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling",https://doi.org/10.48550/arxiv.2612.09231,2026-12-05
+https://openalex.org/W7164171991,Q02,On the Controllability-Fidelity Frontier in Diffusion Editing,https://doi.org/10.48550/arxiv.2606.09901,2026-06-05
+https://openalex.org/W7247811452,Q25,PanoPact: Grounding Video World Models with Panoramic Memory,https://doi.org/10.48550/arxiv.2612.08809,2026-12-05
+https://openalex.org/W7252510187,Q01 Q02 Q06,Photorealistic Rendering with Generative Models,,2026-12-14
+https://openalex.org/W7253901651,Q01 Q20,Physics-Embedded Learning for Embodied Manipulation: Hierarchical Methodologies and Challenges,https://doi.org/10.1016/j.eng.2026.12.012,2026-12-01
+https://openalex.org/W7119847084,Q25,Plenoptic Video Generation,https://doi.org/10.1109/cvpr54509.2026.01507,2026-06-01
+https://openalex.org/W7133352668,Q03,PointAlign: Feature-Level Alignment Regularization for 3D Vision-Language Models,https://doi.org/10.1109/cvpr54509.2026.02062,2026-06-01
+https://openalex.org/W7143490763,Q26,PRIX: Learning to Plan From Raw Pixels for End-to-End Autonomous Driving,https://doi.org/10.1109/lra.2026.3678836,2026-03-30
+https://openalex.org/W7151076379,Q03,ProtoGDA: Target-Conditioned Graph Prototype Distillation for Graph Domain Adaptation,https://doi.org/10.48550/arxiv.2604.03154,2026-04-03
+https://openalex.org/W7212080471,Q01,Proxy Policy Steering,https://doi.org/10.48550/arxiv.2609.09148,2026-09-08
+https://openalex.org/W7148956816,Q01 Q06 Q20,PTC-Depth: Pose-Refined Monocular Depth Estimation with Temporal Consistency,https://doi.org/10.1109/cvpr54509.2026.01179,2026-06-01
+https://openalex.org/W7138247505,Q13,PUFM: Efficient Point Cloud Upsampling via Flow Matching,https://doi.org/10.1609/aaai.v40i9.37685,2026-03-14
+https://openalex.org/W7204458710,Q01,RA-VLA: Retrieval-Augmented VLA for Test-Time Adaptation,https://doi.org/10.48550/arxiv.2608.25585,2026-09-29
+https://openalex.org/W7242590443,Q26,"RadGB: Joint Radar-RGB Driving Video Generation, Rain or Shine",https://doi.org/10.48550/arxiv.2612.05501,2026-12-03
+https://openalex.org/W7212169436,Q25,ReCamDriving: LiDAR-Free Camera-Controlled Video Synthesis for Novel Trajectories,https://doi.org/10.1007/978-3-032-37023-5_17,2026-09-11
+https://openalex.org/W7150787584,Q01 Q20,Redefining End-of-Life: Intelligent Automation for Electronics Remanufacturing Systems,https://doi.org/10.48550/arxiv.2604.03066,2026-04-03
+https://openalex.org/W4417433130,Q06,Region-aware Depth Scale Adaptation with Sparse Measurements,https://doi.org/10.48550/arxiv.2507.14879,2025-07-20
+https://openalex.org/W7204264286,Q01 Q02,Representation learning in diffusion and flow-based model: an application aspect,https://doi.org/10.1007/s44336-026-00042-3,2026-10-05
+https://openalex.org/W7155097025,Q01,Rewind-IL: Online Failure Detection and State Respawning for Imitation Learning,https://doi.org/10.1109/lra.2026.3734897,2026-09-16
+https://openalex.org/W7204545098,Q25,Ring Forcing: Towards Precise Long-Term Memory for Autoregressive Video Diffusion,https://doi.org/10.1007/978-3-032-37602-2_13,2026-09-12
+https://openalex.org/W7252956325,Q01 Q06,Robust visual navigation for under-canopy agricultural robots,,2026-04-17
+https://openalex.org/W7166834367,Q01,Robustness of Robotic Manipulation: Foundations and Frontiers,https://doi.org/10.48550/arxiv.2606.31494,2026-06-30
+https://openalex.org/W7160403351,Q24,"Safety in Embodied AI: A Survey of Risks, Attacks, and Defenses",https://doi.org/10.48550/arxiv.2605.02900,2026-03-28
+https://openalex.org/W7204237505,Q01,Scalable Neural Operators for Parametric PDEs : Adaptive and Generative Methods,https://doi.org/10.70675/3e75817dz7c8fz41bdzac94z7fcdc236b499,2026-06-03
+https://openalex.org/W7238875331,Q24,Self-supervised learning of 3D point cloud via joint part-whole feature awareness,https://doi.org/10.1007/s44443-026-01417-8,2026-11-23
+https://openalex.org/W7213371372,Q23,Semantic Privacy Protection with Utility Preservation for 3D Point Clouds,https://doi.org/10.1007/s11263-026-03021-9,2026-10-13
+https://openalex.org/W4415800546,Q13,SemFlow: Binding Semantic Segmentation and Image Synthesis via Rectified Flow,https://doi.org/10.52202/079017-4410,2024-01-01
+https://openalex.org/W7248848127,Q23 Q24,Sheaf-Based Geometric Transport for Structure-Based Drug Design,https://doi.org/10.48550/arxiv.2612.11198,2026-12-07
+https://openalex.org/W7165626233,Q01 Q06 Q20,ShotcreteDepth: A Bi-modal Dataset for Robust Robotic Depth Perception in Shotcrete Construction Environments,https://doi.org/10.48550/arxiv.2606.23152,2026-06-22
+https://openalex.org/W7252403519,Q25,Spatially-Grounded Long Video Generation with Self Geometry Forcing,https://doi.org/10.48550/arxiv.2612.21014,2026-12-13
+https://openalex.org/W7162004628,Q25,Stream3D: Sequential Multi-View 3D Generation via Evidential Memory,https://doi.org/10.48550/arxiv.2605.21472,2026-05-20
+https://openalex.org/W7160354140,Q13,Super-Resolution of Airborne Laser Scanning Point Clouds for Forest Inventory,https://doi.org/10.48550/arxiv.2605.02201,2026-05-04
+https://openalex.org/W4406840757,Q13,TFG-Flow: Training-free Guidance in Multimodal Generative Flow,https://doi.org/10.48550/arxiv.2501.14216,2025-05-01
+https://openalex.org/W7214157575,Q25,The Past Frames the Future: Memory for Autoregressive Video Generation,https://doi.org/10.48550/arxiv.2609.28466,2026-09-23
+https://openalex.org/W7131884266,Q25,The Trinity of Consistency as a Defining Principle for General World Models,https://doi.org/10.48550/arxiv.2602.23152,2026-02-26
+https://openalex.org/W6966855389,Q01 Q20,Thicker and Quicker: A Jumbo Token for Fast Plain Vision Transformers,https://doi.org/10.48550/arxiv.2502.15021,2026-04-20
+https://openalex.org/W4414460631,Q06,Towards Generalizable Human Activity Recognition: A Survey,https://doi.org/10.48550/arxiv.2508.12213,2025-08-17
+https://openalex.org/W7166596557,Q16,Tumor-anchored deep feature random forests for out-of-distribution detection in lung cancer segmentation,https://doi.org/10.48550/arxiv.2512.08216,2026-04-01
+https://openalex.org/W7196971732,Q26,TWM: Multimodal data generation engine via traffic world model,https://doi.org/10.26599/commtr.2026.9640045,2026-09-30
+https://openalex.org/W7171497580,Q25,UMI3D: Robust 3D Generation on Unconstrained Multi-Image Inputs via Simultaneous Focus Cross-Attention Routing,https://doi.org/10.48550/arxiv.2607.24298,2026-07-27
+https://openalex.org/W7125426766,Q13,UNCLE-Grasp: A Task-Adapted Framework for Uncertainty-Aware Grasping of Leaf-Occluded Strawberries,https://doi.org/10.2139/ssrn.7507408,2026-01-20
+https://openalex.org/W7252389615,Q26,UniDriveDreamer2: Geometry-Guided Dual-Stream Diffusion for Joint Driving Video and LiDAR Generation,https://doi.org/10.48550/arxiv.2612.20349,2026-12-13
+https://openalex.org/W4414741449,Q13,UniTac2Pose: A Unified Approach Learned in Simulation for Category-level Visuotactile In-hand Pose Estimation,https://doi.org/10.48550/arxiv.2509.15934,2025-10-07
+https://openalex.org/W4416066535,Q01 Q02,Universal Few-shot Spatial Control for Diffusion Models,https://doi.org/10.52202/085713-2293,2025-01-01
+https://openalex.org/W7235568801,Q02,VA-Assembly: View-Aligned Score Guidance for Training-Free 3D Part Assembly,https://doi.org/10.48550/arxiv.2611.20788,2026-11-16
+https://openalex.org/W7110804584,Q25,VDOT: Efficient Unified Video Creation via Optimal Transport Distillation,https://doi.org/10.1109/cvpr54509.2026.00869,2026-06-01
+https://openalex.org/W7169185640,Q25,VecSet-Edit: Unleashing Pre-trained LRM for Mesh Editing from Single Image,https://doi.org/10.1145/3799902.3811126,2026-07-19
+https://openalex.org/W7221068554,Q01,VersaCamVLA: Camera-Configurable VLA Policies for Robotic Manipulation,https://doi.org/10.48550/arxiv.2610.12451,2026-10-08
+https://openalex.org/W7237047800,Q01,VG-Steer: Visual-Geometric Policy Steering from In-Context Aligned Abstractions,https://doi.org/10.48550/arxiv.2611.25199,2026-11-18
+https://openalex.org/W7147063329,Q25,"Video Generation Models as World Models: Efficient Paradigms, Architectures and Algorithms",https://doi.org/10.48550/arxiv.2603.28489,2026-03-30
+https://openalex.org/W7220915095,Q25,Video4Spatial: Towards Visuospatial Intelligence with Context-Guided Video Generation,https://doi.org/10.1109/cvprf71909.2026.00381,2026-06-01
+https://openalex.org/W7253979241,Q25,View4D: Synchronized Multi-View Video Generation in the Open World,https://doi.org/10.48550/arxiv.2612.35197,2026-12-21
+https://openalex.org/W7207785702,Q26,VIPS: Vehicle-Infrastructure Cooperative Planning Benchmark via Pseudo-Simulation,https://doi.org/10.1007/978-3-032-37225-3_25,2026-10-01
+https://openalex.org/W7222351009,Q26,VITAL: Visually Grounded Action Tokens for One-Step Driving Planning,https://doi.org/10.48550/arxiv.2610.20604,2026-10-14
+https://openalex.org/W7127990998,Q01 Q20,VLS: Steering Pretrained Robot Policies via Vision-Language Models,https://doi.org/10.48550/arxiv.2602.03973,2026-02-03
+https://openalex.org/W7225387819,Q02,What Can Robots See: Differential and Adaptive Scans for Robotic-View Human Action Recognition,https://doi.org/10.1145/3767308.3835071,2026-11-09
+https://openalex.org/W7204927336,Q06,When Does Corruption Break the Plan? A Degradation-Tolerance Benchmark for Camera-Only End-to-End Driving,https://doi.org/10.48550/arxiv.2608.29005,2026-08-29
+https://openalex.org/W7249990052,Q01 Q06,WildTrack3D: Metric 3D Tracking in the Wild,https://doi.org/10.48550/arxiv.2612.12963,2026-12-08
+https://openalex.org/W7253808777,Q01 Q20,World models for embodied AI: a comprehensive survey of Vision-Language-Action systems,https://doi.org/10.3389/frai.2026.1992762,2026-12-21
+https://openalex.org/W7163155583,Q01 Q06 Q20,World Models for Robotic Manipulation: A Survey,https://doi.org/10.1002/smb2.70053,2026-08-31
+https://openalex.org/W7160832817,Q01 Q06 Q20,"World Models: A Comprehensive Survey of Architectures, Methodologies, Reasoning Paradigms, and Applications",https://doi.org/10.13140/rg.2.2.24538.50883,2026-01-01
+https://openalex.org/W7240026436,Q25,WorldExpand: Building Coherent 3D Worlds via Sparse Joint Panoramic Expansion,https://doi.org/10.48550/arxiv.2611.34810,2026-11-25
+https://openalex.org/W4414050937,Q01 Q20,You Only Teach Once: Learn One-Shot Bimanual Robotic Manipulation from Video Demonstrations,https://doi.org/10.15607/rss.2025.xxi.149,2025-06-21
+https://openalex.org/W4409368234,Q01 Q06,Zero-shot Depth Completion via Test-time Alignment with Affine-invariant Depth Prior,https://doi.org/10.1609/aaai.v39i4.32405,2025-04-11
+https://openalex.org/W7164477707,Q01 Q02 Q06 Q20 Q26,绿色视觉AI：面向数据与模型的视觉智能节能化综述,https://doi.org/10.11834/jig.260181,2026-01-01
