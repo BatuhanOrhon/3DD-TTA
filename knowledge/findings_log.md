@@ -11001,3 +11001,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 26 Aralık 2026 · Flow Matching kararlarının kaydı
 
 [User report/Decision/Open] `858e58a` üzerine `research/flow-guidance-20261226@c7cd562` ile [tez kapsamına](thesis_scope.md#26-aralık-2026--flow-matching-araştırmasının-kapsamı) ve [deney protokolüne](experiment_protocol.md#26-aralık-2026--flow-matching-kararları) karar özeti eklendi. ModelNet40-C dosyaları ve üreticisi eğitim ile seçim dışında. Kaynakta ince ayar, testte sabit ağırlıklar planlanıyor. Eşit karışım, bölüm oranları ve açısal eşikler açık. Yerel bağlantılar ve Git farkı denetlendi. Yalnız bilgi notları değişti. Yeni deney, tohum, ağırlık veya `result/` çıktısı yok.
+
+## 26 Aralık 2026 · LION iki T4 üzerinde çalışıyor
+
+[Run/Open] [Ara durum ve kanıt](lion_kaggle_20261226.md). `research/lion-paper-20261226`, çalıştırıcı `6a07f72`, kabul denetimi `fb9baf3`, `result/preparation/lion_paper_20261226/kaggle/progress-163055Z.log`. 16.30.55 UTC'ye kadar her kümede B16 ile 44 eşli geliştirme bloğu, tohum 0. İlk ortak bitişten sonraki 79 telemetri örneğinde iki kart da etkin. N5/N8 karşılaştırması için 0/1/2 tohumları, 672 blok, günlükler, model ve makbuz denetimi tamamlanmadan doğruluk veya hız sonucu çıkarma.

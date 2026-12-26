@@ -1,7 +1,8 @@
 ## 26 Aralık 2026 · [Kaggle üzerinde LION deneyi](lion_kaggle_20261226.md)
 
 - [x] Şiddet 5 ve temiz eğitim panelleri, LION, Point-MAE ve DGCNN kimliklerini özel Kaggle girdisinden doğrula. İki T4'lük çevrimdışı işi gönder.
-- [ ] Önce `lion-t4-uniform-20261226/1` ve `lion-gpu-preflight-20261226/2` durumunu kontrol et. Aynı paneller için ikinci iş açma. İki kartta CUDA ve yerel operatörleri, ısınmayı, eşzamanlı ilerlemeyi ve bellek sınırını doğrula. Teslimden sonra `scripts/check_lion_kaggle.py` ile 672 bloğu denetle ve r2 karşılaştırmalarını ayrı raporla.
+- [x] Kısa GPU kontrolü, iki kartta yerel operatörler, B1/B16 ısınma ve eşzamanlı çalışma doğrulandı.
+- [ ] Mevcut `lion-t4-uniform-20261226/1` işini izle. Teslimden sonra `scripts/check_lion_kaggle.py` ile 672 bloğu denetle ve r2 karşılaştırmalarını ayrı raporla.
 
 ## 26 Aralık 2026 · [LION test sırası için ek kararlar](lion_next_tests_20261226.md)
 

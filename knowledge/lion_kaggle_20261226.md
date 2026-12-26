@@ -58,3 +58,9 @@ python scripts/check_lion_kaggle.py "$K/delivery-submission/raw"
 ```
 
 [Code] Çıktı denetimi, işçi oturumu boyunca on saniyelik örneklerde her kartın ortalama kullanımını ve aynı anda iki kartın etkin olduğu örneklerin yüzdesini verir. Yükleme, ısınma ve iki işçinin farklı bitiş anları bu özette bulunur. Süre ve verim sonuçları ayrıca ayrıştırılmalıdır. Programın başarılı dönmesi ağırlıkla ilgili veya istatistiksel bir üstünlük savı oluşturmaz.
+
+## 16.30.55 UTC · Her iki T4'te eşzamanlı ölçüm
+
+[Run] Önceki kuyruk kaydı bu an itibarıyla tarihsel. Kısa kontrol v2 tamamlandı, `$K/delivery-preflight/raw/probe.json`. Ana iş `lion-t4-uniform-20261226/1` çalışıyor. İki `NATIVE_OK`, iki `LOADED` ve her kartta B1 ve B16'da 14'er ısınma. İşçi 408, GPU 0, ModelNet40-C. İşçi 409, GPU 1, ScanObjectNN-C. İkisinde de tohum 0 ile 0–43 numaralı 44/240 eşli blok kayda geçti. Henüz bağımsız 48+48 süre bloğuna gelinmedi. Her iki kartın ilk bloğu bitirdikten sonraki 15.12.29–16.30.55 UTC aralığında dakikada bir alınan 79 ölçümün tamamında ikisinin de kullanımı sıfırın üstündeydi. Ortalama GPU kullanımı sırasıyla %98,89 ve %98,99. Son bellek kullanımı 9.955 ve 9.953 MiB, kapasite kart başına 15.360 MiB. Kaynak `$K/progress-163055Z.log`, 97.735 bayt, SHA-256 `f961a4ef307736845e8a14be88db3b3f7c917865bf8cff39ee1eb41bdd9d1f41`. Bunlar dakika başına bir canlı örnek. Tüm oturumun on saniyelik telemetrisi ve bilimsel sonuçlar kabul aşamasında incelenecek.
+
+[Run/Open] Yerel ilk izleyici 15.04.24 UTC'de art arda altı durum sorgusu hatasıyla durdu. Hata nedeninin ayrıntısı kaydedilmedi. Kaggle'daki iş sürdü. 16.30.31 UTC'de süreç 61151 ile yalnız ana sürüm için takip tekrar kuruldu. `$K/collect_resume.py`, SHA-256 `aa231478b5d5a73a393e225d04fc64d7403c6b14c006706377752c4c7cbf2c16`. İlk izleyicinin bitiş sınırı korundu. Geçici durum sorgusu hataları teslim denemesi sayılmaz. Yeni GPU işi gönderilmedi.
