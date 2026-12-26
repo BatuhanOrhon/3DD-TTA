@@ -12,7 +12,7 @@ import pytest
 import torch
 from torch import nn
 
-from legacy_trajectory import _rng_state
+from legacy_trajectory import _rng_state, rng_hash
 from lion_guidance_pilot import proximal_chamfer
 from scripts import run_lion_paper as runner
 from scripts.prepare_lion_paper import select
@@ -61,7 +61,12 @@ def test_panel_gates_and_counts(tmp_path):
     assert len(units) == 3 * 16 * 5 and len(
         set(tuple(v.values()) for v in units)
     ) == len(units)
-    assert len(list(runner.draws("timing1", 1))) == 16
+    for phase, batch in [("timing1", 1), ("timing16", 16)]:
+        timing = list(runner.draws(phase, batch))
+        assert len(timing) == 48
+        assert {(u["condition"], u["seed"], u["repeat"]) for u in timing} == {
+            (c, 0, r) for c in runner.KINDS for r in range(3)
+        }
     assert "background" in runner.KINDS and len(runner.KINDS) == 16
     folder = Path("knowledge/evidence/lion_paper_20261226")
     for ds, spec in json.loads((folder / "panel.json").read_bytes()).items():
@@ -89,8 +94,11 @@ def test_shared_state_paths_and_budget_with_cpu_spies(monkeypatch):
         def step(self, eps, t, x):
             return NS(pred_original_sample=x - eps * 0.1, prev_sample=x - eps * 0.05)
 
+    calls = []
+
     class Prior(nn.Module):
         def forward(self, x, t, condition_input, clip_feat):
+            calls.append((int(t[0]), x.requires_grad, condition_input.requires_grad))
             return x * 0.5 + condition_input * 0.01
 
     class Decoder(nn.Module):
@@ -99,6 +107,7 @@ def test_shared_state_paths_and_budget_with_cpu_spies(monkeypatch):
 
     class Head(nn.Module):
         def forward(self, x):
+            torch.rand(1)  # A probe must not advance the trajectory RNG.
             return x.mean(1)
 
     def distance(q, r):
@@ -138,8 +147,11 @@ def test_shared_state_paths_and_budget_with_cpu_spies(monkeypatch):
     )
     inputs = torch.zeros(1, 2048, 3), None, None, state
     before = runner.digest_state(state)
+    rng = rng_hash()
+    outputs = {}
     for arm in runner.TIMED:
-        votes = arm in runner.ARMS and arm != "T5"
+        calls.clear()
+        votes = arm in runner.ARMS
         witness = [] if arm == "cheap" else None
 
         def execute():
@@ -158,7 +170,13 @@ def test_shared_state_paths_and_budget_with_cpu_spies(monkeypatch):
 
         v, counts = runner.counted_call(model, heads, execute)
         n = 7 if votes else 4 if arm == "terminal4" else 1
-        assert counts == [5 if arm == "T5" else 8, 4 if votes else 1, n, n]
+        depth = 5 if arm in ("T5", "P5", "T5_PM", "P5_PM") else 8
+        assert counts == [depth, 4 if votes else 1, n, n]
+        assert [t for t, _, _ in calls] == list(range(10 * depth - 9, 0, -10))
+        if arm in ("style_frozen", "local_only"):
+            assert all(g and style == (arm == "style_frozen") for _, g, style in calls)
+        assert rng_hash() == rng
+        outputs[arm] = v
         assert v.shape == (1, 2, n, 3) and torch.isfinite(v).all()
         assert runner.digest_state(state) == before
         if votes:
@@ -168,6 +186,18 @@ def test_shared_state_paths_and_budget_with_cpu_spies(monkeypatch):
             )
         if witness is not None:
             assert torch.stack(witness).shape == (8, 4)
+    for terminal, multi in [
+        ("T5", "T5_PM"),
+        ("P5", "P5_PM"),
+        ("T8", "gradient"),
+        ("prox_terminal", "cheap"),
+    ]:
+        assert torch.equal(outputs[terminal][:, :, 0], outputs[multi][:, :, 3])
+    assert torch.equal(outputs["style_frozen"], outputs["local_only"])
+    assert not torch.equal(outputs["full"], outputs["local_only"])
+    assert torch.equal(outputs["gradient"], outputs["full"])
+    with pytest.raises(ValueError):
+        runner.infer("N35", model, None, heads, "modelnet40_c", inputs, [42], 0)
 
 
 def test_published_counts_against_object_records():
@@ -202,7 +232,32 @@ def test_published_counts_against_object_records():
         ]
         assert right == int(result["correct"]) and other == int(result["ref_correct"])
         assert right - other == int(result["repair"]) - int(result["harm"])
-    for name in ["history.csv", "gsd.csv"]:
+    uniform = read("uniform.csv")
+    assert len(uniform) == 2 * 5 * 17
+    for row in uniform:
+        if row["group"] == "all15":
+            pieces = [
+                x
+                for x in uniform
+                if x["dataset"] == row["dataset"]
+                and x["head"] == row["head"]
+                and x["group"] in runner.CORRUPTIONS
+            ]
+            assert {x["group"] for x in pieces} == set(runner.CORRUPTIONS)
+        elif row["head"] == "mean4":
+            pieces = [
+                x
+                for x in uniform
+                if x["dataset"] == row["dataset"]
+                and x["head"] != "mean4"
+                and x["group"] == row["group"]
+            ]
+            assert len(pieces) == 4
+        else:
+            continue
+        for key in ("n", "n5", "prox8", "pm8", "repair", "harm"):
+            assert int(row[key]) == sum(int(x[key]) for x in pieces)
+    for name in ["history.csv", "gsd.csv", "uniform.csv"]:
         for row in read(name):
             n = int(row["n"])
             assert (

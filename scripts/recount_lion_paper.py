@@ -251,6 +251,42 @@ def november(root, out, labels, models):
     return grids, n5
 
 
+def uniform_rows(grids, n5):
+    """Pool the four fixed heads by object, keeping all copies of each ID together."""
+    rows = []
+    kinds = np.array(CORRUPTIONS)
+    masks = [("all15", kinds != ""), ("macro14", kinds != "background")]
+    masks.extend((c, kinds == c) for c in CORRUPTIONS)
+    for ds in (MN, SC):
+        heads = sorted(h for dataset, h in grids if ds == dataset)
+        assert len(heads) == 4 and len(kinds) == len(set(kinds)) == 15
+        for head in [*heads, "mean4"]:
+            group = heads if head == "mean4" else [head]
+            base = np.array([[n5[ds, h, c] for c in kinds] for h in group])
+            views = np.array([[grids[ds, h][c][:, 3:5] for c in kinds] for h in group])
+            assert views.shape == (*base.shape, 2)
+            for name, mask in masks:
+                t, p, m = [
+                    v[:, mask].reshape(-1, base.shape[-1])
+                    for v in (base, views[..., 0], views[..., 1])
+                ]
+                stats = compare(m, t)
+                assert m.sum() - t.sum() == stats["repair"] - stats["harm"]
+                rows.append(
+                    dict(
+                        dataset=ds,
+                        head=head,
+                        group=name,
+                        n=t.size,
+                        n5=t.sum(),
+                        prox8=p.sum(),
+                        pm8=m.sum(),
+                        **stats,
+                    )
+                )
+    return rows
+
+
 def december(ds, path, out, labels, models, clocks):
     if ds == MN:
         rec = json.loads(
@@ -531,7 +567,11 @@ def speed(root, pilot, out, labels, models, clocks):
         baselines.append(matrices)
     uniform, special = baselines
     assert [special[a].sum() for a in ARMS] == [23639, 24439, 24333]
+    others = np.array(CORRUPTIONS) != "background"
+    assert np.array_equal(special["terminal"][others], uniform["terminal"][others])
     for k, v, w in [
+        ("3DD5/35-N5", special["terminal"], uniform["terminal"]),
+        ("prox8PM-grad8terminal", uniform["cheap"], a[..., -3]),
         ("prox8-N5", uniform["cheap"], uniform["terminal"]),
         ("grad8-N5", uniform["original"], uniform["terminal"]),
         ("prox8-3DD5/35", uniform["cheap"], special["terminal"]),
@@ -597,12 +637,13 @@ if __name__ == "__main__":
         raise RuntimeError("Validation requires Python assertions")
     full, speed_dir, pilot, mn_zip, scan_zip, p3_zip, dest = map(Path, sys.argv[1:])
     out, models, labels, clocks = ([], [], []), {}, {}, []
-    november(full, out, labels, models)
+    grids, n5 = november(full, out, labels, models)
     audit = speed(speed_dir, pilot, out, labels, models, clocks)
     december(MN, mn_zip, out, labels, models, clocks)
     december(SC, scan_zip, out, labels, models, clocks)
     p3(p3_zip, out, labels)
     dest.mkdir(parents=True, exist_ok=False)
+    write(dest / "uniform.csv", uniform_rows(grids, n5))
     (dest / "audit.json").write_text(json.dumps(audit, indent=2) + "\n")
     for k, rows in zip(("scores", "conditions", "paired"), out):
         write(dest / (k + ".csv"), rows)

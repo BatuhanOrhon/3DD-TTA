@@ -44,10 +44,12 @@ def test_terminal_sampler_skips_all_intermediate_readouts_and_snapshots(monkeypa
     assert len(snapshots) == len(readouts) == 1 and readouts[0][0] == steps
     assert snapshots[0] is readouts[0][1]
     assert all(not r['full_backward'] for r in records)
-    if steps != 5:
-        old, _ = sample(lion, state, steps, 'cheap', tau=.1)
-        torch.testing.assert_close(old[-1], snapshots[0], rtol=0, atol=0)
-        assert len(old) == 4
+    probes = []
+    old, _ = sample(lion, state, steps, 'cheap', tau=.1,
+                    callback=lambda h,z,i:probes.append(i))
+    torch.testing.assert_close(old[-1], snapshots[0], rtol=0, atol=0)
+    assert len(old) == 4
+    assert probes == {5:[2,3,4,5], 8:[2,4,6,8], 35:[9,18,27,35]}[steps]
 
 
 def test_registration_and_arm_scope_are_locked():

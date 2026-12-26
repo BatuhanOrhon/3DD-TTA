@@ -85,9 +85,10 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
     from diffusers import DDIMScheduler
     from third_party.ChamferDistancePytorch.chamfer3D.dist_chamfer_3D import chamfer_3DDist
     from legacy_trajectory import _restore_rng
-    allowed = ('full', 'style_frozen', 'sparse', 'cheap', 'hybrid', 'feature', 'shuffled', 'metric4d', 'geometric', 'unguided', 'fixed')
+    allowed = ('full', 'style_frozen', 'local_only', 'sparse', 'cheap', 'hybrid', 'feature', 'shuffled', 'metric4d', 'geometric', 'unguided', 'fixed')
     if (arm not in allowed or steps not in (5, 8, 35)
-            or (steps == 5 and (arm != 'cheap' or not terminal_only))
+            or (steps == 5 and arm != 'cheap')
+            or (arm == 'local_only' and steps != 8)
             or type(terminal_only) is not bool):
         raise ValueError('Invalid frozen pilot arm/horizon')
     if arm == 'fixed' and steps != 8:
@@ -119,11 +120,11 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
             matching_scales=(xyz_scale,feature_scale)
     chamfer = chamfer_3DDist()
     snapshots, records = [], []
-    checkpoints = [] if terminal_only else ([2,4,6] if steps==8 else [9,18,27])
+    checkpoints = () if terminal_only else {5: (2,3,4), 8: (2,4,6), 35: (9,18,27)}[steps]
     for i,t in enumerate(times):
         full = arm not in ('cheap','sparse','hybrid','unguided','fixed') or (arm in ('sparse','hybrid') and i%3==0)
         noisy = noisy.detach().requires_grad_(full)
-        style = style.detach().requires_grad_(full)
+        style = style.detach().requires_grad_(full and arm != 'local_only')
         with torch.set_grad_enabled(full):
             eps = lion.priors[1](x=noisy,t=torch.ones(len(h0),dtype=torch.int64,device=h0.device).float()*(t+1),
                 condition_input=style,clip_feat=None)
@@ -163,7 +164,7 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
             loss.backward()
             delta=-.03*noisy.grad
             previous=out.prev_sample+delta
-            next_style=style if arm=='style_frozen' else style-.003*style.grad
+            next_style=style if arm in ('style_frozen','local_only') else style-.003*style.grad
         else:
             delta=torch.zeros_like(noisy)
             if arm in ('hybrid','cheap','fixed'):

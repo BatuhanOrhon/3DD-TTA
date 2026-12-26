@@ -20,19 +20,35 @@ from scripts.run_lion_guidance_speed import arm_order, pm_readout, SpeedObserver
 from scripts.run_terminal_logit_pilot import prepare, encode
 from trajectory_sampling import native_fps, alternate_fps, view_starts
 
-ARMS = ("T5", "unguided", "gradient", "frozen", "fixed", "cheap")
-TIMED = (*ARMS, "prox_terminal", "terminal4")
+ARMS = (
+    "T5_PM",
+    "P5_PM",
+    "gradient",
+    "full",
+    "style_frozen",
+    "local_only",
+    "unguided",
+    "fixed",
+    "cheap",
+)
+TIMED = (*ARMS, "T5", "P5", "T8", "prox_terminal", "terminal4")
+N5 = ("T5", "P5", "T5_PM", "P5_PM")
 KINDS = ("original", *CORRUPTIONS)
 N = 80
 HEADS = ("pointmae", "dgcnn")
 
 
 def draws(phase, batch):
-    for seed in range(3) if phase == "paired" else [0]:
+    for i in range(3):
         for c in KINDS:
             for start in range(0, N if phase == "paired" else batch, batch):
                 yield dict(
-                    phase=phase, seed=seed, condition=c, start=start, batch=batch
+                    phase=phase,
+                    seed=i if phase == "paired" else 0,
+                    repeat=0 if phase == "paired" else i,
+                    condition=c,
+                    start=start,
+                    batch=batch,
                 )
 
 
@@ -120,13 +136,17 @@ def infer(arm, lion, ops, heads, dataset, inputs, ids, seed, votes=False, audit=
             )
         )
 
-    if arm in ("T5", "gradient", "frozen"):
-        observer = None if arm == "T5" else SpeedObserver([2, 4, 6], read)
-        depth, gamma, eta = (
-            (5, 0.01, 0.01)
-            if arm == "T5"
-            else (8, 0.03, 0.003 if arm == "gradient" else 0.0)
+    if arm not in TIMED:
+        raise ValueError("Unknown LION control")
+    depth = 5 if arm in N5 else 8
+    single = arm not in ARMS
+    if arm in ("T5", "T5_PM", "T8", "gradient"):
+        observer = (
+            None
+            if single
+            else SpeedObserver([2, 3, 4] if depth == 5 else [2, 4, 6], read)
         )
+        gamma, eta = (0.01, 0.01) if depth == 5 else (0.03, 0.003)
         decoded = tta_reconstruct(
             x,
             lion,
@@ -142,20 +162,22 @@ def infer(arm, lion, ops, heads, dataset, inputs, ids, seed, votes=False, audit=
             last = classify(decoded).detach()
         saved = [*observer.saved, last] if observer else [last]
     else:
-        single = arm in ("prox_terminal", "terminal4")
         _, records = sample(
             lion,
             state,
-            8,
-            "cheap" if single else arm,
+            depth,
+            "cheap" if single or arm == "P5_PM" else arm,
             tau=0.1,
-            callback=lambda h, z, i: saved.append(read(h, z, i == 8)),
+            callback=lambda h, z, i: saved.append(read(h, z, i == depth)),
             terminal_only=single,
             scheduler_observer=check_schedule,
             diagnostic=shadow if audit is not None else None,
         )
-        assert len(records) == 8 and not any(r["full_backward"] for r in records)
-    assert len(saved) == (1 if arm in ("T5", "prox_terminal", "terminal4") else 4)
+        backward = arm in ("full", "style_frozen", "local_only")
+        assert len(records) == depth and all(
+            r["full_backward"] == backward for r in records
+        )
+    assert len(saved) == (1 if single else 4)
     if votes or arm == "terminal4":
         # The terminal view at FPS index zero is reused, so four votes cost four head calls.
         for starts in view_starts(seed, ids, geom.shape[1], 3).T:
@@ -303,6 +325,8 @@ def run(dataset, work, deadline):
             timed=TIMED,
             conditions=KINDS,
             seeds=[0, 1, 2],
+            timing_repeats=3,
+            n5=N5,
         )
         store.put("config.json", canonical(cfg))
     cfg = json.loads(store.get("config.json"))
@@ -310,6 +334,10 @@ def run(dataset, work, deadline):
         cfg["spec"] == spec
         and cfg["source"] == sha(store.get("source.zip"))
         and cfg["device"] == device
+        and cfg["arms"] == list(ARMS)
+        and cfg["timed"] == list(TIMED)
+        and cfg["n5"] == list(N5)
+        and cfg["timing_repeats"] == 3
     )
     campaign = sha(canonical(cfg))
     done = load_units(store, campaign)
@@ -341,13 +369,13 @@ def run(dataset, work, deadline):
                             inputs,
                             ids,
                             draw,
-                            votes=arm != "T5",
+                            votes=True,
                             audit=audit,
                         )
 
                     if index == 0:
                         v, counts = counted_call(lion, heads, execute)
-                        assert counts == ([5, 1, 1, 1] if arm == "T5" else [8, 4, 7, 7])
+                        assert counts == [5 if arm in N5 else 8, 4, 7, 7]
                         row[arm + "_counts"] = np.array(counts)
                     else:
                         v = execute()
@@ -356,7 +384,16 @@ def run(dataset, work, deadline):
                     if audit is not None:
                         row["shadow"] = torch.stack(audit).cpu().numpy()
                 if index == 0:
-                    for arm in ("gradient", "cheap"):
+                    for arm in (
+                        "T5",
+                        "P5",
+                        "T5_PM",
+                        "P5_PM",
+                        "gradient",
+                        "cheap",
+                        "style_frozen",
+                        "local_only",
+                    ):
                         v = infer(arm, lion, ops, heads, dataset, inputs, ids, draw)
                         row["repeat_" + arm] = v.detach().cpu().numpy()
             else:
