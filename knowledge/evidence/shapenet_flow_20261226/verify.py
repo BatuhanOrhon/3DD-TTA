@@ -1,4 +1,4 @@
-"""Recount the Gaussian row-0 smoke and compare the two CPU input paths."""
+"""Recount the Gaussian row-0 CPU smoke. Optional third path tests --drive-zip."""
 import csv
 import hashlib
 import json
@@ -41,9 +41,17 @@ def check(root):
 
 
 if __name__ == "__main__":
-    direct, restored = map(Path, sys.argv[1:])
+    direct, restored, *staged = map(Path, sys.argv[1:])
     assert direct.resolve() != restored.resolve()
     cfg, sample, a = check(direct)
     other, replay, b = check(restored)
     assert cfg == other and sample == replay and a.tobytes() == b.tobytes()
+    if staged:
+        run, = staged
+        current, row, scores = check(run)
+        expected = json.loads(Path(__file__).with_name("smoke.json").read_text())["archive"]
+        for key in ("bytes", "sha256"):
+            assert current["archive"][key] == expected[key]
+        assert current["files"] == cfg["files"] and current["frozen_states"] == cfg["frozen_states"]
+        assert row == sample and scores.tobytes() == a.tobytes()
     print("CPU replay passed", hashlib.sha256(a.tobytes()).hexdigest())

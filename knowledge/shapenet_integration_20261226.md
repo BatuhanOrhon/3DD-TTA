@@ -1,6 +1,6 @@
 # ShapeNet'i üçüncü veri kümesi olarak eklemek
 
-> **26 Aralık 2026 · Sonraki adım** [Hazır ShapeNet-C ile yerel deneme ve ZIP hazırlığı](shapenet_flow_20261226.md) tamamlandı. İlk incelemedeki çıkarım yapılmadığı ve tekrar filtresinin henüz eklenmediği bilgileri bu raporun yazıldığı aşamaya aittir. Yeni akışta bir Gaussian nesnesinde CF ve Sıfır XYZ çalıştı. LiDAR 5163'te yalnız maske ve komşu hesabı denendi. Drive'a yükleme ve GPU deneyi açık.
+> **26 Aralık 2026 · Sonraki adım** [Hazır ShapeNet-C ile yerel deneme ve Drive'dan okuma](shapenet_flow_20261226.md) eklendi. İlk incelemedeki çıkarım yapılmadığı ve tekrar filtresinin henüz eklenmediği bilgileri bu raporun yazıldığı aşamaya aittir. Yeni akışta bir Gaussian nesnesinde CF ve Sıfır XYZ çalıştı. LiDAR 5163'te yalnız maske ve komşu hesabı denendi. Kullanıcı ZIP'i Drive'a yüklediğini bildirdi. Uzak kopyanın doğrulanması ve GPU deneyi açık.
 
 26 Aralık 2026 · [Denetim kaydı](evidence/shapenet_20261226/audit.json) · [SHA-256 listesi](evidence/shapenet_20261226/SHA256SUMS) · [55 etiket için aday eşleme](evidence/shapenet_20261226/label_candidates.csv)
 
