@@ -1,0 +1,36 @@
+{
+  "probe": "ShapeNet-C gaussian 5 row 0, XYZ 4+1, seed 0, CPU",
+  "torch": "2.1.2",
+  "xyz_sha256": "a54af2b637c6d8baa0ddc21523479ddc5c0217240ab40240e7a6c6bf241b5126",
+  "trace": "2203cc2192edb9efdeda387153d354f0ab41c1bd797d2d4090829643ddeaa647",
+  "corrections": [
+    {
+      "t": 80,
+      "local_norm": 0.2164747565984726,
+      "rollout_norm": 0.18067310750484467,
+      "cosine": 0.722999632358551,
+      "difference_norm": 0.15149052441120148
+    },
+    {
+      "t": 60,
+      "local_norm": 0.282318651676178,
+      "rollout_norm": 0.25000786781311035,
+      "cosine": 0.7939658164978027,
+      "difference_norm": 0.17357578873634338
+    },
+    {
+      "t": 40,
+      "local_norm": 0.4145728051662445,
+      "rollout_norm": 0.39163315296173096,
+      "cosine": 0.8759196400642395,
+      "difference_norm": 0.2020341455936432
+    },
+    {
+      "t": 20,
+      "local_norm": 0.7834500074386597,
+      "rollout_norm": 0.7771903276443481,
+      "cosine": 0.9809150695800781,
+      "difference_norm": 0.15257927775382996
+    }
+  ]
+}

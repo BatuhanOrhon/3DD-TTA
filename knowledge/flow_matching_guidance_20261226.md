@@ -6,6 +6,8 @@
 
 **[Inference] İlk karar.** Önce mevcut gürültü tahmincisini dondurup yönlendirme kuralını sınayalım. Sonra temiz ModelNet40 eğitim bölümünde, sınıf etiketi istemeyen bir XYZ hız ağı ile aynı kaynaktan eğitilmiş difüzyonu karşılaştıralım. İki deney farklı sorular soruyor. Birincisi SCD’nin zamanlamasını, ikincisi FM eğitiminin katkısını ölçer.
 
+**[Run/Open] Sonraki kontrol.** Bölüm 6 aynı noktada anlık hızla ve kalan adımları çalıştırarak iki farklı düzeltme hesaplıyor. Bölüm 7, Hui ve WFM ağırlıklarına erişimi ve test sınıfını bilmeden aktarımı ele alıyor.
+
 ## 1 · Hız vektörünü nerede ve nasıl değiştiriyoruz?
 
 **[Inference]** Zaman gürültüden veriye doğru artıyor. Şekil başına tek bir `s` değeri, her nokta için üç bileşenli ayrı bir hız kullanıyoruz. `s < s′ ≤ 1`, `h = s′ − s`. Doğrusal eğitim yolunda tek ağ çağrısı aşağıdaki iki ucu tahmin etmeye yeter.
@@ -53,7 +55,7 @@ Durum güncellemesinde ikinci denklemi doğrudan kullanabiliriz. Sonlu adımda `
 | ShapeNet · [Hui vd., s. 6–9](https://arxiv.org/pdf/2502.12456#page=6) | Sandalye, uçak ve otomobil için ayrı 2.048 noktalı modeller. Üretim ve tamamlama. | Doğrudan XYZ tasarımı için örnek. Testte sınıfı bilmeden bu üç modelden hangisini kullanacağımız belirsiz. [Proje](https://research.nvidia.com/labs/genair/not-so-ot-flow/index.html). |
 | ShapeNet · [MFM-point, s. 6, 12–13](https://arxiv.org/pdf/2511.20041#page=6) | Tek kategorili deneylerin yanında 55 sınıfla çok ölçekli üretim. Objaverse-XL ayrıca inceleniyor. | Geniş kapsamlı aday. Bizdeki ShapeNet-C nesne ayrımıyla uyumlu, çalışmaya hazır ağırlık doğrulanmadı. |
 | ShapeNetPU · [ControlFlow3D](https://github.com/I2-Multimedia-Lab/ControlFlow3D/blob/f4102e6e49e8b71a2226f1fd9d49bbec969b819a/README.md#L230-L240) | ShapeNet türevinde gizil uzayda nokta yoğunlaştırma. | Depo `ControlFlow3D_ShapeNetPU.pth` için bağlantı veriyor. Girdi ve amaç farklı. |
-| ModelNet40 · [Haviv vd., ICML 2025](https://proceedings.mlr.press/v267/haviv25a.html), [Şekil 3, §4.2.1](https://arxiv.org/pdf/2411.00698#page=5), [ek s. 20–21](https://arxiv.org/pdf/2411.00698#page=20) | **Wasserstein Flow Matching** tüm 40 sınıfı kullanıyor. 2.048 noktalı şekillerden sınıf koşullu 1.000 noktalı üretim. ShapeNet'te de üç ayrı sınıf. | [JAX/Flax kodu ve eğitim örneği](https://github.com/DoronHav/WassersteinFlowMatching/tree/9a90030ca739d892c2973bbcdfc9fbaced974154) açık. Bu sürümün dosyalarında ve GitHub sürümlerinde hazır ModelNet40 ağırlığı doğrulanmadı. Sınıf koşulunu kaldırmak için yeniden eğitim gerekir veya tahmini sınıfla ayrı bir yöntem tanımlanır. |
+| ModelNet40 · [Haviv vd., ICML 2025](https://proceedings.mlr.press/v267/haviv25a.html), [Şekil 3, §4.2.1](https://arxiv.org/pdf/2411.00698#page=5), [ek s. 20–21](https://arxiv.org/pdf/2411.00698#page=20) | **Wasserstein Flow Matching** tüm 40 sınıfı kullanıyor. 2.048 noktalı şekillerden sınıf koşullu 1.000 noktalı üretim. ShapeNet'te de üç ayrı sınıf. | [JAX/Flax kodu ve eğitim örneği](https://github.com/DoronHav/WassersteinFlowMatching/tree/9a90030ca739d892c2973bbcdfc9fbaced974154) açık. Bu sürümün dosyalarında ve GitHub sürümlerinde hazır ModelNet40 ağırlığı doğrulanmadı. Önce boş koşulla eğitim olup olmadığını denetle. Bölüm 7 bu seçeneği ve tahmini sınıfla ayrı deney olasılığını açıklıyor. |
 | ModelNet40 · [Rectified Point Flow, Tablo 1, s. 6 ve 8](https://arxiv.org/pdf/2506.05282#page=6) | ModelNet40 dahil altı veri kümesinde ortak akış, parçaların pozunu ve birbirine hizalanmasını öğreniyor. | [Yazarların yayımladığı dosyalar](https://huggingface.co/gradient-spaces/Rectified-Point-Flow/tree/7f49747a59b2c26245d69ced6c6b42768fde2ea8) arasında `RPF_base_full_ep2000.ckpt` var. [Tam model](https://github.com/GradientSpaces/Rectified-Point-Flow/blob/9f076bee4cd77655ddffc48b45c724d36d30b8b9/README.md) parça girdisi bekliyor. |
 | ScanObjectNN · [AnchorFlowNet, s. 5, Tablo 5](https://arxiv.org/pdf/2612.12213#page=5) | ShapeNet'ten aktarılan yoğunlaştırma, 581 ScanObjectNN test taraması. Yazarlar eğitimde ve model seçiminde kullanmadıklarını belirtiyor. | ScanObjectNN üzerinde öğrenilmiş bir önsel için kanıt sağlamıyor. |
 | ScanObjectNN · [PointFM, IEEE RA-L 2025](https://doi.org/10.1109/LRA.2025.3575996) | [Erişilen özette](https://api.openalex.org/works/W4410949842) temsillerle ScanObjectNN sınıflandırma başarısı raporlanıyor. | Tam eğitim protokolü doğrulanamadı. Sınıflandırma sonucu tek başına XYZ hız ağının hangi nesnelerde eğitildiğini göstermiyor. |
@@ -96,3 +98,46 @@ Aynı test nesnesinin başka şiddetini veya temiz eşini çevrimdışı eğitim
 **[Open] Karar ölçütü.** İlk ağ DGCNN, ikinci ağ CurveNet. Her veri kümesinde şiddet 5 için 15 türün makro top-1'i, temiz doğruluk, düzelen ve yeni bozulan kararlar, B1 uçtan uca süre, önsel çağrısı, sınıflandırılan görünüm ve eşleştirme sayısı. Aynı donanım, ısınma, senkronizasyon ve alt örnekleme. Nesneleri eşli yeniden örnekle, tüm türleri bir arada tut. [Önceki sınama ölçütlerini](flow_matching_20261226.md#14--hipotezi-yanlışlayacak-deney) koru. İlerlemek için önerilen eşik iki kümede de doğruluk farkının %95 alt sınırının −0,5 puanı aşması, temiz kaybın artmaması ve sürenin en az %25 düşmesi. Önceden incelenmiş testler keşif niteliğinde. Eşit erişimle kısa difüzyon aynı süre ve doğruluğu sağlarsa FM üstünlüğü iddiasını bırak. Kazanç yalnız eğitimdeki bozulmalarda çıkarsa sonucu o restorasyon senaryosuyla sınırla.
 
 **[Run/Open] Bu ekin sınırı.** Zaman düğümleri `i/16 < j/16`, `0 ≤ i < j ≤ 16`, iki maske değeri ve `λ ∈ {0, ½, 1}` ile 816 tek adımlık durum tam kesirlerle denetlendi. Uç ilişkisi, katsayı eşitlemesi ve sayısal örnek geçti. Eğitilmiş bir ağın çıktıları veya GPU süreleri bu kontrolde ölçülmedi. Yeni deney dizini yok.
+
+## 6 · Son şekli iki farklı yoldan tahmin etme
+
+**[User report]** Hız tahmininden sonra akışın biteceği şekil ile referans arasındaki proksimal düzeltmeyi bul, hızın üzerine ağırlıklı olarak ekle ve yalnız bir adım ilerle. Buradaki referans, test sırasında elimizdeki bozuk ölçüm `Y`. Temiz eşini kullanmıyoruz.
+
+**[Inference]** İki yorum arasındaki tek farkı son şeklin kestirimi olarak tutalım.
+
+| Tahmin | Seçili adımda hesaplanan `Q` | Ek hız ağı çağrısı |
+| --- | --- | --- |
+| A · Şimdiki hız sabit kalırsa | `Q_A = z + (1−s)v`. Bölüm 1'deki öneriyle aynı. | 0 |
+| B · Kalan adımları geçici olarak yürütürsek | `Q_B` için mevcut konumun kopyasını SCD kapalı halde sona kadar götür. Her adımda hızı yeniden hesapla. | K adımlı Euler'de, mevcut hız tekrar kullanılırsa 1'den sayılan i. adımda `K−i` |
+
+İki kolda da `δ = ProxSCD(Q,Y) − Q`, `v_g = v + λ δ/(1−s)`, `z′ = z + h v_g`. B'de geçici yörüngeyi at. Sadece son noktadaki düzeltmeyi taşı. `(Q_B*−z)/(1−s)` değerini doğrudan hız olarak almak, SCD kapalıyken de yolu değiştirebilir. Eğer doğrudan `v + γ δ` düşünülüyorsa aynı adımdaki karşılık `γ = λ/(1−s)`. Sabit γ ve sabit λ farklı zaman ağırlıkları verir.
+
+**[Inference]** B'de son düzeltmeyi bugünkü hıza eklemek sezgisel bir kural. Gelecekteki hızlar da değişeceği için gerçek sonucun düzeltmeyi aynen izlemesini garanti etmez. Kopyada nokta sırasını, sayısını ve çerçeveyi koru. Ara adımlarda yeniden örnekleme veya poz değişimi varsa düzeltmeyi aynı noktalara ve eksenlere geri taşı. Dört Euler adımında A toplam 4 ağ çağrısı kullanır. B yalnız 2. ve 3. adımlarda 4 + 2 + 1 = 7, her adımda 10 çağrı kullanır. B ile aynı maliyeti ölçmek için A’yı yedi adımda da karşılaştır.
+
+**[Run] Aynı durumdan iki düzeltme.** Önce 20 sentetik noktada CPU kontrolü. `s=0,5`, `h=0,25`, `v=4`, `z=1` ve referans 1,8. Noktaların ikinci koordinatı `10i`, son referansın ilk koordinatı 6. Çift yönlü %95 seçimde 19 çiftin her iki yönü kaldı. Sonraki hız da 4 ise iki öneri 1,90. Sonraki hız −2 olursa A'nın temiz uç tahmini 3, B'nin 1,5 olur. İlk adım önerileri 1,90 ve 2,025. Örnek yön değişiminin mümkün olduğunu gösteriyor.
+
+**[Run] Tek gerçek bulutta CPU kontrolü.** [Kod](evidence/flow_matching_20261226/endpoint_check.py) · [Sayısal çıktı](evidence/flow_matching_20261226/endpoint_check.json) · [Önceki ShapeNet-C girdisi ve paket](shapenet_flow_20261226.md). Level 0, Gaussian şiddet 5, satır 0, B1, tohum 0. Dondurulmuş CloudFixer ShapeNetCore ε ağı, sıfır ek gürültü, PCA ve PM kapalı, `80 → 60 → 40 → 20 → 0`, son ε ile toplam 5 çağrı. SCD'siz tek yörüngede her adımın anlık temiz tahmini A, aynı yörüngenin t0 temiz okuması B. Dört duruma da aynı kuyruk ait olduğu için B'yi bir kez hesaplamak yeterli. Gerçek yönlendirmede yörünge değiştiğinde bu tasarruf geçerli olmaz.
+
+| Başlangıç indeksi | t80 | t60 | t40 | t20 |
+| --- | ---: | ---: | ---: | ---: |
+| İki durum düzeltmesinin kosinüsü | 0,723 | 0,794 | 0,876 | 0,981 |
+
+`τ=0,1`, tutma %95, `λ=1`. Her satırda iki `h δ/(1−s)` vektörü tüm XYZ koordinatları üzerinden karşılaştırıldı. İki CPU çalıştırmasında aynı sayılar elde edildi. Önerileri uygulayıp sınıflandırma yapmadık. Tek izden ideal adım seçilemez. Bu ölçüm FM eğitimi veya doğruluk karşılaştırması içermiyor.
+
+`shapenet_flow_20261226.md` içindeki doğrulanmış ortam ve pakette yeniden çalıştırma komutu
+
+```bash
+.cache/shapenet/bin/python -B -m knowledge.evidence.flow_matching_20261226.endpoint_check .cache/shapenet_c
+```
+
+## 7 · Hazır ağırlıkla başlama kararı
+
+**[User report/Inference]** Eğitim maliyeti nedeniyle öncelik indirilebilir ve göreve uygun önsel. [Hui vd., §4 ve Ek B](https://arxiv.org/pdf/2502.12456#page=17) koşulsuz model için dört A100 ile yaklaşık dört gün, 600.000 güncelleme ve 256 örnekli gruplar bildiriyor. Bu onların eğitim hesabı. Bizim asgari maliyetimiz bilinmiyor. PVCNN tabanlı üretim modeli ve kısmi bulutu kodlayan tamamlama modeli farklı. [NVIDIA projesi](https://research.nvidia.com/labs/genair/not-so-ot-flow/index.html), [yazarın listesi](https://edward1997104.github.io/khhui/publications.html), [ICLR kaydı](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f4dcb743e41af10d860562367a564bcd-Abstract-Conference.html), GitHub ve Hugging Face aramalarında bu OT akışına ait hazır ağırlık doğrulanmadı. Yazarın PVD, LION ve DiT-3D depolarında atıf yapılan ağırlıklar başka modeller için.
+
+**[Code/Paper] WFM için önemli ayrıntı.** [Makaledeki ModelNet40 modeli](https://arxiv.org/pdf/2411.00698#page=20) sınıf koşullu. Güncel kodun [varsayılan ayarında](https://github.com/DoronHav/WassersteinFlowMatching/blob/9a90030ca739d892c2973bbcdfc9fbaced974154/src/wassersteinflowmatching/wasserstein/DefaultConfig.py#L17-L20) `p_uncond=0.1` var. [Eğitim yolu](https://github.com/DoronHav/WassersteinFlowMatching/blob/9a90030ca739d892c2973bbcdfc9fbaced974154/src/wassersteinflowmatching/wasserstein/WassersteinFlowMatching.py#L348-L357) bazı sınıfları gizleyebiliyor. Bu, makaledeki ağırlığın bu şekilde eğitildiğini göstermiyor. [Örnekleyici](https://github.com/DoronHav/WassersteinFlowMatching/blob/9a90030ca739d892c2973bbcdfc9fbaced974154/src/wassersteinflowmatching/wasserstein/WassersteinFlowMatching.py#L596-L683) ayrık sınıf verilmezse rastgele sınıf seçebiliyor. Etiketsiz kullanım için eğitilmiş boş koşulu ve gerçek ağ çağrısını doğrula. Kodda saat 1'den 0'a iniyor. Bizim `s = 1−t` ve hız işareti dönüşümü gerekiyor. Orta nokta çözücüsü her adımda tek kol için iki, iki kollu yönlendirmede dört hız değerlendirmesi kullanıyor.
+
+**[Code/Open]** [Örnek defter](https://github.com/DoronHav/WassersteinFlowMatching/blob/9a90030ca739d892c2973bbcdfc9fbaced974154/tutorials/tutorial_point_cloud_wfm.ipynb) ShapeNet uçak verisinden eğitim gösteriyor. Sekiz açık dalın dosya adlarında, [GitHub sürümlerinde](https://github.com/DoronHav/WassersteinFlowMatching/releases) ve Hugging Face model aramalarında ModelNet40 ağırlığı doğrulanmadı. 26 Aralık 2026 kontrolü kamuya açık dağıtımla sınırlı. Yazarlarla iletişime geçilmedi.
+
+**[Run/Inference]** Hui'nin üç uzmanı içinde [ShapeNet-C aday etiketleri](evidence/shapenet_20261226/label_candidates.csv), ModelNet40 ve [ScanObjectNN](evidence/scan_origin_audit_20261202/audit.py#L20) arasında ortak kategori sandalye. ShapeNet-C etiket 14 için 1.317/10.261, ModelNet40 etiket 8 için 100/2.468, ScanObjectNN etiket 4 için 78/581. İkinci ve üçüncü dizilerin etiket sıraları özgün test H5'leriyle aynı. ShapeNet aday eşlemesi ve eğitim CAD çakışması açık.
+
+**[Open]** Hui'nin sandalye modeline erişirsek aynı modeli sınıf bilgisi vermeden tüm girdilerde sabit tut. Sandalye geri çağırmasını, diğer sınıfların yanlışlıkla sandalyeye dönüşme oranını ve tüm sınıflarda doğruluğu ölç. Gerçek sınıfla uzman seçmek bilgi sızıntısı yaratır. WFM için doğrulanmış boş koşul mevcutsa ModelNet40-C'de öncelik ver. Sadece sınıf koşulu varsa dondurulmuş ağın tahminini kullanmak ayrı bir deneydir ve ilk yanlışı güçlendirebilir. Her iki model de erişilemezse önce mevcut ε ağıyla A ve B'nin ek maliyetini ve faydasını ölç. Ardından temiz ModelNet40 üzerinde sınıfsız küçük bir FM pilotunu değerlendir. Bu kayıt tam eğitimi başlatmıyor.
