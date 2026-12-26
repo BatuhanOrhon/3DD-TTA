@@ -1,0 +1,88 @@
+{
+  "status": "Allocation refused (precondition failed)",
+  "attempts": [
+    {
+      "gpu": "A100",
+      "session": "tta-lion-paper-a100-20261226-r1",
+      "attempt": 1,
+      "start": "2026-12-26T09:10:45.926830+00:00",
+      "log_sha256": "1322c637dda2b9cbcd450ad22df7f5ea8494d8668f230430dd7c61db4db583db"
+    },
+    {
+      "gpu": "A100",
+      "session": "tta-lion-paper-a100-20261226-r1",
+      "attempt": 2,
+      "start": "2026-12-26T09:11:34.104107+00:00",
+      "log_sha256": "1322c637dda2b9cbcd450ad22df7f5ea8494d8668f230430dd7c61db4db583db"
+    },
+    {
+      "gpu": "A100",
+      "session": "tta-lion-paper-a100-20261226-r1",
+      "attempt": 3,
+      "start": "2026-12-26T09:12:58.931476+00:00",
+      "log_sha256": "1322c637dda2b9cbcd450ad22df7f5ea8494d8668f230430dd7c61db4db583db"
+    },
+    {
+      "gpu": "A100",
+      "session": "tta-lion-paper-a100-20261226-r1",
+      "attempt": 4,
+      "start": "2026-12-26T09:13:49.216627+00:00",
+      "log_sha256": "1322c637dda2b9cbcd450ad22df7f5ea8494d8668f230430dd7c61db4db583db"
+    },
+    {
+      "gpu": "A100",
+      "session": "tta-lion-paper-a100-20261226-r1",
+      "attempt": 5,
+      "start": "2026-12-26T09:14:37.954909+00:00",
+      "log_sha256": "1322c637dda2b9cbcd450ad22df7f5ea8494d8668f230430dd7c61db4db583db"
+    },
+    {
+      "gpu": "A100",
+      "session": "tta-lion-paper-a100-20261226-r1",
+      "attempt": 6,
+      "start": "2026-12-26T09:15:26.719504+00:00",
+      "log_sha256": "1322c637dda2b9cbcd450ad22df7f5ea8494d8668f230430dd7c61db4db583db"
+    },
+    {
+      "gpu": "L4",
+      "session": "tta-lion-paper-l4-20261226-r1",
+      "attempt": 1,
+      "start": "2026-12-26T09:16:11.867262+00:00",
+      "log_sha256": "2d76302986c7b5246ee2fafc5bccc98bde7a86013c80f2c0433a955c008c0362"
+    },
+    {
+      "gpu": "L4",
+      "session": "tta-lion-paper-l4-20261226-r1",
+      "attempt": 2,
+      "start": "2026-12-26T09:17:16.583884+00:00",
+      "log_sha256": "2d76302986c7b5246ee2fafc5bccc98bde7a86013c80f2c0433a955c008c0362"
+    },
+    {
+      "gpu": "L4",
+      "session": "tta-lion-paper-l4-20261226-r1",
+      "attempt": 3,
+      "start": "2026-12-26T09:18:19.748690+00:00",
+      "log_sha256": "2d76302986c7b5246ee2fafc5bccc98bde7a86013c80f2c0433a955c008c0362"
+    },
+    {
+      "gpu": "T4",
+      "session": "tta-lion-paper-t4-20261226-r1",
+      "attempt": 1,
+      "start": "2026-12-26T09:19:05.107770+00:00",
+      "log_sha256": "5b9ebd4022aad3b2df5194b8f854245c207db298a548a92649ac45e5c2b63b6f"
+    },
+    {
+      "gpu": "T4",
+      "session": "tta-lion-paper-t4-20261226-r1",
+      "attempt": 2,
+      "start": "2026-12-26T09:20:08.568100+00:00",
+      "log_sha256": "5b9ebd4022aad3b2df5194b8f854245c207db298a548a92649ac45e5c2b63b6f"
+    }
+  ],
+  "owned_vm_count": 0,
+  "compute_units_assigned_to_lion": 0,
+  "setup_started": false,
+  "drive_started": false,
+  "inference_started": false,
+  "teardown": false
+}

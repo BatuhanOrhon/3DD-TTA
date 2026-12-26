@@ -4,8 +4,8 @@ import math
 import torch
 
 
-def proximal_chamfer(q, reference, forward, reverse, keep_forward, keep_reverse, tau):
-    """Solve the frozen, bidirectional trimmed Chamfer quadratic exactly."""
+def proximal_chamfer(q, reference, forward, reverse, keep_forward, keep_reverse, tau, *, fixed=False):
+    """Solve the frozen quadratic, or take its matched fixed step for the N8 control."""
     if not math.isfinite(tau) or tau < 0:
         raise ValueError('tau must be finite and nonnegative')
     forward, reverse = forward.long(), reverse.long()
@@ -15,6 +15,9 @@ def proximal_chamfer(q, reference, forward, reverse, keep_forward, keep_reverse,
     reverse_weight = keep_reverse.to(q.dtype)[..., None]
     sums = sums.scatter_add(1, reverse[..., None].expand(-1, -1, 3), reference * reverse_weight)
     counts = counts.scatter_add(1, reverse[..., None], reverse_weight)
+    if fixed:
+        # Match the proximal step at multiplicity two, one edge in each direction.
+        return q + (tau / (1 + 2 * tau)) * (sums - counts * q)
     return (q + tau * sums) / (1 + tau * counts)
 
 
@@ -82,11 +85,13 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
     from diffusers import DDIMScheduler
     from third_party.ChamferDistancePytorch.chamfer3D.dist_chamfer_3D import chamfer_3DDist
     from legacy_trajectory import _restore_rng
-    allowed = ('full', 'style_frozen', 'sparse', 'cheap', 'hybrid', 'feature', 'shuffled', 'metric4d', 'geometric', 'unguided')
+    allowed = ('full', 'style_frozen', 'sparse', 'cheap', 'hybrid', 'feature', 'shuffled', 'metric4d', 'geometric', 'unguided', 'fixed')
     if (arm not in allowed or steps not in (5, 8, 35)
             or (steps == 5 and (arm != 'cheap' or not terminal_only))
             or type(terminal_only) is not bool):
         raise ValueError('Invalid frozen pilot arm/horizon')
+    if arm == 'fixed' and steps != 8:
+        raise ValueError('Fixed-step control requires N8')
     scheduler = DDIMScheduler(beta_end=.02, beta_schedule='linear', beta_start=.0001,
         clip_sample=False, num_train_timesteps=1000, prediction_type='epsilon')
     h0, z0 = (state[key].detach().clone() for key in ('local_latent','shape_latent'))
@@ -116,7 +121,7 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
     snapshots, records = [], []
     checkpoints = [] if terminal_only else ([2,4,6] if steps==8 else [9,18,27])
     for i,t in enumerate(times):
-        full = arm not in ('cheap','sparse','hybrid','unguided') or (arm in ('sparse','hybrid') and i%3==0)
+        full = arm not in ('cheap','sparse','hybrid','unguided','fixed') or (arm in ('sparse','hybrid') and i%3==0)
         noisy = noisy.detach().requires_grad_(full)
         style = style.detach().requires_grad_(full)
         with torch.set_grad_enabled(full):
@@ -161,8 +166,8 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
             next_style=style if arm=='style_frozen' else style-.003*style.grad
         else:
             delta=torch.zeros_like(noisy)
-            if arm=='hybrid' or arm=='cheap':
-                corrected=proximal_chamfer(q,xyz_reference,idx1,idx2,keep1,keep2,tau)
+            if arm in ('hybrid','cheap','fixed'):
+                corrected=proximal_chamfer(q,xyz_reference,idx1,idx2,keep1,keep2,tau,fixed=arm=='fixed')
                 previous_t=int(t)-1000//100
                 previous_alpha=scheduler.alphas_cumprod[previous_t] if previous_t>=0 else scheduler.final_alpha_cumprod
                 previous=bridge_clean_delta(out.prev_sample,corrected-q,previous_alpha)

@@ -1,0 +1,17 @@
+{
+  "B128_N8_equal_start_blocks": {
+    "total": 300,
+    "shape_latent": 0,
+    "local_latent": 0,
+    "noise": 300
+  },
+  "source_zips": {
+    "20261108T073052Z_recovered_r3_progress.zip": "81c80f81ab3401444cb8257a3f23176f8c8fed8416869cb5cec91eefd847d988",
+    "20261108T110849Z_recovered_r4_progress.zip": "7fbade0c5fc2a1be757435ba95a610f22e376758b45e134c7e68580d6c774d63",
+    "20261108T123641Z_continue14.zip": "e20117e4c48aafc47ad850b93fa74dc49782e038d655ba0e746e1a836c4c763b",
+    "20261108T165415Z_background_uniform.zip": "2e2ffbc391372b1646567cdc9636a0fa2be2a2760b86369df7e1ebd3cf70a25b",
+    "20261108T152511Z_background.zip": "bf75c39c9477b3f5e292b33f45166acdbbbac2f77932dad59ea8f60faa5a7953",
+    "20261107T213330Z_profile_b1.zip": "3d8da9efb3ba29ba35b53370a340efc448ba98db9f6bf7c540ee6e8a119da760",
+    "20261110-191704_pilot_seed0.zip": "8570672072e7bbcb9b62e4c06246f33dbfb14863b20f7f9e7612f5b8d0fc8111"
+  }
+}
