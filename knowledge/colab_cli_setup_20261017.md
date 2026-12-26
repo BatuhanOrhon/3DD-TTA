@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · Sabit adımlı LION r2
+
+[Run/Open] 11.13 UTC’de [A100 tek isteği](evidence/lion_paper_20261226/uniform_allocation.json) önkoşul hatasıyla reddedildi. Önceki 11 ret ayrı. LION VM’si, giriş izni istemi, çalışan süreç, kurulum ve aktarım yok. [Güncel kapsam ve kurtarma](lion_paper_protocol_20261226.md). Hazır r2 paketi yerelde doğrulandı. On hücre bu istekle yeniden sınanmadı.
+
 ## 26 Aralık 2026 · LION tahsisi
 
 [Run/Open] CLI 0.8.1 ile [altı A100, üç L4 ve iki T4 isteği](evidence/lion_paper_20261226/allocation.json) sağlayıcı önkoşulunda reddedildi. LION VM’si, kurulum hücresi, Drive aktarımı, kaynak tüketimi ve kapatma işlemi yok. [Protokol, sınırlar ve devam koşulu](lion_paper_protocol_20261226.md). Önceki başarılı kurulum kayıtlarının durumu değişmedi.

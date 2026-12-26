@@ -1,5 +1,9 @@
 # Experiment and Reproducibility Protocol
 
+## 26 Aralık 2026 · Bağımsız LION makalesi
+
+[User report/Code] [Etkin protokol](lion_paper_protocol_20261226.md#26-aralık-2026--tek-çizelge-için-ikinci-ön-kayıt-r2) ve [gerekçe](lion_uniform_20261226.md). On beş türün tamamına, Background dahil, önceden belirlenmiş aynı işlem, bütçe ve okuma kuralı uygulanır. Clean ayrı. Ana kıyas N5, ikinci kıyas N8. Her N’de gradyanlı ve proksimal düzeltme ile terminal ve PM eşleştirilir. Eğitim nesneleri ve üç tohum kullanılır. N5 → N8 toplam yöntem farkı ayrı verilir. 5/35 ve 8/35 yalnız geçmiş duyarlılık analizinde. Tezin XYZ referansı aynı kalır.
+
 ## Current operational baseline — 2026-12-22
 
 [User report/Decision] Use [zero-initial-noise XYZ PM](current_baseline.md) for the [three additional classifiers](xyz_three_20261222.md). Preserve the existing t50 surface check and late probability mean. Keep the conditional t0 + LION G rule fixed. Retain previously registered primary outcomes. Distinguish the historical random-initialization D and CF30 controls by checkpoint, input processing, sample identities, batch and seed. Keep cross-protocol comparisons descriptive.

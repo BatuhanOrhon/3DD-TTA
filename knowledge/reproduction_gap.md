@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 26 Aralık 2026 · LION kontrolü bütün türlerde sabit
+
+[User report/Run/Open] [B128, 8 Kasım](lion_uniform_20261226.md) karşılaştırmasında diğer 14 tür aynı kaldı. Özel Background kaldırılınca yerel gradyanlı son karar 892, proksimal PM 743 doğru kaybetti. İki taraftan kaldırmanın farkı +0,402 puan. Yalnız kontrolden kaldırmanın farkı +2,410 puan. Bu iki soru ayrıdır. B32 için aynı 14 türün kayıtları koşular arasında da değişti. Sabit N5 ile karşılaştırma, yayımlanmış sonuçları yeniden üretme ve eşit N’de hız aktarımı hâlâ ayrı sorular.
+
 ## 26 Aralık 2026 · Alt panel ve tam test aynı iddiayı desteklemiyor
 
 [Run/Open] [31 Ekim 140 nesne analizi](lion_next_tests_20261226.md) ortak tohum 0’da 8/35 PM eksi 5/35 için dört olumlu DGCNN ve CurveNet farkını doğruluyor. Tam B32’de tek proksimal N8, ModelNet40-C DGCNN’de −609 ve CurveNet’te −516 net doğru. Eski özel çizelge, 10/30 C kontrolü ve tek N5 ayrı tutuldu. [Yeni tablo](evidence/lion_paper_20261226/coverage.csv) eksik tam B32 Point-MAE özgün karşılaştırmalarını boş bırakıyor.

@@ -1,5 +1,7 @@
 # LION’da hangi yöntemler iki veri kümesine taşındı?
 
+**[User report/Code] Güncelleme** · [Sabit adım kararı ve yeniden sayım](lion_uniform_20261226.md) ile [r2 protokolü](lion_paper_protocol_20261226.md) bu metindeki deney önerilerinin yerini aldı. Background 15 tür içinde kalır. Yeni özel 5/35 ve 8/35, geniş zaman, yoğun N35 ve erken çıkış denemeleri yok. Ana sınama beşer, ikinci sınama sekizer adım. Aşağıdaki eski bulgular ve değerlendirme gerekçeleri tarihsel olarak saklandı.
+
 26 Aralık 2026 · [Ana makale incelemesi](lion_paper_20261226.md) · [72 satırlık yeni eşli sayım](evidence/lion_paper_20261226/coverage.csv) · [Yeniden üretim](evidence/lion_paper_20261226/README.md) · [Önceki geliştirme protokolü](lion_paper_protocol_20261226.md)
 
 **[Inference] Kısa yanıt**
@@ -98,7 +100,7 @@ Tek bir çizelgeyle, bozulma türünü bilmeden, iki veri kümesinde de yerel 3D
 
 [Code/Run] [7 Kasım B2 kaydı](lion_guidance_pilot_results_20261107.md) 8 geri yayılımlı tam tekrar 18,676 sn, stil sabit 18,682 sn, geri yayılımsız proksimal 9,785 sn. Ortak kodlama hariç. [Pilotta](../lion_guidance_pilot.py) stil sabit kalsa bile türevi hesaplanıyor. [Hazırlanmış çalıştırıcının](../scripts/run_lion_paper.py) `frozen` kolu da [özgün akışta](../tta.py) η=0 veriyor. Bu kontrol stilin değişip değişmediğini sınar. Yalnız stil türevinin maliyetini ayırmak için ek bir kontrol gerekiyor.
 
-## 4. Sıradaki testlerin karar planı
+## 4. Önceki test planı (r2 ile değişti)
 
 **[Open] Bu bir sonraki deney önerisi.** Önceki ön kayıttaki ana mekanizma karşılaştırması korunuyor. Aşağıdaki geniş zaman aralığı, ek kontroller, karar ölçütleri ve hız seçenekleri bu incelemeden sonra önerildi. Henüz çalıştırılmadı. Önceki kilitli paketin bunları desteklediği varsayılmamalı.
 

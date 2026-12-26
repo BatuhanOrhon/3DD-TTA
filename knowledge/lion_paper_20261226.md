@@ -1,5 +1,7 @@
 # LION ile 3B test zamanı adaptasyonu
 
+**[User report/Run/Open] Güncel LION kararı** · [15 türde sabit adım, N35 etkisi ve iki bütçede testler](lion_uniform_20261226.md). 5/35 arşivi tarihsel. İki kümede N5’e karşı N8 + PM ve eşit N’deki kıyaslar ayrı. [r2 ön kaydı](lion_paper_protocol_20261226.md) güncel kontrol listesidir.
+
 **[Run/Open] Sonraki inceleme** · [İki kümede ortak kazanç, eski adayların elemesi ve test planı](lion_next_tests_20261226.md). Geçmiş 5/35’in doğru bildiği kayıplar aynı nesnelerde incelendi. [Ek tablo](evidence/lion_paper_20261226/coverage.csv) 28 ve 31 Ekim alt panellerini ve tam testi ayırıyor. Önceki GPU hazırlığı aynen duruyor.
 
 26 Aralık 2026 · [Protokol ve kaynak sınırları](lion_paper_protocol_20261226.md) · [Yeniden üretim ve tüm tablolar](evidence/lion_paper_20261226/README.md)

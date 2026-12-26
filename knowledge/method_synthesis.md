@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · LION’da sabit adım ve okuma etkisi
+
+[Run/Inference] [Sabit bütçe incelemesi](lion_uniform_20261226.md). B128 tek N8 Point-MAE ModelNet40-C’de proksimal PM eksi ayarlanmış gradyanlı son karar +1,151 puan. Yalnız gradyanlı yola PM eklenince +1,164 puan. İkisi PM kullanınca −0,014 puan ve %27,67 süre azalması. [Yeni kontrol](../scripts/run_lion_paper.py) aynı örnekleyicide stil güncellemesini durdurmayı, stil türevini kapatmayı ve bütün geri yayılımdan vazgeçmeyi ayırır. Önceki geniş zaman önerisi r2’de yer almıyor.
+
 ## 26 Aralık 2026 · Önceki yöntemlerden hangisi LION’u tamamlayabilir?
 
 [Run/Inference] [Eşli hata incelemesinde](lion_next_tests_20261226.md) ModelNet DGCNN ve CurveNet’in Background’daki 1.058’er kaybından 971 ve 987’sinde hiçbir tekil sınıf doğru değil. Eski GSD + PM bunların 712 ve 718’ini doğru bildi. Aynı koşullarda spektral ekin katkısı için 28 Ekim’deki C ve C+S çiftine bakılmalı. Sade SCD de ilgili alt panelde bu kayıpların çoğunu düzeltiyor. Önerilen öncelik başlama zamanı ve düzeltme sayısını ayırmak. Aynı çizelgede spektral katkı kanıtı sınırlı.

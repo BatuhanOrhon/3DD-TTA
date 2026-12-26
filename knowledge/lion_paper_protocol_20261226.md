@@ -1,5 +1,7 @@
 # LION için eşli geliştirme deneyi · 26 Aralık 2026
 
+**[User report/Code/Open] Güncel kayıt** · [Sabit N5 ve N8 için r2](#26-aralık-2026--tek-çizelge-için-ikinci-ön-kayıt-r2) · [Arşiv sonuçları](lion_uniform_20261226.md). Aşağıdaki r1 kaynakları ve atama sınırları kendi dönemine aittir. r2 için A100 tahsisi alamadık.
+
 ## GPU'dan önce kaydedilen protokol
 
 [Code] Kullanıcı devir dosyasındaki karşılaştırmaları yürütmemizi, GSD dahil iki kümeye taşınan LION yöntemlerini 3DD-TTA ile karşılaştırmamızı istedi. Bu görev tek A100'de aşağıdaki çalışmayı kapsıyor. Hesap erişimi kullanıcıda. VM kapatma yetkisi yok. Ana ağaç ve başka VM'ler kapsam dışında. Temel commit `295daf38622a10c9fa6d7cef72b87e58641782a8`. Yeni kaynak ve hazırlama betiklerinin SHA-256 kaydı [snapshot](evidence/lion_paper_20261226/snapshot.json), kanonik [hücreler](evidence/lion_paper_20261226/canonical_cell_sources.json), girdi, kesin indeksler, dört başlık, iki LION durum özeti ve ağırlıklar [panel](evidence/lion_paper_20261226/panel.json). Kaynak ZIP `bb1d74ec6ba95c3304cc282be50c45623f05ccaaa9fc46d9c5710501c8f33063`. LION all55 raw, EMA kapalı. Ayrı eğitim etiketi kayıtları yalnız CPU puanlamasında.
