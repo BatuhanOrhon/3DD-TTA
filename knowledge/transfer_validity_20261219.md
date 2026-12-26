@@ -110,6 +110,8 @@
 
 ## ShapeNet’i hedef olarak kullanmak
 
+[Run/Open, 26 Aralık 2026] [PointDA-10 hedef dosyalarının denetimi](shapenet_integration_20261226.md#3-cloudfixer-için-pointda-10). İstenen veri incelemesinde ShapeNet test girdileri, sınıf sayıları ve okuyucunun etiket kullanan dalı görüldü. Dokuz sınıfın 2.462 test dosyasının kimlikleri SHREC16 doğrulama bölümünde, 30 plant dosyası kısmen eşleşti. Dört korunan yönde doğruluk ölçülmedi. Ana dönüşümün etiketten bağımsızlığı ve önceden sabitlenmesi gereği sürüyor.
+
 [Paper/Code/Open] Bugünkü ShapeNet → ScanNet sonucu ShapeNet’te test başarısını ölçmüyor. [Tablo 5’te](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04603.pdf#page=11) ModelNet → ShapeNet için kaynak / CF %81,38 / %83,46, ScanNet → ShapeNet için %64,69 / %67,85. İkisi de yayımlanmış referans. Bu iki yönde yerel D sonucu saptamadık. İlk aşamada [kimlikleri kayıtlı](evidence/pointda10_scannet_t50_20261201/official_assets.json) 10 sınıflı PointDA ModelNet DGCNN ve aynı kaynakta eğitilmiş XYZ önseliyle ModelNet → ShapeNet daha kolay denetlenebilir. ModelNet40 ağırlığı bu kontrolün yerine geçmez. ScanNet → ShapeNet için ayrıca ScanNet kaynaklı iki ağırlığın kimliğini doğrula.
 
 [Code] CloudFixer `f043e244` sürümündeki [PointDA10 okuyucusu](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/datasets/dataloader.py#L511-L557) ShapeNet’te `plant` dışındaki sınıflara `rotate_pc` uyguluyor. Bu dal gerçek sınıf etiketini okuyor. Aynı kodda ScanNet koşulu her sınıf için aynı. [Kaynak kodun bu sürümü](https://raw.githubusercontent.com/shimazing/CloudFixer/f043e24414fcf4165fdc892abff21215c9989141/datasets/dataloader.py) Tablo 5’in çalıştırıldığı komutu tek başına kanıtlamaz.

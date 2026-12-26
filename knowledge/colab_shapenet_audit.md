@@ -1,5 +1,7 @@
 # Colab ShapeNet Audit Instructions
 
+**[Code/Run/Open, 26 Aralık 2026] Tarihsel yönerge.** Önce [güncel veri incelemesini](shapenet_integration_20261226.md) oku. Hazır ShapeNet-C denemesi için ham v2 → HDF5 dönüşümü gerekmiyor. Aşağıdaki eski hücre ve varsayılan Drive yolları güncel kurulum adımı olarak kullanılmamalı.
+
 This script will safely inspect the structure of the downloaded ShapeNetCore v2 dataset, check the available Point-MAE checkpoint, and gather necessary information before we design the HDF5-2048 conversion pipeline.
 
 **Do NOT run the corruption generation script yet.**

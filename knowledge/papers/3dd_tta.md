@@ -1,5 +1,9 @@
 # Paper Note: 3DD-TTA
 
+## ShapeNet-C · 26 Aralık 2026
+
+[Paper/Code/Run/Open] [Tablo 1 ve veri hazırlığı denetimi](../shapenet_integration_20261226.md). 55 sınıf için ortak eğitimli Point-MAE %59,3 ve 3DD-TTA %69,8 yayımlanmış referanslar. 3DD-TTA, MATE ve CloudFixer'ın dağıttığı bu sınıflandırıcı aynı SHA-256 değerine sahip. 3DD-TTA'nın bağlantısı ShapeNetCore v2 HDF5-2048'e çıkıyor. Sonraki SMART-PC/Purge-Gate paketindeki 10.261 satır MATE metnindeki 10.225'ten farklı. [Dosya denetimi](../evidence/shapenet_20261226/audit.json) bu paketin kökenini kısmen destekler. Özgün test dizilerinin eşitliğini ve yerel doğruluğu açık bırakır.
+
 ## ScanObjectNN severity attribution update - 2026-10-17
 
 [Code/Paper/Inference] The released evaluation loader's `_5.npy` selection

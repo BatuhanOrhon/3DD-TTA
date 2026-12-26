@@ -1,3 +1,11 @@
+## 26 Aralık 2026 · [ShapeNet'i üçüncü veri kümesi olarak eklemek](shapenet_integration_20261226.md)
+
+- [x] 3DD-TTA'nın 55 sınıflı görevini CloudFixer'ın PointDA-10 protokolünden ayır. Hazır paketi, ortak Point-MAE'yi ve iki farklı XYZ önselini denetle.
+- [x] [PointDA ShapeNet dosyalarını](evidence/shapenet_20261226/audit.json) ve okuyucunun sınıfa bağlı dönüşünü doğrula. Girdiler ve sayımlar görüldü. Yeni tahmin yok.
+- [ ] Yazar HDF5 parçaları ve dosya/etiket listeleri bulunursa 10.225, 10.261 ve 10.266 test sayıları arasındaki farkı açıkla. [Aday etiket sırasını](evidence/shapenet_20261226/label_candidates.csv) ve bozulmaların satır kimliklerini doğrula. Önsel eğitim örtüşmesini araştır.
+- [ ] Tekrar filtresinde P×P tahsisi önle. LiDAR satır 5163 dahil gerçek FPS, kNN, maskeler ve logitler sonlu mu? Kaynak ve ortak giriş ölçeği denetiminden sonra kilitli Point-MAE ile 3DD-TTA, CF9, CF30, XYZ t0 ve PM'yi karşılaştır.
+- [ ] [Dört korunan PointDA yönü](plans/submission_20261218.md) için yöntem ve etiketsiz ön işlem sabitlendiğinde M → S ve ScanNet → S'yi diğer yönlerle birlikte ölç. Yazarın plant istisnasını ayrı göster.
+
 ## 23 Aralık 2026 · [CF9 ve Sıfır XYZ PM'nin bileşenleri](cf9_components_20261223.md)
 
 - [x] [Proksimal SCD esin kaynağı, yakın Chamfer kontrolleri ve kesin çözümün sınırı](proximal_scd_origin_20261223.md) incelendi. Daha erken birebir uygulama bulunursa katkı iddiası yeniden değerlendirilmeli.
