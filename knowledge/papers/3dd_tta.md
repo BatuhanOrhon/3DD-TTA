@@ -1,5 +1,9 @@
 # Paper Note: 3DD-TTA
 
+## 26 Aralık 2026 · SCD ve yerel 5/35
+
+[Paper/Code/Run] [Denklem 11 ve Algoritma 1](https://arxiv.org/html/2411.14495v1) ile [LION uygulama karşılaştırması](../lion_paper_20261226.md). Kırpma ve ölçekleme farklılıkları karşılaştırmayı etkiliyor. Yerel p=0,95 ve normalize edilmemiş toplam, makalede p=0,96 ve yön başına payda. SCD öncül yöntem. Tek N5, tarihsel 5/35 ve ayarlanmış N8 + PM ayrı referanslar. [Eylül kayıtları](../evidence/lion_paper_20261226/september.csv) üç tohumlu toplu sayımlar.
+
 ## ShapeNet-C · 26 Aralık 2026
 
 [Paper/Code/Run/Open] [Tablo 1 ve veri hazırlığı denetimi](../shapenet_integration_20261226.md). 55 sınıf için ortak eğitimli Point-MAE %59,3 ve 3DD-TTA %69,8 yayımlanmış referanslar. 3DD-TTA, MATE ve CloudFixer'ın dağıttığı bu sınıflandırıcı aynı SHA-256 değerine sahip. 3DD-TTA'nın bağlantısı ShapeNetCore v2 HDF5-2048'e çıkıyor. Sonraki SMART-PC/Purge-Gate paketindeki 10.261 satır MATE metnindeki 10.225'ten farklı. [Dosya denetimi](../evidence/shapenet_20261226/audit.json) bu paketin kökenini kısmen destekler. Özgün test dizilerinin eşitliğini ve yerel doğruluğu açık bırakır.

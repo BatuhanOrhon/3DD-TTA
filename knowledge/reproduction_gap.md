@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 26 Aralık 2026 · 3DD-TTA’yı hangi kontrol temsil ediyor?
+
+[Code/Run/Open] [LION yeniden sayımı](lion_paper_20261226.md) tek N5 ile yalnız Background türünde 35 adım kullanan yerel 5/35’i ayırdı. ModelNet40-C, Point-MAE ve B128’de proksimal N8 + PM için tek N5’e göre +2,277 puan, 5/35’e göre −0,132 [−0,454, 0,186] puan. Hız karşılaştırmasında iki N8 kolunda gürültü 300/300 blokta aynı, yerel ve şekil latentleri ayrı ayrı 0/300. Aynı nesneler karşılaştırıldı. Latent başlangıçları birebir eşleşmedi. [Altı tam B32 karşılaştırmasında](evidence/lion_paper_20261226/history.csv) proksimal sonuç dördünde daha yüksek. Yayımlanmış iki kümenin protokolüyle tam eşlik kurulmadı.
+
 ## 19 Aralık 2026 · Test verisi ve kaynak kaybının ayrımı
 
 [Run/Code/Inference] [Yeni arşiv denetimi](scan_publication_audit_20261219.md) ModelNet40-C çıkarımında etiketle ağırlık güncellemesi, araştırmacının önceki etiketli sonuçları kullanması ve dış önselin temiz test NLL’sine göre seçim reçetesini ayırıyor. Mevcut Scan testinde CurveNet kaynağına göre pilotun kapsadığı 10 türde +29, dışındaki beş türde −207 doğru var. Cutout ve Density’de bozuk test görünümü temiz 1.024 noktanın alt kümesi değil. Aynı bozuk girdi üzerindeki eşli karşılaştırmalar geçerli kalıyor.

@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · LION tahsisi
+
+[Run/Open] CLI 0.8.1 ile [altı A100, üç L4 ve iki T4 isteği](evidence/lion_paper_20261226/allocation.json) sağlayıcı önkoşulunda reddedildi. LION VM’si, kurulum hücresi, Drive aktarımı, kaynak tüketimi ve kapatma işlemi yok. [Protokol, sınırlar ve devam koşulu](lion_paper_protocol_20261226.md). Önceki başarılı kurulum kayıtlarının durumu değişmedi.
+
 ## 22 Aralık 2026 · L4 ve telefondan verilen Drive izni
 
 [Run] [Üç ek kaynak modeli](xyz_three_20261222.md#drive-erişimini-kurtarma). CLI 0.8.1, NVIDIA L4. Süresi bitmiş mount çağrısından sonra kullanıcının verdiği son izin aynı makinede işlendi. Eski denemelerin başarısızlığından emin olduktan sonra hücre 3 daha uzun zaman aşımıyla yeni izin istemeden geçti. Bağlanma, makbuz ve iki ayrı CLI indirmesinde SHA eşitliği doğrulandı. İlk hücreden sonra aynı boot, 2'de yalnız fastrlock ertelendi. 4, 6 ve 7'de kopan CLI için sunucu envanteri, boş çekirdek ve başlangıç makbuzunun yokluğu doğrulandıktan sonra ilgili hücre tekrar gönderildi. Hücre 8 ortam içi libstdc++, 10 L4 kontrolü ile on hücre tamamlandı. [Ayrıntılar](xyz_three_20261222.md#kurulumun-devamı).

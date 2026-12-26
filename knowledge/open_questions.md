@@ -1,3 +1,10 @@
+## 26 Aralık 2026 · [LION makalesi ve 3DD-TTA kontrolleri](lion_paper_20261226.md)
+
+- [x] Geçmiş tek ve çoklu okumaları, logit ortalamasını, Eylül ve Ekim 5/35 kontrollerini, GSD katkı deneylerini ve terminal pilotunun olumsuz sonuçlarını [ayrı say](evidence/lion_paper_20261226/README.md).
+- [x] Eski maskelerde sabit ve proksimal adımın farkını ölç. Aynı son buluttan dört FPS oyu ile üç ara okuma ve son karardan oluşan PM’yi 16 nesnede iki başlıkta karşılaştır. Kararlar ters yönlü.
+- [ ] [Ön kayıt](lion_paper_protocol_20261226.md) uyarınca eğitimden ayrılan iki paneli kendi VM’sinde, ortak başlangıçlar ve üç tohumla tamamla. Kapasite ve yeni oturum kaydı gerekli. Yeni GPU gözlemi 0. Ölçümlerde düzeltmesiz, gradyan, stil sabit, sabit adım, proksimal ve tek N5 ayrı.
+- [ ] Point-MAE ve DGCNN’de PM − dört son FPS ile proksimal − sabit adım etkilerini, B1 ve B16 maliyetini, 15 tür ve temizi ayrı değerlendir. İki kümede 5/35 üstünlüğü için eksik eşli tam Scan Point-MAE kontrolü ve karşılaştırılabilir süreler açık. Testi ayar seçimine açma.
+
 ## 26 Aralık 2026 · [ShapeNet'i üçüncü veri kümesi olarak eklemek](shapenet_integration_20261226.md)
 
 - [x] 3DD-TTA'nın 55 sınıflı görevini CloudFixer'ın PointDA-10 protokolünden ayır. Hazır paketi, ortak Point-MAE'yi ve iki farklı XYZ önselini denetle.

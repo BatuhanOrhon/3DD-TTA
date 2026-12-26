@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · LION’da yerel düzeltme ve dört karar
+
+[Code/Run/Inference] [Sabit komşuluk hesabında](lion_paper_20261226.md) iki yönden tutulan kenarlar çokluklarıyla paydada yer alıyor. τ=0,1 ve çokluk 2’de eşleşen sabit adım, çokluk 14’ü aştığında sıfır olmayan düzeltme için nokta maliyetini artırıyor. Bu eşik 12 eski N8 ilk adımında aşılmadı. Dört tarihsel Background N35 örneğinde 104 noktada aşıldı. Bu sayısal sonuç, sınıflandırma yararını açıklamaya yetmez. PM kazancı gradyanlı ve proksimal N8’de, ayrıca farklı uzunluktaki GSD esinli yörüngelerde görülüyor. [Eşit oy kontrolü](evidence/lion_paper_20261226/readouts.csv) iki başlıkta birer karar farkıyla ters yönde.
+
 ## 23 Aralık 2026 · Kısa difüzyon zincirinde poz ve maliyet
 
 [Code/Run/Inference] [Yayın değerlendirmesi](publication_risk_20261223.md) aynı sayıda ve benzer açılarda dönüşle ölçülen seçim etkisini, daha az difüzyon çağrısının sağladığı süreden ayırıyor. 15 türde D, eşlenmiş rastgele dönüşlere göre üç panelde +0,53 ile +1,02 puan. Türü bilen kontrolle fark küçülüyor. Dönüşün ne zaman yapılacağı katkı adayı. Genel poz çözümü ve yeni proksimal çözücü iddiaları desteklenmiyor. [Eski N8 LION ölçümünde](lion_guidance_uniform_horizon_results_20261108.md) gradyanlı kola göre %27,67 zaman tasarrufu var. Güncel XYZ'de proksimal adımın tekil hız etkisi açık. Yöntem ve eşikler korunuyor.

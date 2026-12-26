@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · LION tabanlı spektral kontroller
+
+[Paper/Code/Run] [Özgün GSDTTA](https://arxiv.org/html/2507.18225v1) ile [yerel GSD-inspired latent spectral guidance](../lion_paper_20261226.md) ayrıldı. [Eşli yeniden sayımda](../evidence/lion_paper_20261226/gsd.csv) 25 ve 28 Ekim panellerinde aynı PM ile spektral terimin katkısı −0,171 ve −0,052 puan. Her iki %95 aralık da sıfırı içeriyor. GSD yörüngelerinde PM’nin son okumaya göre artışı spektral terime atfedilemez.
+
 ## 19 Aralık 2026 · ScanObjectNN-C kaynak ağırlıkları
 
 [Paper/Code] [Tablo 2’de](https://arxiv.org/pdf/2507.18225#page=7) DGCNN için %55,72 kaynak, %57,08 3DD-TTA, %60,73 CloudFixer. [Ek §2](https://openaccess.thecvf.com/content/ICCV2025/supplemental/Wei_3D_Test-time_Adaptation_ICCV_2025_supplemental.pdf#page=2) CloudFixer’ı K=3 ve model güncellemesiyle tarif eder. [Yazar ağırlıkları](https://github.com/weixmath/GSDTTA/releases/tag/v1.0.0) yayımlandı. [Ağırlık, giriş ve düzeltme karşılaştırması](../gsd_scan_20261219.md) bu makalenin sayılarını yerel tek geometrili CF30’dan ayırır.
