@@ -1,3 +1,9 @@
+## 26 Aralık 2026 · [LION test sırası için ek kararlar](lion_next_tests_20261226.md)
+
+- [x] 31 Ekimdeki 8/35’i ve tek proksimal N8’i aynı 140 kimlikte aynı özgün referansla karşılaştır. PM ve dört tekil sınıfta kaybedilenleri kaynak, GSD ve eşli spektral kontrol ile say.
+- [ ] Eğitim panelinde tek N5 gradyanlı ve proksimal yörüngelerde PM ile son kararın 2×2 karşılaştırmasını ekle. Özgün 5/35’i ayrıca ölç. N8 için aşağıdaki ön kaydı koru. η=0 yanında stil gradyanı hiç hesaplanmayan yerel geri yayılım kontrolüne ihtiyaç var.
+- [ ] Sekiz model çağrısını sabit tutarak önerilen iki zaman aralığını ve uzun aralığın 35 adımlı kontrolünü sına. Bozulma kimliğini adayın girdisi yapma. Yeni zaman geçişleri, tekrar ve kaynak sınırları doğrulanmadan GPU ölçümü açılmadı.
+
 ## 26 Aralık 2026 · [LION makalesi ve 3DD-TTA kontrolleri](lion_paper_20261226.md)
 
 - [x] Geçmiş tek ve çoklu okumaları, logit ortalamasını, Eylül ve Ekim 5/35 kontrollerini, GSD katkı deneylerini ve terminal pilotunun olumsuz sonuçlarını [ayrı say](evidence/lion_paper_20261226/README.md).

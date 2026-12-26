@@ -1,5 +1,7 @@
 # LION ile 3B test zamanı adaptasyonu
 
+**[Run/Open] Sonraki inceleme** · [İki kümede ortak kazanç, eski adayların elemesi ve test planı](lion_next_tests_20261226.md). Geçmiş 5/35’in doğru bildiği kayıplar aynı nesnelerde incelendi. [Ek tablo](evidence/lion_paper_20261226/coverage.csv) 28 ve 31 Ekim alt panellerini ve tam testi ayırıyor. Önceki GPU hazırlığı aynen duruyor.
+
 26 Aralık 2026 · [Protokol ve kaynak sınırları](lion_paper_protocol_20261226.md) · [Yeniden üretim ve tüm tablolar](evidence/lion_paper_20261226/README.md)
 
 **[Inference] Proksimal N8 + PM, tek çizelge kullanan hızlı LION adayı.** Aynı N8 ve dört okumada gradyanlı yöntemin süresini ModelNet40-C ve Point-MAE için B128'de %27,67 azalttı. Doğruluk farkı −0,014 puan. **Yayımlanmış 3DD-TTA'yı iki veri kümesinde geçtiğimizi gösteremedik.** Aynı B128 deneyinde 3DD-TTA'nın yerel 5/35 kontrolü hem 0,132 puan daha yüksek hem de %2,6 kadar daha kısa sürdü. ScanObjectNN-C'de aynı hız kontrolü eksik.

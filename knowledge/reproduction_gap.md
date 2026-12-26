@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 26 Aralık 2026 · Alt panel ve tam test aynı iddiayı desteklemiyor
+
+[Run/Open] [31 Ekim 140 nesne analizi](lion_next_tests_20261226.md) ortak tohum 0’da 8/35 PM eksi 5/35 için dört olumlu DGCNN ve CurveNet farkını doğruluyor. Tam B32’de tek proksimal N8, ModelNet40-C DGCNN’de −609 ve CurveNet’te −516 net doğru. Eski özel çizelge, 10/30 C kontrolü ve tek N5 ayrı tutuldu. [Yeni tablo](evidence/lion_paper_20261226/coverage.csv) eksik tam B32 Point-MAE özgün karşılaştırmalarını boş bırakıyor.
+
 ## 26 Aralık 2026 · 3DD-TTA’yı hangi kontrol temsil ediyor?
 
 [Code/Run/Open] [LION yeniden sayımı](lion_paper_20261226.md) tek N5 ile yalnız Background türünde 35 adım kullanan yerel 5/35’i ayırdı. ModelNet40-C, Point-MAE ve B128’de proksimal N8 + PM için tek N5’e göre +2,277 puan, 5/35’e göre −0,132 [−0,454, 0,186] puan. Hız karşılaştırmasında iki N8 kolunda gürültü 300/300 blokta aynı, yerel ve şekil latentleri ayrı ayrı 0/300. Aynı nesneler karşılaştırıldı. Latent başlangıçları birebir eşleşmedi. [Altı tam B32 karşılaştırmasında](evidence/lion_paper_20261226/history.csv) proksimal sonuç dördünde daha yüksek. Yayımlanmış iki kümenin protokolüyle tam eşlik kurulmadı.

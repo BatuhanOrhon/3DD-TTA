@@ -1,3 +1,7 @@
+## 26 Aralık 2026 · Önceki yöntemlerden hangisi LION’u tamamlayabilir?
+
+[Run/Inference] [Eşli hata incelemesinde](lion_next_tests_20261226.md) ModelNet DGCNN ve CurveNet’in Background’daki 1.058’er kaybından 971 ve 987’sinde hiçbir tekil sınıf doğru değil. Eski GSD + PM bunların 712 ve 718’ini doğru bildi. Aynı koşullarda spektral ekin katkısı için 28 Ekim’deki C ve C+S çiftine bakılmalı. Sade SCD de ilgili alt panelde bu kayıpların çoğunu düzeltiyor. Önerilen öncelik başlama zamanı ve düzeltme sayısını ayırmak. Aynı çizelgede spektral katkı kanıtı sınırlı.
+
 ## 26 Aralık 2026 · LION’da yerel düzeltme ve dört karar
 
 [Code/Run/Inference] [Sabit komşuluk hesabında](lion_paper_20261226.md) iki yönden tutulan kenarlar çokluklarıyla paydada yer alıyor. τ=0,1 ve çokluk 2’de eşleşen sabit adım, çokluk 14’ü aştığında sıfır olmayan düzeltme için nokta maliyetini artırıyor. Bu eşik 12 eski N8 ilk adımında aşılmadı. Dört tarihsel Background N35 örneğinde 104 noktada aşıldı. Bu sayısal sonuç, sınıflandırma yararını açıklamaya yetmez. PM kazancı gradyanlı ve proksimal N8’de, ayrıca farklı uzunluktaki GSD esinli yörüngelerde görülüyor. [Eşit oy kontrolü](evidence/lion_paper_20261226/readouts.csv) iki başlıkta birer karar farkıyla ters yönde.
