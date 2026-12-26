@@ -41,6 +41,20 @@
 
 **Sınır.** Bu bir kapsam taramasıdır. 160 kaydın tamamı tam metin okumayı gerektirmedi. Başlık taramasını seçili tam metin kontrolleri izledi. İndeks gecikmesi, farklı adlandırmalar ve kapalı tam metinler nedeniyle sıfır sonuç yokluk ispatı sağlamaz. [Paper] yayın bulgusunu, [Code] kaynak incelemesini, [Run] mevcut deneyleri, [Inference] çıkarımı, [Open] yanıtlanmamış soruyu gösterir.
 
+### Üç bozulma kıyasına odaklı ek tarama
+
+**[Paper/Open, 26 Aralık 2026]** Aşağıdaki üç ölçütün birlikte karşılandığı bir yayın doğrulanmadı. Sadece bir veri kümesinin sonuç tablosunda yer alması yeterli kabul edildi. Ağın donmuş olması, çevrimiçi güncellenmesi veya SCD kullanımı ön koşul yapılmadı.
+
+1. Görev, 3B nokta bulutundan nesne sınıflandırma.
+2. Testte giriş, özellik, model veya çözüm süreci uyarlanırken öğrenilmiş bir Flow Matching ya da Rectified Flow alanı kullanılıyor.
+3. ShapeNet-C, ModelNet40-C veya ScanObjectNN-C üzerinde bozulma altındaki sınıflandırma sonucu raporlanıyor.
+
+**[Code]** [12 ek OpenAlex sorgusu](evidence/flow_matching_20261226/benchmark_queries.csv) ve [45 tekil OpenAlex kimliği](evidence/flow_matching_20261226/benchmark_records.csv). 83 eşleşme var. İlk taramayla üç ortak kimlik ve aynı yayının farklı kayıtları bulunduğundan kimlik sayısı bağımsız çalışma sayısı olarak kullanılamaz. B01–03'te FM terimleri ModelNet40-C ile iki, ShapeNet-C ve ScanObjectNN-C ile sıfır kayıt getirdi. B04–06 ters yönden TTA, test zamanı eğitimi ve arıtmayı aradı. Sırasıyla 33, 19, 26 eşleşme ve birleşimde 42 kimlik var. B12 doğrudan üç koşulun terimlerini birlikte aradığında sıfır kayıt verdi. Başlık taraması, seçili tam metinler, arXiv ve konferans aramalarıyla birlikte yorumlandı. İndeks kapsamı ve adlandırma değişebilir.
+
+**[Paper]** İki sözcük eşleşmesinde de FM atıf olarak geçiyor. [ProtoGDA](https://arxiv.org/abs/2604.03154) grafikler arasında alan uyarlıyor. [PointAlign](https://openaccess.thecvf.com/content/CVPR2026/papers/Su_PointAlign_Feature-Level_Alignment_Regularization_for_3D_Vision-Language_Models_CVPR_2026_paper.pdf#page=3) eğitimde özellikleri hizalıyor. [3DD-TTA, Tablo 1–3](https://arxiv.org/pdf/2411.14495#page=6) üç kıyası da difüzyon ve seçici Chamfer ile ele alıyor. [MRFM, Tablo 1](https://arxiv.org/pdf/2611.20879#page=6) testte FM adım sayısını PU1K ve PUGAN üzerinde nokta yoğunlaştırma için uyarlıyor. [AnchorFlowNet, Tablo 5](https://arxiv.org/pdf/2612.12213#page=7) ScanObjectNN test taramalarını seyrelterek yoğunlaştırmayı ölçüyor. Bu son deney ScanObjectNN-C sınıflandırmasına karşılık gelmiyor.
+
+**[Inference]** Savunulabilir araştırma sorusu, gözleme dayalı hız düzeltmesinin bu üç kıyasta doğruluk, temiz kararların korunması ve çağrı maliyetini nasıl etkilediği. Mevcut tarama öncelik ispatı sağlamıyor.
+
 ## 03 · Flow Matching neyi öğreniyor?
 
 **[Paper] Bir nokta hangi yönde hareket etmeli?** Bir nesneyi aynı sayıda satırı olan iki bulutla temsil edelim. Başlangıç `A`, istenen temiz son durum `B`, varsa gözlem `y` olsun. Önce hangi satırın hangisine bağlandığını belirleyelim. Basit doğrusal örnekte zaman `s` sıfırdan bire ilerler.

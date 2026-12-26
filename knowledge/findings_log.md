@@ -10945,3 +10945,9 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [User report/Code/Run] Kullanıcı tam klon üzerinden ağırlıkları denetlemeyi ve ince ayar kararını açıklamayı istedi. [Kapsam ve koşullu eğitim yolu](flow_matching_guidance_20261226.md#8--wfm-deposu-ve-ince-ayar-kararı). WFM `9a90030`, sekiz dal, 107 commit, 364 ayrı dosya içeriği. Git bütünlüğü geçti. Model yükleme işlevi var. ShapeNet ve ModelNet40 için WFM ağırlığı veya indirme bağlantısı doğrulanmadı. Defter ve eğitim imzası statik olarak karşılaştırıldı.
 
 [Code/Open] Tez tabanı `7c67316`, `research/flow-guidance-20261226@2e44a82`. Yalnız yöntem, soru ve denetim notları. Bağımsız klon tez ağacının dışında kaldı. Model koşusu, tohum veya yeni `result/` dizini yok. Ağırlık edinilirse önce sınıfsız donmuş önseli ölç. İnce ayarı ancak doğrulamada ek yarar gösterirse koru.
+
+## 26 Aralık 2026 · FM kullanan 3B test zamanı uyarlaması için ölçüt denetimi
+
+[Paper/Code/Open] [Üç kıyasa odaklı tarama](flow_matching_20261226.md#üç-bozulma-kıyasına-odaklı-ek-tarama). Taban `7407fd8`, `research/flow-guidance-20261226@c0520b3`. [Ek sorgular](evidence/flow_matching_20261226/benchmark_queries.csv) ve [kayıtlar](evidence/flow_matching_20261226/benchmark_records.csv) sayım ve bağlantı denetiminden geçti. 12 sorguda 83 eşleşme, 45 tekil OpenAlex kimliği. İlk taramayla üç ortak kimlik var. Tam makale kopyaları ve geçici arama çıktıları kapsam dışında. Deney, tohum veya yeni `result/` dizini yok.
+
+[Inference] Üç veri kümesinden birinde bile FM'nin testte nesne sınıflandırmasını uyarladığı bir deney tablosu bulunursa değerlendirme değişir. Nokta yoğunlaştırma veya başka bir çalışmaya atıf bu koşulu sağlamıyor.

@@ -1,0 +1,46 @@
+openalex,query_ids,title,doi,publication_date
+https://openalex.org/W4415233431,B04 B06,3D Test-Time Adaptation via Graph Spectral Driven Point Shift,https://doi.org/10.1109/iccv51701.2025.02484,2025-10-19
+https://openalex.org/W7225168776,B04 B05 B06,3D-BBDA: Backpropagation-Free Black-Box Domain Adaptation for Robust 3D Point Cloud Recognition,https://doi.org/10.48550/arxiv.2611.03588,2026-11-02
+https://openalex.org/W4392019876,B04,A Comprehensive Review of Machine Learning Advances on Data Change: A Cross-Field Perspective,https://doi.org/10.48550/arxiv.2402.12627,2024-02-20
+https://openalex.org/W7138355739,B04 B05 B06,Adapt-As-You-Walk Through the Clouds: Training-Free Online Test-Time Adaptation of 3D Vision-Language Foundation Models,https://doi.org/10.1609/aaai.v40i11.37888,2026-03-14
+https://openalex.org/W7106305939,B04 B05 B06,Adapt-As-You-Walk Through the Clouds: Training-Free Online Test-Time Adaptation of 3D Vision-Language Foundation Models,https://doi.org/10.48550/arxiv.2511.15311,2025-11-19
+https://openalex.org/W7128677297,B05 B06,Adapt-As-You-Walk Through the Clouds: Training-Free Online Test-Time Adaptation of 3D Vision-Language Foundation Models,https://doi.org/10.48448/9prt-3529,2026-01-07
+https://openalex.org/W7140210991,B06,Adapting Point Cloud Analysis via Multimodal Bayesian Distribution Learning,https://doi.org/10.1109/cvpr54509.2026.00934,2026-06-01
+https://openalex.org/W7220888105,B04 B05 B06,Backpropagation-free adaptation of vision transformers for robust and efficient 3D and 2D perception,,2026-03-31
+https://openalex.org/W4402660123,B04 B06,Backpropagation-free Network for 3D Test-time Adaptation,https://doi.org/10.1109/cvpr52733.2024.02192,2024-06-16
+https://openalex.org/W4226335479,B04,Benchmarking Robustness of 3D Point Cloud Recognition Against Common Corruptions,https://doi.org/10.48550/arxiv.2201.12296,2022-01-28
+https://openalex.org/W4406073732,B04,CloudFixer: Test-Time Adaptation for 3D Point Clouds via Diffusion-Guided Geometric Transformation,https://doi.org/10.48550/arxiv.2407.16193,2024-07-23
+https://openalex.org/W4387682194,B04,Common Corruption Robustness of Point Cloud Detectors: Benchmark and Enhancement,https://doi.org/10.1109/tmm.2023.3318317,2023-10-16
+https://openalex.org/W4394625762,B04 B06,Continual Test-time Domain Adaptation via Dynamic Sample Selection,https://doi.org/10.1109/wacv57701.2024.00172,2024-01-03
+https://openalex.org/W7242542605,B06,CSA: Training-Free Test-Time Adaptation via Correlation Space Transformation,https://doi.org/10.48550/arxiv.2612.04958,2026-12-03
+https://openalex.org/W4387432085,B04,CSI: Enhancing the Robustness of 3D Point Cloud Recognition against Corruption,https://doi.org/10.48550/arxiv.2310.03360,2023-10-05
+https://openalex.org/W7225228533,B04 B05,Do We Still Need Rotation-Invariant Architectures? A Statistical Robustness Benchmark for Point Cloud Classification,https://doi.org/10.48550/arxiv.2611.03952,2026-11-02
+https://openalex.org/W7165159865,B04,Domain Generalizable Adaptation of 3D Vision-Language Models via Regularized Fine-Tuning,https://doi.org/10.48550/arxiv.2606.18472,2026-06-01
+https://openalex.org/W4405128484,B04 B06,Enhancing Robustness to Noise Corruption for Point Cloud Recognition via Spatial Sorting and Set-Mixing Aggregation Module,https://doi.org/10.1007/978-981-96-0969-7_17,2024-12-08
+https://openalex.org/W4399198342,B04,Exploring Human-in-the-Loop Test-Time Adaptation by Synergizing Active Learning and Model Selection,https://doi.org/10.48550/arxiv.2405.18911,2024-12-01
+https://openalex.org/W4404988044,B09,Iris: Integrating Language into Diffusion-based Monocular Depth Estimation,https://doi.org/10.1109/cvpr54509.2026.03189,2026-06-01
+https://openalex.org/W7248781490,B04 B05,L-ROPE: Tackling 3D Continual Test-Time Domain Shifts via LoRA Routing and Progressive Expansion,https://doi.org/10.1007/s11263-026-03148-9,2026-12-08
+https://openalex.org/W7241873616,B04 B05 B06,Low-Rank Test-Time Training for Pre-Trained Point Cloud Models,https://doi.org/10.1109/cvpr54509.2026.02935,2026-06-01
+https://openalex.org/W7172255203,B05 B06,MAMVI: 3D Test-Time Adaptation via Masked Multi-view Point Clouds,https://doi.org/10.1007/978-3-032-31654-7_24,2026-08-04
+https://openalex.org/W4390872025,B05 B06,MATE: Masked Autoencoders are Online 3D Test-Time Learners,https://doi.org/10.1109/iccv51070.2023.01532,2023-10-01
+https://openalex.org/W7250727142,B04,MHASF: serialized tri-level synergistic attention for discriminative and robust point cloud learning,https://doi.org/10.1038/s41598-026-79882-4,2026-12-12
+https://openalex.org/W4391801367,B04,On Improving Robustness of Deep Neural Networks for Computer Vision,https://doi.org/10.7302/22295,2023-01-01
+https://openalex.org/W4390873236,B04,On the Robustness of Open-World Test-Time Training: Self-Training with Dynamic Prototype Expansion,https://doi.org/10.1109/iccv51070.2023.01087,2023-10-01
+https://openalex.org/W7242599227,B05 B06,Parameter-Selective Multimodal Test-Time Adaptation via Dynamic Modality and Parameter Estimation,https://doi.org/10.1109/eiecs72464.2026.11805411,2026-10-01
+https://openalex.org/W4413156671,B06,Point-Cache: Test-time Dynamic and Hierarchical Cache for Robust and Generalizable Point Cloud Analysis,https://doi.org/10.1109/cvpr52734.2025.00126,2025-06-10
+https://openalex.org/W7133352668,B01 B10,PointAlign: Feature-Level Alignment Regularization for 3D Vision-Language Models,https://doi.org/10.1109/cvpr54509.2026.02062,2026-06-01
+https://openalex.org/W7225406735,B06,Probabilistic Geometry-based Manifold Calibration for Robust Point-Cloud Representation Learning,https://doi.org/10.1145/3767308.3835702,2026-11-09
+https://openalex.org/W7151076379,B01 B10,ProtoGDA: Target-Conditioned Graph Prototype Distillation for Graph Domain Adaptation,https://doi.org/10.48550/arxiv.2604.03154,2026-04-03
+https://openalex.org/W7155526265,B06,Prototype-Based Test-Time Adaptation of Vision-Language Models,https://doi.org/10.48550/arxiv.2604.21360,2026-09-29
+https://openalex.org/W7238657435,B04 B06,PSMix: Robust Point Cloud Recognition through Spectral Domain Mixing,,2026-09-29
+https://openalex.org/W4414591871,B04 B05 B06,Purge-Gate: Backpropagation-Free Test-Time Adaptation for Point Clouds Classification via Token Purging,https://doi.org/10.1109/iccv51701.2025.02566,2025-10-19
+https://openalex.org/W7160307524,B04 B05 B06,Revisiting Layer Normalization for Point Cloud Test Time Adaptation,https://doi.org/10.1109/wacv61042.2026.00060,2026-03-06
+https://openalex.org/W7133206640,B04,Revisiting Realistic Test-Time Training: Sequential Inference and Adaptation by Anchored Clustering,https://doi.org/10.52202/068431-1275,2022-01-01
+https://openalex.org/W7250368159,B04,Robust 3D Spatial Reasoning under Point-Cloud Degradation: From Diagnosis to Geometry-Anchored Visual Token Restoration,https://doi.org/10.48550/arxiv.2612.16572,2026-12-10
+https://openalex.org/W7154792130,B04 B05 B06,Robust and generalizable deep geometric representation learning for 3D point clouds,,2026-03-14
+https://openalex.org/W7222455907,B04 B05 B06,SATOR: Backpropagation-Free 3D Test-Time Adaptation via Sample-Adaptive Token Routing,https://doi.org/10.48550/arxiv.2610.21367,2026-10-15
+https://openalex.org/W4414586618,B04 B05 B06,SMART-PC: Skeletal Model Adaptation for Robust Test-Time Training in Point Clouds,https://doi.org/10.48550/arxiv.2505.19546,2025-05-26
+https://openalex.org/W4409263247,B04 B05 B06,Test-Time Adaptation in Point Clouds: Leveraging Sampling Variation with Weight Averaging,https://doi.org/10.1109/wacv61041.2025.00036,2025-02-26
+https://openalex.org/W4409262973,B04 B05 B06,Test-Time Adaptation of 3D Point Clouds via Denoising Diffusion Models,https://doi.org/10.1109/wacv61041.2025.00160,2025-02-26
+https://openalex.org/W7253901052,B04,UNICORN: Uncertainty-Driven Tokenization and Discriminative Denoising for Robust Recognition from Noisy and Sparse Point Clouds,https://doi.org/10.3390/computers15120981,2026-12-21
+https://openalex.org/W7241604898,B04 B05,When Does Prototype Calibration Help Task-Conditioned Few-Shot Point Cloud Classification?,https://doi.org/10.3390/app162311840,2026-11-28
