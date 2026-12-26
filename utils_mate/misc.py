@@ -7,7 +7,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 import os
 from collections import abc
-from pointnet2_ops import pointnet2_utils
+
+if torch.cuda.is_available():
+    # The legacy FPS diagnostics also read this module attribute directly.
+    from pointnet2_ops import pointnet2_utils
 
 
 corruptions_partnet = [
@@ -62,6 +65,20 @@ def fps(data, number):
         data B N 3
         number int
     '''
+    if data.device.type == "cpu":
+        # Match PointNet++'s initial index and near-origin exclusion. Ties can differ on CUDA.
+        with torch.no_grad():
+            batch, n, _ = data.shape
+            idx = torch.zeros((batch, number), dtype=torch.long)
+            dist = data.new_full((batch, n), 1e10)
+            dist[data.square().sum(-1) <= 1e-3] = -1
+            rows = torch.arange(batch)
+            for i in range(1, number):
+                center = data[rows, idx[:, i - 1]]
+                dist = torch.minimum(dist, (data - center[:, None]).square().sum(-1))
+                idx[:, i] = dist.argmax(-1)
+        return data[rows[:, None], idx].contiguous()
+
     fps_idx = pointnet2_utils.furthest_point_sample(data, number)
     fps_data = pointnet2_utils.gather_operation(data.transpose(1, 2).contiguous(), fps_idx).transpose(1, 2).contiguous()
     return fps_data

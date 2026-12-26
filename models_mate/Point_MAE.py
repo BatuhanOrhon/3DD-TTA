@@ -9,8 +9,6 @@ from utils_mate import misc
 from utils_mate.checkpoint import get_missing_parameters_message, get_unexpected_parameters_message
 from utils_mate.logger import *
 import random
-from knn_cuda import KNN
-from extensions.chamfer_dist import ChamferDistanceL1, ChamferDistanceL2
 
 
 class Encoder(nn.Module):  ## Embedding module
@@ -59,7 +57,9 @@ class Group(nn.Module):
         super().__init__()
         self.num_group = num_group
         self.group_size = group_size
-        self.knn = KNN(k=self.group_size, transpose_mode=True)
+        if torch.cuda.is_available():
+            from knn_cuda import KNN
+            self.knn = KNN(k=self.group_size, transpose_mode=True)
 
     def forward(self, xyz):
         '''
@@ -76,8 +76,11 @@ class Group(nn.Module):
         # fps the centers out
         center = misc.fps(xyz, self.num_group)  # B G 3    sample 128 center points from 2048 points
         # knn to get the neighborhood
-        _, idx = self.knn(xyz,
-                          center)  # B G M,   kNN samples for each center  idx (B, M, G)   every center has G (group size) NN points
+        if xyz.device.type == "cpu":
+            distances = torch.cdist(center, xyz, compute_mode="donot_use_mm_for_euclid_dist")
+            idx = distances.topk(self.group_size, largest=False).indices
+        else:
+            _, idx = self.knn(xyz, center)
         assert idx.size(1) == self.num_group
         assert idx.size(2) == self.group_size
         idx_base = torch.arange(0, batch_size, device=xyz.device).view(-1, 1, 1) * num_points  # idx_base  (8, 1, 1)
@@ -362,7 +365,7 @@ class MaskTransformer(nn.Module):
 
 @MODELS.register_module()
 class Point_MAE(nn.Module):
-    def __init__(self, config):
+    def __init__(self, config, *, build_loss=True):
         super().__init__()
         print_log(f'[Point_MAE] ', logger='Point_MAE')
         self.config = config
@@ -421,10 +424,12 @@ class Point_MAE(nn.Module):
         trunc_normal_(self.mask_token, std=.02)
         self.loss = config.loss
         # loss
-        self.build_loss_func(self.loss)
+        if build_loss:
+            self.build_loss_func(self.loss)
         self.l1_consistency_loss = torch.nn.L1Loss(reduction='mean')
 
     def build_loss_func(self, loss_type):
+        from extensions.chamfer_dist import ChamferDistanceL1, ChamferDistanceL2
         if loss_type == "cdl1":
             self.loss_func = ChamferDistanceL1().cuda()
         elif loss_type == 'cdl2':
@@ -786,6 +791,7 @@ class Point_MAE_PartSegmentation(nn.Module):
         self.build_loss_func(self.loss)
 
     def build_loss_func(self, loss_type):
+        from extensions.chamfer_dist import ChamferDistanceL1, ChamferDistanceL2
         if loss_type == "cdl1":
             self.loss_func = ChamferDistanceL1().cuda()
         elif loss_type == 'cdl2':
@@ -1044,6 +1050,7 @@ class Point_MAE_SemSegmentation(nn.Module):
         self.build_loss_func(self.loss)
 
     def build_loss_func(self, loss_type):
+        from extensions.chamfer_dist import ChamferDistanceL1, ChamferDistanceL2
         if loss_type == "cdl1":
             self.loss_func = ChamferDistanceL1().cuda()
         elif loss_type == 'cdl2':
