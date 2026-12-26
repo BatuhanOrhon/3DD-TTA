@@ -845,3 +845,9 @@ confirmation was not run; current proximal N8+PM baseline remains unchanged.
 [User report/Inference] [Yöntem eki](flow_matching_guidance_20261226.md). Kullanıcı, proksimal SCD ile belirli adımlardaki hız vektörlerini yönlendirme fikrini önceliklendirdi. Temiz uç düzeltmesi `δ`, seçili bir adımda mevcut konum korunursa duruma `λ h δ/(1−s)` olarak eklenir. XYZ'nin ε tahminini koruyan kuralı `λ s′ δ` ekler. Aynı eşleşmede katsayılar eşitlenirse tek adım çakışır. Hız gösterimini tek başına katkı sayma.
 
 [Open] İlk karşılaştırma donmuş mevcut önselde aynı çağrı bütçesi ve tek son kararla. Zamanlama, düzeltme büyüklüğü ve eşleme sayısını ayır. Yeni FM eğitimini aynı temiz kaynağı gören difüzyonla karşılaştır. Bozuk-temiz eğitim çiftlerinin katkısını ayrı ölç. Sıfır XYZ PM çalışma referansı olarak kalıyor.
+
+## 26 Aralık 2026 · Son şekil üzerinden hız yönlendirmesi
+
+[User report/Inference] [Aynı noktadan iki son şekil tahmini](flow_matching_guidance_20261226.md#6--son-şekli-iki-farklı-yoldan-tahmin-etme). Hızı kalan süre boyunca sabit tutmak önceki öneriyle aynı. Geçici bir kopyada kalan hızları yeniden hesaplamak farklı bir öneri. İkisinde de gözlemden gelen proksimal farkı hıza ekleyip tek adım uygula. Ek ağ çağrılarını ayrıca say. [Tek buluttaki yön farkı](evidence/flow_matching_20261226/endpoint_check.json) doğruluk etkisini belirlemiyor.
+
+[Open] Eğitim maliyetini sınırlamak için önce eldeki XYZ kontrolü. WFM için sınıfsız kullanımı doğrulanmış ağırlık bulunursa ModelNet40-C öncelikli. Hui'nin ayrı modelleri için sabit sandalye modeliyle üç veri kümesinde aktarım ve diğer sınıfları bozma riski birlikte ölçülmeli.

@@ -3567,3 +3567,9 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [x] [Paper/Code/Run] [Eğitim ve ağırlık denetimi](flow_matching_guidance_20261226.md). ModelNet40'ta sınıf koşullu WFM, ShapeNet'te üretim örnekleri var. CloudFixer'ın ModelNet40 eğitimi temiz H5 dosyalarını açıyor. Standart bozulmalar test kimliklerinden üretiliyor.
 - [ ] [Open] ScanObjectNN'de eğitilmiş veya kaynak aktarımı açıkça tanımlanmış, sınıf etiketi istemeyen bir XYZ hız ağı için ağırlıklar, ön işleme ve eğitim kimlikleri doğrulanabilir mi?
 - [ ] [User report/Open] Dört adımın yalnızca ikincisinde ve üçüncüsünde hızı yönlendirmek ne kazandırıyor? İlk iki, son iki, tüm adımlar ve SCD kapalı kollarıyla karşılaştır. Katsayı ve eşleşmeler eşitlenince XYZ ile tek adım aynı kalıyor mu? Temiz kayıp, yeni hatalar ve B1 süresi ilerleme eşiklerini karşılıyor mu?
+
+## 26 Aralık 2026 · Geçici yörüngenin maliyeti ve hazır akışlar
+
+- [x] [Run] [Tek ShapeNet-C izi](evidence/flow_matching_20261226/endpoint_check.json) üzerinde iki proksimal önerinin yönleri farklı çıkabiliyor. Etiketsiz geometri kontrolü tekrarlandı.
+- [ ] [Open] Eşit toplam hız değerlendirmesinde geçici son şekil tahmini, yerel tahmine göre daha az yeni hata ve temiz kayıp getiriyor mu? [Önerilen kontrol](flow_matching_guidance_20261226.md#6--son-şekli-iki-farklı-yoldan-tahmin-etme).
+- [ ] [Open] [Hazır model koşulları](flow_matching_guidance_20261226.md#7--hazır-ağırlıkla-başlama-kararı). WFM'nin eğitimli boş koşulu veya Hui'nin üretim önseli doğrulanırsa eğitim kimliklerini, normalizasyonu ve testte sınıf seçimi yapmadan aktarımı denetle.
