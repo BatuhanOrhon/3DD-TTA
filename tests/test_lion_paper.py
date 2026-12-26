@@ -286,3 +286,41 @@ def test_published_counts_against_object_records():
         assert float(r["prox"]) <= min(float(r["start"]), float(r["fixed"]))
         if not int(r["unstable_points"]):
             assert float(r["fixed"]) <= float(r["start"])
+
+
+def test_kaggle_offline_inputs_fail_closed(tmp_path, monkeypatch):
+    import base64
+    import io
+    import zipfile
+    from scripts import kaggle_lion_paper as job
+
+    def archive(data):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            for name, value in data.items():
+                z.writestr(name, value)
+        return buf.getvalue()
+
+    data = tmp_path / "input"
+    folder = data / "datasets" / "owner" / "private"
+    folder.mkdir(parents=True)
+    payload = archive({"head.py": b"test"})
+    asset = folder / "dgcnn.bin"
+    asset.write_bytes(payload)
+    inputs = {
+        "dgcnn.bin": dict(target="dgcnn.zip", size=len(payload), sha256=sha(payload))
+    }
+    panel = {ds: dict(assets={"head.py": sha(b"test")}) for ds in job.DATASETS}
+    src = archive({"inputs.json": json.dumps(inputs), "panel.json": json.dumps(panel)})
+    monkeypatch.setattr(job, "SOURCE", base64.b64encode(src))
+    monkeypatch.setattr(job, "ROOT", tmp_path / "valid")
+    assert job.stage(data).read_bytes() == src
+    assert (job.ROOT / "head.py").read_bytes() == b"test"
+    with pytest.raises(FileExistsError):
+        job.stage(data)
+    monkeypatch.setattr(job, "ROOT", tmp_path / "invalid")
+    asset.write_bytes(b"x" + payload[1:])
+    with pytest.raises(AssertionError, match="dgcnn.bin"):
+        job.stage(data)
+    assert not (job.ROOT / "head.py").exists()
+    compile(job.SMOKE, "gpu_smoke", "exec")

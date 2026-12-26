@@ -2,6 +2,7 @@
 
 import io
 import json
+import shutil
 from pathlib import Path
 import sys
 import time
@@ -245,10 +246,15 @@ def run(dataset, work, deadline):
     assert (
         device in ("NVIDIA L4", "Tesla T4") or "A100" in device
     ) and torch.cuda.device_count() == 1
+    kaggle = ROOT == Path("/kaggle/temp/lion")
+    if kaggle:
+        assert work.resolve().parent == Path("/kaggle/working") / dataset
     store = MountStore(work)
     spec = json.loads((ROOT / "panel.json").read_bytes())[dataset]
     panel = read_panel(ROOT, dataset, spec)
-    lion, heads = load_models(dataset, Path("/content/3DD-TTA"), spec)
+    lion, heads = load_models(
+        dataset, ROOT if kaggle else Path("/content/3DD-TTA"), spec
+    )
     before = torch.cuda.mem_get_info()
     print("LOADED", dataset, device, before, flush=True)
 
@@ -258,8 +264,13 @@ def run(dataset, work, deadline):
         return (*prepared, encode(prepared[0], lion))
 
     def gate():
-        if time.time() >= deadline or not Path("/content/drive").is_mount():
-            raise RuntimeError("Deadline or Drive gate")
+        if time.time() >= deadline:
+            raise TimeoutError("LION time budget exhausted")
+        if kaggle:
+            if shutil.disk_usage(work).free < 2**30:
+                raise RuntimeError("Insufficient Kaggle output space")
+        elif not Path("/content/drive").is_mount():
+            raise RuntimeError("Drive gate")
 
     def timed(raw, ids, draw, arm):
         torch.cuda.synchronize()
@@ -295,7 +306,7 @@ def run(dataset, work, deadline):
                             free=torch.cuda.mem_get_info()[0],
                         )
                     )
-                    print("WARMUP", cal[-1], flush=True)
+                    print("WARMUP", dataset, cal[-1], flush=True)
             except torch.cuda.OutOfMemoryError:
                 if n <= 16:
                     raise
@@ -341,7 +352,12 @@ def run(dataset, work, deadline):
     )
     campaign = sha(canonical(cfg))
     done = load_units(store, campaign)
-    for phase, n in [("timing1", 1), ("timing16", 16), ("paired", cfg["batch"])]:
+    phases = [("timing1", 1), ("timing16", 16), ("paired", cfg["batch"])]
+    if kaggle:
+        phases.insert(
+            0, phases.pop()
+        )  # Audit both heads before committing hours of timings.
+    for phase, n in phases:
         for index, unit in enumerate(draws(phase, n)):
             gate()
             unit["campaign"] = campaign
@@ -407,6 +423,7 @@ def run(dataset, work, deadline):
             commit_unit(store, unit, buf.getvalue())
             print(
                 time.strftime("%FT%TZ", time.gmtime()),
+                dataset,
                 phase,
                 index,
                 c,

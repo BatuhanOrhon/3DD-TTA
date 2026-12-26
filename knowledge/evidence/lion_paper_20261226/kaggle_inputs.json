@@ -1,0 +1,39 @@
+{
+  "files": {
+    "lion.torch": {
+      "target": "lion_ckpts/epoch_10999_iters_2100999.pt",
+      "sha256": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+      "size": 1508051672
+    },
+    "pointMAE_modelnet40.pth": {
+      "target": "pointnet_ckpts/modelnet_jt.pth",
+      "sha256": "507e0bbfc91b9293ef021b9078e86c0f333c04f408fa21e9c3320a83f53aec75",
+      "size": 351656113
+    },
+    "scanobject_jt.pth": {
+      "target": "pointnet_ckpts/scanobject_jt.pth",
+      "sha256": "53f6c2e46d3c982c9c144a9c822acf5852ef626e2e3124ec0d165c64b9535dac",
+      "size": 351525407
+    },
+    "modelnet40_c.bin": {
+      "target": "modelnet40_c.zip",
+      "sha256": "317974578595b5303c83fdb0597569bf94298af703c3b7f7f72d425c85a1e9f0",
+      "size": 13801808
+    },
+    "scanobjectnn_c.bin": {
+      "target": "scanobjectnn_c.zip",
+      "sha256": "4d5d26bd3338f231dd54573d4f13633e567695f28a3de02881d8af9542eaa493",
+      "size": 13507790
+    },
+    "dgcnn.bin": {
+      "target": "dgcnn.zip",
+      "sha256": "d76004d24dd9222beae45a57c43c8d3cc7c0ccbe2e0c32a69eb21a1291f15206",
+      "size": 40360717
+    }
+  },
+  "scan": {
+    "sha256": "35509cfa7fa3750830991db5fca85a6eb9dc7b6d20073e5e87218bc9e43d81a4",
+    "chunks": 139,
+    "members": 19
+  }
+}
