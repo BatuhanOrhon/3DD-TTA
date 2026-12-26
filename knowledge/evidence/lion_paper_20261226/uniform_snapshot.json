@@ -1,0 +1,58 @@
+{
+  "source_commit": "a1ef9e6d74d6b7226fa68b3777278f90b0da5883",
+  "parent": "snapshot.json",
+  "files_changed": {
+    "lion_guidance_pilot.py": "b9ae50a8011e1793da446dba4630f4788e11d3987d6b9bc1618993ef53e17d6f",
+    "scripts/run_lion_paper.py": "e8acc3a27820af332f3b5532c108451fac14e76b432ed1a53cfdaabf047686d7"
+  },
+  "uploads": {
+    "scanobjectnn_c.zip": "4d5d26bd3338f231dd54573d4f13633e567695f28a3de02881d8af9542eaa493",
+    "modelnet40_c.zip": "317974578595b5303c83fdb0597569bf94298af703c3b7f7f72d425c85a1e9f0",
+    "dgcnn.zip": "d76004d24dd9222beae45a57c43c8d3cc7c0ccbe2e0c32a69eb21a1291f15206",
+    "source.zip": "3c1cf066fd141fb04086458de6d4c534b4bd226a2635dc41e2eca4cecc35f239"
+  },
+  "setup": {
+    "cell_01.py": "6905f3d762a844474dd6210639524c1bbcdd43c6dccedda3eca3b89d18212d88",
+    "cell_02.py": "5134ed71dd28cd30163b4301f9d49af9c77fe4fe4cbcadd7fb54adf8a1146977",
+    "cell_03.py": "a11c34e6a87799fdec64d3ad0877bd40bad3dcd7d89768e1bd7023d8f5aba27b",
+    "cell_04.py": "fdfd6381981551a31c960fb09a01b6b7527fb8788db58caa28e35016f9de6d4c",
+    "cell_05.py": "c651281c02918638d579a8a37d1d4765457b4d874b9ff7d7f1f848988ea758f4",
+    "cell_06.py": "822609ad1886e3da2f86b3f30b22af20d9703f14e2129caac61b09eaae794f10",
+    "cell_07.py": "b5095d04fa447fa01239b53a687d8fe88d9a2916bf6708b77394e3b277f3476b",
+    "cell_08.py": "4c1b1a3957d4c4c16055817d6a1b86cec8099aaa889fd71fa6170b3027439d98",
+    "cell_09.py": "180764b263dcd355a28343af3908b8fcb01d28ba4074a1d530a88accfe4bb3cb",
+    "cell_10.py": "968b92fb4f06bea1ab4a79aa67b0afe5c33602e1776ba3475352a3e165fd2870",
+    "drive.command": "8b0aa635df0ed7292f1344b25f918fb3eaf33ef5b5cabe20987eb2c62f00e316",
+    "drive_hook.py": "4e177a0ef5558ec62aab4e9e6aab5e54b87239385292e7b8ae520799ee913468",
+    "probe.py": "c6a216fab9c127694a38548d634ef31a930c35201aa985d56bbc7465a692d77d",
+    "reconnect.py": "7ec2e92ecea79f6a47443c56be58bbb59afc3a43db118c6cbbd3f1c7f6b79ff3",
+    "setup.py": "d20b265019ac07f641523399633bf270f7abe69c633e2fecb3329a46d9d319f6"
+  },
+  "arms": [
+    "T5_PM",
+    "P5_PM",
+    "gradient",
+    "full",
+    "style_frozen",
+    "local_only",
+    "unguided",
+    "fixed",
+    "cheap"
+  ],
+  "timing": [
+    "T5_PM",
+    "P5_PM",
+    "gradient",
+    "full",
+    "style_frozen",
+    "local_only",
+    "unguided",
+    "fixed",
+    "cheap",
+    "T5",
+    "P5",
+    "T8",
+    "prox_terminal",
+    "terminal4"
+  ]
+}

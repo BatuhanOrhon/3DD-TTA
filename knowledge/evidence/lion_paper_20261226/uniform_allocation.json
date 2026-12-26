@@ -1,0 +1,17 @@
+{
+  "session": "tta-lion-paper-a100-20261226-r2",
+  "owner": "LION paper",
+  "branch": "research/lion-paper-20261226",
+  "operator_pid": 36824,
+  "source_commit": "a1ef9e6d74d6b7226fa68b3777278f90b0da5883",
+  "snapshot_sha256": "40d0d98df3af40f6cf18d422d577d6857268ccbc6b7fbe08250985c1c2a7646c",
+  "start_utc": "2026-12-26T11:13:00.895011+00:00",
+  "limit_hours": 8.5,
+  "limit_cu": 85,
+  "status": "Allocation refused (precondition failed)",
+  "log_sha256": "68661465bc04c9a606c9088522f728ab87926ad19f87fa10c2bb8dbd5eaeb59b",
+  "exit_code": 1,
+  "elapsed_s": 2.04,
+  "assigned": false,
+  "setup_cells": 0
+}

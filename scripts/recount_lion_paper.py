@@ -568,9 +568,21 @@ def speed(root, pilot, out, labels, models, clocks):
     uniform, special = baselines
     assert [special[a].sum() for a in ARMS] == [23639, 24439, 24333]
     others = np.array(CORRUPTIONS) != "background"
-    assert np.array_equal(special["terminal"][others], uniform["terminal"][others])
+    assert all(np.array_equal(special[k][others], uniform[k][others]) for k in ARMS)
+    # Replacing the Background branch in both methods changes the paired margin.
+    shift = compare(
+        uniform["cheap"].astype(int) - uniform["terminal"],
+        special["cheap"].astype(int) - special["terminal"],
+    )
+    shift.update(repair="", harm="")
+    out[2].append(
+        dict(
+            panel="Nov08/B128", group="all15", effect="uniform-special margin", **shift
+        )
+    )
     for k, v, w in [
         ("3DD5/35-N5", special["terminal"], uniform["terminal"]),
+        ("prox8/35PM-prox8PM", special["cheap"], uniform["cheap"]),
         ("prox8PM-grad8terminal", uniform["cheap"], a[..., -3]),
         ("prox8-N5", uniform["cheap"], uniform["terminal"]),
         ("grad8-N5", uniform["original"], uniform["terminal"]),
