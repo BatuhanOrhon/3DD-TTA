@@ -2,6 +2,8 @@
 
 ## 26 Aralık 2026 · Bağımsız LION makalesi
 
+[Run/Open] [Kaggle T4 gönderimi ve çıktı denetimi](lion_kaggle_20261226.md). Bu iki geliştirme paneli için önce mevcut Kaggle sürümlerini denetle. Veri ve model dosyaları özel Kaggle girdisi olarak doğrulandı. Google Drive bağlanmadı. Çıktı etiketsiz üretilir ve yerelde puanlanır.
+
 [User report/Code] [Etkin protokol](lion_paper_protocol_20261226.md#26-aralık-2026--tek-çizelge-için-ikinci-ön-kayıt-r2) ve [gerekçe](lion_uniform_20261226.md). On beş türün tamamına, Background dahil, önceden belirlenmiş aynı işlem, bütçe ve okuma kuralı uygulanır. Clean ayrı. Ana kıyas N5, ikinci kıyas N8. Her N’de gradyanlı ve proksimal düzeltme ile terminal ve PM eşleştirilir. Eğitim nesneleri ve üç tohum kullanılır. N5 → N8 toplam yöntem farkı ayrı verilir. 5/35 ve 8/35 yalnız geçmiş duyarlılık analizinde. Tezin XYZ referansı aynı kalır.
 
 ## Current operational baseline — 2026-12-22

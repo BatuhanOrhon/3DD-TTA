@@ -1,5 +1,7 @@
 # LION için eşli geliştirme deneyi · 26 Aralık 2026
 
+**[User report/Run/Open] 26 Aralık 2026 · [Kaggle uygulama kaydı](lion_kaggle_20261226.md)** · r2 bilimsel protokolüyle Kaggle CLI üzerinden `lion-t4-uniform-20261226/1` gönderildi. İki T4, ayrı süreçler ve yerel atomik makbuzlar. Önce bu sürümü denetle. Colab için son paragraftaki yeni tahsis önerisi bu iş beklerken uygulanmaz.
+
 **[User report/Code/Open] Güncel kayıt** · [Sabit N5 ve N8 için r2](#26-aralık-2026--tek-çizelge-için-ikinci-ön-kayıt-r2) · [Arşiv sonuçları](lion_uniform_20261226.md). Aşağıdaki r1 kaynakları ve atama sınırları kendi dönemine aittir. r2 için A100 tahsisi alamadık.
 
 ## GPU'dan önce kaydedilen protokol
