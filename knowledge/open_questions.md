@@ -3532,3 +3532,9 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [ ] [Open] Aynı XYZ üzerinde düzeltmesiz yol ve sabit katsayılı gradyan kontrolüne karşı proksimal güncelleme, çağrı sayısı ve okumalar eşitken ne kazandırıyor?
 - [ ] [Open] Bozulma adını ve testteki kabul sayısını kullanmadan çalışan basit bir açı ve kararlılık kuralı yüzey onayı kadar iyi sonuç veriyor mu? Yöntem seçiminde kullanılmamış nesnelerde ve sabit bir adayla sınanmalı.
 - [ ] [Decision] Gönderim metninde önceki test erişimi, birincil karşılaştırma, Scan kaybı, temiz ölçüt ve çağrı sayıları [değerlendirmedeki sınırlarla](publication_risk_20261223.md) birlikte verilmeli.
+
+## 26 Aralık 2026 · Flow Matching için araştırma soruları
+
+- [x] [Paper/Open] [Tarama ve sınırlar](flow_matching_20261226.md). FM ile testte uyarlama ve 3B nokta yoğunlaştırma sırasında çevrimiçi optimizasyon örnekleri var. Aynı sınıflandırma protokolünde doğrudan emsal doğrulanmadı. Yeni bir emsal bulunursa özgünlük değerlendirmesini güncelle.
+- [ ] [Open] Yeni önsel eğitmeden, tek sınıf okumasıyla 5 çağrılı XYZ, 9 çağrılı XYZ t0’ın doğruluk ve temiz veri kaybını ne kadar koruyor? Eşit düğümlerde önce dönüştürülmüş adımın SCD ve poz dahil sayısal eşitliği kontrol edilmeli.
+- [ ] [Open] Aynı temiz kaynak ve mimariyle eğitilen FM, kısa difüzyona karşı iki veri kümesinde de gecikmeyi azaltıp yeni hataları sınırlıyor mu? Bozuk-temiz çift kullanılırsa aynı çiftleri gören doğrudan regresyona karşı avantaj var mı? Bunlar öneri, çalıştırılmış deney yok.

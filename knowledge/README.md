@@ -1,3 +1,5 @@
+**[Paper/Code/Inference/Open, 26 Aralık 2026] [Flow Matching ile 3B test zamanı adaptasyonu](flow_matching_20261226.md)** · [60 kaynak](evidence/flow_matching_20261226/references.bib) · [Tarama sorguları](evidence/flow_matching_20261226/queries.csv). MRFM testte yoğunlaştırma bütçesini uyarlar. A2CFlow donmuş segmentasyon önünde LiDAR restorasyonu yapar. Aynı nesne sınıflandırma düzeninde doğrudan FM emsali doğrulanmadı. Yeni önsel, eşdeğer çözücü ve eşli restorasyon ayrımı için bu notu oku. Sıfır XYZ PM değişmedi. Yeni GPU deneyi yok.
+
 **[Paper/Code/Run, 23 Aralık 2026] [Proksimal SCD'nin kökeni ve katkı sınırı](proximal_scd_origin_20261223.md)**. 7 Kasım kaydındaki Guess & Guide görüntü sadakati, 3DD-TTA seçici Chamfer, PointDPS ekindeki iki ADMM kontrolü ve sabit eşleşme sınırını gösteren örnek.
 
 **[Plan, 23 Aralık 2026] [DGCNN ile aynı bütçede CF9 ve Sıfır XYZ PM](cf9_components_20261223.md)**. Tek L4'te iki veri kümesi, bağımsız süre ölçümleri, t0, CF30, PCA, yüzey onayı ve proksimal SCD kontrolleri. Önceden erişilmiş test kümeleri.

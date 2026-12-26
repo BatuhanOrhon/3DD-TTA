@@ -825,3 +825,9 @@ These are operational pipeline comparisons with frozen settings, not a new
 optimizer novelty claim. Native floor fails55/80, so no isolated guidance
 causal attribution or strict native parity. Full-data/held-out/multiseed
 confirmation was not run; current proximal N8+PM baseline remains unchanged.
+
+## 26 Aralık 2026 · Flow Matching ve kısa XYZ yolu
+
+[Paper/Inference] [3B TTA taraması, §5–10](flow_matching_20261226.md). MRFM testte yerel çözücü bütçesi öğreniyor. A2CFlow çiftlerden öğrenilmiş LiDAR restorasyonunu sabit segmentasyon önünde sınamış. ModelNet40-C ve ScanObjectNN-C üzerinde aynı tek nesne sınıflandırma protokolünde FM emsali doğrulanmadı. İlk kullanım iddiası çıkarılamaz.
+
+[Code/Inference] Aynı ε ağı ve zamanlarda deterministik adımı normalize edilmiş Euler biçiminde yazmak mümkündür. Proksimal düzeltme δ, bir sonraki temiz uç katsayısıyla çarpılır. Sadece hızı değiştirmek eşitliği bozar. Bu dönüşüm yeni FM eğitimi sayılmaz. [Önerilen kontroller](flow_matching_20261226.md#14--hipotezi-yanlışlayacak-deney) önce 5 ve 9 çağrıda mevcut önsel, sonra aynı temiz kaynaktan difüzyon ve FM. Bozuk-temiz çiftlerle eğitilen sürümde doğrudan regresyonu ayrıca sınamak gerekir. Sıfır XYZ PM korunuyor.
