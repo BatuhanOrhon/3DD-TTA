@@ -74,3 +74,19 @@ python -m pytest -q -rs tests/test_lion* tests/test_terminal_logit_pilot.py test
 ```
 
 [Run] 109 test ve iki alt test geçti. Ayrı eski bir LION yeniden kodlama testinde Git dışı `result/preparation/lion_reencode_20261101/operator/pilot_extracted` referansı bulunmadığı için bir test atlandı. İlk ortamda Torch 2.16 ile eski JIT içe aktarımı başarısızdı. Torch 2.6 ile yeniden çalıştırıldı. [Yeni testler](../../../tests/test_lion_paper.py) çokluk, ortak başlangıç, sahte CPU bileşenleriyle tüm kolların okuma ve çağrı sayıları, PM ve LM ayrımı, bölümleme, bozuk paket reddi ve kayıtlı sonuçların tutarlılığını kapsıyor. Bu testler gerçek CUDA çalıştırması yerine geçmez.
+
+## 26 Aralık 2026 · Hangi kayıplar dört okumada da görülüyor?
+
+[Run/Code] [Sonuçlar ve bir sonraki deney](../../lion_next_tests_20261226.md) · [Ek sayım](coverage.csv) · [Betik](coverage.py). Temel `ac36a8d`, NumPy 1.26.4. Ek denetim, yukarıdaki yeniden sayımda tanımlanan ortam ve yol değişkenleriyle proje kökünden çalışır. Yeni bir geçici çıktı dizini kullan.
+
+```sh
+V=$(mktemp -d "$P/coverage.XXXXXX")
+python -m knowledge.evidence.lion_paper_20261226.coverage "$B" "$H" "$R/modelnet-trajectory" "$G" "$V/coverage.csv"
+cmp "$V/coverage.csv" "$E/coverage.csv"
+```
+
+[Run] Sonuç SHA-256 `8fe950e422c2e85f8fe13c2eb59d2fc1d21a0fd2371e7f4d1bda09adee2d9b4a`. Betik önceki sayımın girdi denetimlerini yeniden kullanır. Buna [altı kaynak ZIP’inin kontrolünü](../../gsd_multibackbone_provenance_20261018.json) ekler. 31 Ekim verisi `result/preparation/chamfer_depth_transfer_20261031/accepted_candidate_outcomes.npz` ve `accepted_metrics.json`. 28 Ekim kolları [kabul edilen ortak durumların](../../guidance_component_sensitivity_results_20261028.md) tohum 0 alt kümesi. Tüm kayıtlar tohum 0. Tam test ve iki alt panel × iki küme × dört başlık × üç kapsam = 72 satır. Aynı tam testin farklı kesitlerini birleştirme. Eksik karşılaştırmalar boş bırakıldı.
+
+- `original` yerel 5/35 terminal doğru sayısı. Tam test ve 31 Ekim satırlarında geçmiş B32 tam testin ilgili kimlikleri, 28 Ekimde o panelin kendi B32 kontrolü. `n5` tek N5, `terminal` ve `pm` Kasım proksimal N8. `delta_pp`, `lo`, `hi` ve `repair/harm` PM eksi original. `gradient_pm` ise 31 Ekim gradyanlı 8/35 PM. `grad_*` farkları aynı original’a göre. Tekrarlanan karşılaştırmalar için yukarıdaki bootstrap tohumu kullanıldı.
+- `pm_wrong_single_right` PM yanlış ve dört tekil sınıftan en az biri doğru. `pm_right_all_singles_wrong` bunun ters yöndeki özel durumu, PM doğru ve dört tekil sınıfın hepsi yanlış. `missed_by_all` PM ve dört tekil kararın hepsi yanlış. Ayrık sınıf kararı seçimi için etiket kullanan tanısal üst sınır `pm + pm_wrong_single_right`. Yeni bir skor fonksiyonuna üst sınır koymaz.
+- `lost_without_correct_single`, original doğru iken beş proksimal kararın tamamının yanlış olduğu sayı. `*_on_missed_loss` bu kümedeki doğru kararlar. `source` eski uyarlamasız sınıflandırıcı, `gsd` eski 10/30 GSD esinli PM, `c/cs` 28 Ekim’deki eşlenmiş sade ve spektral katkılı 10/30 PM, `gradient` 31 Ekim 8/35 PM. Kaynak örnekleme ve ön işleme koşulları tarihsel olup [kaynak deneyinde](../../gsd_multibackbone_source_results_20261018.md) kayıtlı. Bu sütunlarda payda PM’nin tüm hataları değildir. Bunlardan bir seçim kuralı, beklenen yeni doğruluk veya etiket kullanan bir yöntem türetilmedi.
