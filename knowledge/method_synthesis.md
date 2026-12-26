@@ -835,3 +835,9 @@ confirmation was not run; current proximal N8+PM baseline remains unchanged.
 [Paper/Inference] [3B TTA taraması, §5–10](flow_matching_20261226.md). MRFM testte yerel çözücü bütçesi öğreniyor. A2CFlow çiftlerden öğrenilmiş LiDAR restorasyonunu sabit segmentasyon önünde sınamış. ModelNet40-C ve ScanObjectNN-C üzerinde aynı tek nesne sınıflandırma protokolünde FM emsali doğrulanmadı. İlk kullanım iddiası çıkarılamaz.
 
 [Code/Inference] Aynı ε ağı ve zamanlarda deterministik adımı normalize edilmiş Euler biçiminde yazmak mümkündür. Proksimal düzeltme δ, bir sonraki temiz uç katsayısıyla çarpılır. Sadece hızı değiştirmek eşitliği bozar. Bu dönüşüm yeni FM eğitimi sayılmaz. [Önerilen kontroller](flow_matching_20261226.md#14--hipotezi-yanlışlayacak-deney) önce 5 ve 9 çağrıda mevcut önsel, sonra aynı temiz kaynaktan difüzyon ve FM. Bozuk-temiz çiftlerle eğitilen sürümde doğrudan regresyonu ayrıca sınamak gerekir. Sıfır XYZ PM korunuyor.
+
+## 26 Aralık 2026 · Seçili adımlarda akış hızını gözlemle yönlendirme
+
+[User report/Inference] [Yöntem eki](flow_matching_guidance_20261226.md). Kullanıcı, proksimal SCD ile belirli adımlardaki hız vektörlerini yönlendirme fikrini önceliklendirdi. Temiz uç düzeltmesi `δ`, seçili bir adımda mevcut konum korunursa duruma `λ h δ/(1−s)` olarak eklenir. XYZ'nin ε tahminini koruyan kuralı `λ s′ δ` ekler. Aynı eşleşmede katsayılar eşitlenirse tek adım çakışır. Hız gösterimini tek başına katkı sayma.
+
+[Open] İlk karşılaştırma donmuş mevcut önselde aynı çağrı bütçesi ve tek son kararla. Zamanlama, düzeltme büyüklüğü ve eşleme sayısını ayır. Yeni FM eğitimini aynı temiz kaynağı gören difüzyonla karşılaştır. Bozuk-temiz eğitim çiftlerinin katkısını ayrı ölç. Sıfır XYZ PM çalışma referansı olarak kalıyor.

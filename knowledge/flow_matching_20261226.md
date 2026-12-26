@@ -2,6 +2,8 @@
 
 **26 Aralık 2026 · 3DD-TTA tez araştırması** · Literatür incelemesi ve uygulanabilirlik değerlendirmesi
 
+**[User report/Inference/Open] [26 Aralık tarihli yöntem eki](flow_matching_guidance_20261226.md)** seçili adımlarda proksimal SCD ile hız yönlendirmesini önceliklendiriyor. Bölüm 13'teki gürültü tahminini koruyan güncelleme karşılaştırma kolu olarak sürüyor. Ek, eğitilmiş modelleri ve CloudFixer'ın gerçek eğitim bölümünü de inceliyor. [Dört ek kaynak](evidence/flow_matching_20261226/guidance.bib) ilk 60 kayıttan ayrı tutuldu.
+
 ## 01 · Araştırma kararı
 
 **3B nokta bulutlarında Flow Matching (FM) ile test anında uyarlama örnekleri var.** En açık örnekte [Shang, Torres ve Nguyen](https://arxiv.org/pdf/2611.20879#page=4) test bulutunun her yaması için integrasyon adımı sayısını geometrik bir amaçla optimize ediyor. Bu yöntem seyrek bir bulutu yoğunlaştırıyor. [Ni ve arkadaşları](https://arxiv.org/pdf/2612.10841#page=5) bozuk LiDAR ölçümünü düzelterek donmuş bir 3B segmentasyon ağını iyileştiriyor. Yazarlar, gerçek veri deneyini testte ek uyarlama yapılmadan aktarım olarak tanımlıyor. İki makale tez sorusunun farklı parçalarını karşılıyor.

@@ -3555,3 +3555,9 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [x] [Paper/Open] [Tarama ve sınırlar](flow_matching_20261226.md). FM ile testte uyarlama ve 3B nokta yoğunlaştırma sırasında çevrimiçi optimizasyon örnekleri var. Aynı sınıflandırma protokolünde doğrudan emsal doğrulanmadı. Yeni bir emsal bulunursa özgünlük değerlendirmesini güncelle.
 - [ ] [Open] Yeni önsel eğitmeden, tek sınıf okumasıyla 5 çağrılı XYZ, 9 çağrılı XYZ t0’ın doğruluk ve temiz veri kaybını ne kadar koruyor? Eşit düğümlerde önce dönüştürülmüş adımın SCD ve poz dahil sayısal eşitliği kontrol edilmeli.
 - [ ] [Open] Aynı temiz kaynak ve mimariyle eğitilen FM, kısa difüzyona karşı iki veri kümesinde de gecikmeyi azaltıp yeni hataları sınırlıyor mu? Bozuk-temiz çift kullanılırsa aynı çiftleri gören doğrudan regresyona karşı avantaj var mı? Bunlar öneri, çalıştırılmış deney yok.
+
+## 26 Aralık 2026 · Proksimal SCD ile hız yönlendirmesi
+
+- [x] [Paper/Code/Run] [Eğitim ve ağırlık denetimi](flow_matching_guidance_20261226.md). ModelNet40'ta sınıf koşullu WFM, ShapeNet'te üretim örnekleri var. CloudFixer'ın ModelNet40 eğitimi temiz H5 dosyalarını açıyor. Standart bozulmalar test kimliklerinden üretiliyor.
+- [ ] [Open] ScanObjectNN'de eğitilmiş veya kaynak aktarımı açıkça tanımlanmış, sınıf etiketi istemeyen bir XYZ hız ağı için ağırlıklar, ön işleme ve eğitim kimlikleri doğrulanabilir mi?
+- [ ] [User report/Open] Dört adımın yalnızca ikincisinde ve üçüncüsünde hızı yönlendirmek ne kazandırıyor? İlk iki, son iki, tüm adımlar ve SCD kapalı kollarıyla karşılaştır. Katsayı ve eşleşmeler eşitlenince XYZ ile tek adım aynı kalıyor mu? Temiz kayıp, yeni hatalar ve B1 süresi ilerleme eşiklerini karşılıyor mu?
