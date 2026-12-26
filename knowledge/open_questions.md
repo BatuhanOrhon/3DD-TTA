@@ -3592,3 +3592,8 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 
 - [x] [Paper/Inference] [Görev ve veri kümesi kısıtı kaldırıldı](flow_matching_20261226.md#veri-kümesi-kısıtı-olmadan-3b-tta). UBone3D ve MRFM test örneğine göre akış çözümüne müdahale ediyor. FM ile dağılım kaymasına uyarlamayı doğrudan sınayan 3B nokta bulutu yayını doğrulanmadı.
 - [ ] [Open] [UBone3D ile ortak son şekil tahminini](flow_matching_20261226.md#5-ubone3d-ile-son-şekilden-hız-düzeltmesi) sabit tutunca yönlendirmesiz, Chamfer gradyanlı ve proksimal SCD'li çözümlerde kaç yanlış karar düzeliyor, kaç doğru karar kayboluyor ve gecikme nasıl değişiyor?
+
+## 26 Aralık 2026 · CloudFixer'dan hız ağına geçiş
+
+- [x] [Run] [Sıkı ağırlık yükleme, zaman dönüşümü, dikkat başlıkları ve gradyan kontrolü](flow_matching_guidance_20261226.md#9--cloudfixer-ağırlıklarını-hız-ağına-aktarma). Sentetik girdi denetimi, ağırlık güncellemesi yok.
+- [ ] [Open] Aynı ara zaman, kaynak, SCD ve çağrı bütçesinde son iki bloğa ve çıkışa ince ayar, donmuş çözücüye göre temiz kararları koruyarak başarıyı artırıyor mu? Rastgele başlangıcın aynı doğruluğa ulaşma maliyetini ve model seçimi geçmişini ayrıca raporla.

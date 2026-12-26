@@ -8,6 +8,8 @@
 
 **[Run/Open] Sonraki kontrol.** Bölüm 6 aynı noktada anlık hızla ve kalan adımları çalıştırarak iki farklı düzeltme hesaplıyor. Bölüm 7, Hui ve WFM ağırlıklarına erişimi ve test sınıfını bilmeden aktarımı ele alıyor.
 
+**[Run/Inference] [CloudFixer XYZ katman denetimi](#9--cloudfixer-ağırlıklarını-hız-ağına-aktarma)** sonrasında önerilen öncelik, donmuş kontrol ve ModelNet40 ağırlıklarından kısmi ince ayar. Sıfırdan FM eğitimi karşılaştırma kolu olarak kalıyor.
+
 ## 1 · Hız vektörünü nerede ve nasıl değiştiriyoruz?
 
 **[Inference]** Zaman gürültüden veriye doğru artıyor. Şekil başına tek bir `s` değeri, her nokta için üç bileşenli ayrı bir hız kullanıyoruz. `s < s′ ≤ 1`, `h = s′ − s`. Doğrusal eğitim yolunda tek ağ çağrısı aşağıdaki iki ucu tahmin etmeye yeter.
@@ -157,3 +159,54 @@ Aynı test nesnesinin başka şiddetini veya temiz eşini çevrimdışı eğitim
 3. Aynı başlangıç ve SCD zamanlarıyla kaynak doğrulamasında ince ayarlı ve donmuş modelleri karşılaştır. Eğitimde tutulmayan bozulmalarda fayda yoksa veya temiz kayıp artıyorsa donmuş modeli koru. Testte ağlar sabit kalır. SCD yalnız o nesnenin hızını değiştirir. ModelNet40-C test çiftleri çevrimdışı eğitime girmez.
 
 **[Open]** Kontrol statik kod ve dosya denetimidir. WFM eğitilmedi, herhangi bir checkpoint yüklenmedi.
+
+## 9 · CloudFixer ağırlıklarını hız ağına aktarma
+
+**[Code/Run/Inference, 26 Aralık 2026]** İlk deneme için **CloudFixer XYZ ağının tüm ModelNet40 ağırlıklarını yükleyip son iki bloğu, son LayerNorm'u ve çıkışı güncellemeyi** öneriyoruz. Önce tamamen donmuş karşılığı ölç. Bölüm 5'teki rastgele başlangıç aynı mimaride kontrol olarak kalsın. Bu güncelleme [eğitim kaynağı denetimini](cloudfixer_denoiser_transfer_audit_20261112.md) tamamlıyor. CloudFixer'dan bir WFM modeline doğrudan ağırlık aktarımı yapılmadı.
+
+### Hangi katmanlar hazır?
+
+**[Paper/Code]** [CloudFixer §5.1](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04603.pdf#page=8) ve [kurucu](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/diffusion/build_model.py#L7-L23). [Point-E türevi base40M-uncond](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/diffusion/transformer.py#L41-L51) XYZ girişi ve XYZ gürültü hedefi kullanıyor. Sınıf, metin ve görüntü koşulu yok. Özellikler her nokta için 12 blokta oluşuyor. Bağımsız bir sınıflandırma kodlayıcısı yok.
+
+| Bileşen | İşlem | Ağ parametresi |
+|---|---|---:|
+| Giriş | `[B,N,3] → [B,N,512]`, her nokta bir token | 2.048 |
+| Zaman | 512 sinüzoidal bileşen, 512 → 2.048 → 512 GELU MLP, başa bir token | 2.099.712 |
+| Giriş LayerNorm | `[B,N+1,512]` | 1.024 |
+| 12 Transformer bloğu | İki artık bağlantı, her dalda önce LayerNorm. Global self-attention 8 × 64, birleşik QKV 512 → 1.536, çıkış 512 → 512. GELU MLP 512 → 2.048 → 512 | 37.828.608 |
+| Son LayerNorm | Sonrasında zaman tokenı ayrılır | 1.024 |
+| Çıkış | 512 → 3, her noktada ε tahmini | 1.539 |
+| **Toplam** | **Yalnız `dynamics`, sabit gürültü çizelgesi hariç** | **39.933.955** |
+
+[Bloklar ve ileri geçiş](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/diffusion/transformer.py#L149-L341) ile [zaman dönüşümü](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/diffusion/diffusion.py#L300-L307) kontrol edildi. Nokta sıra numarasına bağlı konum gömmesi yok. `n_ctx=1024` yazsa da dikkat işleminde gerçek boyut kullanılıyor. `phi`, `node_mask` değerini bloklara iletmiyor. Dolgu noktaları kendiliğinden gizlenmez.
+
+### Yayınlarla uyum
+
+**[Paper/Code/Inference]** Çalışmaların görevleri ve ölçütleri farklı. Tablo mimari uyumu gösteriyor. Ortak bir TTA başarı sıralaması çıkarmıyoruz.
+
+| Çalışma | Örtüşme ve sınır |
+|---|---|
+| [Wasserstein Flow Matching, ek s. 18](https://arxiv.org/pdf/2411.00698#page=18), [kod](https://github.com/DoronHav/WassersteinFlowMatching/blob/9a90030ca739d892c2973bbcdfc9fbaced974154/src/wassersteinflowmatching/wasserstein/_utils_Transformer.py#L9-L143) | Nokta başına giriş, 512 genişlik, norm, self-attention, MLP ve üçlü çıktı. Yayında 6 blok ve 4 başlık. [Kod varsayılanı](https://github.com/DoronHav/WassersteinFlowMatching/blob/9a90030ca739d892c2973bbcdfc9fbaced974154/src/wassersteinflowmatching/wasserstein/DefaultConfig.py#L18-L26) MLP iç genişliği 512. LeakyReLU, her blokta eklenen zaman ve isteğe bağlı etiket. Tam ağırlık eşleşmesi yok. OT eşleştirmesini CloudFixer gövdesi üzerinde ayrıca sınamak mümkün. |
+| [Point-MF, s. 11](https://arxiv.org/pdf/2604.24586v2#page=11) ve [Ek Şekil S1](https://arxiv.org/pdf/2604.24586v2#page=24) | Doğrudan XYZ tokenları, 12 blok, 512 genişlik ve 8 başlık ortak. Tek görüntüden 3B yeniden oluşturma için Mean Flow, aralığın ortalama hızını öğreniyor. Görüntüye çapraz dikkat, aralık koşulu ve AdaLN-Zero gibi ek bileşenleri var. Boyut eşleşmesi doğrudan yüklenebilirlik sağlamıyor. |
+| [Hui vd., Ek B](https://arxiv.org/pdf/2502.12456#page=17) ve [MFM-Point, s. 13](https://arxiv.org/pdf/2511.20041#page=13) | İlki PVCNN, ikincisi her ölçekte ayrı PVCNN kullanıyor. Transformer gövdesi doğrudan taşınamaz. |
+| [TokenFlow, s. 6](https://arxiv.org/pdf/2610.27418#page=6) | Transformer gizil tokenlarda çalışıyor. XYZ alanında MLP, uyarlamalı normalizasyon ve çapraz dikkat var. Nokta başına gizli durumların işlevi farklı. |
+
+### Çıkışı koruyan dönüşüm ve sınama
+
+**[Inference]** Doğrusal yolda `z=(1−s)A+sX`. Kontrol için gerçek gürültü tablosundan `s=α/(α+σ)` al. Ağ girişini `x_t=(α+σ)z` olarak ölçekle. [Mevcut XYZ adımının](flow_matching_20261226.md#10--mevcut-xyz-zinciriyle-matematiksel-bağ) hız karşılığı `v=(z−εθ(x_t,t))/s` olur. Zamanı ters çevirip doğrudan `1−s` vermek genellikle yanlış gürültü seviyesini seçer. `s=0` tanımsız ve küçük `s` tahmin hatasını büyütür. İlk kısa yol deneyini doğrulanmış ara zamanlarda tut.
+
+**[Inference]** Aynı uç çifti için `v−(X−A)=(A−εθ)/s`. Dolayısıyla hız kaybı `||εθ−A||²/s²` olur. [Kayıp ağırlıkları](https://diffusionflow.github.io/) ve zaman örneklemesi açıkça raporlanmalı. Bu değişken dönüşümü, bağımsız Gauss eşleştirmesi ve aynı eğitim çiftleriyle yeni bir taşıma yolu öğrenildiğini göstermez. OT ile eşleştirme değişirse hedef çiftler de değişir.
+
+**[Run]** [CPU denetimi](evidence/flow_matching_20261226/cloudfixer_velocity.py) ve [tek tek sonuçlar](evidence/flow_matching_20261226/cloudfixer_velocity.json). Yazar kodu `f043e24`, [sabitlenmiş ModelNet40 ağırlığı](../cfgs/cloudfixer_transfer_assets.json), yalnız ağırlıkları yükleyen okuyucu ve `strict=True`. `verify_gamma` yayınlanan EMA çizelgesini doğruladı. Tohum 20261226. İki bağımsız süreç aynı JSON'u üretti.
+
+- Sentetik XYZ ve Gauss gürültüsü, B1, 1.024 veya 2.048 nokta, 80→70, 40→30 ve 250→240. Yönlendirme kapalı. Tek Euler adımını özgün koordinatlara döndürünce en büyük mutlak fark 5,01 × 10⁻⁶. 250→240 kontrolündeki hız kaybından son iki blok, son LayerNorm ve çıkıştaki 28 tensörün her birine sonlu ve sıfırdan farklı gradyan ulaştı. 6.307.331 parametre açık (%15,79), kalanlar kapalı. Optimizasyon adımı yapılmadı.
+- Ayrı kontrol, 1.024 sentetik nokta ve 80. zaman. 12 blokta girişlerin gerçek ara değerlerini yakaladık. CloudFixer QKV ağırlıklarını başlık içi sıralamadan PyTorch sırasına çevirdik. İlk bağımsız rastgele token denemesinde sabit 10⁻⁵ mutlak eşik aşılmıştı. Son kontrolde mutlak ve ölçeğe göre bağıl hatayı birlikte kaydettik. Sekiz başlıkta en büyük mutlak fark 0,00122, en büyük bağıl L2 farkı 1,18 × 10⁻⁶ altında. Aynı ağırlıkları dört başlığa bölünce en küçük bağıl fark %2,22 üzerinde. Bu ölçüm başlık sayısını yalıtıyor. WFM'nin gerçek ağırlıklarını ve sınıflandırma başarısını ölçmüyor.
+
+Proje kökünde Python 3.11+, PyTorch ve NumPy ile tekrarlama komutu aşağıda. İlk argüman temiz yazar klonu, ikincisi yayımlanan ModelNet40 dosyası.
+
+```bash
+python -B -m knowledge.evidence.flow_matching_20261226.cloudfixer_velocity \
+  "$CLOUDFIXER_ROOT" "$MODELNET40_XYZ_WEIGHTS"
+```
+
+**[Open]** Temiz ModelNet40 eğitim kaynağında önce donmuş dönüştürülmüş ağı, sonra son iki blok ve çıkış ince ayarını ölç. Rastgele başlangıçta aynı mimarinin tümünü eğit. Ön eğitim maliyetini ayrı göster. Aynı veri, zaman, çağrı bütçesi ve SCD kuralında doğruluğu, temizde kaybı ve gecikmeyi karşılaştır. SCD kapalı kolu da tut. Eski ağırlıkların eğitimde görmüş olabileceği kaynak nesneleri yalnız geliştirme kanıtı say. [Yazarın temiz test verisini model seçiminde kullanma olasılığı](cloudfixer_denoiser_transfer_audit_20261112.md) sürüyor. Eğitim geçmişi belgelenmiş ayrı bir kol olmadan testten tam bağımsızlık iddiası kurma. Testte çıkarıcı ve sınıflandırıcı donmuş kalır.

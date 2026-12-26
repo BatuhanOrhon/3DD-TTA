@@ -1,0 +1,63 @@
+{
+  "author": "f043e24414fcf4165fdc892abff21215c9989141",
+  "sha256": "b64841d022e08b1a89f58dd9b16d9023e00be52fbca3dca735d5798362bb5a5a",
+  "gamma": {
+    "mode": "author_ema_0.9999_fixed_point",
+    "ema_iterations": 2661,
+    "max_abs_native": 0.0007076263427734375
+  },
+  "torch": "2.16.0",
+  "seed": 20261226,
+  "counts": {
+    "time_embed": 2099712,
+    "ln_pre": 1024,
+    "backbone": 37828608,
+    "ln_post": 1024,
+    "input_proj": 2048,
+    "output_proj": 1539
+  },
+  "trainable": 6307331,
+  "steps": [
+    {
+      "points": 1024,
+      "ticks": [
+        80,
+        70
+      ],
+      "s": 0.812512993812561,
+      "max_abs": 1.9073486328125e-06
+    },
+    {
+      "points": 2048,
+      "ticks": [
+        40,
+        30
+      ],
+      "s": 0.8978857398033142,
+      "max_abs": 5.0067901611328125e-06
+    },
+    {
+      "points": 1024,
+      "ticks": [
+        250,
+        240
+      ],
+      "s": 0.5313723683357239,
+      "max_abs": 7.152557373046875e-07
+    }
+  ],
+  "gradient_tensors": 28,
+  "network_parameters": 39933955,
+  "attention_by_heads": {
+    "8": {
+      "max_abs": 0.001220703125,
+      "min_rel_l2": 1.376641876049689e-07,
+      "max_rel_l2": 1.1711481420206837e-06
+    },
+    "4": {
+      "max_abs": 242.09909057617188,
+      "min_rel_l2": 0.02226131595671177,
+      "max_rel_l2": 1.4436777830123901
+    }
+  }
+}

@@ -863,3 +863,7 @@ confirmation was not run; current proximal N8+PM baseline remains unchanged.
 ## 26 Aralık 2026 · Son şekil kestirimiyle testte hız yönlendirmesi
 
 [Paper/Inference] [UBone3D, Denklem 10–13](flow_matching_20261226.md#5-ubone3d-ile-son-şekilden-hız-düzeltmesi) A kolundaki mevcut hızdan son şekli kestirme ve geç adımlarda gözlemle hızı düzeltme fikrine emsal. Fizik simülatörü üzerinden yönlü Chamfer gradyanı kullanıyor. MRFM'nin optimize ettiği değişken yama başına adım sayısı. Her iki çalışma için görevi ve testte değişeni belirt. [Dağılım kaymasında 3B TTA](flow_matching_20261226.md#veri-kümesi-kısıtı-olmadan-3b-tta) ayrı bir iddia. Proksimal SCD'nin sınıflandırmada ek yararı açık.
+
+## 26 Aralık 2026 · CloudFixer XYZ ile FM başlangıcı
+
+[Run/Inference] [Katman karşılaştırması ve CPU testi](flow_matching_guidance_20261226.md#9--cloudfixer-ağırlıklarını-hız-ağına-aktarma). CloudFixer'ın XYZ projeksiyonu, zaman tokenı, 12 Transformer bloğu ve çıkışı birlikte korunabiliyor. Dört başlığa geçiş aynı gizli genişlikte bile dikkat çıktısını değiştiriyor. İlk denemede 8 başlığı koru. Dondurulmuş çözücüden sonra son iki blok, son LayerNorm ve çıkışın ince ayarını aynı mimarinin rastgele başlangıcıyla karşılaştır. Önceki sıfırdan eğitim önceliği bu denetimle güncellendi. Hız dönüşümünün tek başına yeni bir eğitim yolu veya doğruluk kazancı sağlaması beklenmemeli.
