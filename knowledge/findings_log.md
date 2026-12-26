@@ -11005,3 +11005,7 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 ## 26 Aralık 2026 · LION iki T4 üzerinde çalışıyor
 
 [Run/Open] [Ara durum ve kanıt](lion_kaggle_20261226.md). `research/lion-paper-20261226`, çalıştırıcı `6a07f72`, kabul denetimi `fb9baf3`, `result/preparation/lion_paper_20261226/kaggle/progress-163055Z.log`. 16.30.55 UTC'ye kadar her kümede B16 ile 44 eşli geliştirme bloğu, tohum 0. İlk ortak bitişten sonraki 79 telemetri örneğinde iki kart da etkin. N5/N8 karşılaştırması için 0/1/2 tohumları, 672 blok, günlükler, model ve makbuz denetimi tamamlanmadan doğruluk veya hız sonucu çıkarma.
+
+## 26 Aralık 2026 · LION eşli puanlama ve süre ayrımı
+
+[Code/Run/Open] `research/lion-paper-20261226@bf69d7f`. [Kabul sonrası komut ve tablo tanımları](lion_kaggle_20261226.md). Çalışan iki T4'ün uygulaması değişmedi. Yerel `result/preparation/lion_paper_20261226/kaggle/` içinde yapay teslim, bozuk blok, etiket sırası, etkileşim, temiz ve B1/B16 ayrımı kontrol edildi. 138 test, 59 alt test geçti. Önceden eksik tarihsel arşiv nedeniyle bir test atlandı. Tohumlar 0/1/2, 80 nesne/küme, şiddet 5'te all15 ve ayrı temiz. Güçlü kazanım iddiasını engelleyen ortak r2 eşikleri geçerli. Puanlayıcı hazırlığı yeni GPU sonucu sağlamaz.
