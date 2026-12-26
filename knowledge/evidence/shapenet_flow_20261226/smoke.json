@@ -1,0 +1,223 @@
+{
+  "protocol": "Level 0, same object twice, one condition, CPU only",
+  "source_branch": "feature/shapenet-flow-20261226",
+  "archive": {
+    "path": "result/preparation/shapenet_flow_20261226/shapenet_c_10261_s5.zip",
+    "members": 26,
+    "expanded_bytes": 4538929259,
+    "bytes": 4005459416,
+    "sha256": "6b7dbd83f57ec1b170df8542e054b1bde213c4a490256c66446e6c56b795a933"
+  },
+  "paths": {
+    "direct": "result/shapenet_c/pointmae_xyz_cf/20261226-092019_gaussian_0_1",
+    "restored": "result/shapenet_c/pointmae_xyz_cf/20261226-092116_gaussian_0_1"
+  },
+  "environment": [
+    "macOS-15.6-arm64-arm-64bit",
+    "Python 3.11.17",
+    "Torch 2.1.2",
+    "NumPy 1.26.4",
+    "CUDA None",
+    "Device cpu"
+  ],
+  "selection": {
+    "git_commit": "88cc038a933a17af8b4e5e14645b6f1fe7903f9a",
+    "official_commit": "f043e24414fcf4165fdc892abff21215c9989141",
+    "dataset": "shapenet_c",
+    "population": 10261,
+    "corruption": "gaussian",
+    "severity": 5,
+    "seed": 0,
+    "start": 0,
+    "stop": 1,
+    "batch_size": 1,
+    "classes": 55,
+    "classifier": "Point-MAE",
+    "classifier_points": 1024,
+    "initial_noise": "zero",
+    "policy": {
+      "probe_indices": [
+        20,
+        10,
+        0
+      ],
+      "retained": 0.95,
+      "start": 80,
+      "steps": 8,
+      "tau": 0.1
+    },
+    "pose": "pose_pca_surface_t50",
+    "cf_updates": [
+      9,
+      30
+    ],
+    "cloudfixer": {
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "cls_scale_mode": "unit_norm",
+      "diffusion_noise_schedule": "polynomial_2",
+      "diffusion_steps": 500,
+      "imb_ratio": 1,
+      "input_lr": 0.2,
+      "knn": 5,
+      "lam_h": 10,
+      "lam_l": 1,
+      "n_update": 30,
+      "optim": "adamax",
+      "optim_end_factor": 0.05,
+      "pow": 1,
+      "rotation": 0.02,
+      "scale_mode": "unit_std",
+      "scenario": "normal",
+      "subsample": 2048,
+      "t_len": 0.1,
+      "t_min": 0.02,
+      "vote": 1,
+      "warmup": 0.2,
+      "weight_decay": 0,
+      "weighted_reg": true
+    },
+    "schedule": {
+      "ema_iterations": 2661,
+      "max_abs_native": 0.0007076263427734375,
+      "mode": "author_ema_0.9999_fixed_point"
+    },
+    "methods": [
+      "source",
+      "aligned",
+      "CF9",
+      "CF30",
+      "XYZ_t0",
+      "XYZ_PM"
+    ],
+    "views": [
+      "source",
+      "aligned",
+      "CF9",
+      "CF30",
+      "XYZ20",
+      "XYZ10",
+      "XYZ0"
+    ],
+    "execution_status": "complete",
+    "status": "partial"
+  },
+  "checkpoints": {
+    "checkpoints/diffusion_model_transformer_shapenetcore.npy": {
+      "bytes": 159801477,
+      "sha256": "a54af2b637c6d8baa0ddc21523479ddc5c0217240ab40240e7a6c6bf241b5126"
+    },
+    "checkpoints/shapenet_jt.pth": {
+      "bytes": 351649311,
+      "sha256": "0e2a3ec91f747f70ca2fa9cbb8d6aef9f1902b193b303fbe7819880d0416b345"
+    }
+  },
+  "unchanged_states_sha256": {
+    "prior": "a357218f9455f7c2898ee8e61d1be20780b744352501f2154198adfd54f56527",
+    "classifier": "84bfa0812202b283689449a459d727c09d3ac04916c090d7d5913af59844844b"
+  },
+  "label": 14,
+  "record": {
+    "id": 0,
+    "key": 20522,
+    "pose": {
+      "index": 50,
+      "matching": 0,
+      "svd": 0,
+      "anchors": 2048,
+      "reason": "surface_veto",
+      "applied_degrees": 0.0,
+      "travel_degrees": 0.0,
+      "total_degrees": 0.0,
+      "pose": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "xyz": {
+      "indices": [
+        80,
+        70,
+        60,
+        50,
+        40,
+        30,
+        20,
+        10,
+        0
+      ],
+      "candidate_loops": [
+        7,
+        8,
+        8
+      ],
+      "candidate_indices": [
+        20,
+        10,
+        0
+      ],
+      "denoiser_calls": 9,
+      "valid_reference_counts": [
+        2048
+      ],
+      "retained_forward_count": 1945,
+      "retained_reference_counts": [
+        1945
+      ],
+      "input_sha256": "37511527f509edd5e5ba53fb12c21e58841ee6d8418ce6548e8e5e31af5b2338"
+    },
+    "predictions": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+    ]
+  },
+  "logit_shape": [
+    7,
+    55
+  ],
+  "logits_sha256_float32_le": "89eb0f371139693cd5fda4db83f346e556fc9c29739caa63870706c7173d9ca0",
+  "identical_logits": 385,
+  "max_absolute_difference": 0.0,
+  "verification": [
+    "Author geometry, mask and index matched on synthetic original 2048",
+    "Author geometry, mask and index matched on synthetic gaussian 2048",
+    "Author geometry, mask and index matched on synthetic density_inc 1024",
+    "Author geometry, mask and index matched on synthetic occlusion 2048",
+    "Author geometry, mask and index matched on synthetic lidar 1536",
+    "Author geometry, mask and index matched on synthetic upsampling 4096",
+    "Author geometry, mask and index matched on synthetic background 2150",
+    "LiDAR[5163] preprocessing only 1536 4 anchors, kNN min and max 3.952681541442871 11.78857135772705",
+    "CPU FPS, kNN grouping, Chamfer distances and gradients passed",
+    "PM vs terminal, invalid archive and no overwrite passed"
+  ],
+  "tests": {
+    "paths": [
+      "tests/test_classifier_backbones.py",
+      "tests/test_cloudfixer_diffusion.py",
+      "tests/test_cloudfixer_rotation.py",
+      "tests/test_cloudfixer_surface_four_runtime.py",
+      "tests/test_cloudfixer_surface_four_blocks.py",
+      "tests/test_multibackbone_pointmae_parity.py",
+      "tests/test_pointda10_scannet_t50.py",
+      "tests/test_proximal_baseline.py"
+    ],
+    "result": "105 passed, 43 subtests passed in 3.17s"
+  }
+}
