@@ -343,3 +343,47 @@ def test_two_gpu_telemetry_requires_matching_samples_and_success(tmp_path):
     (tmp_path / "exit.json").write_text('{"modelnet40_c":0,"scanobjectnn_c":1}')
     with pytest.raises(AssertionError):
         check(tmp_path)
+
+
+def test_kaggle_readouts_use_shared_terminal_and_match_held_out_labels():
+    from scripts.report_lion_kaggle import EVIDENCE, decisions, labels
+
+    for ds, spec in json.loads((EVIDENCE / "panel.json").read_bytes()).items():
+        y = labels(ds, spec)
+        assert y.shape == (80,)
+        with pytest.raises(AssertionError):
+            labels(ds, dict(spec, ids=spec["ids"][::-1]))
+        logits = np.zeros((1, 7, spec["heads"][0]["num_classes"]))
+        logits[0, 3:, (y[0] + 1) % logits.shape[-1]] = 12
+        # Three moderately confident votes win PM, but lose to one large logit in LM.
+        logits[0, :3] -= 10
+        logits[0, :3, y[0]] = 2
+        logits[0, :3, (y[0] + 1) % logits.shape[-1]] = 0
+        assert decisions(logits, y[:1]).tolist() == [
+            [False, True, True, True, False, True, False]
+        ]
+
+
+def test_kaggle_factorial_and_timing_keep_clean_separate():
+    from scripts.report_lion_kaggle import contrasts, timing
+
+    grid = {arm: np.zeros((15, 3, 80, 7), dtype=bool) for arm in runner.ARMS}
+    grid["P5_PM"][:, :, :20, -2] = True
+    grid["P5_PM"][:, :, :8, -3] = True
+    grid["T5_PM"][:, :, :4, -2] = True
+    effects = {key: 100 * (a.astype(float) - b).mean() for key, a, b in contrasts(grid)}
+    assert effects["N5 prox.PM-grad.end"] == 25
+    assert effects["N5 PM main"] == 10
+    assert effects["N5 guidance main"] == 15
+    assert effects["N5 interaction"] == 10
+    assert effects["N8 interaction"] == 0
+    times = np.ones((16, 3, 2))
+    times[:, :, 0] = [16, 32, 48]
+    times[0, :, 0] = 1600
+    output = []
+    timing("test", 16, {"gradient": times}, output)
+    assert [(r["group"], r["blocks"], r["ms_per_input"]) for r in output] == [
+        ("all15", 45, 2),
+        ("clean", 3, 100),
+    ]
+    assert output[0]["repeat_sd"] == 1
