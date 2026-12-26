@@ -3603,3 +3603,8 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [x] [Run] [40 eğitim nesnesinde](flow_matching_training_20261226.md) bağımsız, tam OT ve hibrit eşleme, ayrıca temiz, X ve Z dönüşünde tek donmuş tahmin kontrol edildi.
 - [ ] [Open] Aynı eğitim bütçesinde hibrit eşleme bağımsız Gauss'a göre yeni hata üretmeden daha az adımda doğruluğu koruyor mu?
 - [ ] [Open] [Ortak açısal hız](flow_matching_training_20261226.md#açısal-hızla-dönüş-düzeltme) tek açı regresyonu ve PCA kontrolüne göre yeni bir yarar sağlıyor mu? Simetri, temiz sürüklenme, tek ve birleşik eksenler, yönü bilinen ve serbest nesneler ayrı ölçülmeli.
+
+## 26 Aralık 2026 · Kaynak eğitimi ve uyarlama
+
+- [x] [Paper/Code] [Uni-Adapter ve altı difüzyonsuz yaklaşımın](tta_training_20261226.md) eğitim, bellek ve test verisi ayrıldı. Resmî ModelNet40-C dosyalarının test kimliklerinden üretildiği doğrulandı.
+- [ ] [Open] Kaynak eğitim nesnelerinden farklı şiddetlerde üretilen eşli FM, aynı bütçede doğrudan artık regresyonu ve Gauss kontrolünü hem görülmeyen şiddetlerde hem de tümüyle saklanan ailelerde geçiyor mu? Her ikisinde de SCD katkısı ve temiz doğruluk ayrıca ölçülmeli.

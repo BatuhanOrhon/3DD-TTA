@@ -871,3 +871,7 @@ confirmation was not run; current proximal N8+PM baseline remains unchanged.
 ## 26 Aralık 2026 · Hız için eğitim çiftleri ve duruş
 
 [User report/Run/Inference] [CloudFixer üzerinde üç eşleme ve ayrı dönüş kontrolü](flow_matching_training_20261226.md). Otuz dokuz milyon parametreli donmuş XYZ ağının bağımsız Gauss girişi beklenen ölçeği korudu. Noktaları OT ile eşlemek hedef hareketini kısaltıyor ve girdi dağılımını değiştiriyor. İlk eğitimde bağımsız eşlemeyi koru. Sonrasında hibrit ve tam OT'yi ayrı karşılaştır. Her nesne için ortak açısal hız yerel XYZ hareketinden ayrılabilir. Yönlendirmede referansı da aynı çerçeveye taşı. Yönü belirsiz veya simetrik nesnelerde fazla düzeltmeyi denetle. Açısal başlığın kazancı açık.
+
+## 26 Aralık 2026 · Eğitimde sentetik onarım ve test anında uyarlama
+
+[Paper/Code/Inference] [Yedi difüzyonsuz yaklaşım ve eğitim çiftleri](tta_training_20261226.md). Uni-Adapter önceden eğitilmiş çok kipli modeli test akışında prototiplerle destekliyor. MATE ve SMART-PC yardımcı görevlerini temiz kaynakta öğreniyor. Kendi çalışmamızda bağımsız Gauss ve bozuk–temiz eşleri ayrı eğit. Aynı sınıflandırıcıda iki koşulu da proksimal SCD açık ve kapalı ölç. Eşli eğitimde ayrıca aynı veriden tek geçişli artık düzeltmeyi karşılaştır. Yalnızca görülen türde kazanmak yeni bozulmalara genelleme kanıtı sağlamaz.

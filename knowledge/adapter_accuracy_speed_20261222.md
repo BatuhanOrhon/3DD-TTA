@@ -84,6 +84,8 @@
 
 ## 4. Erişim koşulları ve uygulama tercihi
 
+**[Paper/Code, 26 Aralık 2026]** [Uni3D ön eğitimi, Uni-Adapter belleği ve diğer altı yöntem](tta_training_20261226.md). ShapeNet-C'de aynı temel modelin başlangıç doğruluğu %57,92. Uni-Adapter farkı +4,49 puan. Üç kümedeki kaynak ve Uni-Adapter ortalamaları 15 tür üzerinden doğrulandı.
+
 | Yöntem | [Paper/Code] Kullandığı bilgi ve işlem | [Inference] Avantaj ve sınırlama |
 |---|---|---|
 | [Uni-Adapter](https://arxiv.org/html/2511.15311v1) | Donmuş nokta ve metin kodlayıcıları, sınıf metinleri, birden çok çevrimiçi prototip, grafla sözde etiket düzeltme. | Çok düşük ek süre, akıştan bilgi, sıfır örnekli kullanım. Uyumlu özellik uzayı ve bellek gerekiyor. Önceki yanlış etiketler sonraki kararları etkileyebilir. Düzeltilmiş XYZ üretmiyor. |

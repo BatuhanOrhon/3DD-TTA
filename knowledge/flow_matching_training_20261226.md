@@ -4,6 +4,8 @@
 
 **[User report/Inference]** Amaç, sınıf etiketini girdi olarak almayan bir XYZ modeline hız öğretmek ve tek nesnedeki dönme hatasını açısal hızla düzeltebilmek. Öncelik, temiz kaynaktan her güncellemede üretilen bağımsız Gauss çifti ve ayrı bir rijit dönüş deneyi. İlkinde gözlemle bağ testte proksimal SCD üzerinden kurulur. İkincisinde eğitimde yapay dönüş bilgisi kullanılır. Bu iki bilgi koşulunu ayrı raporla.
 
+**[Paper/Inference, 26 Aralık 2026]** [Difüzyonsuz TTA ve bozulma şiddetiyle eğitim](tta_training_20261226.md). Bağımsız Gauss, hazır ε ağını sınamak için ilk kontrol olarak kalıyor. Farklı şiddetlerde eğitim nesnesinden üretilen `Y` ile temiz `X` çiftini ayrı bir onarım deneyi olarak ekle. Nokta eşliği varken hız hedefi `X−Y`. Resmî test nesnelerinin daha hafif sürümlerini eğitimde kullanma.
+
 ## Eğitim örneği nasıl oluşturulur?
 
 **[Code]** [CloudFixer'ın ModelNet40 eğitim komutu](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/scripts/train_dm.sh#L9-L34), [veri yükleyici](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/datasets/dataloader.py#L307-L316) ve [Gauss yolu](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/diffusion/diffusion.py#L486-L505) incelendi.
