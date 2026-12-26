@@ -1,0 +1,886 @@
+{
+  "date": "2026-12-26",
+  "scope": "Static assets, CPU state compatibility and CLI resolution only. No forward, accuracy or GPU experiment.",
+  "base": "826105465124d2b40127d3f60b257a03dfcac7d5",
+  "cloudfixer": "f043e24414fcf4165fdc892abff21215c9989141",
+  "archive": {
+    "name": "shapenetcore_c.zip",
+    "drive_file_id": "1vNES0J868wAc7JomENAPm2RhV6f_UaW7",
+    "bytes": 7501212590,
+    "entries": 153949,
+    "range_fetched_arrays": 17,
+    "selected_compressed_bytes": 3507797911,
+    "selected_uncompressed_bytes": 4027362588,
+    "checks": "Selected members CRC32 vs ZIP index, SHA-256, dtype, dimensions, finite XYZ, positive max axis span per cloud, label support 0..54. No full ZIP hash.",
+    "excluded": "scale (NPY header only), all meshes and other entries"
+  },
+  "files": {
+    "shapenet_split.csv": {
+      "sha256": "f73c15b7c3eaaa38557768709801cbbd5919d305acc8e408e50cc104ed7136ab",
+      "bytes": 3249007
+    },
+    "checkpoints/shapenet_jt.pth": {
+      "sha256": "0e2a3ec91f747f70ca2fa9cbb8d6aef9f1902b193b303fbe7819880d0416b345",
+      "bytes": 351649311,
+      "drive_file_id": "15_KbdVwy8cDLZMYSydY-Rx92oHK1UrxV",
+      "byte_identical_drive_ids": {
+        "MATE": "16zs25qfki8bo1isCn6tQglI1OeSUUtQ9",
+        "CloudFixer": "117TdIQzTBxCTai0sKQlOgMndKtwpxbci"
+      }
+    },
+    "checkpoints/diffusion_model_transformer_shapenetcore.npy": {
+      "sha256": "a54af2b637c6d8baa0ddc21523479ddc5c0217240ab40240e7a6c6bf241b5126",
+      "bytes": 159801477,
+      "drive_file_id": "1IsK2rASJlztqTwncXvFB_n_-_3hiLRKD"
+    },
+    "checkpoints/point2vec_shapenetcore.ckpt": {
+      "sha256": "ff52d696afc96246eedc3af71c1459373a10bceca26f038e2a2d81b6bdd592c1",
+      "bytes": 265609829,
+      "drive_file_id": "1WlINsQd-RYWwIuLiBqqxRD6HgedT6Rnw"
+    },
+    "data/shapenet_c/data_original.npy": {
+      "bytes": 252174464,
+      "crc32": "49c36a6d",
+      "dtype": "<f4",
+      "max": 1.0,
+      "min": -0.9999998807907104,
+      "sha256": "1b46a4bcd15216398243a278a812e0570ecb9880877aa483e2e2ba9e3fe84a55",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/clean.npy"
+    },
+    "data/shapenet_c/data_background_5.npy": {
+      "bytes": 264733928,
+      "crc32": "0f1cfae4",
+      "dtype": "<f4",
+      "max": 1.0,
+      "min": -1.0,
+      "sha256": "af71a0b0d7671677c5d9b51dc28e7b9a34f17fe9a3236415bff887f0d80a0590",
+      "shape": [
+        10261,
+        2150,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_background_5.npy"
+    },
+    "data/shapenet_c/data_cutout_5.npy": {
+      "bytes": 215234864,
+      "crc32": "e8664300",
+      "dtype": "<f4",
+      "max": 1.0,
+      "min": -0.9999998807907104,
+      "sha256": "861e82faec8d24c1e7a08b70c635566424327c2df757e6419a4db957f03b6046",
+      "shape": [
+        10261,
+        1748,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_cutout_5.npy"
+    },
+    "data/shapenet_c/data_density_5.npy": {
+      "bytes": 205999964,
+      "crc32": "7bfeefaf",
+      "dtype": "<f4",
+      "max": 1.0,
+      "min": -0.9999997019767761,
+      "sha256": "dc48ab112a70281e958f3113252c39031b6cae214cc04f76ee2075b2bafd7b34",
+      "shape": [
+        10261,
+        1673,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_density_5.npy"
+    },
+    "data/shapenet_c/data_density_inc_5.npy": {
+      "bytes": 126087296,
+      "crc32": "79cb9d48",
+      "dtype": "<f4",
+      "max": 0.9999999403953552,
+      "min": -0.9999997019767761,
+      "sha256": "2276760daaad79bb6d8c6df34dbb324dc7ffe7a08d8c5aab96cf8093419a8e90",
+      "shape": [
+        10261,
+        1024,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_density_inc_5.npy"
+    },
+    "data/shapenet_c/data_distortion_5.npy": {
+      "bytes": 252174464,
+      "crc32": "bd0c985f",
+      "dtype": "<f4",
+      "max": 1.0000001192092896,
+      "min": -1.0000001192092896,
+      "sha256": "26f1ff9c6c0741918e618c477c6e9c672998714532b0ef10c9db2ac75b61423b",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_distortion_5.npy"
+    },
+    "data/shapenet_c/data_distortion_rbf_5.npy": {
+      "bytes": 252174464,
+      "crc32": "003a6f8b",
+      "dtype": "<f4",
+      "max": 1.0,
+      "min": -1.0,
+      "sha256": "229241b014518c3adc71fb5a3cdc797e75c5df9374813b46b9a877090de553e5",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_distortion_rbf_5.npy"
+    },
+    "data/shapenet_c/data_distortion_rbf_inv_5.npy": {
+      "bytes": 252174464,
+      "crc32": "18ad6dd3",
+      "dtype": "<f4",
+      "max": 1.0,
+      "min": -1.0,
+      "sha256": "84cb9d785fbf042a8e2b82ca52414c7e890489f4f3a721d0a83adad04a06540a",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_distortion_rbf_inv_5.npy"
+    },
+    "data/shapenet_c/data_gaussian_5.npy": {
+      "bytes": 252174464,
+      "crc32": "1d75301e",
+      "dtype": "<f4",
+      "max": 1.0,
+      "min": -1.0,
+      "sha256": "bb9b01d67f7ac7f327835802c76f9f4184dc4f0fb656d0b3f5cc07284137e680",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_gaussian_5.npy"
+    },
+    "data/shapenet_c/data_impulse_5.npy": {
+      "bytes": 252174464,
+      "crc32": "f01c3d65",
+      "dtype": "<f4",
+      "max": 1.0000001192092896,
+      "min": -1.0000001192092896,
+      "sha256": "c6a6e962cbddc3fe9d33ce1e419978dc24ac3fd77fc8c08fbb9f52a321e4e3c4",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_impulse_5.npy"
+    },
+    "data/shapenet_c/data_lidar_5.npy": {
+      "bytes": 189130880,
+      "crc32": "2d009275",
+      "dtype": "<f4",
+      "max": 4.388786315917969,
+      "min": -2.3952856063842773,
+      "sha256": "add36d05d0e9f11819ceaafdd45f753affb76952121074f6bb8e458e13ed3949",
+      "shape": [
+        10261,
+        1536,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_lidar_5.npy"
+    },
+    "data/shapenet_c/data_occlusion_5.npy": {
+      "bytes": 252174464,
+      "crc32": "dbe651fd",
+      "dtype": "<f4",
+      "max": 1.0000017881393433,
+      "min": -1.0000009536743164,
+      "sha256": "048753a59c6af2bf2762f3940dda8eb9f5dc3208802c7aea54bf76935fa152dc",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_occlusion_5.npy"
+    },
+    "data/shapenet_c/data_rotation_5.npy": {
+      "bytes": 252174464,
+      "crc32": "12d223c4",
+      "dtype": "<f4",
+      "max": 1.0000001192092896,
+      "min": -1.0000001192092896,
+      "sha256": "c7b25b371098324ddd6d6418bbccc2ccd9821c06fdd2b2b6e91ae5a31f650f93",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_rotation_5.npy"
+    },
+    "data/shapenet_c/data_shear_5.npy": {
+      "bytes": 252174464,
+      "crc32": "e3f8e75c",
+      "dtype": "<f4",
+      "max": 1.0000001192092896,
+      "min": -1.0000001192092896,
+      "sha256": "aaace6b93ffff120e498d3608873dfb919511d9eebf2094607bc4c8fbfe71fcc",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_shear_5.npy"
+    },
+    "data/shapenet_c/data_uniform_5.npy": {
+      "bytes": 252174464,
+      "crc32": "95b29148",
+      "dtype": "<f4",
+      "max": 1.0000001192092896,
+      "min": -1.0000001192092896,
+      "sha256": "e8ccb053590e32961abd1f94fc0f3f37dcf5512d3d072176e843acba558974a8",
+      "shape": [
+        10261,
+        2048,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_uniform_5.npy"
+    },
+    "data/shapenet_c/data_upsampling_5.npy": {
+      "bytes": 504348800,
+      "crc32": "7e0d2e59",
+      "dtype": "<f4",
+      "max": 1.0000001192092896,
+      "min": -1.0000001192092896,
+      "sha256": "fc0b391b1c355bd47fdfcb13ba705fee852970309cc7efbea8b0e4a4e9597ea0",
+      "shape": [
+        10261,
+        4096,
+        3
+      ],
+      "zip_member": "shapenetcore_c/data_upsampling_5.npy"
+    },
+    "data/shapenet_c/label.npy": {
+      "bytes": 82216,
+      "counts": [
+        808,
+        17,
+        23,
+        172,
+        43,
+        363,
+        96,
+        34,
+        186,
+        315,
+        61,
+        23,
+        12,
+        704,
+        1317,
+        131,
+        19,
+        219,
+        1679,
+        216,
+        22,
+        26,
+        78,
+        13,
+        15,
+        148,
+        60,
+        160,
+        33,
+        120,
+        85,
+        464,
+        87,
+        320,
+        19,
+        14,
+        30,
+        68,
+        43,
+        48,
+        20,
+        54,
+        121,
+        34,
+        14,
+        475,
+        17,
+        31,
+        631,
+        44,
+        388,
+        34,
+        1,
+        15,
+        91
+      ],
+      "crc32": "08e9ecf4",
+      "dtype": "<i8",
+      "sha256": "2bf99bbbe4d736b8d5687f17cd884f5e64cc117e3a01283570b303c315b32a06",
+      "shape": [
+        10261,
+        1
+      ],
+      "zip_member": "shapenetcore_c/label.npy"
+    }
+  },
+  "cached_bytes": 4807672212,
+  "geometry": {
+    "clean": {
+      "rows": 10261,
+      "max_abs_bbox_mid": 0.45849862694740295,
+      "max_abs_span_minus_2": 1.0834969282150269,
+      "exact_distinct_clouds": 10261,
+      "max_abs_centroid_range": [
+        8.440110832452774e-10,
+        1.4053512131795287e-07,
+        1.1440046364441514e-05
+      ],
+      "max_l2_range": [
+        0.9999998211860657,
+        1.0,
+        1.0000001192092896
+      ]
+    },
+    "gaussian": {
+      "permutation_estimation_rows": 128,
+      "unique_indices": 2048,
+      "rms_xyz_pooled": 0.02999313496041642,
+      "row_rms_range": [
+        0.029008153229054232,
+        0.030978864582879115
+      ]
+    },
+    "nonmatching_rows": {
+      "cutout": 0,
+      "density": 0,
+      "density_inc": 0
+    },
+    "background": {
+      "unique_indices": 2048,
+      "max_abs_error_min_median_max": [
+        3.241294777023285e-08,
+        1.0079131063100988e-07,
+        2.5309708906462447e-07
+      ],
+      "rows_above_1e-5": 0
+    },
+    "upsampling": {
+      "unique_indices": 2048,
+      "max_abs_error_min_median_max": [
+        3.348961219451496e-08,
+        9.595777461512967e-08,
+        2.2064793359088952e-07
+      ],
+      "rows_above_1e-5": 0
+    },
+    "rotation": {
+      "unique_indices": 2048,
+      "max_abs_error_min_median_max": [
+        5.5325097392255884e-08,
+        9.13069202468364e-08,
+        1.2468800836273886e-07
+      ],
+      "rows_above_1e-5": 0
+    },
+    "shear": {
+      "unique_indices": 2048,
+      "max_abs_error_min_median_max": [
+        3.173319962357368e-08,
+        8.84998073713561e-08,
+        1.906899826931152e-07
+      ],
+      "rows_above_1e-5": 0
+    },
+    "lidar": {
+      "unique_triplets_min_median_max": [
+        4.0,
+        794.0,
+        846.0
+      ],
+      "rows_with_repeats": 10261,
+      "rows_equal_halves": 0
+    },
+    "occlusion": {
+      "unique_triplets_min_median_max": [
+        39.0,
+        2048.0,
+        2048.0
+      ],
+      "rows_with_repeats": 176,
+      "rows_equal_halves": 0
+    },
+    "density_inc": {
+      "unique_triplets_min_median_max": [
+        915.0,
+        945.0,
+        971.0
+      ],
+      "rows_with_repeats": 10261,
+      "rows_equal_halves": 0
+    }
+  },
+  "lidar_identical_point_lower_bounds": {
+    "max_pairs_row": 5163,
+    "max_identical_pairs": 295033,
+    "thresholds": {
+      "5": 1,
+      "8": 1,
+      "16": 2,
+      "20": 3,
+      "32": 5,
+      "64": 14,
+      "128": 33,
+      "256": 106,
+      "512": 650,
+      "1024": 10261
+    },
+    "over_gib_float64_counts": {
+      "1": 30,
+      "4": 11,
+      "8": 5,
+      "16": 3,
+      "32": 2,
+      "64": 1,
+      "128": 1,
+      "256": 1
+    }
+  },
+  "mask_probe_fields": [
+    "row_index_0_based",
+    "pairs_lt_1e-8_squared",
+    "valid",
+    "comparison"
+  ],
+  "mask_probe": {
+    "lidar": [
+      [
+        0,
+        1111,
+        801,
+        "direct"
+      ],
+      [
+        1,
+        1114,
+        802,
+        "direct"
+      ],
+      [
+        2,
+        1149,
+        790,
+        "direct"
+      ],
+      [
+        7,
+        1161,
+        790,
+        "direct"
+      ],
+      [
+        21,
+        1140,
+        805,
+        "direct"
+      ],
+      [
+        64,
+        1180,
+        784,
+        "direct"
+      ],
+      [
+        512,
+        1124,
+        802,
+        "direct"
+      ],
+      [
+        2026,
+        1158,
+        795,
+        "direct"
+      ],
+      [
+        5163,
+        295033,
+        4,
+        "set"
+      ],
+      [
+        10260,
+        1154,
+        801,
+        "direct"
+      ]
+    ],
+    "density_inc": [
+      [
+        0,
+        79,
+        950,
+        "direct"
+      ],
+      [
+        1,
+        103,
+        936,
+        "direct"
+      ],
+      [
+        2,
+        81,
+        952,
+        "direct"
+      ],
+      [
+        7,
+        97,
+        937,
+        "direct"
+      ],
+      [
+        21,
+        65,
+        962,
+        "direct"
+      ],
+      [
+        64,
+        88,
+        944,
+        "direct"
+      ],
+      [
+        512,
+        83,
+        952,
+        "direct"
+      ],
+      [
+        2026,
+        85,
+        947,
+        "direct"
+      ],
+      [
+        5163,
+        95,
+        941,
+        "direct"
+      ],
+      [
+        10260,
+        81,
+        949,
+        "direct"
+      ]
+    ],
+    "occlusion": [
+      [
+        0,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        1,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        2,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        7,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        21,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        64,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        512,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        2026,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        5163,
+        0,
+        2048,
+        "direct"
+      ],
+      [
+        10260,
+        0,
+        2048,
+        "direct"
+      ]
+    ]
+  },
+  "pointda10": {
+    "archive": {
+      "bytes": 761065337,
+      "drive_file_id": "1-LfJWL5geF9h0Z2QpdTL0n4lShy8wy2J",
+      "sha256": "35fc20ca7f6e3b8bdcd7d49c1ee6b22cf4837fb4f8547d63030a499f6609025a"
+    },
+    "folder": "PointDA_data/shapenet/",
+    "array": "float64 [1024,3], all finite",
+    "class_order": [
+      "bathtub",
+      "bed",
+      "bookshelf",
+      "cabinet",
+      "chair",
+      "lamp",
+      "monitor",
+      "plant",
+      "sofa",
+      "table"
+    ],
+    "counts": {
+      "bathtub": {
+        "test": 85,
+        "train": 599
+      },
+      "bed": {
+        "test": 23,
+        "train": 167
+      },
+      "bookshelf": {
+        "test": 50,
+        "train": 310
+      },
+      "cabinet": {
+        "test": 126,
+        "train": 1076
+      },
+      "chair": {
+        "test": 662,
+        "train": 4612
+      },
+      "lamp": {
+        "test": 232,
+        "train": 1620
+      },
+      "monitor": {
+        "test": 112,
+        "train": 762
+      },
+      "plant": {
+        "test": 30,
+        "train": 158
+      },
+      "sofa": {
+        "test": 330,
+        "train": 2198
+      },
+      "table": {
+        "test": 842,
+        "train": 5876
+      }
+    },
+    "exact_xyz_bytes_train_test_overlap": 0,
+    "filename_join_to_shrec_by_id_or_modelId": {
+      "bathtub": {
+        "test": {
+          "02808440_val": 85
+        },
+        "train": {
+          "02808440_train": 599
+        }
+      },
+      "bed": {
+        "test": {
+          "02818832_val": 23
+        },
+        "train": {
+          "02818832_train": 167
+        }
+      },
+      "bookshelf": {
+        "test": {
+          "02871439_val": 50
+        },
+        "train": {
+          "02871439_train": 310
+        }
+      },
+      "cabinet": {
+        "test": {
+          "02933112_val": 126
+        },
+        "train": {
+          "02933112_train": 1076
+        }
+      },
+      "chair": {
+        "test": {
+          "03001627_val": 662
+        },
+        "train": {
+          "03001627_train": 4612
+        }
+      },
+      "lamp": {
+        "test": {
+          "03636649_val": 232
+        },
+        "train": {
+          "03636649_train": 1620
+        }
+      },
+      "monitor": {
+        "test": {
+          "03211117_val": 112
+        },
+        "train": {
+          "03211117_train": 762
+        }
+      },
+      "plant": {
+        "test": {
+          "unmatched": 17,
+          "03991062_train": 9,
+          "03593526_test": 2,
+          "03593526_val": 1,
+          "03593526_train": 1
+        },
+        "train": {
+          "unmatched": 100,
+          "03991062_train": 43,
+          "03593526_test": 2,
+          "03593526_train": 13
+        }
+      },
+      "sofa": {
+        "test": {
+          "04256520_val": 330
+        },
+        "train": {
+          "04256520_train": 2198
+        }
+      },
+      "table": {
+        "test": {
+          "04379243_val": 842
+        },
+        "train": {
+          "04379243_train": 5876
+        }
+      }
+    }
+  },
+  "shrec": {
+    "counts": {
+      "test": 10266,
+      "train": 35765,
+      "val": 5159
+    },
+    "unique_model_ids": 51190,
+    "count_mismatch_at_candidate_labels": [
+      13
+    ],
+    "mismatch_count_sorted_synsets": 54,
+    "warning": "Frequency matches alone cannot prove class or CAD identities."
+  },
+  "hf_metadata_only": {
+    "id": "ShapeNet/ShapeNetCore-archive",
+    "revision": "6305b350216d5d5aa6572d1e59e39ea97c4ea4bf",
+    "archives": {
+      "ShapeNetCore.v1.zip": {
+        "sha256": "bbf5e821355d420cea5f50a467b5e617bba791018d4d10784499b656c83e10c3",
+        "size": 32194983873,
+        "pointerSize": 136
+      },
+      "ShapeNetCore.v2.zip": {
+        "sha256": "10ea5262bdb2a1402c1dd8e7d7a1e8c3ea73ce47b4a1f55b3c2ce4fcc946180d",
+        "size": 26793802707,
+        "pointerSize": 136
+      }
+    }
+  },
+  "state_checks": {
+    "device": "cpu",
+    "torch": "2.16.0",
+    "numpy": "2.4.6",
+    "pointmae": {
+      "config": "cfgs/tta_shapenet.yaml",
+      "strict": true,
+      "state_keys": 227,
+      "head": [
+        55,
+        256
+      ],
+      "limits": "Only state_dict loading after stripping module. No forward. Non-parametric CUDA, DropPath and helper imports stubbed for construction."
+    },
+    "xyz": {
+      "strict": true,
+      "state_keys": 158,
+      "steps": 500,
+      "schedule": "polynomial_2",
+      "gamma_check": "author_ema_0.9999_fixed_point",
+      "matching_PointDA_shapenet_dynamics_tensors": 0,
+      "compared_dynamics_tensors": 156,
+      "matching_gamma": true
+    },
+    "point2vec": {
+      "state_keys": 180,
+      "head": [
+        55,
+        256
+      ],
+      "strict_load_tested": false,
+      "metadata_data_dir_basename": "ShapeNetCore.v2.PC15k"
+    }
+  },
+  "reader_checks": {
+    "mode": "Isolated class definitions, no inference",
+    "PointDataset": {
+      "arrays": 16,
+      "sample_rows_each": [
+        0,
+        5163,
+        10260
+      ]
+    },
+    "PointDA10": {
+      "test_count": 2492,
+      "points": 1024,
+      "all_masks_valid": true,
+      "identity_indices": true,
+      "rotate_except_plant": true,
+      "class_discovery": "train class folder names only, one placeholder per class. Real test files."
+    }
+  },
+  "generator_git_blob": "2764cf0e6733f68d2984526a4c095289083f47d5"
+}
