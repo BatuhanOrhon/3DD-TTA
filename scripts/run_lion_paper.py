@@ -86,7 +86,20 @@ def digest_state(state):
     return [tensor_hash(state[k]) for k in ("shape_latent", "local_latent", "noise")]
 
 
-def infer(arm, lion, ops, heads, dataset, inputs, ids, seed, votes=False, audit=None):
+def infer(
+    arm,
+    lion,
+    ops,
+    heads,
+    dataset,
+    inputs,
+    ids,
+    seed,
+    votes=False,
+    audit=None,
+    *,
+    exit_rule=None,
+):
     import torch
     from tta import tta_reconstruct
     from lion_guidance_pilot import sample, proximal_chamfer
@@ -137,6 +150,12 @@ def infer(arm, lion, ops, heads, dataset, inputs, ids, seed, votes=False, audit=
             )
         )
 
+    if exit_rule is not None and (
+        arm != "cheap" or len(heads) != 1 or votes or audit is not None
+    ):
+        raise ValueError(
+            "Early exit requires a single proximal head without extra votes"
+        )
     if arm not in TIMED:
         raise ValueError("Unknown LION control")
     depth = 5 if arm in N5 else 8
@@ -173,12 +192,20 @@ def infer(arm, lion, ops, heads, dataset, inputs, ids, seed, votes=False, audit=
             terminal_only=single,
             scheduler_observer=check_schedule,
             diagnostic=shadow if audit is not None else None,
+            stop=(lambda prev, cur: exit_rule(saved, prev, cur))
+            if exit_rule is not None
+            else None,
         )
         backward = arm in ("full", "style_frozen", "local_only")
-        assert len(records) == depth and all(
+        updates = (
+            2 * len(saved) - 1 if exit_rule is not None and len(saved) < 4 else depth
+        )
+        assert len(records) == updates and all(
             r["full_backward"] == backward for r in records
         )
-    assert len(saved) == (1 if single else 4)
+    assert len(saved) in (
+        (1, 2, 3, 4) if exit_rule is not None else (1 if single else 4,)
+    )
     if votes or arm == "terminal4":
         # The terminal view at FPS index zero is reused, so four votes cost four head calls.
         for starts in view_starts(seed, ids, geom.shape[1], 3).T:

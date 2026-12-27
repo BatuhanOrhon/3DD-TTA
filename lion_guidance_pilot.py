@@ -80,7 +80,7 @@ def bridge_clean_delta(previous, xyz_delta, alpha_previous):
 
 
 def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnostic=None,
-           scheduler_observer=None, terminal_only=False):
+           scheduler_observer=None, terminal_only=False, stop=None):
     """Frozen guidance sampler; terminal_only omits intermediate probes and copies."""
     from diffusers import DDIMScheduler
     from third_party.ChamferDistancePytorch.chamfer3D.dist_chamfer_3D import chamfer_3DDist
@@ -91,6 +91,9 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
             or (arm == 'local_only' and steps != 8)
             or type(terminal_only) is not bool):
         raise ValueError('Invalid frozen pilot arm/horizon')
+    if stop is not None and (arm != 'cheap' or steps != 8 or terminal_only or
+                             callback is None or len(state['local_latent']) != 1):
+        raise ValueError('Early exit requires one N8 proximal trajectory with readouts')
     if arm == 'fixed' and steps != 8:
         raise ValueError('Fixed-step control requires N8')
     scheduler = DDIMScheduler(beta_end=.02, beta_schedule='linear', beta_start=.0001,
@@ -121,6 +124,7 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
     chamfer = chamfer_3DDist()
     snapshots, records = [], []
     checkpoints = () if terminal_only else {5: (2,3,4), 8: (2,4,6), 35: (9,18,27)}[steps]
+    prior_clean = None
     for i,t in enumerate(times):
         full = arm not in ('cheap','sparse','hybrid','unguided','fixed') or (arm in ('sparse','hybrid') and i%3==0)
         noisy = noisy.detach().requires_grad_(full)
@@ -133,6 +137,11 @@ def sample(lion, state, steps, arm, *, tau=.06, beta=.1, callback=None, diagnost
         if i+1 in checkpoints:
             snapshots.append(clean.detach().clone())
             if callback is not None: callback(clean.detach(),z0,i+1)
+            # Stop before paying for the unused SCD correction at this checkpoint.
+            if stop is not None and stop(prior_clean, clean):
+                return snapshots, records
+        if stop is not None:
+            prior_clean = clean.detach()
         if not full and arm in ('sparse','unguided'):
             noisy,style=out.prev_sample.detach(),style.detach()
             records.append(dict(loop=i+1,timestep=int(t),full_backward=False))

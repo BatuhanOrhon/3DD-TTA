@@ -196,6 +196,39 @@ def test_shared_state_paths_and_budget_with_cpu_spies(monkeypatch):
     assert torch.equal(outputs["style_frozen"], outputs["local_only"])
     assert not torch.equal(outputs["full"], outputs["local_only"])
     assert torch.equal(outputs["gradient"], outputs["full"])
+    from knowledge.evidence.lion_paper_20261226.adaptive_20261227.live import rule
+
+    for arm in ("F2", "F4", "F6", "F8", "adaptive", "geometry"):
+        calls.clear()
+        moves = []
+        gate = rule(arm, 0.5, moves)
+        v, counts = runner.counted_call(
+            model,
+            heads[:1],
+            lambda gate=gate: runner.infer(
+                "cheap",
+                model,
+                None,
+                heads[:1],
+                "modelnet40_c",
+                inputs,
+                [42],
+                0,
+                exit_rule=gate,
+            ),
+        )
+        k = v.shape[2]
+        if arm.startswith("F"):
+            assert 2 * k == int(arm[1])
+        assert counts == [2 * k, k, k]
+        assert torch.equal(v, outputs["cheap"][:, :1, :k])
+        assert len(moves) == (min(k, 3) if arm == "geometry" else 0)
+        assert rng_hash() == rng and runner.digest_state(state) == before
+    with pytest.raises(ValueError):
+        runner.infer(
+            "T5", model, None, heads, "modelnet40_c", inputs, [42], 0, exit_rule=gate
+        )
+
     with pytest.raises(ValueError):
         runner.infer("N35", model, None, heads, "modelnet40_c", inputs, [42], 0)
 
@@ -419,3 +452,67 @@ def test_pilot3_pm_windows_and_backward_events():
         marks.elapsed(events, 1, False)
     del events[3]
     assert marks.elapsed(events, 1, False).tolist() == [[10, 28, 0, 1]]
+
+
+def test_adaptive_pm_never_uses_future_candidates():
+    from knowledge.evidence.lion_paper_20261226.adaptive_20261227.live import rule
+    from knowledge.evidence.lion_paper_20261226.adaptive_20261227.policy import decide
+
+    # Strong first score, repeated moderate score, two inconsistent scores, fallback.
+    z = torch.tensor(
+        [
+            [[10.0, 0], [0, 70], [0, 70], [0, 70]],
+            [[2.0, 0], [3, 0], [0, 70], [0, 70]],
+            [[0.0, 1], [2, 0], [2, 0], [0, 70]],
+            [[1.0, 0], [0, 2], [1, 0], [0, 50]],
+        ]
+    )
+    exits = torch.zeros(4, dtype=torch.int)
+    for k in range(1, 5):
+        _, ready = decide(z[:, :k], 0.5)
+        exits[(exits == 0) & ready] = 2 * k
+    assert exits.tolist() == [2, 4, 6, 8]
+    start = torch.tensor([[[0.0, 1, 2, 3], [2.0, 1, 2, 3]]])
+    values = []
+    allow = rule("geometry", 0.5, values)
+    assert allow([z[:1, :1]], start, start)
+    assert not allow([z[:1, :1]], start, start + 1)
+    assert values[0] == 0 and values[1] > 0.01
+    with pytest.raises(ValueError):
+        decide(z[:, :0], 0.5)
+
+
+def test_single_input_early_exit_receipts_and_paired_cost():
+    from collections import defaultdict
+    from knowledge.evidence.lion_paper_20261226.adaptive_20261227.report import (
+        analyze,
+        verify_block,
+    )
+
+    # Confident first prediction, with geometry vetoing step 2 only.
+    steps = np.tile([1, 1, 2, 3, 4, 1, 2], (16, 1))
+    z = {
+        "ids": np.arange(16),
+        "states": np.full((16, 3), "a" * 64),
+        "reads": steps,
+        "times": np.repeat(steps[..., None], 2, axis=2).astype(float),
+        "pred": np.zeros_like(steps),
+        "logits": np.zeros((16, 7, 4, 2)),
+        "change": np.tile([0.04, 0.001, -1.0], (16, 1)),
+        "identical": np.ones((16, 7, 3), bool),
+    }
+    z["logits"][..., 0] = 20 * (np.arange(4) < steps[..., None])
+    block = verify_block(z, z["ids"], 2)
+    tables = defaultdict(list)
+    right = (np.ones_like(block[0]), *block[1:])
+    analyze("test", np.arange(32) % 2, [block, right] * 16, tables)
+    (r,) = [
+        r
+        for r in tables["live_effects"]
+        if r["group"] == "all15" and r["reference"] == "F8"
+    ]
+    assert r["saved_pct"] == 75 and r["time_lo"] == 75 and r["time_hi"] == 75
+    assert tables["live_scores"][0]["correct"] == 480
+    z["change"][0, 0] = 0
+    with pytest.raises(AssertionError):
+        verify_block(z, z["ids"], 2)

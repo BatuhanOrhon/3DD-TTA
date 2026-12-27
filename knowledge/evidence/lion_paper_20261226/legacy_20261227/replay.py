@@ -79,9 +79,14 @@ def summarize(panel, v, y):
 
 
 def test_archive(root, extra):
+    for name, v, y, _ in archive_traces(root, extra):
+        yield from summarize(name, v, y)
+
+
+def archive_traces(root, extra):
     targets = {}
     models = {}
-    verified, _ = november(root, ([], [], []), targets, models)
+    verified, n5 = november(root, ([], [], []), targets, models)
     traces = {k: {} for k in verified}
     for item in MANIFEST["raw_archives"]:
         if item["arm"] != "proximal":
@@ -99,9 +104,11 @@ def test_archive(root, extra):
         traces[ds, h][c] = v
     for (ds, h), grid in sorted(traces.items()):
         v = np.stack([grid[c] for c in CORRUPTIONS])[None]
-        yield from summarize("Nov14/" + ds + "/" + h, v, targets[ds])
+        base = np.stack([n5[ds, h, c] for c in CORRUPTIONS])[None]
+        yield "Nov14/" + ds + "/" + h, v, targets[ds], base
 
-    yield from consistency(targets, models, *extra)
+    for name, v, y in consistency(targets, models, *extra):
+        yield name, v, y, None
 
 
 def consistency(targets, models, speed_root, modelnet, scan, scan_subset):
@@ -125,7 +132,7 @@ def consistency(targets, models, speed_root, modelnet, scan, scan_subset):
                     logits.append(b["logits"])
         grid[c] = np.concatenate(logits)
         assert (pm(grid[c]) == targets[MN]).sum() == row["arms"]["cheap"]["correct"]
-    yield from summarize(
+    yield (
         "Nov08B128/" + MN + "/pointmae",
         np.stack([grid[c] for c in CORRUPTIONS])[None],
         targets[MN],
@@ -147,9 +154,7 @@ def consistency(targets, models, speed_root, modelnet, scan, scan_subset):
                         parts.append(b["old"])
                         np.testing.assert_array_equal(pm(b["old"]), b["old_native_pm"])
                 data.append(np.concatenate(parts))
-        yield from summarize(
-            "Dec02/" + ds + "/pointmae", np.stack(data)[None], targets[ds]
-        )
+        yield ("Dec02/" + ds + "/pointmae", np.stack(data)[None], targets[ds])
     p3(scan_subset, ([], [], []), targets)
     rec = json.loads((E / "submit_controls_20261217/scan_receipt.json").read_bytes())
     blocks = {}
@@ -168,7 +173,7 @@ def consistency(targets, models, speed_root, modelnet, scan, scan_subset):
             for s in range(3)
         ]
     )
-    yield from summarize("Dec17B1/" + SC + "/pointmae", v, targets[SC][ids])
+    yield ("Dec17B1/" + SC + "/pointmae", v, targets[SC][ids])
 
 
 def development(raw):

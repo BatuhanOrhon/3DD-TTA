@@ -1,0 +1,12 @@
+{
+  "id": "batuhanorhon1/lion-adaptive-20261227",
+  "source": "c07d2dccf387a692f43a030599c1904f4daf67834bf9450d3b6b0cea15dc81df",
+  "driver": "9e3f1ecdeb052825982171f01ce25dd51ef88f5224852879eb0d96ad4c0586c9",
+  "base": "5decffa87b871b9325e9f0571db07d4d41782adf2053771680f1cbf9472d260a",
+  "inputs": [
+    "batuhanorhon1/lion-dev-inputs-20261226",
+    "batuhanorhon1/lion-scd-input3-20261227"
+  ],
+  "machine": "NvidiaTeslaT4",
+  "timeout": 7200
+}
