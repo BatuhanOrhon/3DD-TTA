@@ -1,5 +1,7 @@
 # LION’da 15 bozulma için sabit adım sayısı
 
+**[Run] 27 Aralık 2026 · [İki eğitim panelinde yeni sonuçlar](lion_kaggle_results_20261227.md)** · Bu notun sonunda planlanan N5 ve N8 testleri tamamlandı. Bütün girdilerde tek çizelge uygulandı. Yerel N5'e karşı proksimal N5 PM farkı +0,14 ile +1,44 puan arasında. Aşağıdaki tam test sayımı ayrı tutuldu.
+
 26 Aralık 2026 · [Tüm türler ve başlıklar](evidence/lion_paper_20261226/uniform.csv) · [Eşli farklar](evidence/lion_paper_20261226/paired.csv) · [Tekrar komutları](evidence/lion_paper_20261226/README.md) · [Yeni deney protokolü](lion_paper_protocol_20261226.md#26-aralık-2026--tek-çizelge-için-ikinci-ön-kayıt-r2)
 
 **[User report/Code] Karar.** LION makalesinde her yöntem bütün girdilerde aynı işlem dizisini izler. Background, şiddet 5’teki 15 türden biri olarak 1/15 ağırlıkla kalır. Temiz sonuç ayrıdır. Birincil geliştirme kıyasında hem yerel 3DD-TTA hem proksimal yol **beşer adım**, ikinci kıyasta **sekizer adım** çalışır. Her iki bütçede son karar ve Probability Mean (PM) ayrı puanlanır. Klasik 5/35 ve 8/35 arşivleri özel ayarın etkisini belgelemek için korunur. Yeni N35, bozulma adına göre dallanma ve erken çıkış yok. Bu karar [önceki önerinin](lion_next_tests_20261226.md) 4. bölümündeki deney sırasını ve geçiş ölçütlerindeki 5/35 referansını günceller. [8 Kasım’daki tek çizelge kararını](lion_guidance_uniform_horizon_results_20261108.md) da sürdürür. XYZ çalışmasının protokolü değişmedi.

@@ -1,5 +1,7 @@
 # LION’da hangi yöntemler iki veri kümesine taşındı?
 
+**[Run/Inference] 27 Aralık 2026 · [Geliştirme testi ve seçim](lion_kaggle_results_20261227.md)** · Tek çizelgeli N5 ve N8 kontrolleri tamamlandı. Farklı bütçeli N8 proksimal PM ile N5 son karar arasında dört olumlu fark var. Ortak hız iddiasını destekleyen kontrol iki tarafta da N8 ve PM kullanıyor.
+
 **[User report/Code] Güncelleme** · [Sabit adım kararı ve yeniden sayım](lion_uniform_20261226.md) ile [r2 protokolü](lion_paper_protocol_20261226.md) bu metindeki deney önerilerinin yerini aldı. Background 15 tür içinde kalır. Yeni özel 5/35 ve 8/35, geniş zaman, yoğun N35 ve erken çıkış denemeleri yok. Ana sınama beşer, ikinci sınama sekizer adım. Aşağıdaki eski bulgular ve değerlendirme gerekçeleri tarihsel olarak saklandı.
 
 26 Aralık 2026 · [Ana makale incelemesi](lion_paper_20261226.md) · [72 satırlık yeni eşli sayım](evidence/lion_paper_20261226/coverage.csv) · [Yeniden üretim](evidence/lion_paper_20261226/README.md) · [Önceki geliştirme protokolü](lion_paper_protocol_20261226.md)

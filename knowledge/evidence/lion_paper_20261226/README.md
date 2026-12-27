@@ -105,3 +105,11 @@ uvx --offline ruff check --select F scripts/recount_lion_paper.py scripts/run_li
 ```
 
 [Run] 134 test ve 59 alt test geçti. Önceki Git dışı yeniden kodlama önbelleği denetimi yine atlandı. Sahte CPU bileşenleri ile N5 ve N8 zamanları, ara okumalar, RNG ve terminal eşliği, yerel ve stil türevleri, üç zaman tekrarı, başlık ve çağrı sayıları denetlendi. Gerçek CUDA eşliği açık.
+
+## 27 Aralık 2026 · [Kaggle geliştirme sonuçları](../../lion_kaggle_results_20261227.md)
+
+[Run] [Tam teslimin özeti](t4_20261227/archives.json), [yeniden sayım özetleri](t4_20261227/report.json) ve [çalıştırma günlüğü](../../lion_kaggle_20261226.md). `t4_20261227/` altındaki CSV'ler iki T4 geliştirme panellerine ait. Bu dizinin üstündeki aynı adlı tablolar tarihsel arşivden. Eşit N8 kontrolünde PM eksi dört son FPS, `effects.csv` ile `readouts.csv` içinde aynı gözlemleri kullanır. Raporun son bölümündeki komutlarla özel ham veriden on tabloyu tekrar üret. Grafik için ham veriye ihtiyaç yok.
+
+```sh
+MPLBACKEND=Agg python knowledge/evidence/lion_paper_20261226/t4_20261227/figure.py
+```

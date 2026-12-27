@@ -1,21 +1,26 @@
+## 27 Aralık 2026 · [LION'da eşit bütçeyle hız](lion_kaggle_results_20261227.md)
+
+- [x] B1 ve B16'da şekil güncellemesi, stil türevi ve yerel geri yayılım farklarını ayır. N8'de ilk ikisi toplam sürenin %2'sinden azını açıklıyor. Sabit adım da hızlı.
+- [ ] Eğitimle örtüşmeyen bağımsız nesnelerde N8 proksimal PM, gradyanlı PM'ye göre iki kümede de B1 %15 ve doğruluk alt sınırı >−0,30 puan koşulunu sağlıyor mu? Sabit adım, dört son FPS ve N5 son karar kontrollerini koru. DGCNN'de PM'nin dört son FPS'ye üstünlüğü henüz kanıtlanmadı. Yeni çalışma başlatılmadı.
+
 ## 26 Aralık 2026 · [Kaggle üzerinde LION deneyi](lion_kaggle_20261226.md)
 
 - [x] Şiddet 5 ve temiz eğitim panelleri, LION, Point-MAE ve DGCNN kimliklerini özel Kaggle girdisinden doğrula. İki T4'lük çevrimdışı işi gönder.
 - [x] Kısa GPU kontrolü, iki kartta yerel operatörler, B1/B16 ısınma ve eşzamanlı çalışma doğrulandı.
-- [ ] Mevcut `lion-t4-uniform-20261226/1` işini izle. Teslimden sonra `scripts/check_lion_kaggle.py` ile 672 bloğu denetle ve r2 karşılaştırmalarını ayrı raporla.
+- [x] `lion-t4-uniform-20261226/1` kapandı. 672/672 blok, iki sayım ve yerel ZIP kopyaları [doğrulandı](lion_kaggle_results_20261227.md).
 
 ## 26 Aralık 2026 · [LION test sırası için ek kararlar](lion_next_tests_20261226.md)
 
 - [x] 31 Ekimdeki 8/35’i ve tek proksimal N8’i aynı 140 kimlikte aynı özgün referansla karşılaştır. PM ve dört tekil sınıfta kaybedilenleri kaynak, GSD ve eşli spektral kontrol ile say.
 - [x] [Sabit adım kararı](lion_uniform_20261226.md) uyarınca Background dahil 15 türü tek N5 referansıyla yeniden say. 5/35, geniş N8, N35 ve erken çıkış önerileri etkin listeden çıkarıldı.
 - [x] Beş ve sekiz adımda gradyanlı ve proksimal PM, son karar ve stil türevi kapalı kontrolü paketle. [İkinci ön kayıt](lion_paper_protocol_20261226.md) hazır. [A100 isteği](evidence/lion_paper_20261226/uniform_allocation.json) reddedildi.
-- [ ] Uygun kapasitede güncel ücret, sahiplik, yeni oturum, boş hedef ve r2 özetlerini denetle. İki geliştirme panelinde (80 + 80, 0/1/2) beşer adımda PM eksi son ve proksimal eksi gradyan ile etkileşimlerini ölç. Aynı analizi sekizer adımda tekrarla.
+- [x] Kaggle üzerinde iki geliştirme panelinde (80 + 80, 0/1/2) N5 ve N8 eşli PM, güncelleme ve etkileşim ölçüldü. N5 ortak eşik geçilmedi.
 
 ## 26 Aralık 2026 · [LION makalesi ve 3DD-TTA kontrolleri](lion_paper_20261226.md)
 
 - [x] Geçmiş tek ve çoklu okumaları, logit ortalamasını, Eylül ve Ekim 5/35 kontrollerini, GSD katkı deneylerini ve terminal pilotunun olumsuz sonuçlarını [ayrı say](evidence/lion_paper_20261226/README.md).
 - [x] Eski maskelerde sabit ve proksimal adımın farkını ölç. Aynı son buluttan dört FPS oyu ile üç ara okuma ve son karardan oluşan PM’yi 16 nesnede iki başlıkta karşılaştır. Kararlar ters yönlü.
-- [ ] Point-MAE ve DGCNN’de N8 PM − dört son FPS, proksimal − sabit adım, düzeltmesiz ve stil karşılaştırmaları. B1 ve B16 için Point-MAE’de ayrı süre, bellek ve tekrar. 15 tür ve temiz ayrı. Geçmiş 5/35 tam Scan Point-MAE boşluğu tarihsel sınırlılık olarak kalır. Testi ayar seçimine açma.
+- [x] N8 PM ve dört son FPS, sabit adım, düzeltmesiz ve stil kontrolleri, Point-MAE B1/B16 süre ve bellek ölçüldü. Temiz ve 15 tür ayrı. Eski 5/35 tam Scan Point-MAE boşluğu tarihsel sınırlılık olarak kalır.
 
 ## 26 Aralık 2026 · [ShapeNet'i üçüncü veri kümesi olarak eklemek](shapenet_integration_20261226.md)
 

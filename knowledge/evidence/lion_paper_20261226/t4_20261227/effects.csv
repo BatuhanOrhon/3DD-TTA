@@ -1,0 +1,209 @@
+panel,group,effect,delta_pp,lo,hi,repair,harm,seed_pp,seed_sd
+modelnet40_c/pointmae,all15,N5 prox.PM-grad.end,0.138889,-0.5,0.750694,77,72,0.250000|-0.166667|0.333333,0.267879
+modelnet40_c/pointmae,all15,N5 prox.end-grad.end,-0.472222,-1.222222,0.277778,92,109,-0.416667|-0.916667|-0.083333,0.419435
+modelnet40_c/pointmae,all15,N5 prox.PM-grad.PM,-0.638889,-1.222222,-0.083333,45,68,-0.916667|-1.000000|0.000000,0.554861
+modelnet40_c/pointmae,all15,N5 guidance main,-0.555556,-1.125,-0.027778,,,-0.666667|-0.958333|-0.041667,0.468325
+modelnet40_c/pointmae,all15,N5 PM main,0.694444,0.180556,1.236111,,,0.916667|0.791667|0.375000,0.283619
+modelnet40_c/pointmae,all15,N5 interaction,-0.166667,-0.944444,0.583333,,,-0.500000|-0.083333|0.083333,0.300463
+modelnet40_c/pointmae,all15,N8 prox.PM-grad.end,1.611111,0.916667,2.305556,110,52,1.750000|1.500000|1.583333,0.127294
+modelnet40_c/pointmae,all15,N8 prox.end-grad.end,-0.25,-0.916667,0.388889,84,93,0.250000|0.000000|-1.000000,0.661438
+modelnet40_c/pointmae,all15,N8 prox.PM-grad.PM,0.305556,-0.25,0.861111,56,45,-0.250000|0.333333|0.833333,0.542201
+modelnet40_c/pointmae,all15,N8 guidance main,0.027778,-0.444444,0.5,,,0.000000|0.166667|-0.083333,0.127294
+modelnet40_c/pointmae,all15,N8 PM main,1.583333,0.986111,2.194444,,,1.750000|1.333333|1.666667,0.220479
+modelnet40_c/pointmae,all15,N8 interaction,0.555556,-0.166667,1.278472,,,-0.500000|0.333333|1.833333,1.182433
+modelnet40_c/pointmae,all15,N8 prox.PM-prox.FPS4,1.555556,0.694444,2.472222,94,38,1.083333|1.416667|2.166667,0.554861
+modelnet40_c/pointmae,all15,N8 cheap-fixed end,0.0,-0.805556,0.833333,87,87,0.083333|0.333333|-0.416667,0.381881
+modelnet40_c/pointmae,all15,N8 cheap-fixed PM,0.0,-0.5,0.472222,40,40,-0.250000|-0.083333|0.333333,0.300463
+modelnet40_c/pointmae,all15,N8 cheap-unguided end,0.333333,-0.638889,1.333333,134,122,0.000000|0.500000|0.500000,0.288675
+modelnet40_c/pointmae,all15,N8 cheap-unguided PM,0.638889,-0.222222,1.527778,96,73,0.416667|0.333333|1.166667,0.458964
+modelnet40_c/pointmae,all15,N8 cheap-local_only end,-0.527778,-1.25,0.222222,82,101,-0.500000|-0.083333|-1.000000,0.458964
+modelnet40_c/pointmae,all15,N8 cheap-local_only PM,0.027778,-0.555556,0.583333,50,49,-0.333333|0.333333|0.083333,0.336788
+modelnet40_c/pointmae,all15,N8 local_only-style_frozen end,-0.083333,-0.194444,0.0,0,3,-0.166667|-0.083333|0.000000,0.083333
+modelnet40_c/pointmae,all15,N8 local_only-style_frozen PM,0.055556,0.0,0.138889,2,0,0.166667|0.000000|0.000000,0.096225
+modelnet40_c/pointmae,all15,N8 style_frozen-full end,0.388889,-0.166667,0.944444,68,54,1.000000|0.250000|-0.083333,0.554861
+modelnet40_c/pointmae,all15,N8 style_frozen-full PM,0.222222,-0.083333,0.527778,29,21,-0.083333|0.000000|0.750000,0.458964
+modelnet40_c/pointmae,all15,N8 full-gradient end,-0.027778,-0.138889,0.055556,1,2,-0.083333|-0.083333|0.083333,0.096225
+modelnet40_c/pointmae,all15,N8 full-gradient PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+modelnet40_c/pointmae,all15,N8 prox.PM-N5 grad.end,3.083333,2.0,4.194444,177,66,3.083333|2.666667|3.500000,0.416667
+modelnet40_c/pointmae,clean,N5 prox.PM-grad.end,0.833333,-0.833333,2.5,3,1,3.750000|0.000000|-1.250000,2.602082
+modelnet40_c/pointmae,clean,N5 prox.end-grad.end,0.416667,-2.083333,2.916667,3,2,2.500000|0.000000|-1.250000,1.909407
+modelnet40_c/pointmae,clean,N5 prox.PM-grad.PM,1.666667,0.0,3.75,5,1,2.500000|2.500000|0.000000,1.443376
+modelnet40_c/pointmae,clean,N5 guidance main,1.041667,-0.625,2.916667,,,2.500000|1.250000|-0.625000,1.572882
+modelnet40_c/pointmae,clean,N5 PM main,-0.208333,-1.458333,0.833333,,,1.250000|-1.250000|-0.625000,1.301041
+modelnet40_c/pointmae,clean,N5 interaction,1.25,-1.25,4.166667,,,0.000000|2.500000|1.250000,1.25
+modelnet40_c/pointmae,clean,N8 prox.PM-grad.end,-0.833333,-2.083333,0.0,1,3,-1.250000|-2.500000|1.250000,1.909407
+modelnet40_c/pointmae,clean,N8 prox.end-grad.end,-1.25,-3.333333,0.416667,2,5,-3.750000|-1.250000|1.250000,2.5
+modelnet40_c/pointmae,clean,N8 prox.PM-grad.PM,-0.833333,-2.083333,0.0,0,2,-1.250000|-1.250000|0.000000,0.721688
+modelnet40_c/pointmae,clean,N8 guidance main,-1.041667,-2.291667,0.0,,,-2.500000|-1.250000|0.625000,1.572882
+modelnet40_c/pointmae,clean,N8 PM main,0.208333,-0.625,1.25,,,1.250000|-1.250000|0.625000,1.301041
+modelnet40_c/pointmae,clean,N8 interaction,0.416667,-1.25,2.083333,,,2.500000|0.000000|-1.250000,1.909407
+modelnet40_c/pointmae,clean,N8 prox.PM-prox.FPS4,0.0,-1.666667,1.666667,2,2,1.250000|-1.250000|0.000000,1.25
+modelnet40_c/pointmae,clean,N8 cheap-fixed end,-0.416667,-2.5,2.083333,2,3,-1.250000|0.000000|0.000000,0.721688
+modelnet40_c/pointmae,clean,N8 cheap-fixed PM,-0.416667,-2.083333,0.833333,1,2,0.000000|-1.250000|0.000000,0.721688
+modelnet40_c/pointmae,clean,N8 cheap-unguided end,1.25,-0.416667,3.333333,4,1,0.000000|2.500000|1.250000,1.25
+modelnet40_c/pointmae,clean,N8 cheap-unguided PM,0.416667,-0.833333,2.083333,2,1,2.500000|-1.250000|0.000000,1.909407
+modelnet40_c/pointmae,clean,N8 cheap-local_only end,-1.25,-3.333333,0.416667,2,5,-3.750000|0.000000|0.000000,2.165064
+modelnet40_c/pointmae,clean,N8 cheap-local_only PM,0.0,-1.25,1.25,1,1,1.250000|-1.250000|0.000000,1.25
+modelnet40_c/pointmae,clean,N8 local_only-style_frozen end,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+modelnet40_c/pointmae,clean,N8 local_only-style_frozen PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+modelnet40_c/pointmae,clean,N8 style_frozen-full end,0.416667,0.0,1.25,1,0,0.000000|0.000000|1.250000,0.721688
+modelnet40_c/pointmae,clean,N8 style_frozen-full PM,-0.833333,-2.5,0.833333,1,3,-2.500000|0.000000|0.000000,1.443376
+modelnet40_c/pointmae,clean,N8 full-gradient end,-0.416667,-1.25,0.0,0,1,0.000000|-1.250000|0.000000,0.721688
+modelnet40_c/pointmae,clean,N8 full-gradient PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+modelnet40_c/pointmae,clean,N8 prox.PM-N5 grad.end,0.833333,-1.25,3.333333,4,2,2.500000|0.000000|0.000000,1.443376
+modelnet40_c/dgcnn,all15,N5 prox.PM-grad.end,1.166667,0.333333,2.0,144,102,0.500000|2.166667|0.833333,0.881917
+modelnet40_c/dgcnn,all15,N5 prox.end-grad.end,-0.25,-1.194444,0.638889,143,152,-0.583333|0.250000|-0.416667,0.440959
+modelnet40_c/dgcnn,all15,N5 prox.PM-grad.PM,-0.138889,-0.777778,0.5,87,92,-0.666667|0.000000|0.250000,0.473853
+modelnet40_c/dgcnn,all15,N5 guidance main,-0.194444,-0.805556,0.388889,,,-0.625000|0.125000|-0.083333,0.387149
+modelnet40_c/dgcnn,all15,N5 PM main,1.361111,0.763889,1.986111,,,1.125000|2.041667|0.916667,0.598513
+modelnet40_c/dgcnn,all15,N5 interaction,0.111111,-0.916667,1.166667,,,-0.083333|-0.250000|0.666667,0.488289
+modelnet40_c/dgcnn,all15,N8 prox.PM-grad.end,0.583333,-0.527778,1.611111,125,104,1.416667|0.583333|-0.250000,0.833333
+modelnet40_c/dgcnn,all15,N8 prox.end-grad.end,0.138889,-0.888889,1.166667,134,129,1.083333|-0.250000|-0.416667,0.822147
+modelnet40_c/dgcnn,all15,N8 prox.PM-grad.PM,0.083333,-0.555556,0.694444,75,72,0.666667|0.083333|-0.500000,0.583333
+modelnet40_c/dgcnn,all15,N8 guidance main,0.111111,-0.569444,0.805556,,,0.875000|-0.083333|-0.458333,0.687605
+modelnet40_c/dgcnn,all15,N8 PM main,0.472222,-0.402778,1.347222,,,0.541667|0.666667|0.208333,0.236927
+modelnet40_c/dgcnn,all15,N8 interaction,-0.055556,-1.027778,0.944444,,,-0.416667|0.333333|-0.083333,0.375771
+modelnet40_c/dgcnn,all15,N8 prox.PM-prox.FPS4,-0.138889,-1.027778,0.75,90,95,-0.083333|0.333333|-0.666667,0.502309
+modelnet40_c/dgcnn,all15,N8 cheap-fixed end,0.111111,-0.805556,1.05625,124,120,0.750000|-1.083333|0.666667,1.035258
+modelnet40_c/dgcnn,all15,N8 cheap-fixed PM,0.138889,-0.472222,0.722222,77,72,0.166667|-0.166667|0.416667,0.292657
+modelnet40_c/dgcnn,all15,N8 cheap-unguided end,1.666667,0.472222,2.833333,189,129,0.833333|1.750000|2.416667,0.794949
+modelnet40_c/dgcnn,all15,N8 cheap-unguided PM,1.194444,0.444444,1.916667,110,67,0.416667|1.666667|1.500000,0.678711
+modelnet40_c/dgcnn,all15,N8 cheap-local_only end,0.444444,-0.5,1.361806,139,123,0.166667|0.083333|1.083333,0.554861
+modelnet40_c/dgcnn,all15,N8 cheap-local_only PM,0.361111,-0.333333,1.027778,87,74,0.666667|0.750000|-0.333333,0.602848
+modelnet40_c/dgcnn,all15,N8 local_only-style_frozen end,0.166667,0.027778,0.333333,7,1,0.166667|0.333333|0.000000,0.166667
+modelnet40_c/dgcnn,all15,N8 local_only-style_frozen PM,0.111111,0.027778,0.222222,4,0,0.166667|0.166667|0.000000,0.096225
+modelnet40_c/dgcnn,all15,N8 style_frozen-full end,-0.5,-1.305556,0.277778,100,118,0.500000|-0.500000|-1.500000,1.0
+modelnet40_c/dgcnn,all15,N8 style_frozen-full PM,-0.388889,-0.916667,0.138889,51,65,-0.250000|-0.750000|-0.166667,0.315495
+modelnet40_c/dgcnn,all15,N8 full-gradient end,0.027778,-0.138889,0.222222,5,4,0.250000|-0.166667|0.000000,0.209718
+modelnet40_c/dgcnn,all15,N8 full-gradient PM,0.0,-0.166667,0.138889,3,3,0.083333|-0.083333|0.000000,0.083333
+modelnet40_c/dgcnn,all15,N8 prox.PM-N5 grad.end,1.638889,0.055556,3.222222,206,147,1.750000|1.833333|1.333333,0.267879
+modelnet40_c/dgcnn,clean,N5 prox.PM-grad.end,0.833333,-2.083333,3.75,6,4,1.250000|0.000000|1.250000,0.721688
+modelnet40_c/dgcnn,clean,N5 prox.end-grad.end,2.083333,-1.25,5.833333,10,5,0.000000|1.250000|5.000000,2.602082
+modelnet40_c/dgcnn,clean,N5 prox.PM-grad.PM,1.25,-0.833333,3.333333,6,3,3.750000|1.250000|-1.250000,2.5
+modelnet40_c/dgcnn,clean,N5 guidance main,1.666667,-0.416667,3.75,,,1.875000|1.250000|1.875000,0.360844
+modelnet40_c/dgcnn,clean,N5 PM main,-0.833333,-2.916667,1.25,,,-0.625000|-1.250000|-0.625000,0.360844
+modelnet40_c/dgcnn,clean,N5 interaction,-0.833333,-5.0,3.333333,,,3.750000|0.000000|-6.250000,5.051815
+modelnet40_c/dgcnn,clean,N8 prox.PM-grad.end,0.833333,-2.5,4.166667,9,7,1.250000|-1.250000|2.500000,1.909407
+modelnet40_c/dgcnn,clean,N8 prox.end-grad.end,1.666667,-2.5,6.25,14,10,5.000000|-3.750000|3.750000,4.732424
+modelnet40_c/dgcnn,clean,N8 prox.PM-grad.PM,1.666667,0.0,3.75,6,2,1.250000|1.250000|2.500000,0.721688
+modelnet40_c/dgcnn,clean,N8 guidance main,1.666667,-0.833333,4.375,,,3.125000|-1.250000|3.125000,2.525907
+modelnet40_c/dgcnn,clean,N8 PM main,-0.833333,-4.375,2.296875,,,-1.875000|0.000000|-0.625000,0.954703
+modelnet40_c/dgcnn,clean,N8 interaction,0.0,-4.583333,4.583333,,,-3.750000|5.000000|-1.250000,4.506939
+modelnet40_c/dgcnn,clean,N8 prox.PM-prox.FPS4,-1.25,-4.583333,1.260417,5,8,-3.750000|0.000000|0.000000,2.165064
+modelnet40_c/dgcnn,clean,N8 cheap-fixed end,2.916667,-1.25,7.5,13,6,5.000000|0.000000|3.750000,2.602082
+modelnet40_c/dgcnn,clean,N8 cheap-fixed PM,1.25,-1.666667,3.75,6,3,1.250000|2.500000|0.000000,1.25
+modelnet40_c/dgcnn,clean,N8 cheap-unguided end,6.25,1.25,11.666667,22,7,11.250000|1.250000|6.250000,5.0
+modelnet40_c/dgcnn,clean,N8 cheap-unguided PM,4.166667,0.416667,8.333333,13,3,2.500000|6.250000|3.750000,1.909407
+modelnet40_c/dgcnn,clean,N8 cheap-local_only end,0.416667,-4.166667,5.416667,13,12,3.750000|-3.750000|1.250000,3.818813
+modelnet40_c/dgcnn,clean,N8 cheap-local_only PM,2.083333,-0.416667,4.583333,7,2,2.500000|0.000000|3.750000,1.909407
+modelnet40_c/dgcnn,clean,N8 local_only-style_frozen end,-0.416667,-1.25,0.0,0,1,0.000000|-1.250000|0.000000,0.721688
+modelnet40_c/dgcnn,clean,N8 local_only-style_frozen PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+modelnet40_c/dgcnn,clean,N8 style_frozen-full end,1.666667,-1.25,4.583333,9,5,1.250000|1.250000|2.500000,0.721688
+modelnet40_c/dgcnn,clean,N8 style_frozen-full PM,-0.416667,-2.5,1.25,2,3,-1.250000|1.250000|-1.250000,1.443376
+modelnet40_c/dgcnn,clean,N8 full-gradient end,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+modelnet40_c/dgcnn,clean,N8 full-gradient PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+modelnet40_c/dgcnn,clean,N8 prox.PM-N5 grad.end,0.0,-4.583333,4.166667,9,9,-1.250000|0.000000|1.250000,1.25
+scanobjectnn_c/pointmae,all15,N5 prox.PM-grad.end,1.444444,0.666667,2.333333,75,23,1.750000|1.083333|1.500000,0.336788
+scanobjectnn_c/pointmae,all15,N5 prox.end-grad.end,1.416667,0.694444,2.222222,87,36,1.416667|1.416667|1.416667,0.0
+scanobjectnn_c/pointmae,all15,N5 prox.PM-grad.PM,0.694444,0.111111,1.305556,46,21,1.000000|0.333333|0.750000,0.336788
+scanobjectnn_c/pointmae,all15,N5 guidance main,1.055556,0.444444,1.736111,,,1.208333|0.875000|1.083333,0.168394
+scanobjectnn_c/pointmae,all15,N5 PM main,0.388889,0.0,0.805556,,,0.541667|0.208333|0.416667,0.168394
+scanobjectnn_c/pointmae,all15,N5 interaction,-0.722222,-1.25,-0.222222,,,-0.416667|-1.083333|-0.666667,0.336788
+scanobjectnn_c/pointmae,all15,N8 prox.PM-grad.end,1.388889,0.527778,2.277778,91,41,1.250000|2.083333|0.833333,0.636469
+scanobjectnn_c/pointmae,all15,N8 prox.end-grad.end,0.083333,-0.5,0.611111,58,55,-0.250000|0.500000|0.000000,0.381881
+scanobjectnn_c/pointmae,all15,N8 prox.PM-grad.PM,0.472222,-0.111111,1.055556,40,23,0.250000|0.750000|0.416667,0.254588
+scanobjectnn_c/pointmae,all15,N8 guidance main,0.277778,-0.208333,0.750347,,,0.000000|0.625000|0.208333,0.318234
+scanobjectnn_c/pointmae,all15,N8 PM main,1.111111,0.263889,2.069444,,,1.250000|1.458333|0.625000,0.43368
+scanobjectnn_c/pointmae,all15,N8 interaction,0.388889,-0.195139,1.0,,,0.500000|0.250000|0.416667,0.127294
+scanobjectnn_c/pointmae,all15,N8 prox.PM-prox.FPS4,1.138889,0.25,2.111111,82,41,1.333333|1.416667|0.666667,0.411074
+scanobjectnn_c/pointmae,all15,N8 cheap-fixed end,-0.0,-0.583333,0.583333,43,43,-0.333333|0.333333|0.000000,0.333333
+scanobjectnn_c/pointmae,all15,N8 cheap-fixed PM,0.166667,-0.166667,0.527778,25,19,0.416667|0.166667|-0.083333,0.25
+scanobjectnn_c/pointmae,all15,N8 cheap-unguided end,3.361111,1.777778,4.972222,195,74,3.000000|3.333333|3.750000,0.375771
+scanobjectnn_c/pointmae,all15,N8 cheap-unguided PM,2.388889,1.305556,3.527778,125,39,3.000000|2.083333|2.083333,0.529238
+scanobjectnn_c/pointmae,all15,N8 cheap-local_only end,0.277778,-0.333333,0.861111,61,51,0.166667|0.750000|-0.083333,0.427633
+scanobjectnn_c/pointmae,all15,N8 cheap-local_only PM,0.305556,-0.111111,0.777778,36,25,0.416667|0.250000|0.250000,0.096225
+scanobjectnn_c/pointmae,all15,N8 local_only-style_frozen end,-0.027778,-0.138889,0.083333,2,3,-0.250000|0.083333|0.083333,0.19245
+scanobjectnn_c/pointmae,all15,N8 local_only-style_frozen PM,0.027778,0.0,0.083333,1,0,0.000000|0.000000|0.083333,0.048113
+scanobjectnn_c/pointmae,all15,N8 style_frozen-full end,-0.194444,-0.722222,0.305556,32,39,-0.166667|-0.333333|-0.083333,0.127294
+scanobjectnn_c/pointmae,all15,N8 style_frozen-full PM,0.138889,-0.194444,0.472222,21,16,-0.166667|0.500000|0.083333,0.336788
+scanobjectnn_c/pointmae,all15,N8 full-gradient end,0.027778,0.0,0.083333,1,0,0.000000|0.000000|0.083333,0.048113
+scanobjectnn_c/pointmae,all15,N8 full-gradient PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/pointmae,all15,N8 prox.PM-N5 grad.end,2.638889,1.222222,4.222222,153,58,2.666667|3.166667|2.083333,0.542201
+scanobjectnn_c/pointmae,clean,N5 prox.PM-grad.end,2.083333,0.0,4.166667,6,1,2.500000|3.750000|0.000000,1.909407
+scanobjectnn_c/pointmae,clean,N5 prox.end-grad.end,0.416667,-1.666667,2.5,4,3,0.000000|2.500000|-1.250000,1.909407
+scanobjectnn_c/pointmae,clean,N5 prox.PM-grad.PM,1.25,-0.416667,2.916667,4,1,1.250000|1.250000|1.250000,0.0
+scanobjectnn_c/pointmae,clean,N5 guidance main,0.833333,-0.625,2.5,,,0.625000|1.875000|0.000000,0.954703
+scanobjectnn_c/pointmae,clean,N5 PM main,1.25,0.0,2.5,,,1.875000|1.875000|0.000000,1.082532
+scanobjectnn_c/pointmae,clean,N5 interaction,0.833333,-1.666667,3.333333,,,1.250000|-1.250000|2.500000,1.909407
+scanobjectnn_c/pointmae,clean,N8 prox.PM-grad.end,1.25,-1.25,4.166667,5,2,0.000000|2.500000|1.250000,1.25
+scanobjectnn_c/pointmae,clean,N8 prox.end-grad.end,2.083333,0.0,4.583333,7,2,-2.500000|6.250000|2.500000,4.389856
+scanobjectnn_c/pointmae,clean,N8 prox.PM-grad.PM,1.25,0.0,3.333333,3,0,1.250000|1.250000|1.250000,0.0
+scanobjectnn_c/pointmae,clean,N8 guidance main,1.666667,0.0,3.75,,,-0.625000|3.750000|1.875000,2.194928
+scanobjectnn_c/pointmae,clean,N8 PM main,-0.416667,-1.666667,0.833333,,,0.625000|-1.250000|-0.625000,0.954703
+scanobjectnn_c/pointmae,clean,N8 interaction,-0.833333,-2.916667,1.25,,,3.750000|-5.000000|-1.250000,4.389856
+scanobjectnn_c/pointmae,clean,N8 prox.PM-prox.FPS4,-0.416667,-2.916667,1.666667,2,3,0.000000|-1.250000|0.000000,0.721688
+scanobjectnn_c/pointmae,clean,N8 cheap-fixed end,0.833333,0.0,2.5,4,2,-1.250000|3.750000|0.000000,2.602082
+scanobjectnn_c/pointmae,clean,N8 cheap-fixed PM,0.416667,-1.25,2.5,2,1,1.250000|0.000000|0.000000,0.721688
+scanobjectnn_c/pointmae,clean,N8 cheap-unguided end,5.416667,1.25,10.0,15,2,0.000000|8.750000|7.500000,4.732424
+scanobjectnn_c/pointmae,clean,N8 cheap-unguided PM,4.166667,1.25,7.916667,10,0,1.250000|6.250000|5.000000,2.602082
+scanobjectnn_c/pointmae,clean,N8 cheap-local_only end,1.666667,-0.416667,4.166667,5,1,-1.250000|3.750000|2.500000,2.602082
+scanobjectnn_c/pointmae,clean,N8 cheap-local_only PM,0.833333,0.0,2.083333,2,0,0.000000|1.250000|1.250000,0.721688
+scanobjectnn_c/pointmae,clean,N8 local_only-style_frozen end,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/pointmae,clean,N8 local_only-style_frozen PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/pointmae,clean,N8 style_frozen-full end,0.416667,-1.25,2.5,3,2,-1.250000|2.500000|0.000000,1.909407
+scanobjectnn_c/pointmae,clean,N8 style_frozen-full PM,0.416667,0.0,1.25,1,0,1.250000|0.000000|0.000000,0.721688
+scanobjectnn_c/pointmae,clean,N8 full-gradient end,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/pointmae,clean,N8 full-gradient PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/pointmae,clean,N8 prox.PM-N5 grad.end,0.416667,-2.5,2.916667,5,4,0.000000|1.250000|0.000000,0.721688
+scanobjectnn_c/dgcnn,all15,N5 prox.PM-grad.end,1.388889,0.388889,2.472222,157,107,0.416667|1.583333|2.166667,0.891056
+scanobjectnn_c/dgcnn,all15,N5 prox.end-grad.end,0.611111,-0.444444,1.722222,169,147,0.416667|0.416667|1.000000,0.336788
+scanobjectnn_c/dgcnn,all15,N5 prox.PM-grad.PM,0.194444,-0.638889,1.083333,95,88,-0.083333|0.750000|-0.083333,0.481125
+scanobjectnn_c/dgcnn,all15,N5 guidance main,0.402778,-0.430556,1.319444,,,0.166667|0.583333|0.458333,0.213817
+scanobjectnn_c/dgcnn,all15,N5 PM main,0.986111,0.375,1.638889,,,0.250000|1.000000|1.708333,0.729266
+scanobjectnn_c/dgcnn,all15,N5 interaction,-0.416667,-1.277778,0.472222,,,-0.500000|0.333333|-1.083333,0.712
+scanobjectnn_c/dgcnn,all15,N8 prox.PM-grad.end,1.111111,0.138889,2.138889,150,110,1.750000|0.583333|1.000000,0.591217
+scanobjectnn_c/dgcnn,all15,N8 prox.end-grad.end,0.138889,-0.861111,1.166667,162,157,0.583333|-0.333333|0.166667,0.458964
+scanobjectnn_c/dgcnn,all15,N8 prox.PM-grad.PM,0.111111,-0.611111,0.861111,93,89,0.333333|-0.083333|0.083333,0.209718
+scanobjectnn_c/dgcnn,all15,N8 guidance main,0.125,-0.583333,0.847569,,,0.458333|-0.208333|0.125000,0.333333
+scanobjectnn_c/dgcnn,all15,N8 PM main,0.986111,0.208333,1.777778,,,1.291667|0.791667|0.875000,0.267879
+scanobjectnn_c/dgcnn,all15,N8 interaction,-0.027778,-1.111111,1.055556,,,-0.250000|0.250000|-0.083333,0.254588
+scanobjectnn_c/dgcnn,all15,N8 prox.PM-prox.FPS4,0.5,-0.611111,1.666667,109,91,0.583333|0.416667|0.500000,0.083333
+scanobjectnn_c/dgcnn,all15,N8 cheap-fixed end,0.444444,-0.472222,1.361111,166,150,1.500000|0.166667|-0.333333,0.947707
+scanobjectnn_c/dgcnn,all15,N8 cheap-fixed PM,0.222222,-0.388889,0.861111,85,77,0.000000|0.166667|0.500000,0.254588
+scanobjectnn_c/dgcnn,all15,N8 cheap-unguided end,2.694444,1.333333,4.138889,246,149,4.166667|2.333333|1.583333,1.328986
+scanobjectnn_c/dgcnn,all15,N8 cheap-unguided PM,1.25,0.25,2.333333,144,99,1.750000|1.416667|0.583333,0.600925
+scanobjectnn_c/dgcnn,all15,N8 cheap-local_only end,0.277778,-0.777778,1.277778,163,153,0.916667|-0.250000|0.166667,0.591217
+scanobjectnn_c/dgcnn,all15,N8 cheap-local_only PM,0.111111,-0.583333,0.805556,88,84,1.166667|0.083333|-0.916667,1.041944
+scanobjectnn_c/dgcnn,all15,N8 local_only-style_frozen end,0.111111,-0.083333,0.305556,9,5,0.083333|0.250000|0.000000,0.127294
+scanobjectnn_c/dgcnn,all15,N8 local_only-style_frozen PM,-0.027778,-0.166667,0.111111,4,5,0.083333|-0.250000|0.083333,0.19245
+scanobjectnn_c/dgcnn,all15,N8 style_frozen-full end,-0.222222,-1.055556,0.611111,131,139,-0.416667|-0.250000|0.000000,0.209718
+scanobjectnn_c/dgcnn,all15,N8 style_frozen-full PM,0.055556,-0.583333,0.666667,78,76,-0.833333|0.083333|0.916667,0.875331
+scanobjectnn_c/dgcnn,all15,N8 full-gradient end,-0.027778,-0.25,0.222222,9,10,0.000000|-0.083333|0.000000,0.048113
+scanobjectnn_c/dgcnn,all15,N8 full-gradient PM,-0.027778,-0.138889,0.083333,2,3,-0.083333|0.000000|0.000000,0.048113
+scanobjectnn_c/dgcnn,all15,N8 prox.PM-N5 grad.end,1.388889,0.138889,2.694444,211,161,1.250000|1.416667|1.500000,0.127294
+scanobjectnn_c/dgcnn,clean,N5 prox.PM-grad.end,5.0,2.083333,8.333333,13,1,2.500000|3.750000|8.750000,3.307189
+scanobjectnn_c/dgcnn,clean,N5 prox.end-grad.end,3.333333,0.416667,6.666667,12,4,1.250000|1.250000|7.500000,3.608439
+scanobjectnn_c/dgcnn,clean,N5 prox.PM-grad.PM,1.25,-0.833333,3.333333,6,3,0.000000|1.250000|2.500000,1.25
+scanobjectnn_c/dgcnn,clean,N5 guidance main,2.291667,0.416667,4.375,,,0.625000|1.250000|5.000000,2.366212
+scanobjectnn_c/dgcnn,clean,N5 PM main,2.708333,1.041667,4.583333,,,1.875000|2.500000|3.750000,0.954703
+scanobjectnn_c/dgcnn,clean,N5 interaction,-2.083333,-5.833333,1.25,,,-1.250000|0.000000|-5.000000,2.602082
+scanobjectnn_c/dgcnn,clean,N8 prox.PM-grad.end,1.666667,-2.083333,5.833333,13,9,1.250000|2.500000|1.250000,0.721688
+scanobjectnn_c/dgcnn,clean,N8 prox.end-grad.end,0.0,-3.75,3.75,12,12,2.500000|0.000000|-2.500000,2.5
+scanobjectnn_c/dgcnn,clean,N8 prox.PM-grad.PM,0.0,-2.916667,2.916667,4,4,0.000000|-1.250000|1.250000,1.25
+scanobjectnn_c/dgcnn,clean,N8 guidance main,0.0,-2.916667,2.916667,,,1.250000|-0.625000|-0.625000,1.082532
+scanobjectnn_c/dgcnn,clean,N8 PM main,1.666667,-0.625,4.166667,,,0.000000|3.125000|1.875000,1.572882
+scanobjectnn_c/dgcnn,clean,N8 interaction,0.0,-3.333333,3.333333,,,-2.500000|-1.250000|3.750000,3.307189
+scanobjectnn_c/dgcnn,clean,N8 prox.PM-prox.FPS4,1.25,-0.833333,3.333333,6,3,-2.500000|5.000000|1.250000,3.75
+scanobjectnn_c/dgcnn,clean,N8 cheap-fixed end,0.416667,-2.083333,3.333333,8,7,0.000000|0.000000|1.250000,0.721688
+scanobjectnn_c/dgcnn,clean,N8 cheap-fixed PM,0.0,-1.666667,1.666667,2,2,-1.250000|-1.250000|2.500000,2.165064
+scanobjectnn_c/dgcnn,clean,N8 cheap-unguided end,6.666667,2.5,11.25,20,4,3.750000|8.750000|7.500000,2.602082
+scanobjectnn_c/dgcnn,clean,N8 cheap-unguided PM,3.75,1.25,6.666667,10,1,1.250000|2.500000|7.500000,3.307189
+scanobjectnn_c/dgcnn,clean,N8 cheap-local_only end,0.416667,-2.083333,3.333333,9,8,1.250000|-2.500000|2.500000,2.602082
+scanobjectnn_c/dgcnn,clean,N8 cheap-local_only PM,0.833333,-0.833333,2.916667,4,2,0.000000|0.000000|2.500000,1.443376
+scanobjectnn_c/dgcnn,clean,N8 local_only-style_frozen end,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/dgcnn,clean,N8 local_only-style_frozen PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/dgcnn,clean,N8 style_frozen-full end,0.0,-2.916667,2.916667,6,6,2.500000|2.500000|-5.000000,4.330127
+scanobjectnn_c/dgcnn,clean,N8 style_frozen-full PM,-0.833333,-2.916667,0.833333,2,4,0.000000|-1.250000|-1.250000,0.721688
+scanobjectnn_c/dgcnn,clean,N8 full-gradient end,-0.416667,-1.25,0.0,0,1,-1.250000|0.000000|0.000000,0.721688
+scanobjectnn_c/dgcnn,clean,N8 full-gradient PM,0.0,0.0,0.0,0,0,0.000000|0.000000|0.000000,0.0
+scanobjectnn_c/dgcnn,clean,N8 prox.PM-N5 grad.end,3.75,0.833333,7.083333,13,4,0.000000|3.750000|7.500000,3.75

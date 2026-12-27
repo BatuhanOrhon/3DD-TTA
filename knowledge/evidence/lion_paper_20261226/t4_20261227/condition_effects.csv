@@ -1,0 +1,1281 @@
+panel,condition,effect,n,delta_pp,repair,harm
+modelnet40_c/pointmae,original,N5 prox.PM-grad.end,240,0.833333,3,1
+modelnet40_c/pointmae,uniform,N5 prox.PM-grad.end,240,-1.25,7,10
+modelnet40_c/pointmae,gaussian,N5 prox.PM-grad.end,240,1.25,7,4
+modelnet40_c/pointmae,background,N5 prox.PM-grad.end,240,2.083333,6,1
+modelnet40_c/pointmae,impulse,N5 prox.PM-grad.end,240,-0.416667,4,5
+modelnet40_c/pointmae,upsampling,N5 prox.PM-grad.end,240,2.5,9,3
+modelnet40_c/pointmae,distortion_rbf,N5 prox.PM-grad.end,240,0.416667,3,2
+modelnet40_c/pointmae,distortion_rbf_inv,N5 prox.PM-grad.end,240,-0.416667,6,7
+modelnet40_c/pointmae,density,N5 prox.PM-grad.end,240,-2.083333,4,9
+modelnet40_c/pointmae,density_inc,N5 prox.PM-grad.end,240,0.416667,4,3
+modelnet40_c/pointmae,shear,N5 prox.PM-grad.end,240,-0.833333,7,9
+modelnet40_c/pointmae,rotation,N5 prox.PM-grad.end,240,-0.833333,4,6
+modelnet40_c/pointmae,cutout,N5 prox.PM-grad.end,240,0.416667,9,8
+modelnet40_c/pointmae,distortion,N5 prox.PM-grad.end,240,0.833333,6,4
+modelnet40_c/pointmae,occlusion,N5 prox.PM-grad.end,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N5 prox.PM-grad.end,240,0.0,1,1
+modelnet40_c/pointmae,original,N5 prox.end-grad.end,240,0.416667,3,2
+modelnet40_c/pointmae,uniform,N5 prox.end-grad.end,240,-4.583333,3,14
+modelnet40_c/pointmae,gaussian,N5 prox.end-grad.end,240,-1.666667,6,10
+modelnet40_c/pointmae,background,N5 prox.end-grad.end,240,1.25,6,3
+modelnet40_c/pointmae,impulse,N5 prox.end-grad.end,240,-1.25,6,9
+modelnet40_c/pointmae,upsampling,N5 prox.end-grad.end,240,1.666667,11,7
+modelnet40_c/pointmae,distortion_rbf,N5 prox.end-grad.end,240,0.416667,5,4
+modelnet40_c/pointmae,distortion_rbf_inv,N5 prox.end-grad.end,240,-0.833333,4,6
+modelnet40_c/pointmae,density,N5 prox.end-grad.end,240,-0.416667,7,8
+modelnet40_c/pointmae,density_inc,N5 prox.end-grad.end,240,-1.666667,6,10
+modelnet40_c/pointmae,shear,N5 prox.end-grad.end,240,-0.416667,10,11
+modelnet40_c/pointmae,rotation,N5 prox.end-grad.end,240,-1.25,6,9
+modelnet40_c/pointmae,cutout,N5 prox.end-grad.end,240,2.083333,14,9
+modelnet40_c/pointmae,distortion,N5 prox.end-grad.end,240,-0.416667,7,8
+modelnet40_c/pointmae,occlusion,N5 prox.end-grad.end,240,0.416667,1,0
+modelnet40_c/pointmae,lidar,N5 prox.end-grad.end,240,-0.416667,0,1
+modelnet40_c/pointmae,original,N5 prox.PM-grad.PM,240,1.666667,5,1
+modelnet40_c/pointmae,uniform,N5 prox.PM-grad.PM,240,-2.916667,3,10
+modelnet40_c/pointmae,gaussian,N5 prox.PM-grad.PM,240,-2.916667,3,10
+modelnet40_c/pointmae,background,N5 prox.PM-grad.PM,240,1.25,4,1
+modelnet40_c/pointmae,impulse,N5 prox.PM-grad.PM,240,-0.833333,3,5
+modelnet40_c/pointmae,upsampling,N5 prox.PM-grad.PM,240,0.0,4,4
+modelnet40_c/pointmae,distortion_rbf,N5 prox.PM-grad.PM,240,0.0,4,4
+modelnet40_c/pointmae,distortion_rbf_inv,N5 prox.PM-grad.PM,240,-1.25,3,6
+modelnet40_c/pointmae,density,N5 prox.PM-grad.PM,240,0.416667,5,4
+modelnet40_c/pointmae,density_inc,N5 prox.PM-grad.PM,240,-0.416667,2,3
+modelnet40_c/pointmae,shear,N5 prox.PM-grad.PM,240,0.416667,5,4
+modelnet40_c/pointmae,rotation,N5 prox.PM-grad.PM,240,-2.083333,0,5
+modelnet40_c/pointmae,cutout,N5 prox.PM-grad.PM,240,-0.833333,5,7
+modelnet40_c/pointmae,distortion,N5 prox.PM-grad.PM,240,-0.416667,3,4
+modelnet40_c/pointmae,occlusion,N5 prox.PM-grad.PM,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N5 prox.PM-grad.PM,240,0.0,1,1
+modelnet40_c/pointmae,original,N8 prox.PM-grad.end,240,-0.833333,1,3
+modelnet40_c/pointmae,uniform,N8 prox.PM-grad.end,240,3.333333,12,4
+modelnet40_c/pointmae,gaussian,N8 prox.PM-grad.end,240,3.75,11,2
+modelnet40_c/pointmae,background,N8 prox.PM-grad.end,240,2.5,10,4
+modelnet40_c/pointmae,impulse,N8 prox.PM-grad.end,240,5.0,15,3
+modelnet40_c/pointmae,upsampling,N8 prox.PM-grad.end,240,3.75,11,2
+modelnet40_c/pointmae,distortion_rbf,N8 prox.PM-grad.end,240,0.416667,6,5
+modelnet40_c/pointmae,distortion_rbf_inv,N8 prox.PM-grad.end,240,2.916667,9,2
+modelnet40_c/pointmae,density,N8 prox.PM-grad.end,240,-0.416667,4,5
+modelnet40_c/pointmae,density_inc,N8 prox.PM-grad.end,240,0.416667,4,3
+modelnet40_c/pointmae,shear,N8 prox.PM-grad.end,240,2.5,9,3
+modelnet40_c/pointmae,rotation,N8 prox.PM-grad.end,240,0.416667,7,6
+modelnet40_c/pointmae,cutout,N8 prox.PM-grad.end,240,-2.5,4,10
+modelnet40_c/pointmae,distortion,N8 prox.PM-grad.end,240,1.25,5,2
+modelnet40_c/pointmae,occlusion,N8 prox.PM-grad.end,240,-0.416667,0,1
+modelnet40_c/pointmae,lidar,N8 prox.PM-grad.end,240,1.25,3,0
+modelnet40_c/pointmae,original,N8 prox.end-grad.end,240,-1.25,2,5
+modelnet40_c/pointmae,uniform,N8 prox.end-grad.end,240,-0.833333,9,11
+modelnet40_c/pointmae,gaussian,N8 prox.end-grad.end,240,-1.666667,6,10
+modelnet40_c/pointmae,background,N8 prox.end-grad.end,240,0.0,6,6
+modelnet40_c/pointmae,impulse,N8 prox.end-grad.end,240,0.833333,9,7
+modelnet40_c/pointmae,upsampling,N8 prox.end-grad.end,240,2.083333,10,5
+modelnet40_c/pointmae,distortion_rbf,N8 prox.end-grad.end,240,-2.5,5,11
+modelnet40_c/pointmae,distortion_rbf_inv,N8 prox.end-grad.end,240,0.833333,5,3
+modelnet40_c/pointmae,density,N8 prox.end-grad.end,240,-0.416667,4,5
+modelnet40_c/pointmae,density_inc,N8 prox.end-grad.end,240,0.0,3,3
+modelnet40_c/pointmae,shear,N8 prox.end-grad.end,240,1.666667,9,5
+modelnet40_c/pointmae,rotation,N8 prox.end-grad.end,240,-1.25,6,9
+modelnet40_c/pointmae,cutout,N8 prox.end-grad.end,240,-1.666667,7,11
+modelnet40_c/pointmae,distortion,N8 prox.end-grad.end,240,-1.25,2,5
+modelnet40_c/pointmae,occlusion,N8 prox.end-grad.end,240,0.0,1,1
+modelnet40_c/pointmae,lidar,N8 prox.end-grad.end,240,0.416667,2,1
+modelnet40_c/pointmae,original,N8 prox.PM-grad.PM,240,-0.833333,0,2
+modelnet40_c/pointmae,uniform,N8 prox.PM-grad.PM,240,-2.083333,3,8
+modelnet40_c/pointmae,gaussian,N8 prox.PM-grad.PM,240,-0.416667,1,2
+modelnet40_c/pointmae,background,N8 prox.PM-grad.PM,240,1.666667,6,2
+modelnet40_c/pointmae,impulse,N8 prox.PM-grad.PM,240,0.416667,6,5
+modelnet40_c/pointmae,upsampling,N8 prox.PM-grad.PM,240,0.833333,6,4
+modelnet40_c/pointmae,distortion_rbf,N8 prox.PM-grad.PM,240,0.0,4,4
+modelnet40_c/pointmae,distortion_rbf_inv,N8 prox.PM-grad.PM,240,0.833333,4,2
+modelnet40_c/pointmae,density,N8 prox.PM-grad.PM,240,0.0,4,4
+modelnet40_c/pointmae,density_inc,N8 prox.PM-grad.PM,240,-0.416667,1,2
+modelnet40_c/pointmae,shear,N8 prox.PM-grad.PM,240,1.25,5,2
+modelnet40_c/pointmae,rotation,N8 prox.PM-grad.PM,240,0.833333,5,3
+modelnet40_c/pointmae,cutout,N8 prox.PM-grad.PM,240,-0.833333,2,4
+modelnet40_c/pointmae,distortion,N8 prox.PM-grad.PM,240,2.916667,8,1
+modelnet40_c/pointmae,occlusion,N8 prox.PM-grad.PM,240,-0.416667,0,1
+modelnet40_c/pointmae,lidar,N8 prox.PM-grad.PM,240,0.0,1,1
+modelnet40_c/pointmae,original,N8 prox.PM-prox.FPS4,240,0.0,2,2
+modelnet40_c/pointmae,uniform,N8 prox.PM-prox.FPS4,240,5.416667,16,3
+modelnet40_c/pointmae,gaussian,N8 prox.PM-prox.FPS4,240,5.416667,14,1
+modelnet40_c/pointmae,background,N8 prox.PM-prox.FPS4,240,0.416667,3,2
+modelnet40_c/pointmae,impulse,N8 prox.PM-prox.FPS4,240,4.166667,11,1
+modelnet40_c/pointmae,upsampling,N8 prox.PM-prox.FPS4,240,0.416667,5,4
+modelnet40_c/pointmae,distortion_rbf,N8 prox.PM-prox.FPS4,240,0.416667,5,4
+modelnet40_c/pointmae,distortion_rbf_inv,N8 prox.PM-prox.FPS4,240,1.25,5,2
+modelnet40_c/pointmae,density,N8 prox.PM-prox.FPS4,240,0.416667,7,6
+modelnet40_c/pointmae,density_inc,N8 prox.PM-prox.FPS4,240,1.25,5,2
+modelnet40_c/pointmae,shear,N8 prox.PM-prox.FPS4,240,-0.416667,2,3
+modelnet40_c/pointmae,rotation,N8 prox.PM-prox.FPS4,240,2.083333,7,2
+modelnet40_c/pointmae,cutout,N8 prox.PM-prox.FPS4,240,0.416667,8,7
+modelnet40_c/pointmae,distortion,N8 prox.PM-prox.FPS4,240,0.833333,3,1
+modelnet40_c/pointmae,occlusion,N8 prox.PM-prox.FPS4,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 prox.PM-prox.FPS4,240,1.25,3,0
+modelnet40_c/pointmae,original,N8 cheap-fixed end,240,-0.416667,2,3
+modelnet40_c/pointmae,uniform,N8 cheap-fixed end,240,1.666667,9,5
+modelnet40_c/pointmae,gaussian,N8 cheap-fixed end,240,0.416667,8,7
+modelnet40_c/pointmae,background,N8 cheap-fixed end,240,-0.833333,5,7
+modelnet40_c/pointmae,impulse,N8 cheap-fixed end,240,-2.916667,5,12
+modelnet40_c/pointmae,upsampling,N8 cheap-fixed end,240,-0.833333,3,5
+modelnet40_c/pointmae,distortion_rbf,N8 cheap-fixed end,240,0.833333,7,5
+modelnet40_c/pointmae,distortion_rbf_inv,N8 cheap-fixed end,240,0.833333,9,7
+modelnet40_c/pointmae,density,N8 cheap-fixed end,240,-0.416667,6,7
+modelnet40_c/pointmae,density_inc,N8 cheap-fixed end,240,0.833333,5,3
+modelnet40_c/pointmae,shear,N8 cheap-fixed end,240,-0.416667,7,8
+modelnet40_c/pointmae,rotation,N8 cheap-fixed end,240,1.666667,9,5
+modelnet40_c/pointmae,cutout,N8 cheap-fixed end,240,-0.833333,8,10
+modelnet40_c/pointmae,distortion,N8 cheap-fixed end,240,-0.416667,3,4
+modelnet40_c/pointmae,occlusion,N8 cheap-fixed end,240,0.833333,2,0
+modelnet40_c/pointmae,lidar,N8 cheap-fixed end,240,-0.416667,1,2
+modelnet40_c/pointmae,original,N8 cheap-fixed PM,240,-0.416667,1,2
+modelnet40_c/pointmae,uniform,N8 cheap-fixed PM,240,2.083333,6,1
+modelnet40_c/pointmae,gaussian,N8 cheap-fixed PM,240,0.416667,4,3
+modelnet40_c/pointmae,background,N8 cheap-fixed PM,240,0.416667,4,3
+modelnet40_c/pointmae,impulse,N8 cheap-fixed PM,240,1.25,5,2
+modelnet40_c/pointmae,upsampling,N8 cheap-fixed PM,240,0.416667,4,3
+modelnet40_c/pointmae,distortion_rbf,N8 cheap-fixed PM,240,0.833333,3,1
+modelnet40_c/pointmae,distortion_rbf_inv,N8 cheap-fixed PM,240,-0.416667,2,3
+modelnet40_c/pointmae,density,N8 cheap-fixed PM,240,-1.666667,1,5
+modelnet40_c/pointmae,density_inc,N8 cheap-fixed PM,240,-1.666667,0,4
+modelnet40_c/pointmae,shear,N8 cheap-fixed PM,240,-0.416667,1,2
+modelnet40_c/pointmae,rotation,N8 cheap-fixed PM,240,0.833333,6,4
+modelnet40_c/pointmae,cutout,N8 cheap-fixed PM,240,-1.666667,1,5
+modelnet40_c/pointmae,distortion,N8 cheap-fixed PM,240,-0.416667,1,2
+modelnet40_c/pointmae,occlusion,N8 cheap-fixed PM,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 cheap-fixed PM,240,0.0,2,2
+modelnet40_c/pointmae,original,N8 cheap-unguided end,240,1.25,4,1
+modelnet40_c/pointmae,uniform,N8 cheap-unguided end,240,-2.916667,9,16
+modelnet40_c/pointmae,gaussian,N8 cheap-unguided end,240,0.416667,9,8
+modelnet40_c/pointmae,background,N8 cheap-unguided end,240,3.75,12,3
+modelnet40_c/pointmae,impulse,N8 cheap-unguided end,240,3.75,17,8
+modelnet40_c/pointmae,upsampling,N8 cheap-unguided end,240,2.5,13,7
+modelnet40_c/pointmae,distortion_rbf,N8 cheap-unguided end,240,0.416667,11,10
+modelnet40_c/pointmae,distortion_rbf_inv,N8 cheap-unguided end,240,-2.083333,5,10
+modelnet40_c/pointmae,density,N8 cheap-unguided end,240,0.833333,10,8
+modelnet40_c/pointmae,density_inc,N8 cheap-unguided end,240,-0.416667,8,9
+modelnet40_c/pointmae,shear,N8 cheap-unguided end,240,-0.833333,5,7
+modelnet40_c/pointmae,rotation,N8 cheap-unguided end,240,1.25,9,6
+modelnet40_c/pointmae,cutout,N8 cheap-unguided end,240,0.416667,13,12
+modelnet40_c/pointmae,distortion,N8 cheap-unguided end,240,-0.416667,7,8
+modelnet40_c/pointmae,occlusion,N8 cheap-unguided end,240,1.25,4,1
+modelnet40_c/pointmae,lidar,N8 cheap-unguided end,240,-2.916667,2,9
+modelnet40_c/pointmae,original,N8 cheap-unguided PM,240,0.416667,2,1
+modelnet40_c/pointmae,uniform,N8 cheap-unguided PM,240,-2.916667,3,10
+modelnet40_c/pointmae,gaussian,N8 cheap-unguided PM,240,-0.833333,6,8
+modelnet40_c/pointmae,background,N8 cheap-unguided PM,240,4.166667,12,2
+modelnet40_c/pointmae,impulse,N8 cheap-unguided PM,240,4.166667,17,7
+modelnet40_c/pointmae,upsampling,N8 cheap-unguided PM,240,2.916667,10,3
+modelnet40_c/pointmae,distortion_rbf,N8 cheap-unguided PM,240,0.833333,6,4
+modelnet40_c/pointmae,distortion_rbf_inv,N8 cheap-unguided PM,240,-0.416667,4,5
+modelnet40_c/pointmae,density,N8 cheap-unguided PM,240,0.833333,9,7
+modelnet40_c/pointmae,density_inc,N8 cheap-unguided PM,240,-1.666667,3,7
+modelnet40_c/pointmae,shear,N8 cheap-unguided PM,240,0.416667,6,5
+modelnet40_c/pointmae,rotation,N8 cheap-unguided PM,240,1.666667,7,3
+modelnet40_c/pointmae,cutout,N8 cheap-unguided PM,240,0.833333,6,4
+modelnet40_c/pointmae,distortion,N8 cheap-unguided PM,240,1.25,6,3
+modelnet40_c/pointmae,occlusion,N8 cheap-unguided PM,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 cheap-unguided PM,240,-1.666667,1,5
+modelnet40_c/pointmae,original,N8 cheap-local_only end,240,-1.25,2,5
+modelnet40_c/pointmae,uniform,N8 cheap-local_only end,240,-0.833333,7,9
+modelnet40_c/pointmae,gaussian,N8 cheap-local_only end,240,0.416667,8,7
+modelnet40_c/pointmae,background,N8 cheap-local_only end,240,-4.166667,2,12
+modelnet40_c/pointmae,impulse,N8 cheap-local_only end,240,-0.833333,7,9
+modelnet40_c/pointmae,upsampling,N8 cheap-local_only end,240,2.5,10,4
+modelnet40_c/pointmae,distortion_rbf,N8 cheap-local_only end,240,-2.5,4,10
+modelnet40_c/pointmae,distortion_rbf_inv,N8 cheap-local_only end,240,-1.25,4,7
+modelnet40_c/pointmae,density,N8 cheap-local_only end,240,-0.833333,6,8
+modelnet40_c/pointmae,density_inc,N8 cheap-local_only end,240,0.416667,3,2
+modelnet40_c/pointmae,shear,N8 cheap-local_only end,240,1.25,8,5
+modelnet40_c/pointmae,rotation,N8 cheap-local_only end,240,-0.416667,8,9
+modelnet40_c/pointmae,cutout,N8 cheap-local_only end,240,-0.416667,9,10
+modelnet40_c/pointmae,distortion,N8 cheap-local_only end,240,-0.416667,4,5
+modelnet40_c/pointmae,occlusion,N8 cheap-local_only end,240,0.416667,2,1
+modelnet40_c/pointmae,lidar,N8 cheap-local_only end,240,-1.25,0,3
+modelnet40_c/pointmae,original,N8 cheap-local_only PM,240,0.0,1,1
+modelnet40_c/pointmae,uniform,N8 cheap-local_only PM,240,-2.083333,3,8
+modelnet40_c/pointmae,gaussian,N8 cheap-local_only PM,240,-0.833333,1,3
+modelnet40_c/pointmae,background,N8 cheap-local_only PM,240,1.25,6,3
+modelnet40_c/pointmae,impulse,N8 cheap-local_only PM,240,0.0,5,5
+modelnet40_c/pointmae,upsampling,N8 cheap-local_only PM,240,0.0,4,4
+modelnet40_c/pointmae,distortion_rbf,N8 cheap-local_only PM,240,0.416667,3,2
+modelnet40_c/pointmae,distortion_rbf_inv,N8 cheap-local_only PM,240,1.666667,5,1
+modelnet40_c/pointmae,density,N8 cheap-local_only PM,240,-0.833333,2,4
+modelnet40_c/pointmae,density_inc,N8 cheap-local_only PM,240,-0.416667,2,3
+modelnet40_c/pointmae,shear,N8 cheap-local_only PM,240,0.833333,4,2
+modelnet40_c/pointmae,rotation,N8 cheap-local_only PM,240,1.666667,7,3
+modelnet40_c/pointmae,cutout,N8 cheap-local_only PM,240,-1.666667,2,6
+modelnet40_c/pointmae,distortion,N8 cheap-local_only PM,240,0.833333,4,2
+modelnet40_c/pointmae,occlusion,N8 cheap-local_only PM,240,0.0,1,1
+modelnet40_c/pointmae,lidar,N8 cheap-local_only PM,240,-0.416667,1,2
+modelnet40_c/pointmae,original,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,uniform,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,gaussian,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,background,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,impulse,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,upsampling,N8 local_only-style_frozen end,240,-0.416667,0,1
+modelnet40_c/pointmae,distortion_rbf,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,distortion_rbf_inv,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,density,N8 local_only-style_frozen end,240,-0.416667,0,1
+modelnet40_c/pointmae,density_inc,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,shear,N8 local_only-style_frozen end,240,-0.416667,0,1
+modelnet40_c/pointmae,rotation,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,cutout,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,distortion,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,occlusion,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/pointmae,original,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,uniform,N8 local_only-style_frozen PM,240,0.416667,1,0
+modelnet40_c/pointmae,gaussian,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,background,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,impulse,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,upsampling,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,distortion_rbf,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,distortion_rbf_inv,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,density,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,density_inc,N8 local_only-style_frozen PM,240,0.416667,1,0
+modelnet40_c/pointmae,shear,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,rotation,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,cutout,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,distortion,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,occlusion,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/pointmae,original,N8 style_frozen-full end,240,0.416667,1,0
+modelnet40_c/pointmae,uniform,N8 style_frozen-full end,240,0.416667,5,4
+modelnet40_c/pointmae,gaussian,N8 style_frozen-full end,240,-2.083333,1,6
+modelnet40_c/pointmae,background,N8 style_frozen-full end,240,4.166667,12,2
+modelnet40_c/pointmae,impulse,N8 style_frozen-full end,240,1.666667,8,4
+modelnet40_c/pointmae,upsampling,N8 style_frozen-full end,240,0.0,2,2
+modelnet40_c/pointmae,distortion_rbf,N8 style_frozen-full end,240,0.416667,4,3
+modelnet40_c/pointmae,distortion_rbf_inv,N8 style_frozen-full end,240,2.083333,8,3
+modelnet40_c/pointmae,density,N8 style_frozen-full end,240,0.833333,5,3
+modelnet40_c/pointmae,density_inc,N8 style_frozen-full end,240,-0.416667,1,2
+modelnet40_c/pointmae,shear,N8 style_frozen-full end,240,0.833333,6,4
+modelnet40_c/pointmae,rotation,N8 style_frozen-full end,240,-0.833333,5,7
+modelnet40_c/pointmae,cutout,N8 style_frozen-full end,240,-1.25,5,8
+modelnet40_c/pointmae,distortion,N8 style_frozen-full end,240,-0.833333,3,5
+modelnet40_c/pointmae,occlusion,N8 style_frozen-full end,240,-0.416667,0,1
+modelnet40_c/pointmae,lidar,N8 style_frozen-full end,240,1.25,3,0
+modelnet40_c/pointmae,original,N8 style_frozen-full PM,240,-0.833333,1,3
+modelnet40_c/pointmae,uniform,N8 style_frozen-full PM,240,-0.416667,2,3
+modelnet40_c/pointmae,gaussian,N8 style_frozen-full PM,240,0.416667,2,1
+modelnet40_c/pointmae,background,N8 style_frozen-full PM,240,0.416667,2,1
+modelnet40_c/pointmae,impulse,N8 style_frozen-full PM,240,0.416667,3,2
+modelnet40_c/pointmae,upsampling,N8 style_frozen-full PM,240,0.833333,2,0
+modelnet40_c/pointmae,distortion_rbf,N8 style_frozen-full PM,240,-0.416667,1,2
+modelnet40_c/pointmae,distortion_rbf_inv,N8 style_frozen-full PM,240,-0.833333,0,2
+modelnet40_c/pointmae,density,N8 style_frozen-full PM,240,0.833333,2,0
+modelnet40_c/pointmae,density_inc,N8 style_frozen-full PM,240,-0.416667,0,1
+modelnet40_c/pointmae,shear,N8 style_frozen-full PM,240,0.416667,3,2
+modelnet40_c/pointmae,rotation,N8 style_frozen-full PM,240,-0.833333,2,4
+modelnet40_c/pointmae,cutout,N8 style_frozen-full PM,240,0.833333,3,1
+modelnet40_c/pointmae,distortion,N8 style_frozen-full PM,240,2.083333,5,0
+modelnet40_c/pointmae,occlusion,N8 style_frozen-full PM,240,-0.416667,0,1
+modelnet40_c/pointmae,lidar,N8 style_frozen-full PM,240,0.416667,2,1
+modelnet40_c/pointmae,original,N8 full-gradient end,240,-0.416667,0,1
+modelnet40_c/pointmae,uniform,N8 full-gradient end,240,-0.416667,0,1
+modelnet40_c/pointmae,gaussian,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,background,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,impulse,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,upsampling,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,distortion_rbf,N8 full-gradient end,240,-0.416667,0,1
+modelnet40_c/pointmae,distortion_rbf_inv,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,density,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,density_inc,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,shear,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,rotation,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,cutout,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,distortion,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,occlusion,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 full-gradient end,240,0.416667,1,0
+modelnet40_c/pointmae,original,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,uniform,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,gaussian,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,background,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,impulse,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,upsampling,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,distortion_rbf,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,distortion_rbf_inv,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,density,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,density_inc,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,shear,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,rotation,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,cutout,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,distortion,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,occlusion,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/pointmae,original,N8 prox.PM-N5 grad.end,240,0.833333,4,2
+modelnet40_c/pointmae,uniform,N8 prox.PM-N5 grad.end,240,4.166667,16,6
+modelnet40_c/pointmae,gaussian,N8 prox.PM-N5 grad.end,240,8.75,21,0
+modelnet40_c/pointmae,background,N8 prox.PM-N5 grad.end,240,5.0,17,5
+modelnet40_c/pointmae,impulse,N8 prox.PM-N5 grad.end,240,14.583333,38,3
+modelnet40_c/pointmae,upsampling,N8 prox.PM-N5 grad.end,240,6.25,16,1
+modelnet40_c/pointmae,distortion_rbf,N8 prox.PM-N5 grad.end,240,2.5,9,3
+modelnet40_c/pointmae,distortion_rbf_inv,N8 prox.PM-N5 grad.end,240,1.25,8,5
+modelnet40_c/pointmae,density,N8 prox.PM-N5 grad.end,240,-1.25,7,10
+modelnet40_c/pointmae,density_inc,N8 prox.PM-N5 grad.end,240,2.083333,7,2
+modelnet40_c/pointmae,shear,N8 prox.PM-N5 grad.end,240,-2.5,3,9
+modelnet40_c/pointmae,rotation,N8 prox.PM-N5 grad.end,240,0.0,6,6
+modelnet40_c/pointmae,cutout,N8 prox.PM-N5 grad.end,240,2.916667,16,9
+modelnet40_c/pointmae,distortion,N8 prox.PM-N5 grad.end,240,0.833333,8,6
+modelnet40_c/pointmae,occlusion,N8 prox.PM-N5 grad.end,240,0.0,0,0
+modelnet40_c/pointmae,lidar,N8 prox.PM-N5 grad.end,240,1.666667,5,1
+modelnet40_c/dgcnn,original,N5 prox.PM-grad.end,240,0.833333,6,4
+modelnet40_c/dgcnn,uniform,N5 prox.PM-grad.end,240,3.75,15,6
+modelnet40_c/dgcnn,gaussian,N5 prox.PM-grad.end,240,4.583333,18,7
+modelnet40_c/dgcnn,background,N5 prox.PM-grad.end,240,2.916667,11,4
+modelnet40_c/dgcnn,impulse,N5 prox.PM-grad.end,240,2.916667,16,9
+modelnet40_c/dgcnn,upsampling,N5 prox.PM-grad.end,240,4.166667,14,4
+modelnet40_c/dgcnn,distortion_rbf,N5 prox.PM-grad.end,240,-2.916667,6,13
+modelnet40_c/dgcnn,distortion_rbf_inv,N5 prox.PM-grad.end,240,0.833333,7,5
+modelnet40_c/dgcnn,density,N5 prox.PM-grad.end,240,-2.5,3,9
+modelnet40_c/dgcnn,density_inc,N5 prox.PM-grad.end,240,-4.166667,4,14
+modelnet40_c/dgcnn,shear,N5 prox.PM-grad.end,240,2.5,15,9
+modelnet40_c/dgcnn,rotation,N5 prox.PM-grad.end,240,3.333333,13,5
+modelnet40_c/dgcnn,cutout,N5 prox.PM-grad.end,240,-1.666667,7,11
+modelnet40_c/dgcnn,distortion,N5 prox.PM-grad.end,240,2.916667,10,3
+modelnet40_c/dgcnn,occlusion,N5 prox.PM-grad.end,240,0.416667,3,2
+modelnet40_c/dgcnn,lidar,N5 prox.PM-grad.end,240,0.416667,2,1
+modelnet40_c/dgcnn,original,N5 prox.end-grad.end,240,2.083333,10,5
+modelnet40_c/dgcnn,uniform,N5 prox.end-grad.end,240,1.666667,14,10
+modelnet40_c/dgcnn,gaussian,N5 prox.end-grad.end,240,0.833333,14,12
+modelnet40_c/dgcnn,background,N5 prox.end-grad.end,240,2.916667,11,4
+modelnet40_c/dgcnn,impulse,N5 prox.end-grad.end,240,1.25,16,13
+modelnet40_c/dgcnn,upsampling,N5 prox.end-grad.end,240,2.083333,13,8
+modelnet40_c/dgcnn,distortion_rbf,N5 prox.end-grad.end,240,-3.333333,8,16
+modelnet40_c/dgcnn,distortion_rbf_inv,N5 prox.end-grad.end,240,-1.666667,5,9
+modelnet40_c/dgcnn,density,N5 prox.end-grad.end,240,-4.583333,7,18
+modelnet40_c/dgcnn,density_inc,N5 prox.end-grad.end,240,-2.5,7,13
+modelnet40_c/dgcnn,shear,N5 prox.end-grad.end,240,2.083333,13,8
+modelnet40_c/dgcnn,rotation,N5 prox.end-grad.end,240,0.416667,9,8
+modelnet40_c/dgcnn,cutout,N5 prox.end-grad.end,240,-2.916667,10,17
+modelnet40_c/dgcnn,distortion,N5 prox.end-grad.end,240,1.25,10,7
+modelnet40_c/dgcnn,occlusion,N5 prox.end-grad.end,240,-1.25,3,6
+modelnet40_c/dgcnn,lidar,N5 prox.end-grad.end,240,0.0,3,3
+modelnet40_c/dgcnn,original,N5 prox.PM-grad.PM,240,1.25,6,3
+modelnet40_c/dgcnn,uniform,N5 prox.PM-grad.PM,240,1.666667,8,4
+modelnet40_c/dgcnn,gaussian,N5 prox.PM-grad.PM,240,2.083333,14,9
+modelnet40_c/dgcnn,background,N5 prox.PM-grad.PM,240,1.25,5,2
+modelnet40_c/dgcnn,impulse,N5 prox.PM-grad.PM,240,-0.416667,13,14
+modelnet40_c/dgcnn,upsampling,N5 prox.PM-grad.PM,240,0.416667,6,5
+modelnet40_c/dgcnn,distortion_rbf,N5 prox.PM-grad.PM,240,-2.916667,3,10
+modelnet40_c/dgcnn,distortion_rbf_inv,N5 prox.PM-grad.PM,240,1.666667,6,2
+modelnet40_c/dgcnn,density,N5 prox.PM-grad.PM,240,-2.916667,3,10
+modelnet40_c/dgcnn,density_inc,N5 prox.PM-grad.PM,240,-4.166667,4,14
+modelnet40_c/dgcnn,shear,N5 prox.PM-grad.PM,240,0.0,6,6
+modelnet40_c/dgcnn,rotation,N5 prox.PM-grad.PM,240,2.5,7,1
+modelnet40_c/dgcnn,cutout,N5 prox.PM-grad.PM,240,-2.5,4,10
+modelnet40_c/dgcnn,distortion,N5 prox.PM-grad.PM,240,1.25,5,2
+modelnet40_c/dgcnn,occlusion,N5 prox.PM-grad.PM,240,0.416667,2,1
+modelnet40_c/dgcnn,lidar,N5 prox.PM-grad.PM,240,-0.416667,1,2
+modelnet40_c/dgcnn,original,N8 prox.PM-grad.end,240,0.833333,9,7
+modelnet40_c/dgcnn,uniform,N8 prox.PM-grad.end,240,5.0,12,0
+modelnet40_c/dgcnn,gaussian,N8 prox.PM-grad.end,240,1.25,10,7
+modelnet40_c/dgcnn,background,N8 prox.PM-grad.end,240,-0.416667,6,7
+modelnet40_c/dgcnn,impulse,N8 prox.PM-grad.end,240,2.916667,14,7
+modelnet40_c/dgcnn,upsampling,N8 prox.PM-grad.end,240,-1.25,7,10
+modelnet40_c/dgcnn,distortion_rbf,N8 prox.PM-grad.end,240,-0.833333,12,14
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 prox.PM-grad.end,240,-0.416667,8,9
+modelnet40_c/dgcnn,density,N8 prox.PM-grad.end,240,3.333333,12,4
+modelnet40_c/dgcnn,density_inc,N8 prox.PM-grad.end,240,1.25,9,6
+modelnet40_c/dgcnn,shear,N8 prox.PM-grad.end,240,2.083333,13,8
+modelnet40_c/dgcnn,rotation,N8 prox.PM-grad.end,240,2.083333,10,5
+modelnet40_c/dgcnn,cutout,N8 prox.PM-grad.end,240,-1.666667,4,8
+modelnet40_c/dgcnn,distortion,N8 prox.PM-grad.end,240,-1.666667,6,10
+modelnet40_c/dgcnn,occlusion,N8 prox.PM-grad.end,240,-1.666667,1,5
+modelnet40_c/dgcnn,lidar,N8 prox.PM-grad.end,240,-1.25,1,4
+modelnet40_c/dgcnn,original,N8 prox.end-grad.end,240,1.666667,14,10
+modelnet40_c/dgcnn,uniform,N8 prox.end-grad.end,240,2.5,13,7
+modelnet40_c/dgcnn,gaussian,N8 prox.end-grad.end,240,0.833333,7,5
+modelnet40_c/dgcnn,background,N8 prox.end-grad.end,240,-0.833333,5,7
+modelnet40_c/dgcnn,impulse,N8 prox.end-grad.end,240,-1.25,9,12
+modelnet40_c/dgcnn,upsampling,N8 prox.end-grad.end,240,0.0,10,10
+modelnet40_c/dgcnn,distortion_rbf,N8 prox.end-grad.end,240,0.833333,16,14
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 prox.end-grad.end,240,-2.083333,6,11
+modelnet40_c/dgcnn,density,N8 prox.end-grad.end,240,1.25,11,8
+modelnet40_c/dgcnn,density_inc,N8 prox.end-grad.end,240,1.25,10,7
+modelnet40_c/dgcnn,shear,N8 prox.end-grad.end,240,0.833333,9,7
+modelnet40_c/dgcnn,rotation,N8 prox.end-grad.end,240,2.083333,15,10
+modelnet40_c/dgcnn,cutout,N8 prox.end-grad.end,240,-0.833333,13,15
+modelnet40_c/dgcnn,distortion,N8 prox.end-grad.end,240,-0.416667,7,8
+modelnet40_c/dgcnn,occlusion,N8 prox.end-grad.end,240,-0.833333,2,4
+modelnet40_c/dgcnn,lidar,N8 prox.end-grad.end,240,-1.25,1,4
+modelnet40_c/dgcnn,original,N8 prox.PM-grad.PM,240,1.666667,6,2
+modelnet40_c/dgcnn,uniform,N8 prox.PM-grad.PM,240,4.166667,12,2
+modelnet40_c/dgcnn,gaussian,N8 prox.PM-grad.PM,240,-0.833333,4,6
+modelnet40_c/dgcnn,background,N8 prox.PM-grad.PM,240,-1.666667,1,5
+modelnet40_c/dgcnn,impulse,N8 prox.PM-grad.PM,240,0.833333,9,7
+modelnet40_c/dgcnn,upsampling,N8 prox.PM-grad.PM,240,-1.25,4,7
+modelnet40_c/dgcnn,distortion_rbf,N8 prox.PM-grad.PM,240,-0.833333,6,8
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 prox.PM-grad.PM,240,-0.416667,4,5
+modelnet40_c/dgcnn,density,N8 prox.PM-grad.PM,240,-0.833333,6,8
+modelnet40_c/dgcnn,density_inc,N8 prox.PM-grad.PM,240,0.0,4,4
+modelnet40_c/dgcnn,shear,N8 prox.PM-grad.PM,240,2.916667,9,2
+modelnet40_c/dgcnn,rotation,N8 prox.PM-grad.PM,240,3.333333,9,1
+modelnet40_c/dgcnn,cutout,N8 prox.PM-grad.PM,240,-1.25,1,4
+modelnet40_c/dgcnn,distortion,N8 prox.PM-grad.PM,240,-1.666667,3,7
+modelnet40_c/dgcnn,occlusion,N8 prox.PM-grad.PM,240,-2.083333,0,5
+modelnet40_c/dgcnn,lidar,N8 prox.PM-grad.PM,240,0.833333,3,1
+modelnet40_c/dgcnn,original,N8 prox.PM-prox.FPS4,240,-1.25,5,8
+modelnet40_c/dgcnn,uniform,N8 prox.PM-prox.FPS4,240,3.75,12,3
+modelnet40_c/dgcnn,gaussian,N8 prox.PM-prox.FPS4,240,0.416667,6,5
+modelnet40_c/dgcnn,background,N8 prox.PM-prox.FPS4,240,0.416667,4,3
+modelnet40_c/dgcnn,impulse,N8 prox.PM-prox.FPS4,240,1.25,10,7
+modelnet40_c/dgcnn,upsampling,N8 prox.PM-prox.FPS4,240,-0.833333,5,7
+modelnet40_c/dgcnn,distortion_rbf,N8 prox.PM-prox.FPS4,240,-0.416667,7,8
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 prox.PM-prox.FPS4,240,-0.416667,6,7
+modelnet40_c/dgcnn,density,N8 prox.PM-prox.FPS4,240,-0.416667,7,8
+modelnet40_c/dgcnn,density_inc,N8 prox.PM-prox.FPS4,240,1.25,9,6
+modelnet40_c/dgcnn,shear,N8 prox.PM-prox.FPS4,240,-1.666667,4,8
+modelnet40_c/dgcnn,rotation,N8 prox.PM-prox.FPS4,240,-1.25,7,10
+modelnet40_c/dgcnn,cutout,N8 prox.PM-prox.FPS4,240,-0.833333,8,10
+modelnet40_c/dgcnn,distortion,N8 prox.PM-prox.FPS4,240,-2.083333,2,7
+modelnet40_c/dgcnn,occlusion,N8 prox.PM-prox.FPS4,240,-1.666667,0,4
+modelnet40_c/dgcnn,lidar,N8 prox.PM-prox.FPS4,240,0.416667,3,2
+modelnet40_c/dgcnn,original,N8 cheap-fixed end,240,2.916667,13,6
+modelnet40_c/dgcnn,uniform,N8 cheap-fixed end,240,2.083333,11,6
+modelnet40_c/dgcnn,gaussian,N8 cheap-fixed end,240,0.0,7,7
+modelnet40_c/dgcnn,background,N8 cheap-fixed end,240,1.25,6,3
+modelnet40_c/dgcnn,impulse,N8 cheap-fixed end,240,-2.5,6,12
+modelnet40_c/dgcnn,upsampling,N8 cheap-fixed end,240,2.083333,11,6
+modelnet40_c/dgcnn,distortion_rbf,N8 cheap-fixed end,240,1.25,16,13
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 cheap-fixed end,240,-1.25,7,10
+modelnet40_c/dgcnn,density,N8 cheap-fixed end,240,0.0,9,9
+modelnet40_c/dgcnn,density_inc,N8 cheap-fixed end,240,-0.833333,4,6
+modelnet40_c/dgcnn,shear,N8 cheap-fixed end,240,0.0,11,11
+modelnet40_c/dgcnn,rotation,N8 cheap-fixed end,240,0.416667,11,10
+modelnet40_c/dgcnn,cutout,N8 cheap-fixed end,240,-0.416667,13,14
+modelnet40_c/dgcnn,distortion,N8 cheap-fixed end,240,-0.833333,8,10
+modelnet40_c/dgcnn,occlusion,N8 cheap-fixed end,240,0.416667,2,1
+modelnet40_c/dgcnn,lidar,N8 cheap-fixed end,240,0.0,2,2
+modelnet40_c/dgcnn,original,N8 cheap-fixed PM,240,1.25,6,3
+modelnet40_c/dgcnn,uniform,N8 cheap-fixed PM,240,2.5,8,2
+modelnet40_c/dgcnn,gaussian,N8 cheap-fixed PM,240,-1.25,0,3
+modelnet40_c/dgcnn,background,N8 cheap-fixed PM,240,-0.416667,4,5
+modelnet40_c/dgcnn,impulse,N8 cheap-fixed PM,240,1.25,8,5
+modelnet40_c/dgcnn,upsampling,N8 cheap-fixed PM,240,-1.25,4,7
+modelnet40_c/dgcnn,distortion_rbf,N8 cheap-fixed PM,240,0.833333,10,8
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 cheap-fixed PM,240,0.833333,8,6
+modelnet40_c/dgcnn,density,N8 cheap-fixed PM,240,0.833333,6,4
+modelnet40_c/dgcnn,density_inc,N8 cheap-fixed PM,240,0.416667,8,7
+modelnet40_c/dgcnn,shear,N8 cheap-fixed PM,240,0.416667,6,5
+modelnet40_c/dgcnn,rotation,N8 cheap-fixed PM,240,-0.416667,2,3
+modelnet40_c/dgcnn,cutout,N8 cheap-fixed PM,240,-0.833333,5,7
+modelnet40_c/dgcnn,distortion,N8 cheap-fixed PM,240,-1.25,4,7
+modelnet40_c/dgcnn,occlusion,N8 cheap-fixed PM,240,-0.833333,0,2
+modelnet40_c/dgcnn,lidar,N8 cheap-fixed PM,240,1.25,4,1
+modelnet40_c/dgcnn,original,N8 cheap-unguided end,240,6.25,22,7
+modelnet40_c/dgcnn,uniform,N8 cheap-unguided end,240,0.833333,10,8
+modelnet40_c/dgcnn,gaussian,N8 cheap-unguided end,240,2.083333,12,7
+modelnet40_c/dgcnn,background,N8 cheap-unguided end,240,0.833333,7,5
+modelnet40_c/dgcnn,impulse,N8 cheap-unguided end,240,3.75,18,9
+modelnet40_c/dgcnn,upsampling,N8 cheap-unguided end,240,4.166667,16,6
+modelnet40_c/dgcnn,distortion_rbf,N8 cheap-unguided end,240,4.583333,20,9
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 cheap-unguided end,240,0.833333,15,13
+modelnet40_c/dgcnn,density,N8 cheap-unguided end,240,-2.916667,9,16
+modelnet40_c/dgcnn,density_inc,N8 cheap-unguided end,240,0.833333,14,12
+modelnet40_c/dgcnn,shear,N8 cheap-unguided end,240,2.916667,16,9
+modelnet40_c/dgcnn,rotation,N8 cheap-unguided end,240,5.833333,19,5
+modelnet40_c/dgcnn,cutout,N8 cheap-unguided end,240,0.416667,13,12
+modelnet40_c/dgcnn,distortion,N8 cheap-unguided end,240,2.083333,13,8
+modelnet40_c/dgcnn,occlusion,N8 cheap-unguided end,240,-0.416667,2,3
+modelnet40_c/dgcnn,lidar,N8 cheap-unguided end,240,-0.833333,5,7
+modelnet40_c/dgcnn,original,N8 cheap-unguided PM,240,4.166667,13,3
+modelnet40_c/dgcnn,uniform,N8 cheap-unguided PM,240,2.083333,8,3
+modelnet40_c/dgcnn,gaussian,N8 cheap-unguided PM,240,0.0,5,5
+modelnet40_c/dgcnn,background,N8 cheap-unguided PM,240,0.416667,3,2
+modelnet40_c/dgcnn,impulse,N8 cheap-unguided PM,240,3.75,11,2
+modelnet40_c/dgcnn,upsampling,N8 cheap-unguided PM,240,2.083333,7,2
+modelnet40_c/dgcnn,distortion_rbf,N8 cheap-unguided PM,240,2.083333,11,6
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 cheap-unguided PM,240,3.333333,14,6
+modelnet40_c/dgcnn,density,N8 cheap-unguided PM,240,-0.833333,6,8
+modelnet40_c/dgcnn,density_inc,N8 cheap-unguided PM,240,0.0,5,5
+modelnet40_c/dgcnn,shear,N8 cheap-unguided PM,240,5.0,16,4
+modelnet40_c/dgcnn,rotation,N8 cheap-unguided PM,240,2.5,8,2
+modelnet40_c/dgcnn,cutout,N8 cheap-unguided PM,240,-0.833333,7,9
+modelnet40_c/dgcnn,distortion,N8 cheap-unguided PM,240,-0.416667,7,8
+modelnet40_c/dgcnn,occlusion,N8 cheap-unguided PM,240,-0.833333,0,2
+modelnet40_c/dgcnn,lidar,N8 cheap-unguided PM,240,-0.416667,2,3
+modelnet40_c/dgcnn,original,N8 cheap-local_only end,240,0.416667,13,12
+modelnet40_c/dgcnn,uniform,N8 cheap-local_only end,240,0.833333,10,8
+modelnet40_c/dgcnn,gaussian,N8 cheap-local_only end,240,0.833333,9,7
+modelnet40_c/dgcnn,background,N8 cheap-local_only end,240,0.416667,5,4
+modelnet40_c/dgcnn,impulse,N8 cheap-local_only end,240,-0.416667,12,13
+modelnet40_c/dgcnn,upsampling,N8 cheap-local_only end,240,1.25,11,8
+modelnet40_c/dgcnn,distortion_rbf,N8 cheap-local_only end,240,4.583333,19,8
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 cheap-local_only end,240,-0.416667,7,8
+modelnet40_c/dgcnn,density,N8 cheap-local_only end,240,-0.416667,8,9
+modelnet40_c/dgcnn,density_inc,N8 cheap-local_only end,240,-0.416667,9,10
+modelnet40_c/dgcnn,shear,N8 cheap-local_only end,240,-1.666667,7,11
+modelnet40_c/dgcnn,rotation,N8 cheap-local_only end,240,1.25,15,12
+modelnet40_c/dgcnn,cutout,N8 cheap-local_only end,240,-0.416667,14,15
+modelnet40_c/dgcnn,distortion,N8 cheap-local_only end,240,0.0,7,7
+modelnet40_c/dgcnn,occlusion,N8 cheap-local_only end,240,0.0,2,2
+modelnet40_c/dgcnn,lidar,N8 cheap-local_only end,240,1.25,4,1
+modelnet40_c/dgcnn,original,N8 cheap-local_only PM,240,2.083333,7,2
+modelnet40_c/dgcnn,uniform,N8 cheap-local_only PM,240,2.916667,11,4
+modelnet40_c/dgcnn,gaussian,N8 cheap-local_only PM,240,-0.416667,3,4
+modelnet40_c/dgcnn,background,N8 cheap-local_only PM,240,0.416667,5,4
+modelnet40_c/dgcnn,impulse,N8 cheap-local_only PM,240,0.833333,8,6
+modelnet40_c/dgcnn,upsampling,N8 cheap-local_only PM,240,-0.416667,5,6
+modelnet40_c/dgcnn,distortion_rbf,N8 cheap-local_only PM,240,2.5,12,6
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 cheap-local_only PM,240,0.833333,6,4
+modelnet40_c/dgcnn,density,N8 cheap-local_only PM,240,-0.833333,5,7
+modelnet40_c/dgcnn,density_inc,N8 cheap-local_only PM,240,-2.083333,4,9
+modelnet40_c/dgcnn,shear,N8 cheap-local_only PM,240,1.666667,8,4
+modelnet40_c/dgcnn,rotation,N8 cheap-local_only PM,240,2.083333,7,2
+modelnet40_c/dgcnn,cutout,N8 cheap-local_only PM,240,-0.833333,5,7
+modelnet40_c/dgcnn,distortion,N8 cheap-local_only PM,240,-0.833333,4,6
+modelnet40_c/dgcnn,occlusion,N8 cheap-local_only PM,240,-1.666667,0,4
+modelnet40_c/dgcnn,lidar,N8 cheap-local_only PM,240,1.25,4,1
+modelnet40_c/dgcnn,original,N8 local_only-style_frozen end,240,-0.416667,0,1
+modelnet40_c/dgcnn,uniform,N8 local_only-style_frozen end,240,0.416667,1,0
+modelnet40_c/dgcnn,gaussian,N8 local_only-style_frozen end,240,0.416667,1,0
+modelnet40_c/dgcnn,background,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/dgcnn,impulse,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/dgcnn,upsampling,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/dgcnn,distortion_rbf,N8 local_only-style_frozen end,240,0.416667,1,0
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/dgcnn,density,N8 local_only-style_frozen end,240,0.416667,1,0
+modelnet40_c/dgcnn,density_inc,N8 local_only-style_frozen end,240,-0.416667,0,1
+modelnet40_c/dgcnn,shear,N8 local_only-style_frozen end,240,0.416667,1,0
+modelnet40_c/dgcnn,rotation,N8 local_only-style_frozen end,240,0.416667,1,0
+modelnet40_c/dgcnn,cutout,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/dgcnn,distortion,N8 local_only-style_frozen end,240,0.416667,1,0
+modelnet40_c/dgcnn,occlusion,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/dgcnn,lidar,N8 local_only-style_frozen end,240,0.0,0,0
+modelnet40_c/dgcnn,original,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,uniform,N8 local_only-style_frozen PM,240,0.416667,1,0
+modelnet40_c/dgcnn,gaussian,N8 local_only-style_frozen PM,240,0.416667,1,0
+modelnet40_c/dgcnn,background,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,impulse,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,upsampling,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,distortion_rbf,N8 local_only-style_frozen PM,240,0.416667,1,0
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,density,N8 local_only-style_frozen PM,240,0.416667,1,0
+modelnet40_c/dgcnn,density_inc,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,shear,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,rotation,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,cutout,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,distortion,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,occlusion,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,lidar,N8 local_only-style_frozen PM,240,0.0,0,0
+modelnet40_c/dgcnn,original,N8 style_frozen-full end,240,1.666667,9,5
+modelnet40_c/dgcnn,uniform,N8 style_frozen-full end,240,0.833333,8,6
+modelnet40_c/dgcnn,gaussian,N8 style_frozen-full end,240,-0.416667,8,9
+modelnet40_c/dgcnn,background,N8 style_frozen-full end,240,-1.25,3,6
+modelnet40_c/dgcnn,impulse,N8 style_frozen-full end,240,-0.833333,10,12
+modelnet40_c/dgcnn,upsampling,N8 style_frozen-full end,240,-1.666667,4,8
+modelnet40_c/dgcnn,distortion_rbf,N8 style_frozen-full end,240,-4.166667,8,18
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 style_frozen-full end,240,-1.666667,5,9
+modelnet40_c/dgcnn,density,N8 style_frozen-full end,240,1.25,10,7
+modelnet40_c/dgcnn,density_inc,N8 style_frozen-full end,240,2.083333,12,7
+modelnet40_c/dgcnn,shear,N8 style_frozen-full end,240,1.25,7,4
+modelnet40_c/dgcnn,rotation,N8 style_frozen-full end,240,0.416667,9,8
+modelnet40_c/dgcnn,cutout,N8 style_frozen-full end,240,0.416667,11,10
+modelnet40_c/dgcnn,distortion,N8 style_frozen-full end,240,-0.833333,5,7
+modelnet40_c/dgcnn,occlusion,N8 style_frozen-full end,240,-0.833333,0,2
+modelnet40_c/dgcnn,lidar,N8 style_frozen-full end,240,-2.083333,0,5
+modelnet40_c/dgcnn,original,N8 style_frozen-full PM,240,-0.416667,2,3
+modelnet40_c/dgcnn,uniform,N8 style_frozen-full PM,240,0.416667,6,5
+modelnet40_c/dgcnn,gaussian,N8 style_frozen-full PM,240,-0.833333,3,5
+modelnet40_c/dgcnn,background,N8 style_frozen-full PM,240,-2.083333,2,7
+modelnet40_c/dgcnn,impulse,N8 style_frozen-full PM,240,0.0,3,3
+modelnet40_c/dgcnn,upsampling,N8 style_frozen-full PM,240,-0.833333,4,6
+modelnet40_c/dgcnn,distortion_rbf,N8 style_frozen-full PM,240,-3.333333,1,9
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 style_frozen-full PM,240,-1.25,1,4
+modelnet40_c/dgcnn,density,N8 style_frozen-full PM,240,-0.416667,4,5
+modelnet40_c/dgcnn,density_inc,N8 style_frozen-full PM,240,2.083333,6,1
+modelnet40_c/dgcnn,shear,N8 style_frozen-full PM,240,0.833333,7,5
+modelnet40_c/dgcnn,rotation,N8 style_frozen-full PM,240,1.25,5,2
+modelnet40_c/dgcnn,cutout,N8 style_frozen-full PM,240,0.0,6,6
+modelnet40_c/dgcnn,distortion,N8 style_frozen-full PM,240,-0.833333,2,4
+modelnet40_c/dgcnn,occlusion,N8 style_frozen-full PM,240,-0.416667,1,2
+modelnet40_c/dgcnn,lidar,N8 style_frozen-full PM,240,-0.416667,0,1
+modelnet40_c/dgcnn,original,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,uniform,N8 full-gradient end,240,0.416667,2,1
+modelnet40_c/dgcnn,gaussian,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,background,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,impulse,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,upsampling,N8 full-gradient end,240,0.416667,1,0
+modelnet40_c/dgcnn,distortion_rbf,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,density,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,density_inc,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,shear,N8 full-gradient end,240,0.833333,2,0
+modelnet40_c/dgcnn,rotation,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,cutout,N8 full-gradient end,240,-0.833333,0,2
+modelnet40_c/dgcnn,distortion,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,occlusion,N8 full-gradient end,240,0.0,0,0
+modelnet40_c/dgcnn,lidar,N8 full-gradient end,240,-0.416667,0,1
+modelnet40_c/dgcnn,original,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,uniform,N8 full-gradient PM,240,0.416667,1,0
+modelnet40_c/dgcnn,gaussian,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,background,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,impulse,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,upsampling,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,distortion_rbf,N8 full-gradient PM,240,-0.416667,0,1
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 full-gradient PM,240,0.0,1,1
+modelnet40_c/dgcnn,density,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,density_inc,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,shear,N8 full-gradient PM,240,0.416667,1,0
+modelnet40_c/dgcnn,rotation,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,cutout,N8 full-gradient PM,240,-0.416667,0,1
+modelnet40_c/dgcnn,distortion,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,occlusion,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,lidar,N8 full-gradient PM,240,0.0,0,0
+modelnet40_c/dgcnn,original,N8 prox.PM-N5 grad.end,240,0.0,9,9
+modelnet40_c/dgcnn,uniform,N8 prox.PM-N5 grad.end,240,5.416667,18,5
+modelnet40_c/dgcnn,gaussian,N8 prox.PM-N5 grad.end,240,5.416667,20,7
+modelnet40_c/dgcnn,background,N8 prox.PM-N5 grad.end,240,1.25,9,6
+modelnet40_c/dgcnn,impulse,N8 prox.PM-N5 grad.end,240,17.916667,51,8
+modelnet40_c/dgcnn,upsampling,N8 prox.PM-N5 grad.end,240,0.833333,12,10
+modelnet40_c/dgcnn,distortion_rbf,N8 prox.PM-N5 grad.end,240,-2.5,11,17
+modelnet40_c/dgcnn,distortion_rbf_inv,N8 prox.PM-N5 grad.end,240,0.416667,13,12
+modelnet40_c/dgcnn,density,N8 prox.PM-N5 grad.end,240,0.416667,12,11
+modelnet40_c/dgcnn,density_inc,N8 prox.PM-N5 grad.end,240,-2.916667,8,15
+modelnet40_c/dgcnn,shear,N8 prox.PM-N5 grad.end,240,0.0,13,13
+modelnet40_c/dgcnn,rotation,N8 prox.PM-N5 grad.end,240,2.083333,14,9
+modelnet40_c/dgcnn,cutout,N8 prox.PM-N5 grad.end,240,-1.25,12,15
+modelnet40_c/dgcnn,distortion,N8 prox.PM-N5 grad.end,240,-1.666667,7,11
+modelnet40_c/dgcnn,occlusion,N8 prox.PM-N5 grad.end,240,-1.666667,2,6
+modelnet40_c/dgcnn,lidar,N8 prox.PM-N5 grad.end,240,0.833333,4,2
+scanobjectnn_c/pointmae,original,N5 prox.PM-grad.end,240,2.083333,6,1
+scanobjectnn_c/pointmae,uniform,N5 prox.PM-grad.end,240,1.25,3,0
+scanobjectnn_c/pointmae,gaussian,N5 prox.PM-grad.end,240,2.5,8,2
+scanobjectnn_c/pointmae,background,N5 prox.PM-grad.end,240,1.25,5,2
+scanobjectnn_c/pointmae,impulse,N5 prox.PM-grad.end,240,7.5,18,0
+scanobjectnn_c/pointmae,upsampling,N5 prox.PM-grad.end,240,1.666667,5,1
+scanobjectnn_c/pointmae,distortion_rbf,N5 prox.PM-grad.end,240,2.916667,8,1
+scanobjectnn_c/pointmae,distortion_rbf_inv,N5 prox.PM-grad.end,240,2.083333,6,1
+scanobjectnn_c/pointmae,density,N5 prox.PM-grad.end,240,0.416667,2,1
+scanobjectnn_c/pointmae,density_inc,N5 prox.PM-grad.end,240,-0.416667,5,6
+scanobjectnn_c/pointmae,shear,N5 prox.PM-grad.end,240,-0.833333,2,4
+scanobjectnn_c/pointmae,rotation,N5 prox.PM-grad.end,240,1.25,3,0
+scanobjectnn_c/pointmae,cutout,N5 prox.PM-grad.end,240,1.25,4,1
+scanobjectnn_c/pointmae,distortion,N5 prox.PM-grad.end,240,1.666667,6,2
+scanobjectnn_c/pointmae,occlusion,N5 prox.PM-grad.end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,lidar,N5 prox.PM-grad.end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,original,N5 prox.end-grad.end,240,0.416667,4,3
+scanobjectnn_c/pointmae,uniform,N5 prox.end-grad.end,240,0.416667,3,2
+scanobjectnn_c/pointmae,gaussian,N5 prox.end-grad.end,240,0.0,4,4
+scanobjectnn_c/pointmae,background,N5 prox.end-grad.end,240,2.083333,7,2
+scanobjectnn_c/pointmae,impulse,N5 prox.end-grad.end,240,7.083333,18,1
+scanobjectnn_c/pointmae,upsampling,N5 prox.end-grad.end,240,-0.833333,4,6
+scanobjectnn_c/pointmae,distortion_rbf,N5 prox.end-grad.end,240,3.75,10,1
+scanobjectnn_c/pointmae,distortion_rbf_inv,N5 prox.end-grad.end,240,3.333333,9,1
+scanobjectnn_c/pointmae,density,N5 prox.end-grad.end,240,0.833333,3,1
+scanobjectnn_c/pointmae,density_inc,N5 prox.end-grad.end,240,0.416667,6,5
+scanobjectnn_c/pointmae,shear,N5 prox.end-grad.end,240,-0.416667,4,5
+scanobjectnn_c/pointmae,rotation,N5 prox.end-grad.end,240,2.083333,5,0
+scanobjectnn_c/pointmae,cutout,N5 prox.end-grad.end,240,2.083333,6,1
+scanobjectnn_c/pointmae,distortion,N5 prox.end-grad.end,240,1.25,8,5
+scanobjectnn_c/pointmae,occlusion,N5 prox.end-grad.end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,lidar,N5 prox.end-grad.end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,original,N5 prox.PM-grad.PM,240,1.25,4,1
+scanobjectnn_c/pointmae,uniform,N5 prox.PM-grad.PM,240,-0.833333,0,2
+scanobjectnn_c/pointmae,gaussian,N5 prox.PM-grad.PM,240,-0.416667,2,3
+scanobjectnn_c/pointmae,background,N5 prox.PM-grad.PM,240,0.0,1,1
+scanobjectnn_c/pointmae,impulse,N5 prox.PM-grad.PM,240,5.416667,13,0
+scanobjectnn_c/pointmae,upsampling,N5 prox.PM-grad.PM,240,-0.416667,2,3
+scanobjectnn_c/pointmae,distortion_rbf,N5 prox.PM-grad.PM,240,2.5,6,0
+scanobjectnn_c/pointmae,distortion_rbf_inv,N5 prox.PM-grad.PM,240,1.666667,6,2
+scanobjectnn_c/pointmae,density,N5 prox.PM-grad.PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,density_inc,N5 prox.PM-grad.PM,240,-0.416667,3,4
+scanobjectnn_c/pointmae,shear,N5 prox.PM-grad.PM,240,-0.416667,1,2
+scanobjectnn_c/pointmae,rotation,N5 prox.PM-grad.PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,cutout,N5 prox.PM-grad.PM,240,1.666667,4,0
+scanobjectnn_c/pointmae,distortion,N5 prox.PM-grad.PM,240,1.25,4,1
+scanobjectnn_c/pointmae,occlusion,N5 prox.PM-grad.PM,240,-0.416667,0,1
+scanobjectnn_c/pointmae,lidar,N5 prox.PM-grad.PM,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 prox.PM-grad.end,240,1.25,5,2
+scanobjectnn_c/pointmae,uniform,N8 prox.PM-grad.end,240,7.083333,17,0
+scanobjectnn_c/pointmae,gaussian,N8 prox.PM-grad.end,240,7.5,20,2
+scanobjectnn_c/pointmae,background,N8 prox.PM-grad.end,240,0.0,2,2
+scanobjectnn_c/pointmae,impulse,N8 prox.PM-grad.end,240,2.5,8,2
+scanobjectnn_c/pointmae,upsampling,N8 prox.PM-grad.end,240,1.25,7,4
+scanobjectnn_c/pointmae,distortion_rbf,N8 prox.PM-grad.end,240,-0.416667,5,6
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 prox.PM-grad.end,240,0.416667,4,3
+scanobjectnn_c/pointmae,density,N8 prox.PM-grad.end,240,-0.416667,2,3
+scanobjectnn_c/pointmae,density_inc,N8 prox.PM-grad.end,240,0.0,3,3
+scanobjectnn_c/pointmae,shear,N8 prox.PM-grad.end,240,0.833333,6,4
+scanobjectnn_c/pointmae,rotation,N8 prox.PM-grad.end,240,0.833333,3,1
+scanobjectnn_c/pointmae,cutout,N8 prox.PM-grad.end,240,0.416667,5,4
+scanobjectnn_c/pointmae,distortion,N8 prox.PM-grad.end,240,1.25,8,5
+scanobjectnn_c/pointmae,occlusion,N8 prox.PM-grad.end,240,0.0,1,1
+scanobjectnn_c/pointmae,lidar,N8 prox.PM-grad.end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,original,N8 prox.end-grad.end,240,2.083333,7,2
+scanobjectnn_c/pointmae,uniform,N8 prox.end-grad.end,240,-0.833333,2,4
+scanobjectnn_c/pointmae,gaussian,N8 prox.end-grad.end,240,-2.083333,6,11
+scanobjectnn_c/pointmae,background,N8 prox.end-grad.end,240,0.833333,4,2
+scanobjectnn_c/pointmae,impulse,N8 prox.end-grad.end,240,0.833333,6,4
+scanobjectnn_c/pointmae,upsampling,N8 prox.end-grad.end,240,-2.083333,2,7
+scanobjectnn_c/pointmae,distortion_rbf,N8 prox.end-grad.end,240,-0.416667,4,5
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 prox.end-grad.end,240,-0.416667,3,4
+scanobjectnn_c/pointmae,density,N8 prox.end-grad.end,240,1.25,5,2
+scanobjectnn_c/pointmae,density_inc,N8 prox.end-grad.end,240,0.833333,5,3
+scanobjectnn_c/pointmae,shear,N8 prox.end-grad.end,240,0.833333,5,3
+scanobjectnn_c/pointmae,rotation,N8 prox.end-grad.end,240,0.0,2,2
+scanobjectnn_c/pointmae,cutout,N8 prox.end-grad.end,240,1.666667,6,2
+scanobjectnn_c/pointmae,distortion,N8 prox.end-grad.end,240,1.25,7,4
+scanobjectnn_c/pointmae,occlusion,N8 prox.end-grad.end,240,0.0,1,1
+scanobjectnn_c/pointmae,lidar,N8 prox.end-grad.end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,original,N8 prox.PM-grad.PM,240,1.25,3,0
+scanobjectnn_c/pointmae,uniform,N8 prox.PM-grad.PM,240,-0.833333,1,3
+scanobjectnn_c/pointmae,gaussian,N8 prox.PM-grad.PM,240,1.25,6,3
+scanobjectnn_c/pointmae,background,N8 prox.PM-grad.PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,impulse,N8 prox.PM-grad.PM,240,1.666667,5,1
+scanobjectnn_c/pointmae,upsampling,N8 prox.PM-grad.PM,240,-0.416667,0,1
+scanobjectnn_c/pointmae,distortion_rbf,N8 prox.PM-grad.PM,240,0.0,5,5
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 prox.PM-grad.PM,240,0.833333,4,2
+scanobjectnn_c/pointmae,density,N8 prox.PM-grad.PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,density_inc,N8 prox.PM-grad.PM,240,1.666667,5,1
+scanobjectnn_c/pointmae,shear,N8 prox.PM-grad.PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,rotation,N8 prox.PM-grad.PM,240,0.0,1,1
+scanobjectnn_c/pointmae,cutout,N8 prox.PM-grad.PM,240,1.25,3,0
+scanobjectnn_c/pointmae,distortion,N8 prox.PM-grad.PM,240,0.416667,4,3
+scanobjectnn_c/pointmae,occlusion,N8 prox.PM-grad.PM,240,0.0,0,0
+scanobjectnn_c/pointmae,lidar,N8 prox.PM-grad.PM,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 prox.PM-prox.FPS4,240,-0.416667,2,3
+scanobjectnn_c/pointmae,uniform,N8 prox.PM-prox.FPS4,240,8.75,21,0
+scanobjectnn_c/pointmae,gaussian,N8 prox.PM-prox.FPS4,240,8.75,23,2
+scanobjectnn_c/pointmae,background,N8 prox.PM-prox.FPS4,240,-0.416667,2,3
+scanobjectnn_c/pointmae,impulse,N8 prox.PM-prox.FPS4,240,2.5,7,1
+scanobjectnn_c/pointmae,upsampling,N8 prox.PM-prox.FPS4,240,2.916667,10,3
+scanobjectnn_c/pointmae,distortion_rbf,N8 prox.PM-prox.FPS4,240,0.0,4,4
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 prox.PM-prox.FPS4,240,0.416667,3,2
+scanobjectnn_c/pointmae,density,N8 prox.PM-prox.FPS4,240,-1.666667,1,5
+scanobjectnn_c/pointmae,density_inc,N8 prox.PM-prox.FPS4,240,-1.25,1,4
+scanobjectnn_c/pointmae,shear,N8 prox.PM-prox.FPS4,240,0.0,2,2
+scanobjectnn_c/pointmae,rotation,N8 prox.PM-prox.FPS4,240,0.0,1,1
+scanobjectnn_c/pointmae,cutout,N8 prox.PM-prox.FPS4,240,-0.416667,5,6
+scanobjectnn_c/pointmae,distortion,N8 prox.PM-prox.FPS4,240,-1.25,2,5
+scanobjectnn_c/pointmae,occlusion,N8 prox.PM-prox.FPS4,240,-0.416667,0,1
+scanobjectnn_c/pointmae,lidar,N8 prox.PM-prox.FPS4,240,-0.833333,0,2
+scanobjectnn_c/pointmae,original,N8 cheap-fixed end,240,0.833333,4,2
+scanobjectnn_c/pointmae,uniform,N8 cheap-fixed end,240,0.416667,5,4
+scanobjectnn_c/pointmae,gaussian,N8 cheap-fixed end,240,-1.25,7,10
+scanobjectnn_c/pointmae,background,N8 cheap-fixed end,240,-0.833333,1,3
+scanobjectnn_c/pointmae,impulse,N8 cheap-fixed end,240,1.666667,6,2
+scanobjectnn_c/pointmae,upsampling,N8 cheap-fixed end,240,-0.416667,1,2
+scanobjectnn_c/pointmae,distortion_rbf,N8 cheap-fixed end,240,1.25,7,4
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 cheap-fixed end,240,-0.416667,2,3
+scanobjectnn_c/pointmae,density,N8 cheap-fixed end,240,0.0,3,3
+scanobjectnn_c/pointmae,density_inc,N8 cheap-fixed end,240,-0.416667,1,2
+scanobjectnn_c/pointmae,shear,N8 cheap-fixed end,240,-0.416667,3,4
+scanobjectnn_c/pointmae,rotation,N8 cheap-fixed end,240,-0.416667,2,3
+scanobjectnn_c/pointmae,cutout,N8 cheap-fixed end,240,0.416667,1,0
+scanobjectnn_c/pointmae,distortion,N8 cheap-fixed end,240,0.416667,3,2
+scanobjectnn_c/pointmae,occlusion,N8 cheap-fixed end,240,0.0,1,1
+scanobjectnn_c/pointmae,lidar,N8 cheap-fixed end,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 cheap-fixed PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,uniform,N8 cheap-fixed PM,240,0.0,2,2
+scanobjectnn_c/pointmae,gaussian,N8 cheap-fixed PM,240,0.833333,3,1
+scanobjectnn_c/pointmae,background,N8 cheap-fixed PM,240,-0.416667,1,2
+scanobjectnn_c/pointmae,impulse,N8 cheap-fixed PM,240,0.833333,2,0
+scanobjectnn_c/pointmae,upsampling,N8 cheap-fixed PM,240,0.0,1,1
+scanobjectnn_c/pointmae,distortion_rbf,N8 cheap-fixed PM,240,-0.416667,3,4
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 cheap-fixed PM,240,0.416667,1,0
+scanobjectnn_c/pointmae,density,N8 cheap-fixed PM,240,0.833333,2,0
+scanobjectnn_c/pointmae,density_inc,N8 cheap-fixed PM,240,-0.833333,0,2
+scanobjectnn_c/pointmae,shear,N8 cheap-fixed PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,rotation,N8 cheap-fixed PM,240,-0.416667,1,2
+scanobjectnn_c/pointmae,cutout,N8 cheap-fixed PM,240,0.833333,2,0
+scanobjectnn_c/pointmae,distortion,N8 cheap-fixed PM,240,0.833333,4,2
+scanobjectnn_c/pointmae,occlusion,N8 cheap-fixed PM,240,0.0,1,1
+scanobjectnn_c/pointmae,lidar,N8 cheap-fixed PM,240,-0.416667,0,1
+scanobjectnn_c/pointmae,original,N8 cheap-unguided end,240,5.416667,15,2
+scanobjectnn_c/pointmae,uniform,N8 cheap-unguided end,240,-3.333333,4,12
+scanobjectnn_c/pointmae,gaussian,N8 cheap-unguided end,240,-2.916667,6,13
+scanobjectnn_c/pointmae,background,N8 cheap-unguided end,240,5.0,16,4
+scanobjectnn_c/pointmae,impulse,N8 cheap-unguided end,240,7.5,22,4
+scanobjectnn_c/pointmae,upsampling,N8 cheap-unguided end,240,0.833333,8,6
+scanobjectnn_c/pointmae,distortion_rbf,N8 cheap-unguided end,240,2.916667,14,7
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 cheap-unguided end,240,2.5,12,6
+scanobjectnn_c/pointmae,density,N8 cheap-unguided end,240,7.083333,18,1
+scanobjectnn_c/pointmae,density_inc,N8 cheap-unguided end,240,7.916667,21,2
+scanobjectnn_c/pointmae,shear,N8 cheap-unguided end,240,6.666667,21,5
+scanobjectnn_c/pointmae,rotation,N8 cheap-unguided end,240,-0.416667,4,5
+scanobjectnn_c/pointmae,cutout,N8 cheap-unguided end,240,9.583333,25,2
+scanobjectnn_c/pointmae,distortion,N8 cheap-unguided end,240,8.333333,24,4
+scanobjectnn_c/pointmae,occlusion,N8 cheap-unguided end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,lidar,N8 cheap-unguided end,240,-0.833333,0,2
+scanobjectnn_c/pointmae,original,N8 cheap-unguided PM,240,4.166667,10,0
+scanobjectnn_c/pointmae,uniform,N8 cheap-unguided PM,240,-2.5,0,6
+scanobjectnn_c/pointmae,gaussian,N8 cheap-unguided PM,240,0.833333,8,6
+scanobjectnn_c/pointmae,background,N8 cheap-unguided PM,240,4.166667,12,2
+scanobjectnn_c/pointmae,impulse,N8 cheap-unguided PM,240,2.916667,9,2
+scanobjectnn_c/pointmae,upsampling,N8 cheap-unguided PM,240,0.416667,3,2
+scanobjectnn_c/pointmae,distortion_rbf,N8 cheap-unguided PM,240,2.083333,12,7
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 cheap-unguided PM,240,3.333333,11,3
+scanobjectnn_c/pointmae,density,N8 cheap-unguided PM,240,4.166667,10,0
+scanobjectnn_c/pointmae,density_inc,N8 cheap-unguided PM,240,5.833333,14,0
+scanobjectnn_c/pointmae,shear,N8 cheap-unguided PM,240,4.166667,13,3
+scanobjectnn_c/pointmae,rotation,N8 cheap-unguided PM,240,0.0,3,3
+scanobjectnn_c/pointmae,cutout,N8 cheap-unguided PM,240,5.0,14,2
+scanobjectnn_c/pointmae,distortion,N8 cheap-unguided PM,240,5.416667,16,3
+scanobjectnn_c/pointmae,occlusion,N8 cheap-unguided PM,240,0.0,0,0
+scanobjectnn_c/pointmae,lidar,N8 cheap-unguided PM,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 cheap-local_only end,240,1.666667,5,1
+scanobjectnn_c/pointmae,uniform,N8 cheap-local_only end,240,-0.416667,2,3
+scanobjectnn_c/pointmae,gaussian,N8 cheap-local_only end,240,-1.25,5,8
+scanobjectnn_c/pointmae,background,N8 cheap-local_only end,240,0.416667,4,3
+scanobjectnn_c/pointmae,impulse,N8 cheap-local_only end,240,2.5,10,4
+scanobjectnn_c/pointmae,upsampling,N8 cheap-local_only end,240,-0.416667,4,5
+scanobjectnn_c/pointmae,distortion_rbf,N8 cheap-local_only end,240,0.0,4,4
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 cheap-local_only end,240,0.0,4,4
+scanobjectnn_c/pointmae,density,N8 cheap-local_only end,240,0.0,4,4
+scanobjectnn_c/pointmae,density_inc,N8 cheap-local_only end,240,0.0,3,3
+scanobjectnn_c/pointmae,shear,N8 cheap-local_only end,240,0.833333,5,3
+scanobjectnn_c/pointmae,rotation,N8 cheap-local_only end,240,0.0,1,1
+scanobjectnn_c/pointmae,cutout,N8 cheap-local_only end,240,2.083333,7,2
+scanobjectnn_c/pointmae,distortion,N8 cheap-local_only end,240,0.833333,7,5
+scanobjectnn_c/pointmae,occlusion,N8 cheap-local_only end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,lidar,N8 cheap-local_only end,240,0.0,1,1
+scanobjectnn_c/pointmae,original,N8 cheap-local_only PM,240,0.833333,2,0
+scanobjectnn_c/pointmae,uniform,N8 cheap-local_only PM,240,-0.833333,1,3
+scanobjectnn_c/pointmae,gaussian,N8 cheap-local_only PM,240,1.666667,7,3
+scanobjectnn_c/pointmae,background,N8 cheap-local_only PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,impulse,N8 cheap-local_only PM,240,0.833333,4,2
+scanobjectnn_c/pointmae,upsampling,N8 cheap-local_only PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,distortion_rbf,N8 cheap-local_only PM,240,0.0,4,4
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 cheap-local_only PM,240,1.25,4,1
+scanobjectnn_c/pointmae,density,N8 cheap-local_only PM,240,0.416667,2,1
+scanobjectnn_c/pointmae,density_inc,N8 cheap-local_only PM,240,0.833333,4,2
+scanobjectnn_c/pointmae,shear,N8 cheap-local_only PM,240,0.0,2,2
+scanobjectnn_c/pointmae,rotation,N8 cheap-local_only PM,240,-0.416667,0,1
+scanobjectnn_c/pointmae,cutout,N8 cheap-local_only PM,240,0.833333,2,0
+scanobjectnn_c/pointmae,distortion,N8 cheap-local_only PM,240,-0.416667,2,3
+scanobjectnn_c/pointmae,occlusion,N8 cheap-local_only PM,240,-0.416667,0,1
+scanobjectnn_c/pointmae,lidar,N8 cheap-local_only PM,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,uniform,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,gaussian,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,background,N8 local_only-style_frozen end,240,0.416667,1,0
+scanobjectnn_c/pointmae,impulse,N8 local_only-style_frozen end,240,0.416667,1,0
+scanobjectnn_c/pointmae,upsampling,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion_rbf,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,density,N8 local_only-style_frozen end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,density_inc,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,shear,N8 local_only-style_frozen end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,rotation,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,cutout,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,occlusion,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/pointmae,lidar,N8 local_only-style_frozen end,240,-0.416667,0,1
+scanobjectnn_c/pointmae,original,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,uniform,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,gaussian,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,background,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,impulse,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,upsampling,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion_rbf,N8 local_only-style_frozen PM,240,0.416667,1,0
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,density,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,density_inc,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,shear,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,rotation,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,cutout,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,occlusion,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,lidar,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 style_frozen-full end,240,0.416667,3,2
+scanobjectnn_c/pointmae,uniform,N8 style_frozen-full end,240,-0.416667,1,2
+scanobjectnn_c/pointmae,gaussian,N8 style_frozen-full end,240,-0.833333,4,6
+scanobjectnn_c/pointmae,background,N8 style_frozen-full end,240,0.0,2,2
+scanobjectnn_c/pointmae,impulse,N8 style_frozen-full end,240,-2.083333,2,7
+scanobjectnn_c/pointmae,upsampling,N8 style_frozen-full end,240,-1.666667,0,4
+scanobjectnn_c/pointmae,distortion_rbf,N8 style_frozen-full end,240,-0.416667,2,3
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 style_frozen-full end,240,-0.416667,1,2
+scanobjectnn_c/pointmae,density,N8 style_frozen-full end,240,1.25,5,2
+scanobjectnn_c/pointmae,density_inc,N8 style_frozen-full end,240,0.833333,2,0
+scanobjectnn_c/pointmae,shear,N8 style_frozen-full end,240,0.416667,4,3
+scanobjectnn_c/pointmae,rotation,N8 style_frozen-full end,240,0.0,2,2
+scanobjectnn_c/pointmae,cutout,N8 style_frozen-full end,240,-0.416667,2,3
+scanobjectnn_c/pointmae,distortion,N8 style_frozen-full end,240,0.416667,4,3
+scanobjectnn_c/pointmae,occlusion,N8 style_frozen-full end,240,0.416667,1,0
+scanobjectnn_c/pointmae,lidar,N8 style_frozen-full end,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 style_frozen-full PM,240,0.416667,1,0
+scanobjectnn_c/pointmae,uniform,N8 style_frozen-full PM,240,0.0,0,0
+scanobjectnn_c/pointmae,gaussian,N8 style_frozen-full PM,240,-0.416667,2,3
+scanobjectnn_c/pointmae,background,N8 style_frozen-full PM,240,0.0,2,2
+scanobjectnn_c/pointmae,impulse,N8 style_frozen-full PM,240,0.833333,3,1
+scanobjectnn_c/pointmae,upsampling,N8 style_frozen-full PM,240,-0.833333,1,3
+scanobjectnn_c/pointmae,distortion_rbf,N8 style_frozen-full PM,240,-0.416667,1,2
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 style_frozen-full PM,240,-0.416667,2,3
+scanobjectnn_c/pointmae,density,N8 style_frozen-full PM,240,0.0,1,1
+scanobjectnn_c/pointmae,density_inc,N8 style_frozen-full PM,240,0.833333,2,0
+scanobjectnn_c/pointmae,shear,N8 style_frozen-full PM,240,0.416667,1,0
+scanobjectnn_c/pointmae,rotation,N8 style_frozen-full PM,240,0.416667,1,0
+scanobjectnn_c/pointmae,cutout,N8 style_frozen-full PM,240,0.416667,1,0
+scanobjectnn_c/pointmae,distortion,N8 style_frozen-full PM,240,0.833333,3,1
+scanobjectnn_c/pointmae,occlusion,N8 style_frozen-full PM,240,0.416667,1,0
+scanobjectnn_c/pointmae,lidar,N8 style_frozen-full PM,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,uniform,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,gaussian,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,background,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,impulse,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,upsampling,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion_rbf,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,density,N8 full-gradient end,240,0.416667,1,0
+scanobjectnn_c/pointmae,density_inc,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,shear,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,rotation,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,cutout,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,occlusion,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,lidar,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,uniform,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,gaussian,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,background,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,impulse,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,upsampling,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion_rbf,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,density,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,density_inc,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,shear,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,rotation,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,cutout,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,distortion,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,occlusion,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,lidar,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/pointmae,original,N8 prox.PM-N5 grad.end,240,0.416667,5,4
+scanobjectnn_c/pointmae,uniform,N8 prox.PM-N5 grad.end,240,7.083333,19,2
+scanobjectnn_c/pointmae,gaussian,N8 prox.PM-N5 grad.end,240,14.583333,35,0
+scanobjectnn_c/pointmae,background,N8 prox.PM-N5 grad.end,240,2.916667,9,2
+scanobjectnn_c/pointmae,impulse,N8 prox.PM-N5 grad.end,240,11.25,31,4
+scanobjectnn_c/pointmae,upsampling,N8 prox.PM-N5 grad.end,240,5.416667,15,2
+scanobjectnn_c/pointmae,distortion_rbf,N8 prox.PM-N5 grad.end,240,0.0,6,6
+scanobjectnn_c/pointmae,distortion_rbf_inv,N8 prox.PM-N5 grad.end,240,1.25,8,5
+scanobjectnn_c/pointmae,density,N8 prox.PM-N5 grad.end,240,-1.666667,3,7
+scanobjectnn_c/pointmae,density_inc,N8 prox.PM-N5 grad.end,240,-1.666667,3,7
+scanobjectnn_c/pointmae,shear,N8 prox.PM-N5 grad.end,240,-0.416667,7,8
+scanobjectnn_c/pointmae,rotation,N8 prox.PM-N5 grad.end,240,0.833333,4,2
+scanobjectnn_c/pointmae,cutout,N8 prox.PM-N5 grad.end,240,0.833333,6,4
+scanobjectnn_c/pointmae,distortion,N8 prox.PM-N5 grad.end,240,-0.833333,7,9
+scanobjectnn_c/pointmae,occlusion,N8 prox.PM-N5 grad.end,240,0.0,0,0
+scanobjectnn_c/pointmae,lidar,N8 prox.PM-N5 grad.end,240,0.0,0,0
+scanobjectnn_c/dgcnn,original,N5 prox.PM-grad.end,240,5.0,13,1
+scanobjectnn_c/dgcnn,uniform,N5 prox.PM-grad.end,240,0.0,5,5
+scanobjectnn_c/dgcnn,gaussian,N5 prox.PM-grad.end,240,5.833333,23,9
+scanobjectnn_c/dgcnn,background,N5 prox.PM-grad.end,240,0.833333,16,14
+scanobjectnn_c/dgcnn,impulse,N5 prox.PM-grad.end,240,2.5,13,7
+scanobjectnn_c/dgcnn,upsampling,N5 prox.PM-grad.end,240,1.25,7,4
+scanobjectnn_c/dgcnn,distortion_rbf,N5 prox.PM-grad.end,240,0.416667,5,4
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N5 prox.PM-grad.end,240,0.0,8,8
+scanobjectnn_c/dgcnn,density,N5 prox.PM-grad.end,240,2.5,12,6
+scanobjectnn_c/dgcnn,density_inc,N5 prox.PM-grad.end,240,2.5,11,5
+scanobjectnn_c/dgcnn,shear,N5 prox.PM-grad.end,240,0.0,12,12
+scanobjectnn_c/dgcnn,rotation,N5 prox.PM-grad.end,240,1.666667,16,12
+scanobjectnn_c/dgcnn,cutout,N5 prox.PM-grad.end,240,4.583333,16,5
+scanobjectnn_c/dgcnn,distortion,N5 prox.PM-grad.end,240,-2.5,7,13
+scanobjectnn_c/dgcnn,occlusion,N5 prox.PM-grad.end,240,1.25,4,1
+scanobjectnn_c/dgcnn,lidar,N5 prox.PM-grad.end,240,0.0,2,2
+scanobjectnn_c/dgcnn,original,N5 prox.end-grad.end,240,3.333333,12,4
+scanobjectnn_c/dgcnn,uniform,N5 prox.end-grad.end,240,0.416667,7,6
+scanobjectnn_c/dgcnn,gaussian,N5 prox.end-grad.end,240,2.5,20,14
+scanobjectnn_c/dgcnn,background,N5 prox.end-grad.end,240,2.083333,19,14
+scanobjectnn_c/dgcnn,impulse,N5 prox.end-grad.end,240,-1.666667,8,12
+scanobjectnn_c/dgcnn,upsampling,N5 prox.end-grad.end,240,2.5,11,5
+scanobjectnn_c/dgcnn,distortion_rbf,N5 prox.end-grad.end,240,1.25,9,6
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N5 prox.end-grad.end,240,-1.25,6,9
+scanobjectnn_c/dgcnn,density,N5 prox.end-grad.end,240,0.416667,13,12
+scanobjectnn_c/dgcnn,density_inc,N5 prox.end-grad.end,240,-0.416667,11,12
+scanobjectnn_c/dgcnn,shear,N5 prox.end-grad.end,240,0.0,18,18
+scanobjectnn_c/dgcnn,rotation,N5 prox.end-grad.end,240,1.25,15,12
+scanobjectnn_c/dgcnn,cutout,N5 prox.end-grad.end,240,4.166667,18,8
+scanobjectnn_c/dgcnn,distortion,N5 prox.end-grad.end,240,-1.666667,10,14
+scanobjectnn_c/dgcnn,occlusion,N5 prox.end-grad.end,240,-0.833333,2,4
+scanobjectnn_c/dgcnn,lidar,N5 prox.end-grad.end,240,0.416667,2,1
+scanobjectnn_c/dgcnn,original,N5 prox.PM-grad.PM,240,1.25,6,3
+scanobjectnn_c/dgcnn,uniform,N5 prox.PM-grad.PM,240,-0.833333,4,6
+scanobjectnn_c/dgcnn,gaussian,N5 prox.PM-grad.PM,240,0.833333,12,10
+scanobjectnn_c/dgcnn,background,N5 prox.PM-grad.PM,240,-0.833333,6,8
+scanobjectnn_c/dgcnn,impulse,N5 prox.PM-grad.PM,240,3.333333,12,4
+scanobjectnn_c/dgcnn,upsampling,N5 prox.PM-grad.PM,240,-0.833333,4,6
+scanobjectnn_c/dgcnn,distortion_rbf,N5 prox.PM-grad.PM,240,0.833333,3,1
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N5 prox.PM-grad.PM,240,-0.833333,4,6
+scanobjectnn_c/dgcnn,density,N5 prox.PM-grad.PM,240,-0.416667,4,5
+scanobjectnn_c/dgcnn,density_inc,N5 prox.PM-grad.PM,240,0.416667,5,4
+scanobjectnn_c/dgcnn,shear,N5 prox.PM-grad.PM,240,0.0,10,10
+scanobjectnn_c/dgcnn,rotation,N5 prox.PM-grad.PM,240,1.25,12,9
+scanobjectnn_c/dgcnn,cutout,N5 prox.PM-grad.PM,240,2.083333,9,4
+scanobjectnn_c/dgcnn,distortion,N5 prox.PM-grad.PM,240,-2.5,5,11
+scanobjectnn_c/dgcnn,occlusion,N5 prox.PM-grad.PM,240,0.416667,4,3
+scanobjectnn_c/dgcnn,lidar,N5 prox.PM-grad.PM,240,0.0,1,1
+scanobjectnn_c/dgcnn,original,N8 prox.PM-grad.end,240,1.666667,13,9
+scanobjectnn_c/dgcnn,uniform,N8 prox.PM-grad.end,240,4.583333,12,1
+scanobjectnn_c/dgcnn,gaussian,N8 prox.PM-grad.end,240,6.25,23,8
+scanobjectnn_c/dgcnn,background,N8 prox.PM-grad.end,240,1.666667,15,11
+scanobjectnn_c/dgcnn,impulse,N8 prox.PM-grad.end,240,2.083333,8,3
+scanobjectnn_c/dgcnn,upsampling,N8 prox.PM-grad.end,240,2.5,9,3
+scanobjectnn_c/dgcnn,distortion_rbf,N8 prox.PM-grad.end,240,2.5,11,5
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 prox.PM-grad.end,240,2.5,11,5
+scanobjectnn_c/dgcnn,density,N8 prox.PM-grad.end,240,-2.5,8,14
+scanobjectnn_c/dgcnn,density_inc,N8 prox.PM-grad.end,240,3.333333,11,3
+scanobjectnn_c/dgcnn,shear,N8 prox.PM-grad.end,240,-2.083333,11,16
+scanobjectnn_c/dgcnn,rotation,N8 prox.PM-grad.end,240,-1.666667,8,12
+scanobjectnn_c/dgcnn,cutout,N8 prox.PM-grad.end,240,1.25,14,11
+scanobjectnn_c/dgcnn,distortion,N8 prox.PM-grad.end,240,-2.5,6,12
+scanobjectnn_c/dgcnn,occlusion,N8 prox.PM-grad.end,240,-1.666667,2,6
+scanobjectnn_c/dgcnn,lidar,N8 prox.PM-grad.end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,original,N8 prox.end-grad.end,240,0.0,12,12
+scanobjectnn_c/dgcnn,uniform,N8 prox.end-grad.end,240,1.25,7,4
+scanobjectnn_c/dgcnn,gaussian,N8 prox.end-grad.end,240,2.5,23,17
+scanobjectnn_c/dgcnn,background,N8 prox.end-grad.end,240,1.666667,14,10
+scanobjectnn_c/dgcnn,impulse,N8 prox.end-grad.end,240,0.0,8,8
+scanobjectnn_c/dgcnn,upsampling,N8 prox.end-grad.end,240,2.5,10,4
+scanobjectnn_c/dgcnn,distortion_rbf,N8 prox.end-grad.end,240,1.666667,11,7
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 prox.end-grad.end,240,1.25,13,10
+scanobjectnn_c/dgcnn,density,N8 prox.end-grad.end,240,-0.416667,14,15
+scanobjectnn_c/dgcnn,density_inc,N8 prox.end-grad.end,240,1.25,13,10
+scanobjectnn_c/dgcnn,shear,N8 prox.end-grad.end,240,-3.333333,11,19
+scanobjectnn_c/dgcnn,rotation,N8 prox.end-grad.end,240,-2.5,9,15
+scanobjectnn_c/dgcnn,cutout,N8 prox.end-grad.end,240,0.0,15,15
+scanobjectnn_c/dgcnn,distortion,N8 prox.end-grad.end,240,-3.333333,9,17
+scanobjectnn_c/dgcnn,occlusion,N8 prox.end-grad.end,240,-0.416667,4,5
+scanobjectnn_c/dgcnn,lidar,N8 prox.end-grad.end,240,0.0,1,1
+scanobjectnn_c/dgcnn,original,N8 prox.PM-grad.PM,240,0.0,4,4
+scanobjectnn_c/dgcnn,uniform,N8 prox.PM-grad.PM,240,0.416667,3,2
+scanobjectnn_c/dgcnn,gaussian,N8 prox.PM-grad.PM,240,-3.333333,6,14
+scanobjectnn_c/dgcnn,background,N8 prox.PM-grad.PM,240,-2.5,8,14
+scanobjectnn_c/dgcnn,impulse,N8 prox.PM-grad.PM,240,0.0,5,5
+scanobjectnn_c/dgcnn,upsampling,N8 prox.PM-grad.PM,240,0.833333,7,5
+scanobjectnn_c/dgcnn,distortion_rbf,N8 prox.PM-grad.PM,240,0.833333,5,3
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 prox.PM-grad.PM,240,1.666667,6,2
+scanobjectnn_c/dgcnn,density,N8 prox.PM-grad.PM,240,0.416667,6,5
+scanobjectnn_c/dgcnn,density_inc,N8 prox.PM-grad.PM,240,1.666667,7,3
+scanobjectnn_c/dgcnn,shear,N8 prox.PM-grad.PM,240,0.0,10,10
+scanobjectnn_c/dgcnn,rotation,N8 prox.PM-grad.PM,240,0.416667,7,6
+scanobjectnn_c/dgcnn,cutout,N8 prox.PM-grad.PM,240,2.916667,15,8
+scanobjectnn_c/dgcnn,distortion,N8 prox.PM-grad.PM,240,-0.416667,6,7
+scanobjectnn_c/dgcnn,occlusion,N8 prox.PM-grad.PM,240,-2.083333,0,5
+scanobjectnn_c/dgcnn,lidar,N8 prox.PM-grad.PM,240,0.833333,2,0
+scanobjectnn_c/dgcnn,original,N8 prox.PM-prox.FPS4,240,1.25,6,3
+scanobjectnn_c/dgcnn,uniform,N8 prox.PM-prox.FPS4,240,1.25,7,4
+scanobjectnn_c/dgcnn,gaussian,N8 prox.PM-prox.FPS4,240,2.5,11,5
+scanobjectnn_c/dgcnn,background,N8 prox.PM-prox.FPS4,240,-0.833333,10,12
+scanobjectnn_c/dgcnn,impulse,N8 prox.PM-prox.FPS4,240,1.25,8,5
+scanobjectnn_c/dgcnn,upsampling,N8 prox.PM-prox.FPS4,240,2.083333,6,1
+scanobjectnn_c/dgcnn,distortion_rbf,N8 prox.PM-prox.FPS4,240,0.833333,6,4
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 prox.PM-prox.FPS4,240,0.416667,8,7
+scanobjectnn_c/dgcnn,density,N8 prox.PM-prox.FPS4,240,-0.833333,5,7
+scanobjectnn_c/dgcnn,density_inc,N8 prox.PM-prox.FPS4,240,0.0,8,8
+scanobjectnn_c/dgcnn,shear,N8 prox.PM-prox.FPS4,240,0.833333,12,10
+scanobjectnn_c/dgcnn,rotation,N8 prox.PM-prox.FPS4,240,0.833333,11,9
+scanobjectnn_c/dgcnn,cutout,N8 prox.PM-prox.FPS4,240,0.0,10,10
+scanobjectnn_c/dgcnn,distortion,N8 prox.PM-prox.FPS4,240,0.416667,6,5
+scanobjectnn_c/dgcnn,occlusion,N8 prox.PM-prox.FPS4,240,-1.666667,0,4
+scanobjectnn_c/dgcnn,lidar,N8 prox.PM-prox.FPS4,240,0.416667,1,0
+scanobjectnn_c/dgcnn,original,N8 cheap-fixed end,240,0.416667,8,7
+scanobjectnn_c/dgcnn,uniform,N8 cheap-fixed end,240,1.666667,9,5
+scanobjectnn_c/dgcnn,gaussian,N8 cheap-fixed end,240,2.5,22,16
+scanobjectnn_c/dgcnn,background,N8 cheap-fixed end,240,-0.416667,16,17
+scanobjectnn_c/dgcnn,impulse,N8 cheap-fixed end,240,-0.416667,8,9
+scanobjectnn_c/dgcnn,upsampling,N8 cheap-fixed end,240,2.5,7,1
+scanobjectnn_c/dgcnn,distortion_rbf,N8 cheap-fixed end,240,-0.416667,10,11
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 cheap-fixed end,240,0.416667,16,15
+scanobjectnn_c/dgcnn,density,N8 cheap-fixed end,240,2.5,19,13
+scanobjectnn_c/dgcnn,density_inc,N8 cheap-fixed end,240,-1.666667,6,10
+scanobjectnn_c/dgcnn,shear,N8 cheap-fixed end,240,1.25,11,8
+scanobjectnn_c/dgcnn,rotation,N8 cheap-fixed end,240,0.833333,14,12
+scanobjectnn_c/dgcnn,cutout,N8 cheap-fixed end,240,0.0,13,13
+scanobjectnn_c/dgcnn,distortion,N8 cheap-fixed end,240,-1.666667,10,14
+scanobjectnn_c/dgcnn,occlusion,N8 cheap-fixed end,240,-0.833333,3,5
+scanobjectnn_c/dgcnn,lidar,N8 cheap-fixed end,240,0.416667,2,1
+scanobjectnn_c/dgcnn,original,N8 cheap-fixed PM,240,0.0,2,2
+scanobjectnn_c/dgcnn,uniform,N8 cheap-fixed PM,240,1.666667,9,5
+scanobjectnn_c/dgcnn,gaussian,N8 cheap-fixed PM,240,0.0,7,7
+scanobjectnn_c/dgcnn,background,N8 cheap-fixed PM,240,0.833333,11,9
+scanobjectnn_c/dgcnn,impulse,N8 cheap-fixed PM,240,0.833333,4,2
+scanobjectnn_c/dgcnn,upsampling,N8 cheap-fixed PM,240,0.416667,4,3
+scanobjectnn_c/dgcnn,distortion_rbf,N8 cheap-fixed PM,240,1.25,7,4
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 cheap-fixed PM,240,0.416667,4,3
+scanobjectnn_c/dgcnn,density,N8 cheap-fixed PM,240,-0.833333,7,9
+scanobjectnn_c/dgcnn,density_inc,N8 cheap-fixed PM,240,-1.666667,2,6
+scanobjectnn_c/dgcnn,shear,N8 cheap-fixed PM,240,0.416667,9,8
+scanobjectnn_c/dgcnn,rotation,N8 cheap-fixed PM,240,2.083333,9,4
+scanobjectnn_c/dgcnn,cutout,N8 cheap-fixed PM,240,-0.833333,5,7
+scanobjectnn_c/dgcnn,distortion,N8 cheap-fixed PM,240,-0.416667,6,7
+scanobjectnn_c/dgcnn,occlusion,N8 cheap-fixed PM,240,-0.833333,1,3
+scanobjectnn_c/dgcnn,lidar,N8 cheap-fixed PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,original,N8 cheap-unguided end,240,6.666667,20,4
+scanobjectnn_c/dgcnn,uniform,N8 cheap-unguided end,240,0.0,9,9
+scanobjectnn_c/dgcnn,gaussian,N8 cheap-unguided end,240,-1.25,18,21
+scanobjectnn_c/dgcnn,background,N8 cheap-unguided end,240,4.166667,23,13
+scanobjectnn_c/dgcnn,impulse,N8 cheap-unguided end,240,1.666667,13,9
+scanobjectnn_c/dgcnn,upsampling,N8 cheap-unguided end,240,2.5,13,7
+scanobjectnn_c/dgcnn,distortion_rbf,N8 cheap-unguided end,240,0.833333,13,11
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 cheap-unguided end,240,1.25,15,12
+scanobjectnn_c/dgcnn,density,N8 cheap-unguided end,240,9.166667,28,6
+scanobjectnn_c/dgcnn,density_inc,N8 cheap-unguided end,240,2.916667,20,13
+scanobjectnn_c/dgcnn,shear,N8 cheap-unguided end,240,6.666667,22,6
+scanobjectnn_c/dgcnn,rotation,N8 cheap-unguided end,240,1.666667,14,10
+scanobjectnn_c/dgcnn,cutout,N8 cheap-unguided end,240,5.833333,29,15
+scanobjectnn_c/dgcnn,distortion,N8 cheap-unguided end,240,3.75,19,10
+scanobjectnn_c/dgcnn,occlusion,N8 cheap-unguided end,240,0.0,5,5
+scanobjectnn_c/dgcnn,lidar,N8 cheap-unguided end,240,1.25,5,2
+scanobjectnn_c/dgcnn,original,N8 cheap-unguided PM,240,3.75,10,1
+scanobjectnn_c/dgcnn,uniform,N8 cheap-unguided PM,240,0.0,5,5
+scanobjectnn_c/dgcnn,gaussian,N8 cheap-unguided PM,240,-2.083333,7,12
+scanobjectnn_c/dgcnn,background,N8 cheap-unguided PM,240,0.833333,11,9
+scanobjectnn_c/dgcnn,impulse,N8 cheap-unguided PM,240,0.416667,7,6
+scanobjectnn_c/dgcnn,upsampling,N8 cheap-unguided PM,240,0.416667,8,7
+scanobjectnn_c/dgcnn,distortion_rbf,N8 cheap-unguided PM,240,1.25,12,9
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 cheap-unguided PM,240,2.5,10,4
+scanobjectnn_c/dgcnn,density,N8 cheap-unguided PM,240,3.333333,11,3
+scanobjectnn_c/dgcnn,density_inc,N8 cheap-unguided PM,240,2.5,10,4
+scanobjectnn_c/dgcnn,shear,N8 cheap-unguided PM,240,4.583333,18,7
+scanobjectnn_c/dgcnn,rotation,N8 cheap-unguided PM,240,1.666667,12,8
+scanobjectnn_c/dgcnn,cutout,N8 cheap-unguided PM,240,2.5,16,10
+scanobjectnn_c/dgcnn,distortion,N8 cheap-unguided PM,240,-1.25,9,12
+scanobjectnn_c/dgcnn,occlusion,N8 cheap-unguided PM,240,0.0,2,2
+scanobjectnn_c/dgcnn,lidar,N8 cheap-unguided PM,240,2.083333,6,1
+scanobjectnn_c/dgcnn,original,N8 cheap-local_only end,240,0.416667,9,8
+scanobjectnn_c/dgcnn,uniform,N8 cheap-local_only end,240,0.833333,6,4
+scanobjectnn_c/dgcnn,gaussian,N8 cheap-local_only end,240,-1.666667,17,21
+scanobjectnn_c/dgcnn,background,N8 cheap-local_only end,240,2.916667,14,7
+scanobjectnn_c/dgcnn,impulse,N8 cheap-local_only end,240,0.416667,10,9
+scanobjectnn_c/dgcnn,upsampling,N8 cheap-local_only end,240,1.666667,9,5
+scanobjectnn_c/dgcnn,distortion_rbf,N8 cheap-local_only end,240,0.833333,9,7
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 cheap-local_only end,240,0.416667,14,13
+scanobjectnn_c/dgcnn,density,N8 cheap-local_only end,240,2.083333,16,11
+scanobjectnn_c/dgcnn,density_inc,N8 cheap-local_only end,240,0.0,12,12
+scanobjectnn_c/dgcnn,shear,N8 cheap-local_only end,240,-4.583333,10,21
+scanobjectnn_c/dgcnn,rotation,N8 cheap-local_only end,240,0.0,11,11
+scanobjectnn_c/dgcnn,cutout,N8 cheap-local_only end,240,0.833333,16,14
+scanobjectnn_c/dgcnn,distortion,N8 cheap-local_only end,240,0.0,11,11
+scanobjectnn_c/dgcnn,occlusion,N8 cheap-local_only end,240,0.0,5,5
+scanobjectnn_c/dgcnn,lidar,N8 cheap-local_only end,240,0.416667,3,2
+scanobjectnn_c/dgcnn,original,N8 cheap-local_only PM,240,0.833333,4,2
+scanobjectnn_c/dgcnn,uniform,N8 cheap-local_only PM,240,0.833333,7,5
+scanobjectnn_c/dgcnn,gaussian,N8 cheap-local_only PM,240,-4.166667,4,14
+scanobjectnn_c/dgcnn,background,N8 cheap-local_only PM,240,-1.25,8,11
+scanobjectnn_c/dgcnn,impulse,N8 cheap-local_only PM,240,1.25,6,3
+scanobjectnn_c/dgcnn,upsampling,N8 cheap-local_only PM,240,1.25,5,2
+scanobjectnn_c/dgcnn,distortion_rbf,N8 cheap-local_only PM,240,0.0,5,5
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 cheap-local_only PM,240,1.666667,7,3
+scanobjectnn_c/dgcnn,density,N8 cheap-local_only PM,240,1.25,9,6
+scanobjectnn_c/dgcnn,density_inc,N8 cheap-local_only PM,240,0.0,3,3
+scanobjectnn_c/dgcnn,shear,N8 cheap-local_only PM,240,-0.416667,6,7
+scanobjectnn_c/dgcnn,rotation,N8 cheap-local_only PM,240,0.833333,7,5
+scanobjectnn_c/dgcnn,cutout,N8 cheap-local_only PM,240,1.25,12,9
+scanobjectnn_c/dgcnn,distortion,N8 cheap-local_only PM,240,-0.833333,6,8
+scanobjectnn_c/dgcnn,occlusion,N8 cheap-local_only PM,240,-0.833333,1,3
+scanobjectnn_c/dgcnn,lidar,N8 cheap-local_only PM,240,0.833333,2,0
+scanobjectnn_c/dgcnn,original,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/dgcnn,uniform,N8 local_only-style_frozen end,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,gaussian,N8 local_only-style_frozen end,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,background,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/dgcnn,impulse,N8 local_only-style_frozen end,240,0.0,1,1
+scanobjectnn_c/dgcnn,upsampling,N8 local_only-style_frozen end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,distortion_rbf,N8 local_only-style_frozen end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/dgcnn,density,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/dgcnn,density_inc,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/dgcnn,shear,N8 local_only-style_frozen end,240,0.833333,3,1
+scanobjectnn_c/dgcnn,rotation,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/dgcnn,cutout,N8 local_only-style_frozen end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,distortion,N8 local_only-style_frozen end,240,0.0,1,1
+scanobjectnn_c/dgcnn,occlusion,N8 local_only-style_frozen end,240,0.0,0,0
+scanobjectnn_c/dgcnn,lidar,N8 local_only-style_frozen end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,original,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,uniform,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,gaussian,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,background,N8 local_only-style_frozen PM,240,-0.833333,0,2
+scanobjectnn_c/dgcnn,impulse,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,upsampling,N8 local_only-style_frozen PM,240,0.0,1,1
+scanobjectnn_c/dgcnn,distortion_rbf,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,density,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,density_inc,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,shear,N8 local_only-style_frozen PM,240,0.0,1,1
+scanobjectnn_c/dgcnn,rotation,N8 local_only-style_frozen PM,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,cutout,N8 local_only-style_frozen PM,240,0.416667,1,0
+scanobjectnn_c/dgcnn,distortion,N8 local_only-style_frozen PM,240,0.416667,1,0
+scanobjectnn_c/dgcnn,occlusion,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,lidar,N8 local_only-style_frozen PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,original,N8 style_frozen-full end,240,0.0,6,6
+scanobjectnn_c/dgcnn,uniform,N8 style_frozen-full end,240,1.25,8,5
+scanobjectnn_c/dgcnn,gaussian,N8 style_frozen-full end,240,4.166667,22,12
+scanobjectnn_c/dgcnn,background,N8 style_frozen-full end,240,-0.833333,11,13
+scanobjectnn_c/dgcnn,impulse,N8 style_frozen-full end,240,-0.833333,6,8
+scanobjectnn_c/dgcnn,upsampling,N8 style_frozen-full end,240,0.416667,6,5
+scanobjectnn_c/dgcnn,distortion_rbf,N8 style_frozen-full end,240,0.416667,7,6
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 style_frozen-full end,240,1.666667,10,6
+scanobjectnn_c/dgcnn,density,N8 style_frozen-full end,240,-2.916667,7,14
+scanobjectnn_c/dgcnn,density_inc,N8 style_frozen-full end,240,1.25,11,8
+scanobjectnn_c/dgcnn,shear,N8 style_frozen-full end,240,0.0,14,14
+scanobjectnn_c/dgcnn,rotation,N8 style_frozen-full end,240,-2.916667,9,16
+scanobjectnn_c/dgcnn,cutout,N8 style_frozen-full end,240,-0.833333,9,11
+scanobjectnn_c/dgcnn,distortion,N8 style_frozen-full end,240,-2.916667,8,15
+scanobjectnn_c/dgcnn,occlusion,N8 style_frozen-full end,240,-0.416667,2,3
+scanobjectnn_c/dgcnn,lidar,N8 style_frozen-full end,240,-0.833333,1,3
+scanobjectnn_c/dgcnn,original,N8 style_frozen-full PM,240,-0.833333,2,4
+scanobjectnn_c/dgcnn,uniform,N8 style_frozen-full PM,240,-0.416667,4,5
+scanobjectnn_c/dgcnn,gaussian,N8 style_frozen-full PM,240,0.416667,6,5
+scanobjectnn_c/dgcnn,background,N8 style_frozen-full PM,240,0.416667,6,5
+scanobjectnn_c/dgcnn,impulse,N8 style_frozen-full PM,240,-1.25,4,7
+scanobjectnn_c/dgcnn,upsampling,N8 style_frozen-full PM,240,-0.416667,3,4
+scanobjectnn_c/dgcnn,distortion_rbf,N8 style_frozen-full PM,240,0.833333,6,4
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 style_frozen-full PM,240,0.0,5,5
+scanobjectnn_c/dgcnn,density,N8 style_frozen-full PM,240,-1.25,4,7
+scanobjectnn_c/dgcnn,density_inc,N8 style_frozen-full PM,240,1.666667,7,3
+scanobjectnn_c/dgcnn,shear,N8 style_frozen-full PM,240,0.416667,7,6
+scanobjectnn_c/dgcnn,rotation,N8 style_frozen-full PM,240,0.0,8,8
+scanobjectnn_c/dgcnn,cutout,N8 style_frozen-full PM,240,1.666667,11,7
+scanobjectnn_c/dgcnn,distortion,N8 style_frozen-full PM,240,0.0,5,5
+scanobjectnn_c/dgcnn,occlusion,N8 style_frozen-full PM,240,-1.25,1,4
+scanobjectnn_c/dgcnn,lidar,N8 style_frozen-full PM,240,0.0,1,1
+scanobjectnn_c/dgcnn,original,N8 full-gradient end,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,uniform,N8 full-gradient end,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,gaussian,N8 full-gradient end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,background,N8 full-gradient end,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,impulse,N8 full-gradient end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,upsampling,N8 full-gradient end,240,0.0,1,1
+scanobjectnn_c/dgcnn,distortion_rbf,N8 full-gradient end,240,0.0,1,1
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 full-gradient end,240,-0.833333,0,2
+scanobjectnn_c/dgcnn,density,N8 full-gradient end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,density_inc,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/dgcnn,shear,N8 full-gradient end,240,0.416667,2,1
+scanobjectnn_c/dgcnn,rotation,N8 full-gradient end,240,0.416667,1,0
+scanobjectnn_c/dgcnn,cutout,N8 full-gradient end,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,distortion,N8 full-gradient end,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,occlusion,N8 full-gradient end,240,0.0,1,1
+scanobjectnn_c/dgcnn,lidar,N8 full-gradient end,240,0.0,0,0
+scanobjectnn_c/dgcnn,original,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,uniform,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,gaussian,N8 full-gradient PM,240,0.416667,1,0
+scanobjectnn_c/dgcnn,background,N8 full-gradient PM,240,-0.833333,0,2
+scanobjectnn_c/dgcnn,impulse,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,upsampling,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,distortion_rbf,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,density,N8 full-gradient PM,240,0.416667,1,0
+scanobjectnn_c/dgcnn,density_inc,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,shear,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,rotation,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,cutout,N8 full-gradient PM,240,-0.416667,0,1
+scanobjectnn_c/dgcnn,distortion,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,occlusion,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,lidar,N8 full-gradient PM,240,0.0,0,0
+scanobjectnn_c/dgcnn,original,N8 prox.PM-N5 grad.end,240,3.75,13,4
+scanobjectnn_c/dgcnn,uniform,N8 prox.PM-N5 grad.end,240,3.333333,12,4
+scanobjectnn_c/dgcnn,gaussian,N8 prox.PM-N5 grad.end,240,11.25,37,10
+scanobjectnn_c/dgcnn,background,N8 prox.PM-N5 grad.end,240,-3.333333,18,26
+scanobjectnn_c/dgcnn,impulse,N8 prox.PM-N5 grad.end,240,3.75,18,9
+scanobjectnn_c/dgcnn,upsampling,N8 prox.PM-N5 grad.end,240,3.75,13,4
+scanobjectnn_c/dgcnn,distortion_rbf,N8 prox.PM-N5 grad.end,240,-1.25,8,11
+scanobjectnn_c/dgcnn,distortion_rbf_inv,N8 prox.PM-N5 grad.end,240,0.833333,8,6
+scanobjectnn_c/dgcnn,density,N8 prox.PM-N5 grad.end,240,1.666667,13,9
+scanobjectnn_c/dgcnn,density_inc,N8 prox.PM-N5 grad.end,240,-0.833333,15,17
+scanobjectnn_c/dgcnn,shear,N8 prox.PM-N5 grad.end,240,-0.833333,16,18
+scanobjectnn_c/dgcnn,rotation,N8 prox.PM-N5 grad.end,240,0.833333,16,14
+scanobjectnn_c/dgcnn,cutout,N8 prox.PM-N5 grad.end,240,5.833333,24,10
+scanobjectnn_c/dgcnn,distortion,N8 prox.PM-N5 grad.end,240,-3.75,7,16
+scanobjectnn_c/dgcnn,occlusion,N8 prox.PM-N5 grad.end,240,-0.833333,4,6
+scanobjectnn_c/dgcnn,lidar,N8 prox.PM-N5 grad.end,240,0.416667,2,1

@@ -1,5 +1,7 @@
 # LION geliştirme deneyi · Kaggle
 
+**[Run] 27 Aralık 2026 · [Tamamlanan ölçümler](lion_kaggle_results_20261227.md)** · İki T4 işçisi başarıyla çıktı, Kaggle sürüm 1 kapandı ve 672 blok doğrulandı. Aşağıdaki kuyruk ve çalışma kayıtları tarihseldir. Bu deney için yeni oturum gerekmedi.
+
 ## 26 Aralık 2026 · 11.58 UTC · Kapsam ve kapasite
 
 [User report/Code] Kullanıcı Kaggle CLI üzerinden iki GPU’yu verimli kullanarak [sabit N5 ve N8 deneylerini](lion_paper_protocol_20261226.md) başlatmamızı istedi. Ayrı Colab oturumuna müdahale edilmeyecek. Kullanıcının kendi Kaggle alanında yalnız özel betik, özel girdi ve özel çıktı. `research/lion-paper-20261226`, temel `afb7bdabe811a9f4357634b80858bd7737570b66`. Hazırlık dizini `result/preparation/lion_paper_20261226/kaggle/`. Başlangıçta 60 GPU saati kaldı. Kaggle CLI 2.2.6.
@@ -80,3 +82,22 @@ python scripts/report_lion_kaggle.py "$D/raw" "$D/recount"
 [Code] `timing_blocks.csv`, `timing.csv` yalnızca taze kodlamalı Point-MAE panelini içerir. B1 ve B16'da her tekrar için 15 türün ortalama ms/girdisi, üç tekrarın ortalaması ve örnek standart sapması. B16 süresi 16'ya bölünür. Temiz satırlar ayrı. `audit.csv` ilk blok tekrarları ve son okuma, `parity.csv` aynı ayarlı iki gradyan uygulaması ve stil sabit iki yol, `shadow.csv` proksimal yörünge üzerinde sabit eşleşmede çokluk ve adım farkları. Aynı eşleşmeli adım farkı doğrudan doğruluk farkı değildir. `report.json` kampanyaları, GPU telemetrisini ve türetilmiş tablo özetlerini kaydeder.
 
 [Run/Open] Yerel yapay 672 blokta giriş, puanlama ve bütünlük kontrolü geçti. Bir blok değiştirildiğinde kabul reddedildi. 138 test ve 59 alt test geçti, önceki Git dışı arşiv testi atlandı. `$K/synthetic_reporting2.log`, `$K/report_tests2.log`. `$K/score_on_delivery.py` süreç 62393, 16.40.35 UTC'de başladı. Çalışan izleyicinin ürettiği `acceptance.json` sonrası on tablonun içerik ve satır sayısı kontrolü, `$D/analysis/` ve `$K/analysis.log`. İlk izleyicinin 36 saatlik yerel süresine bağlı. Gerçek sonuç kabul edilmeden deney iddiası yok.
+
+## 27 Aralık 2026 · Oturumun sonu
+
+[User report/Run] Kullanıcı, son gerekli GPU ölçümünden sonra ayrıca izin almadan bu çalışmanın oturumunu kapatma talimatı verdi. Betiğin son işlemi iki işçiyi bekleyip çıkışlarını yazmaktı. Kaggle'da kiralanmış bir etkileşimli oturum bırakılmadı. 27 Aralık UTC ile son B16 blokları GPU 0 için 00.36.53, GPU 1 için 00.39.46. İki çıkış kodu da 0. Kaggle CLI ana sürüm için 00.40.40'ta `COMPLETE` bildirdi. Kısa kontrolün ikinci sürümü de kapalı. Sahip olunan çalışma bittiği için iptal, yeniden gönderim veya başka bir oturuma müdahale gerekmedi. `kaggle quota` 9,69/60 GPU saati kullanılmış ve 50,31 saat kalmış gösterdi. Hesaptaki sıradaki yenileme 2 Ocak 2027, 00.00 UTC. Kota hesabın tamamına ait. Kaynaklar `$K/gpu-exit.log`, `$K/collect.log` ve `$K/delivery-submission/raw/{gpu.csv,exit.json,lion-t4-uniform-20261226.log}`.
+
+[Run] Aşağıdaki oranlar `nvidia-smi` örnekleridir. Ortak zaman aralıkları her evrede daha geç biten ilk bloktan daha erken biten son bloğa kadar alınmıştır. Oturum satırı hazırlık, kalibrasyon ve ilk işçinin bitişinden sonra ikinci işçinin kalan süresini de içerir. Derlemeden sonra, işçiler açıldığında ölçüm başladı. Her iki kartta en yüksek bellek kullanımı 9.955/15.360 MiB. Bu ölçüm tek yöntemin tahsis ettiği tensör belleğinden farklıdır.
+
+| Aralık, UTC | Çift örnek | GPU 0 ModelNet40-C | GPU 1 ScanObjectNN-C | İkisi de etkin |
+|---|---:|---:|---:|---:|
+| İşçiler, 26 Aralık 15.05.27 – 27 Aralık 00.39.41 | 3.427 | %98,25 | %98,73 | %99,42 |
+| Ortak eşli bölüm, 15.11.55 – 22.27.33 | 2.599 | %99,11 | %99,08 | %100 |
+| Ortak B1, 22.30.47 – 22.40.32 | 59 | %84,68 | %86,63 | %100 |
+| Ortak B16, 22.46.10 – 00.36.53 | 661 | %99,38 | %99,25 | %100 |
+
+### Yerel kabul
+
+[Run] Kaggle CLI, yedi sayfada 1.350 dosya ve ayrıca çalışma günlüğünü getirdi. 00.51.55 UTC'de 672 blok kabul edildi. İki işçi için ayrı ayrı 240 eşli, 48 tek girdi ve 48 toplu süre bloğu. Altı girdi özeti, iki yerel CUDA kontrolü, kaynak, durum, panel, nesne, makbuz ve satır sayıları doğrulandı. Çıktıların listesi `$D/remote_paths.txt`. Özel betik, sunucu imajı, 109.958.485 baytlık teslim ve iki kayıpsız yerel kopyanın [arşiv kimlikleri](evidence/lion_paper_20261226/t4_20261227/archives.json). Kaynak ZIP'in her iki nüshası da `$K/runtime.zip` ile aynı.
+
+[Run] 00.52.45 UTC'de [puanlama raporu](evidence/lion_paper_20261226/t4_20261227/report.json) ve on CSV doğrulandı. `$D/recount` ile `$D/analysis` aynı. `$D/independent.py` ayrı CPU yönteminde iki öncelikli fark için 16 karşılaştırmayı doğruladı. `$D/archive_local.py` ham dosyaları kopyaladı, ortak günlüğü korudu ve yerel ZIP'lerde CRC ile üye içeriğini asıllarıyla karşılaştırdı. [Sonuçlar, karar ve yeniden sayım](lion_kaggle_results_20261227.md).

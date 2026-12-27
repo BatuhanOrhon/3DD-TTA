@@ -1,0 +1,22 @@
+{
+  "job": "batuhanorhon1/lion-t4-uniform-20261226/1",
+  "script_sha256": "9941c04be797e500551a2437aa48f0696a02d3e3898f245899c121e3a995001d",
+  "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "raw_files": 1351,
+  "raw_bytes": 109958485,
+  "report_sha256": "b98d53500339c1d2d1d927ef2bac6f913ed9ad1ac8035acce407ca2ef23062fe",
+  "gpu_sha256": "69d58c075fea2b807f883ea48f2436163451342eac8be7d46e8fa36037ae449b",
+  "exit_sha256": "3611796271c07d50959c82f0c8fd8286ff4bd6d4c6c097a2abbdbe0f4fa688d9",
+  "archives": {
+    "modelnet40_c": {
+      "path": "result/modelnet40_c/lion_paper_20261226/lion-dev-20261226-t4.zip",
+      "bytes": 77923279,
+      "sha256": "858d6966d2f0f8bc627769c56118ea5ad2208bfceb44379436785234823ec87c"
+    },
+    "scanobjectnn_c": {
+      "path": "result/scanobjectnn_c/lion_paper_20261226/lion-dev-20261226-t4.zip",
+      "bytes": 30315079,
+      "sha256": "ef1a9642e9de3f064ea296ee0e10c4b25001b46357d6a8e3a756e0572ad33e78"
+    }
+  }
+}
