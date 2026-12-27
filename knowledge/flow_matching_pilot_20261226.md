@@ -134,3 +134,11 @@ Kararı `||ω||` tek başına vermesin. Kalan dönüş açısını `d_SO(3)(I,E)
 python -B -m knowledge.evidence.flow_matching_20261226.scd_frame_probe \
   "$TRAIN_ZIP" "$CF" "$WEIGHTS" > "$OUT"
 ```
+
+## 27 Aralık 2026 · Colab TPU uygunluğu
+
+**[Code]** Colab CLI 0.8.1 yardımında `colab new --help`, V5E1 ve V6E1 seçeneklerini listeliyor. [Ortam](../env.yaml#L1-L22) Python 3.8 ve PyTorch 2.1.2+cu121 kullanıyor. [Derleme](../scripts/build_cuda_extensions_colab.sh#L77-L92) CUDA 12.1, [doğrulama](../scripts/verify_colab_environment.py#L5-L24) CUDA, A100, FPS, KNN, Chamfer ve EMD gerektiriyor. [LION](../models/lion.py#L19-L23) ve [XYZ değerlendirmesi](evidence/scan_priors_20261220/priors.py#L153-L170) de CUDA'ya bağlı. Bu nedenle mevcut on hücrelik kurulum ve tüm TTA deneylerinin TPU'ya taşınması kapsamlı bir değişiklik gerektirir.
+
+**[Code/Inference]** Yalnız yeni FM eğitim döngüsünü taşımak daha dar bir iş. [CloudFixer Transformer](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/diffusion/transformer.py#L149-L208) standart PyTorch katmanları kullanıyor. [CPU denetimi](evidence/flow_matching_20261226/cloudfixer_velocity.json) aktarılacak ağda gradyan akışını gösterdi. Yerel ve açısal hız kaybı için LION, sınıflandırıcı ve SCD gerekmez. [Proksimal SCD](../cloudfixer_diffusion.py#L40-L78) ile [eşleştirme güncellemesi](../pointcloud_proximal.py#L5-L16) tensör işlemleri kullanıyor. TPU'daki işlem desteği ve performansı ölçülmedi.
+
+**[Open]** [Google yeni PyTorch işleri için TorchTPU ve Python 3.11+ öneriyor](https://docs.cloud.google.com/tpu/docs/pytorch-on-tpu). [Donanım desteği](https://torchtpu.readthedocs.io/en/latest/faq/) ve [Colab tahsisi](https://research.google.com/colaboratory/faq.html?hl=en) ayrı konular. Mevcut GPU doğrulamasını koru. TPU düşünülecekse ayrı eğitim ortamında aynı 2.048 noktalı grupta çıkışları, iki kaybı ve gradyanları karşılaştır. Özel [aktivasyon yeniden hesaplamasını](https://github.com/shimazing/CloudFixer/blob/f043e24414fcf4165fdc892abff21215c9989141/diffusion/transformer.py#L117-L171), derleme sonrası nesne/sn, belleği, kayıttan devamı ve GPU'da ağırlıkların yeniden yüklenmesini sına. Bu kontroller geçmeden tek uzun koşu için TPU seçimi veya hız üstünlüğü varsayma.

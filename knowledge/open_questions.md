@@ -3678,3 +3678,7 @@ karşılaştırma hangi protokol farkının bu açığı açıkladığını beli
 - [x] [Run] [Ters dönüşü bilinen 40 nesnede](flow_matching_pilot_20261226.md#dönüş-ve-scd-için-cpu-kontrolü) iki uç ve üç SCD seçeneği karşılaştırıldı. Temiz, X ve Z açısal sinyalleri kontrol edildi.
 - [ ] [Open] [Uzun eğitimden önceki kontroller](flow_matching_pilot_20261226.md#uzun-eğitimden-önce-geçilecek-kontroller) geçildi mi? Nesne bölümü, üretici bağımsızlığı, sabit kontroller, yön ve ölçek denetimi, temiz kayıp sınırı, iki başlık, kısa öğrenme ve devam denemesi henüz açık.
 - [ ] [Open] Gerçek açıyı bilmeden, büyük güvenilir dönüşte SCD kapalı ve hizalı SCD seçeneklerinden hangisi daha az doğru karar kaybediyor? Küçük veya kararsız dönüşte açısal kolu bastırma yararlı mı? Yeni üretici ve saklı aile sonuçlarını ayrı ver.
+
+## 27 Aralık 2026 · FM eğitim donanımı
+
+- [ ] [Open] [Ayrı TPU eğitim ortamı](flow_matching_pilot_20261226.md#27-aralık-2026--colab-tpu-uygunluğu) aynı grupta sayısal uyumu, kesintiden devamı ve GPU değerlendirmesine ağırlık aktarımını koruyarak gerçek süre veya maliyet avantajı sağlıyor mu? TPU oturumu açılmadı.
