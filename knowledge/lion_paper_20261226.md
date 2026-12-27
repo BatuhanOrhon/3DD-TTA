@@ -1,5 +1,7 @@
 # LION ile 3B test zamanı adaptasyonu
 
+**[Code/Run/Open] 28 Aralık 2026 · [Fork öncesi veri akışı, toplu sonuçlar ve açık kontroller](lion_fork_audit_20261228.md)** · Aynı dizilerde eski ve yeni koordinat işlemleri iki CPU çalıştırmasında eşleşti. Scan'in kaynak açığı 27,42 puan. ShapeNet'te 10.261 nesne için geometri denetlendi, LION doğruluğu hâlâ 64 nesnelik pilotla sınırlı. Önce uyarlamasız sınıflandırıcı ve veri üretimini karşılaştır.
+
 **[Run/Inference] 27 Aralık 2026 · [Adaptive Early PM, eşlenmiş kontroller ve ICHORA](lion_adaptive_pm_20261227.md)** · Üç kümede 32 nesneli T4 pilotu tamamlandı. Sabit altı adıma göre ortalama süre %42–49 azaldı, ShapeNet'te net beş doğru kayıp var. Doğruluk hedefi geçilmedi. [Genişletilmiş özgünlük taraması](lion_gradient_free_prior_20261227.md) Quach vd. Denklem 3 ve açık uygulamayı ayırıyor. Makalenin ana bulgusu için doğrudan geri yayılım profilini kullan.
 
 **[Run/Inference] 27 Aralık 2026 · [Üç kümede pilot tamamlandı](lion_pilot3_20261227.md)** · N5 son kararına göre +0,83 / +3,85 / +1,77 puan. Üç kümenin ortalaması +2,15, önceden seçilen ayrı başarı ölçütünü yalnız Scan geçti. G8 PM'ye kıyasla geri yayılım sayısı 8 → 0, uçtan uca süre yaklaşık %48,5 azaldı. Stil sabitken de kazanç korunuyor. İlk doğrudan profil, erken çıkış, sabit katsayı ve yayın kararı eklendi.

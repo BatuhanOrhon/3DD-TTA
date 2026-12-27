@@ -1,3 +1,9 @@
+## 28 Aralık 2026 · [LION veri akışının özgün kodla karşılaştırması](lion_fork_audit_20261228.md)
+
+- [x] İki kümenin 15 türünde eski okuyucuyu, LION girişini ve temsili çıktıdan FPS öncesine dönüşü denetle. Scan etiketlerinin tek boyutlu saklanmasından doğan okuma hatasını ayır.
+- [ ] Aynı Scan H5 satırlarında 1.024 ve 2.048 noktanın uyarlamasız Point-MAE'ye etkisini eşli ölç. Yazar dosyaları, ağırlıklar ve sınıf eşlemesi için kanıt ara.
+- [ ] ShapeNet-C tam kaynak doğruluğunu ölç. Görülmüş pilot kimlikleri dışındaki LION doğrulamasını sabit ayarlarla yap. Kaynak uyuşursa gerçek FPS indeksleri, skorlar ve ilk DDIM adımını karşılaştır.
+
 ## 27 Aralık 2026 · [Seçici Chamfer ve adaptif çıkış](lion_adaptive_pm_20261227.md)
 
 - [x] [CD/SCD'yi gradyansız kullanan öncülleri](lion_gradient_free_prior_20261227.md) tara. Gradyansız arama ve noktasal çift yönlü çekim var. LION'daki kapalı düzeltme ve DDIM geçişinin birlikte kullanımı incelenenlerde yok.

@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 28 Aralık 2026 · [Scan ve ShapeNet için fork öncesi değerlendirme](lion_fork_audit_20261228.md)
+
+[Code/Run/Open] `107305f` ile `6d94b40` karşılaştırıldı. 581 Scan etiketinin sırası ham H5 ile aynı. Eski okuyucuda etiket biçimi düzeltildikten sonra 8.715 Scan ve 153.915 ShapeNet girdisinde koordinat farkı çıkmadı. Ters dönüşümde aynı temsili çıktı kullanıldı. Scan'in yerel Gaussian girdisi 1.024 nokta, yazar kodunun üretim ayarı 2.048. Üreticinin şiddet 8 ve okuyucunun şiddet 5 kullanması da açık. Yazarların gerçek verisi ve ağırlıkları doğrulanmadan bu farkları doğruluk kaybının nedeni sayma. Sayısal denetim FPS öncesinde bitti.
+
 ## 26 Aralık 2026 · LION kontrolü bütün türlerde sabit
 
 [User report/Run/Open] [B128, 8 Kasım](lion_uniform_20261226.md) karşılaştırmasında diğer 14 tür aynı kaldı. Özel Background kaldırılınca yerel gradyanlı son karar 892, proksimal PM 743 doğru kaybetti. İki taraftan kaldırmanın farkı +0,402 puan. Yalnız kontrolden kaldırmanın farkı +2,410 puan. Bu iki soru ayrıdır. B32 için aynı 14 türün kayıtları koşular arasında da değişti. Sabit N5 ile karşılaştırma, yayımlanmış sonuçları yeniden üretme ve eşit N’de hız aktarımı hâlâ ayrı sorular.
