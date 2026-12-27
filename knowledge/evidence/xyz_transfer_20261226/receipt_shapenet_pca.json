@@ -1,0 +1,83 @@
+{
+  "base": "cebe21ac532d7288115d9a572d9e87ef41e6712a",
+  "boot": "2204cc18-ab5d-4e9e-9f8a-5427891e9567",
+  "cli": "0.8.1",
+  "cutoff": 1798314095,
+  "datasets": [
+    "shapenet"
+  ],
+  "deadline_epoch": 1798314095,
+  "endpoint": "gpu-t4-s-usc1a1-rpyoq0ey328c",
+  "half": false,
+  "inputs": "6b7dbd83f57ec1b170df8542e054b1bde213c4a490256c66446e6c56b795a933",
+  "integration": "a544d122617c57ea12caa2c4703f725e83e76818",
+  "local_head": "204ca0777d5e1d864f82496d7b9f43cd11baace5",
+  "parts": [],
+  "pca_check": true,
+  "rid": "20261226T144609Z_xyz_shapenet_pca",
+  "session": "tta-xyz-joint-t4-20261226-r2",
+  "setup": "4bcca545a589997ccedf710458b06e361af171f12ac5de8d5a6dd6f6bb489973",
+  "source": "ff651d6be7134a4bc73ac6a7033e3ba34b491721cf5237eefeb9cbb1d34ab9d1",
+  "study": "xyz_transfer_20261226",
+  "upload": "xyz_ff651d6be7134a4b.zip",
+  "bytes": 52730461,
+  "sha256": "9a286d4719b299c6a60e95d863d2e68fbf84e175c91ed37741760014908cd2b9",
+  "local": "result/preparation/xyz_transfer_20261226/20261226T144609Z_xyz_shapenet_pca_complete.zip",
+  "drive": "MyDrive/thesis/result/xyz_transfer_20261226/20261226T144609Z_xyz_shapenet_pca/20261226T144609Z_xyz_shapenet_pca_complete.zip",
+  "phase": "85061cf7bf8b5def17056a0c6acf12a9ff8d3247124232600f0946f8183c6a95",
+  "commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "d05719fbc734534eecb1e1131777834dab5b2c73d113af0b6a7a503cd5d19c69",
+  "start": "2026-12-26T14:46:24.607257+00:00",
+  "end": "2026-12-26T14:49:43.845302+00:00",
+  "domains": {
+    "shapenet": {
+      "path": "result/shapenet_c/xyz_transfer_20261226/20261226-144609_xyz_cf",
+      "methods": [
+        "source",
+        "aligned",
+        "CF9",
+        "CF30",
+        "F"
+      ],
+      "shape": [
+        16,
+        64
+      ],
+      "weights": [
+        "a357218f9455f7c2898ee8e61d1be20780b744352501f2154198adfd54f56527",
+        "84bfa0812202b283689449a459d727c09d3ac04916c090d7d5913af59844844b"
+      ],
+      "batch": 1,
+      "memory": [
+        15227224064,
+        15637086208
+      ],
+      "calibration": "fixed B1, per-object classifier evaluation",
+      "sha": {
+        "background.npz": "664949173b0141bab43982f956fe2ffd0c520c903376d0fc0ea2dc24ebc52d68",
+        "command.txt": "ec2ce08243184f3a298ce4156b23aeec02fc685bc14b797a6f5acfaeeeca59fa",
+        "config.json": "2e4e80dc182e02ad2c90101cb325b7222a9b8a923e03e0fef9b36d34e53d2ce6",
+        "cutout.npz": "e619b5c3de5761b5e262d588a2398d9317f5bf6660e306292b271a411feb8698",
+        "density.npz": "f5098bf76b0d760126923679c413d0a658a4c308bbd94633ab8f407b6da2d204",
+        "density_inc.npz": "37a9be4e6a924b06843b19177025ade1470091ee323353f5cdca0c4216b8f389",
+        "distortion.npz": "5853e47265c487848c51cdb4be09d54519cc232da52729ec228c6ffc7a893b68",
+        "distortion_rbf.npz": "77023d8eed688548994a27a2cb27fa2e20ad63fb73fd9230c6c915885254df04",
+        "distortion_rbf_inv.npz": "599dcc2703b9bf8cff4e03abaef5343afa3f24f325718fbf4c557a2d5babd21e",
+        "environment.txt": "9078728935edb6453f4fa2e89a13724a412e5ab10b680125b32931f74792705d",
+        "gaussian.npz": "b4256184d3d8565b06217c5078222824ab5eafb55a36058961d7b8d72205d4cd",
+        "impulse.npz": "e39eaae6cb185bcdbf478f4720813ea8c4ad3c25d9607f598992f8481be8654d",
+        "lidar.npz": "5395ad2021f15626ef2f303ec9662dc2cb45b436e12df46f32a490b2759318d0",
+        "notes.md": "efc07900fd4a0edf9404632223665e1a42f49d90907bb2d6bd2e54d4cbeb06ad",
+        "occlusion.npz": "4d61179c69da7966c1f7dae144bdda3cea3647dadf161738def3d68d5cc7486e",
+        "original.npz": "1d42b04ef9cd8aee90a9b38178dde6bab7a1e689c6eb2dffd9bd3d7035e87b48",
+        "paired.csv": "2365c4eac734de33cabf9b09aa693ad5c6218c887d11511fa023891c27468224",
+        "per_corruption.csv": "de0f5d5a6aa94557a912ac204bd9b955c8c8e03d3a398770d02696c03dc58a6b",
+        "rotation.npz": "51d9ab520565151bd44a191accfba7e757ef053b2536c28125e95ef2e3875ede",
+        "shear.npz": "877dda8286c044d027270d2fcd0682941bcb4d7b45e269f58fe0bf8c3a09fb76",
+        "summary.csv": "b510972e4645e0b10b2d79d4249c8415ad38e123c838267bfab56a70bf9313de",
+        "uniform.npz": "042a8c9b34687fe9dc25401a69f4d043a16b7a82890ee360b4c1a3f2903faae8",
+        "upsampling.npz": "8df21bafd0f73d2f236eadabb878151b10ef869f2c2399ea8af20ba53364381e"
+      }
+    }
+  }
+}

@@ -1,3 +1,49 @@
+## 27 Aralık 2026 · [Onaylanan sıra ve ayırt edici model](plans/xyz_noise_initialization_20261227.md)
+
+- [x] Makale ve yayımlanan kodun zaman seçimi, eğitim ve eşik farklarını kaydet. Yeni oturuma aktarılacak sıra belirlendi.
+- [ ] Veri ayrımını ve öğrenme maliyetini kayıt altına alıp ayırt edici zaman seçimini sabit ve karıştırılmış zamanlarla karşılaştır. Yeni başlangıcın etkisini aynı zaman kararlarında yeniden ölç.
+- [ ] Görülmemiş bozulma ve ikinci diffusion ailesinde fayda korunuyor mu? Hücre başına aynı ön işleme sahip en güçlü sabit kontrolü ve CF30 farkını ayrı raporla.
+
+## 27 Aralık 2026 · [Başlangıç ve guidance araştırma kararı](xyz_initialization_literature_20261227.md)
+
+- [x] Gözleme bağlı başlangıç, öğrenilmiş önsel, inversion, 3B TTA ve dönüş öncüllerini kodla karşılaştır.
+- [x] İki geliştirme panelinde temiz kaynak yüzey istatistiğine bağlı genliği, aynı sıklıkta rastgele seçim beklentisini ve tür başına en iyi üç sabit ayarın tanı amaçlı hesabını doğrula.
+- [ ] Aynı enerjide izotropik ve karıştırılmış çift kontrolleriyle kaynak istatistiklerinden gelen geometrik varyansı, aynı çağrı sayısında başlangıç ve ilk-adım yönlendirmesini ayır. Sabitlere karşı kazanç yoksa ilgili iddiayı bırak.
+- [ ] Poz kapalı, onaysız, yüzey onaylı, t50 6B ve t50 6B artı yüzey kontrolünü aynı yörüngede sınayıp açıyı, süreyi, temiz kaybı ve diğer 14 türü ölç.
+- [ ] Sabit kuralı LION ve XYZ'de farklı tohum, sınıflandırıcı, şiddet, ayrılmış kimlikler ve yeni ShapeNet örnekleminde doğrula. Eşit ön işlemede her alanda CF30 farkını ayrıca raporla.
+
+## 27 Aralık 2026 · [Eşit işlem ve katkı denetimi](xyz_karsilastirma_20261227.md)
+
+- [x] Üç eğitim pilotunu ve 15 eşit ağırlıklı türde standart, aynı filtreli ve kaynak karşılaştırmalarını doğrula.
+- [x] Aynı 64 ShapeNet-C kimliğinde iki önsel ve üretici yönü açık/kapalı karşılaştırmasını tamamla.
+- [x] K. komşu sayısı, farklı şiddetler, alternatif gürültü, SOR ve kapısız yarıçap kontrolünü tamamla. Kamera dönüşünü bilinmeyen açılarla sına.
+- [ ] Bağımsız doğrulamada tek yön ve eşit ön işlem altında kazanım korunuyor mu? Önceden sabitlenmiş, sınıf dengeli daha geniş bir örneklemde sıfırdan ayrılan olumlu fark ve farklı üreticide tekrarlanma yoksa genel üstünlük iddiası kurma. Ayrılmış DGCNN doğrulaması bu aşamada kapalı kaldı.
+
+## 26 Aralık 2026 · [XYZ ve üç alanda CloudFixer](xyz_transfer_20261226.md)
+
+- [x] Kaynak tahminiyle uyarlanmış kararı etiket kullanmadan karşılaştır. Girdi koordinatlarını, Occlusion ve LiDAR üreticisinin ek dönüşünü incele.
+- [x] DGCNN ile iki geliştirme alanında CF30 ve CF9 için aynı önişlemeyi, aynı güven kontrolünü ve gözlem PCA'sını karşılaştır. Kaynağın ters kamera dönüşüyle davranışını ayrı ver.
+- [x] ShapeNet-C Drive paketi doğrulandığında sabit 64 test satırında Point-MAE ile üç ana yöntemi ve ek kontrolleri say. Bu veriyle yöntem seçme.
+- [x] ShapeNet-C sabit alt kümesinde D, E ve F ile üç okumanın Probability Mean etkisini ölç. Kaynağı ve CF9/CF30'u yeniden çalıştırma.
+- [x] [Kayıp nedenleri](xyz_repair_20261226.md) için ayrılmış doğrulama verisini açmadan, 40 ModelNet40, 45 ScanObjectNN, 32 SHREC eğitim nesnesinde SCD, seyrek aykırı noktalar ve kamera hipotezlerini temiz kontrollerle karşılaştır.
+- [x] T4 ve L4'ü önceki dokuz koşullu Gaussian ve Rotation bloklarında eşleştir.
+
+## 26 Aralık 2026 · [İki alanlı XYZ geliştirmesi](xyz_joint_20261226.md)
+
+- [x] H5 eğitim nesnelerini önceki geliştirme kimliklerinden ayır. 120 + 120 geliştirme nesnesinde temiz ve 15 bozulmayı üret. Ayrılan 120 + 120 doğrulama kimliğini kullanma.
+- [x] İki başlangıçta t50 kararını ve aynı nesnelerde geniş açılı önerinin uygulanmadan önce tekrar denetimini ölç. Temiz girdilerdeki ek hareketleri kaydet.
+- [x] [Aynı 85 eğitim nesnesinin yerel sınıflandırma pilotu](xyz_joint_classify_20261226.md). ModelNet 1.080, Scan 1.215 karar ve önceki t50 onayları doğrulandı.
+- [x] [DGCNN ile sabit adımlı SCD ve t0](xyz_joint_classify_20261226.md) üzerinde iki başlangıç × üç dönüş koşulu, yarım gürültü, geniş açı ve aynı sayıda rastgele müdahale beklentisi. 15 tür ve temiz doğruluk, iki bileşenin etkileşimi ve paylaşımlı çalışma süresi ölçüldü.
+- [ ] Occlusion ve LiDAR üretimini denetle. Özellikle Scan’de kaynak model doğruyken uyarlamanın eklediği hataları incele. Açı eşiği ve doğrudan gözlemden PCA ile eşit müdahale sayısında karşılaştır.
+- [ ] Kuralı ve kabul ölçütlerini sabitle. Ayrılmış 120 + 120 nesnede, ikinci mimaride ve farklı gürültü çekimlerinde sınayıp bağımsız B1 gecikmesini ölç.
+- [x] [LION geliştirme sonuçlarında](lion_kaggle_results_20261227.md) proksimal formül ve stil adımı, PM ve yörünge ayrıldı. [Ayrı LION doğrulama planı](lion_legacy_20261227.md) korunuyor.
+
+## 26 Aralık 2026 · [26 Aralık XYZ denetimi](xyz_contributions_20261226.md)
+
+- [x] ScanObjectNN-C DGCNN'de SCD'yi kaldırma, sabit gradyana geçme, PCA ve PM'yi birlikte kaldırma etkilerini aynı kayıtlar üzerinden ayır. Yeniden hesaplanan t0 kararlarına ölçülmemiş süre atama.
+- [ ] Ayrı değerlendirmede dokuz gürültü giderici çağrısı ve tek sınıf kararıyla XYZ t0, CF9'a karşı doğruluk ve süre avantajını koruyor mu? Temiz kaybı, ikinci mimariyi ve PCA kapalı t0 süresini denetle.
+- [ ] Geri yayılımlı SCD ile aynı XYZ zinciri karşılaştırıldığında doğruluk korunarak zaman kazanılıyor mu? ModelNet40-C'de güncel SCD ve PCA kontrolleri açık.
+
 ## 27 Aralık 2026 · [LION'un eski adayları ve yayın kararı](lion_legacy_20261227.md)
 
 - [x] Eski entropi ve son iki okuma kurallarını aynı N8 yörüngesinde PM ile karşılaştır. Bütün mimarilerde iki kümeye taşınan fayda bulunmadı.

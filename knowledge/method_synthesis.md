@@ -1,3 +1,37 @@
+## 27 Aralık 2026 · Gürültü dağılımı ve zaman seçimi
+
+[Paper/Code/Plan] [Onaylanan sıra ve 3B uyarlama](plans/xyz_noise_initialization_20261227.md). Sabit zamanda ek Gauss katsayısı, bileşenler arası kovaryans ve ağın gördüğü zaman farklı değişkenler. Olivato ve arkadaşlarının zaman seçicisini, eğitimsiz başlangıç adaylarından ayrı değerlendir. Yazar kodundaki ilk indise dönüş, tavan ve yeniden çekim kayıtta. Aynı zaman dağılımını nesneler arasında karıştırma kontrolü ile örneğe özgü faydayı ayır.
+
+## 27 Aralık 2026 · Başlangıç dağılımı ve dönüşün ayrılması
+
+[Paper/Code/Inference] [İlgili yayınlar ve uygulama yerleri](xyz_initialization_literature_20261227.md). XYZ'de sıfır başlangıç αy, LION'da ilk gürültü yerel latentte, CloudFixer'da her yinelemede yeniden örnekleme var. Yönü deterministik değiştirmenin başlangıç gözlemini kaydırmakla cebirsel eşdeğerliğini aynı SCD referansıyla kontrol et. SCD güncellemesi 6B poz parametresinden bağımsızdır.
+
+[Run/Plan] [Ölçümler](evidence/xyz_noise_20261227/selection.csv) temiz yüzey yüzdeliğiyle üç genlik arasında seçimi desteklemedi. Bir sonraki sınama kaynakta ölçülen göreli ve ortak komşu hareketlerine göre başlangıç varyansı, izotropik eş enerji ve karıştırılmış çiftler. Sabit gradyan, t0, poz kapalı. LION'a aktarım görülene kadar ortak yöntem açık bir soru. Yüzey onaylı PCA'nın sıfır başlangıçta diğer 14 türde neti üç ayrı panelde de sıfır. Onaysız PCA, poz kapalı, 6B ve 6B artı aynı onayı ayır. Referans aynı.
+
+## 27 Aralık 2026 · Ön işleme ve bilinen kamera etkisini ayırma
+
+[Run/Inference] [Toplu rapor](xyz_karsilastirma_20261227.md), [eşleşmiş tablolar](evidence/xyz_repair_20261226/benchmark.csv). Aynı ön işlemle CF30 ve tek yönlü filtreli PM arasındaki farklar sıfırdan güvenilir biçimde ayrılmıyor. Scan geliştirmede filtreli kaynak %77,11 ile iki düzeltmeyi de geçti. ShapeNet-C'de MN önseli ve eşit filtre ile +1,35 [−2,19, +5,10]. Göreli farkın iki önsel arasındaki değişimi +2,92 [−0,10, +6,56]. Başlık aynı. Sonuçlar bağımsız test kanıtı olarak kullanılamaz.
+
+[Paper/Code/Run] Ayıklamayı etkinleştiren koşul gerçek yüzeyi koruyor ama 5 şiddette SOR2'ye karşı −19,00 / −8,00 / −19,38 puan. Alternatif küme ve yüzeye yakın eklemelerde hiç açık değil. İkinci yön için üreticiye özel ters dönüş rastgele kamera sınamasında rastgele ikinci açıyı hiçbir alanda geçmedi. Filtreyi eşlenmiş ön işlem kontrolü, sabit dönüşü tanı olarak koru. İkisi için de özgünlük iddiasını ve genellemeyi bu panellerle temellendirme. Proksimal ve PM'nin etkilerini ayırmak için [tek nesne karşılaştırması](evidence/xyz_repair_20261226/ablation.csv) geçerli.
+
+## 26 Aralık 2026 · 64 ShapeNet-C test nesnesinde t50 dönüşü
+
+[Run/Inference] [Aynı 960 bozuk girdi](xyz_transfer_20261226.md) üzerinde F 581, CF9 561, CF30 596 doğru. Yüzey onaylı PCA açıldığında Rotation'da 29 doğru 34'e çıktı. Diğer 14 türde 547 doğru sabit. 43 kabulün 8'i hatayı düzeltti, 3'ü doğruyu bozdu. Farkın işareti ve belirsizliği için nesneleri eşli yeniden örnekle. Tek test alt kümesinden genelleme iddiası çıkarma.
+
+## 26 Aralık 2026 · DGCNN ile iki alanda sınıflandırma
+
+[Run/Inference] [Eğitimden ayrılan geliştirme nesnelerinde](xyz_joint_classify_20261226.md) 15 bozulma ortalamasında yüzey onaylı PCA sabitken tam gürültüden sıfıra geçiş ModelNet40’ta +0,39, ScanObjectNN’de +8,83 puan getirdi. Aynı sırayla sıfır başlangıç ve onaylı PCA’nın hizalı, uyarlamasız kaynağa göre farkı +9,00 ve −1,17 puan. Scan’de bu ikinci karşılaştırmada güven aralığı sıfırı içeriyor.
+
+[Inference/Decision] Sıfır başlangıçta yüzey onaylı PCA’nın onaysıza göre farkı +2,56 ve +2,67 puan. PCA kapalıyken elde edilen sonuca göre fark +0,78 ve +0,22 puan. Net artış Rotation’dan geldi. [Aynı sayıda rastgele müdahalenin beklenen sonucuna göre](evidence/xyz_joint_classify_20261226/selection.csv) fark +0,37 ve +0,72 puan. Bu keşifsel kontrol, yüzey bilgisinin hangi dönüşlerin yararlı olduğunu ayırt edebildiğine dair sınırlı kanıt sunuyor. Yarım gürültü ve geniş açı iki alanı birlikte iyileştirmedi. Referansı koru.
+
+## 26 Aralık 2026 · İki alanda başlangıç ve poz düzeltmesi
+
+[Code/Run/Inference] [Ortak eğitim pilotu](xyz_joint_20261226.md) sabit katsayılı SCD'de iki başlangıcı ve t50 yüzey kararını ayırıyor. Sıfır çekimde Rotation açısal hatası, dönüşsüz duruma göre ModelNet'te 5,88°, Scan'de 3,06° azaldı. Scan'de 60° öneri, 30° hareket ve kısaltıldıktan sonra ikinci yüzey kontrolü ek 2,39° azalma ile birlikte temiz örneklerde 8 yerine 11 dönüş getirdi. Bu tanı sınıflandırma ölçümü değildir. [LION araştırması](lion_paper_20261226.md) kendi eşli kontrolleriyle ayrı yürütülecek.
+
+## 26 Aralık 2026 · Proksimal SCD, yüzey onayı ve son adım
+
+[Run/Inference] [26 Aralık XYZ denetimi](xyz_contributions_20261226.md) önceki hız sorusunu bir yapılandırmada yanıtladı. Scan DGCNN'de sabit gradyan yerine proksimal adımın ortalama uçtan uca süre farkı +2,09 ms. Gözleme bağlanmayı sağlayan SCD düzeltmesi, kapalı sürüme göre +5,36 puan. Geç olasılık ortalaması kaldırıldığında XYZ t0, aynı çağrı sayılı CF9'a karşı +5,05 puan ve −9,97 ms. Tek tohumlu, keşif amaçlı yeniden sayım. Referans ve eşikler korunuyor.
+
 ## 27 Aralık 2026 · [LION'da eski adayları ayırma](lion_legacy_20261227.md)
 
 [Run/Inference] T4 geliştirmede Point-MAE için yerel N5 son karara karşı proksimal N8 PM +3,08/+2,64, sabit katsayılı N8 PM +3,08/+2,47 ve düzeltmesiz N8 PM +2,44/+0,25 puan. Çokluğa göre ölçeklemeye özgü üstünlük belirsiz. Arşivde 2/4/6 kararı N8'in altıncı düzeltmesinden önce okunur. Bu öneri altı adımlı yeni bir çizelge veya ölçülmüş bir hız kazancı sayılmaz. Yeni karar kuralı seçilmedi.

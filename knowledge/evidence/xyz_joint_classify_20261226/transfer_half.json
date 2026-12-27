@@ -1,0 +1,80 @@
+{
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "source": "a2c96beb76b07958b432179306ceb5002e70123961872f9091e5577feb4e995f",
+  "upload": "joint26_a2c96beb76b07958b4.zip",
+  "parts": [
+    [
+      "joint26_a5b7c0600465169ab1.part",
+      "a5b7c0600465169ab15e0572f07338aaeae4bf58b64ccc17be5f4f98da83fa8e"
+    ],
+    [
+      "joint26_4d8a02d81c7aea468d.part",
+      "4d8a02d81c7aea468d61b315af6caa122975e5cb9fb1d0f9e008c13867ae8e41"
+    ],
+    [
+      "joint26_6e7b6774791c6901b2.part",
+      "6e7b6774791c6901b214f7e7627b0eeba38eccab2cf114431337620cc29f78bd"
+    ],
+    [
+      "joint26_f1583d02c628185504.part",
+      "f1583d02c628185504776069c14fd3a0aa555bd232adbbed0963ea1e4adc1ebf"
+    ],
+    [
+      "joint26_954b6763a7aaecd6f8.part",
+      "954b6763a7aaecd6f82ce4ba32fccec56f4934d4eb4feaac28365184825c0ebd"
+    ],
+    [
+      "joint26_a09756fa9a97e6c1d7.part",
+      "a09756fa9a97e6c1d77dfaa24b752b30e3059f18c9e2f5db7eb2eeb982eae1c0"
+    ],
+    [
+      "joint26_87e273bc12a4dab009.part",
+      "87e273bc12a4dab009026f353bea4015905c3e7f9a1ee7156aea3ea4cbf76785"
+    ],
+    [
+      "joint26_3fc46410510661e0a0.part",
+      "3fc46410510661e0a0ea4cdddebbe3e2897c882f87ce87554e523defc426672a"
+    ],
+    [
+      "joint26_7acac6f66e204867f8.part",
+      "7acac6f66e204867f8c497ce513597c9d60418476c4241edf2927226b4b8cfa4"
+    ],
+    [
+      "joint26_d8ab90464017ad0dde.part",
+      "d8ab90464017ad0dde22fc3279a1c7e77c9f2340e3ada7bcffe850ba6182f2c9"
+    ],
+    [
+      "joint26_f3e67c2bb34fd9f13c.part",
+      "f3e67c2bb34fd9f13cd038f39054441e84b4b504310fedce0c743c77e80b220c"
+    ],
+    [
+      "joint26_26db9aca53b4e774c8.part",
+      "26db9aca53b4e774c8a922a8750777eab051b7aefa741d92abeb7f73c80ce37a"
+    ],
+    [
+      "joint26_83124bd55d47debc01.part",
+      "83124bd55d47debc017a140fd704ab159f9e64df6875785d55348ed00784ff76"
+    ],
+    [
+      "joint26_40ff2b0b97847e943a.part",
+      "40ff2b0b97847e943af17b3abd8078fbb105d7374d62cb9c21da3e8671875e24"
+    ],
+    [
+      "joint26_afd9bdfbe3dde9fe4f.part",
+      "afd9bdfbe3dde9fe4f79242612e2ef95c1efe40003bef37411300b3bc363eb1c"
+    ],
+    [
+      "joint26_acdfd827af6e872e4a.part",
+      "acdfd827af6e872e4aa1b7cb4fe0d033f13cac6862d1192f17c631c24229e501"
+    ],
+    [
+      "joint26_7f3982eb86cc1f1be5.part",
+      "7f3982eb86cc1f1be5cc4bf2fed92081c02a34af43c78c53445211292ffad0e0"
+    ],
+    [
+      "joint26_f087ca5d1ae26317fc.part",
+      "f087ca5d1ae26317fc0ce1e95e7a63a5360d26e89f88274ecec1cd654697c9fe"
+    ]
+  ],
+  "half": true
+}

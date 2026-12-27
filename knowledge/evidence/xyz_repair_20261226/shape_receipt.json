@@ -1,0 +1,22 @@
+{
+  "archive": "train.npz",
+  "source": "20261226T144154Z_xyz_raw_train",
+  "sha256": "0059c9f87e1a57fa5f11aeb12bc89ad3584369bc35fc8091127d19c43a2e727f",
+  "sizes": {
+    "original": 2048,
+    "gaussian": 2048,
+    "background": 2150,
+    "rotation": 2048,
+    "cutout": 1748,
+    "distortion_rbf": 2048,
+    "occlusion": 2048,
+    "lidar": 768
+  },
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "open3d": "0.19.0",
+  "generator": "e3b2d5154903775ab5f7fab01a52e72bb57e4be4bba9041ac6c771cfdc0986b3",
+  "pygem": "3547487dda2f9caa2ab624592b6093ac7a8e50b18d05036bb0c2374cb879c504",
+  "seed": 20261219,
+  "severity": 5
+}

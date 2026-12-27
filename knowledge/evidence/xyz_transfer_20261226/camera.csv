@@ -1,0 +1,9 @@
+dataset,kind,n,length,min_unique,median_unique,raw_nn,inverse_nn,closer_after_inverse,closer_than_next_raw,closer_than_next_inverse
+modelnet,original,120,1024,1024,1024.0,0.0,0.186852,0,120,69
+modelnet,uniform,120,1024,1024,1024.0,0.037317,0.181692,0,120,69
+modelnet,occlusion,120,1024,591,1024.0,0.159833,0.103816,92,67,87
+modelnet,lidar,120,768,26,397.0,0.160097,0.097923,102,71,93
+scan,original,120,1024,1018,1024.0,0.0,0.180241,0,120,75
+scan,uniform,120,1024,1024,1024.0,0.044229,0.175159,0,120,74
+scan,occlusion,120,1024,384,1024.0,0.175709,0.101815,109,66,104
+scan,lidar,120,768,55,399.0,0.178057,0.099019,112,69,112

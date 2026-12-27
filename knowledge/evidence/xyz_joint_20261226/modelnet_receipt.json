@@ -1,0 +1,28 @@
+{
+  "dataset": "modelnet",
+  "archive": "modelnet_dev.zip",
+  "bytes": 20705248,
+  "archive_sha256": "c6a51320e9496b411a3cadb835884d68b547221c0b0d72671631112eaf6f6d79",
+  "split_sha256": "49e556b4de20c29176b096193bc4ed2c01befd281c2631a6ec1bee02d3b6a0a1",
+  "payloads": {
+    "ids.npy": "f1b092a6de9d558427e2f14c55febd83aabd6bfa5b19a63b44cb63814989d4aa",
+    "labels.npy": "e78e2dbe32fa50b7de45e127c4e6a6751197786c2b8bdfb85676368ea4d3a45d",
+    "original.npy": "ffce2ae5d866336e25d4ac2c499d5aac06269404603a4182264c2a55679e9a60",
+    "uniform.npy": "96cce0fc88b1008dab690a2b509fbeaa3683544ff3ce0f6236de784387831a2b",
+    "gaussian.npy": "42e11dbbce73e0c4a4ac9959803dc44bfe3d0ade2cff72af3d10f3be066fff5e",
+    "impulse.npy": "261a844c3c1808d18141ddacca3ce2ea0868fcabec83fb8d4c2523a29995f262",
+    "upsampling.npy": "bf0400f09e8145ab8566a8c7a8ac74fdbc3aac86acdea25138aec02ae01579f0",
+    "background.npy": "cc0318f0f252a57d304472e016b56acd4194af50b040e31b60c12fed971ccc2e",
+    "rotation.npy": "75c82ee9e98819e96848a85ba11d420dec3bd960c0a110dba763d4ae8a6d12d2",
+    "shear.npy": "503c01948f148eec0739ef85d416867f93ed8187f5e02a62d270e77813a6a81d",
+    "cutout.npy": "2b5f3899e15f5b5bc8a6085340edd86e4d3a5b66eb6ee3c4f9e7e25de412ed9c",
+    "density.npy": "899f9c66d4530e48fe27be1a7a0a8d93bde22c4c97cefd2dc073cc0818e948ff",
+    "density_inc.npy": "240b519d5688869aae9a2cb6cb2b1f2337a9428ca09f70a977f8b97611c8cb23",
+    "distortion.npy": "931cf74bd4cead02cf45bfffdbe3938b0f2cf04be5443cbd503dbb3205b8989c",
+    "distortion_rbf.npy": "9946fd16c69be8404ad15b233a4ae3d214bc83802d4d4b0566bedae19c14299e",
+    "distortion_rbf_inv.npy": "6c97995bdd894d16746c3205985527d5120f368bf80b9497bd6a3cfc67018f18",
+    "occlusion.npy": "2cd79541d21caae0f3aabf8150c36300a01077d5682ba912dd90507d249ef947",
+    "lidar.npy": "5f1c3f8b4996e5c73bccbce6634592deb0162ad6322940850cb62e389a86b0d2"
+  },
+  "inputs": 1920
+}

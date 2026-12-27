@@ -1,0 +1,202 @@
+{
+  "winner": "prox_combined",
+  "rank": {
+    "filtered": {
+      "clean_loss": [
+        0,
+        0,
+        0
+      ],
+      "deltas": [
+        3.2142857142857144,
+        6.984126984126984,
+        6.25
+      ],
+      "worst": 3.2142857142857144,
+      "mean": 5.4828042328042335
+    },
+    "graph": {
+      "clean_loss": [
+        0,
+        0,
+        0
+      ],
+      "deltas": [
+        3.2142857142857144,
+        7.619047619047619,
+        6.25
+      ],
+      "worst": 3.2142857142857144,
+      "mean": 5.694444444444444
+    },
+    "prox": {
+      "clean_loss": [
+        0,
+        1,
+        0
+      ],
+      "deltas": [
+        -3.9285714285714284,
+        -0.31746031746031744,
+        -4.017857142857143
+      ],
+      "worst": -4.017857142857143,
+      "mean": -2.7546296296296298
+    },
+    "combined": {
+      "clean_loss": [
+        0,
+        0,
+        0
+      ],
+      "deltas": [
+        3.9285714285714284,
+        9.841269841269842,
+        6.696428571428571
+      ],
+      "worst": 3.9285714285714284,
+      "mean": 6.822089947089947
+    },
+    "prox_filtered": {
+      "clean_loss": [
+        0,
+        1,
+        0
+      ],
+      "deltas": [
+        2.857142857142857,
+        8.253968253968255,
+        7.142857142857143
+      ],
+      "worst": 2.857142857142857,
+      "mean": 6.0846560846560855
+    },
+    "prox_graph": {
+      "clean_loss": [
+        0,
+        1,
+        0
+      ],
+      "deltas": [
+        2.857142857142857,
+        9.206349206349206,
+        7.142857142857143
+      ],
+      "worst": 2.857142857142857,
+      "mean": 6.402116402116402
+    },
+    "prox_combined": {
+      "clean_loss": [
+        0,
+        1,
+        0
+      ],
+      "deltas": [
+        4.642857142857143,
+        12.063492063492063,
+        7.142857142857143
+      ],
+      "worst": 4.642857142857143,
+      "mean": 7.949735449735449
+    }
+  },
+  "counts": {
+    "modelnet": {
+      "n": 40,
+      "clean": {
+        "aligned": 39,
+        "CF30": 39,
+        "F": 38,
+        "filtered": 38,
+        "combined": 38,
+        "combined_guard": 39,
+        "graph": 38,
+        "prox": 38,
+        "prox_graph": 38,
+        "prox_filtered": 38,
+        "prox_combined": 38,
+        "protected": 39
+      },
+      "core7": {
+        "aligned": 112,
+        "CF30": 153,
+        "F": 143,
+        "filtered": 162,
+        "combined": 164,
+        "combined_guard": 156,
+        "graph": 162,
+        "prox": 142,
+        "prox_graph": 161,
+        "prox_filtered": 161,
+        "prox_combined": 166,
+        "protected": 161
+      }
+    },
+    "scan": {
+      "n": 45,
+      "clean": {
+        "aligned": 45,
+        "CF30": 45,
+        "F": 44,
+        "filtered": 44,
+        "combined": 44,
+        "combined_guard": 45,
+        "graph": 44,
+        "prox": 43,
+        "prox_graph": 43,
+        "prox_filtered": 43,
+        "prox_combined": 43,
+        "protected": 45
+      },
+      "core7": {
+        "aligned": 178,
+        "CF30": 179,
+        "F": 175,
+        "filtered": 201,
+        "combined": 210,
+        "combined_guard": 219,
+        "graph": 203,
+        "prox": 178,
+        "prox_graph": 208,
+        "prox_filtered": 205,
+        "prox_combined": 217,
+        "protected": 217
+      }
+    },
+    "shapenet": {
+      "n": 32,
+      "clean": {
+        "aligned": 32,
+        "CF30": 31,
+        "F": 30,
+        "filtered": 30,
+        "combined": 30,
+        "combined_guard": 31,
+        "graph": 30,
+        "prox": 30,
+        "prox_graph": 30,
+        "prox_filtered": 30,
+        "prox_combined": 30,
+        "protected": 31
+      },
+      "core7": {
+        "aligned": 88,
+        "CF30": 106,
+        "F": 96,
+        "filtered": 120,
+        "combined": 121,
+        "combined_guard": 126,
+        "graph": 120,
+        "prox": 97,
+        "prox_graph": 122,
+        "prox_filtered": 122,
+        "prox_combined": 122,
+        "protected": 129
+      }
+    }
+  },
+  "pilot_sha256": {
+    "modelnet": "05cac2d65edec7023388593287742cd9e265c5212c80d156e603de2e693e7a94",
+    "shapenet": "48e98a00237ddd0ba2a32ce2b97513d9677faecd5a8f91e077dc6320cdfd107b"
+  }
+}

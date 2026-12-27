@@ -1,0 +1,4 @@
+dataset,n,beyond_3_pct,beyond_5_pct,coverage_3_pct,median_distance,median_p90,max_replay_error
+modelnet,40,32.28,23.74,59.73,1.181,6.436,0.0
+scan,45,48.43,35.03,41.21,2.837,11.587,0.0
+shapenet,32,49.74,41.01,58.86,3.939,12.618,0.0

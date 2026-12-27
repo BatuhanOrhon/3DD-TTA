@@ -11021,3 +11021,69 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [User report/Code/Run] Kullanıcı yayın olasılığının açık değerlendirilmesini ve CloudFixer öncesi yöntemlerin taranmasını istedi. [Rapor, önceki çalışmalar, kaynaklar, komut ve kanıt sınırları](lion_legacy_20261227.md). `research/lion-paper-20261226@fc76dd0` üzerine yerel CPU sayımı. `result/preparation/lion_paper_20261226/ichora_20261227/{knowledge_index.tsv,replay4.csv,replay5.csv}`. Girdiler `result/preparation/lion_paper_20261226/kaggle/delivery-submission/raw/` ve [Kasım–Aralık makbuzları](evidence/lion_paper_20261226/README.md). 379 Markdown dosyası dizinlendi. 16 panelde 96 eşli karşılaştırma ve her birinin 15 türde net doğru sayıları iki çalıştırmada aynı. T4 80+80 geliştirme nesnesi, 17 Aralık 64 Scan nesnesi, tohumlar 0/1/2. Kasım ve 2 Aralık tam testleri tohum 0. Şiddet 5, Background dahil tek işlem, temiz ayrı. Yeni GPU süresi yok.
 
 [Run/Inference/Open] 14 Kasım proksimal N8'de son oyu çıkarmak Point-MAE için ModelNet +0,146 [0,024, 0,270], Scan +0,356 [0,138, 0,574] puan. Diğer üç mimaride ortak artış yok. Geriye dönük seçim ve aynı nesnelerin tekrarları. T4'te yerel N5'e karşı sabit katsayılı N8 PM Point-MAE +3,08 ve +2,47 puan. Proksimal N8 PM +3,08 ve +2,64. Genel özgünlük iddiasını sınırlı tut. Birincil değerlendirme değişmedi. Yeni nesnelerde altıncı tahminde kesme karar eşliğini veya ölçülmüş hız kazancını vermezse erken durma adayını bırak. Sabit katsayıya göre ayrışma çıkmadan proksimal paydaya özel performans iddiası kurma.
+
+## 26 Aralık 2026 · Sıfır XYZ PM bileşenlerinin eşli denetimi
+
+[Code/Run/Inference] [26 Aralık XYZ denetimi](xyz_contributions_20261226.md). Taban 8261054, kaynak research/paired-final-20261220@46b3eb6, `result/scanobjectnn_c/cf9_components_20261223/20261223T095700Z_cf9_components_scan_*.zip`. Scan DGCNN, tohum 0, 15 tür şiddet 5, temiz ayrı, B1 L4. Sabit gradyan yerine proksimal adım −0,06 puan ve +2,09 [+1,56, +2,60] ms. Tam yöntem eksi PCA ve PM kapalı +0,41 [−0,05, +0,88] puan. Önceden değerlendirilmiş veride XYZ t0 eksi CF9 +5,05 puan ve −9,97 ms. 16 arşiv doğrulandı. Bağımsız veride tekrarlanmayan hız veya doğruluk farkı genellenmeyecek. Yöntem değişmedi.
+
+## 26 Aralık 2026 · XYZ başlangıç ve yüzey denetimi
+
+[User report/Code/Run/Inference] [İki alanlı pilot](xyz_joint_20261226.md) ve [Ayrı LION çalışma kaydı](lion_paper_20261226.md). Kaynak research/xyz-contribution-audit-20261226@b65116b. `result/preparation/xyz_joint_20261226/{modelnet_dev.zip,scan_dev.zip,pilot.csv,wide.csv}`. Eğitimden 240 geliştirme nesnesi × 16 koşul. Ayrılmış 240 doğrulama kimliği kullanılmadı. İlk tanıda 40 ModelNet ve 45 Scan nesnesi, temiz, Gaussian, Rotation, şiddet 5, tek çekim / sıfır, t50, sabit gradyan. 255 eşli sıfır kaydı tekrarlandı. Scan'de geniş öneri + yeniden yüzey onayı dar kurala göre Rotation hata farkı −2,39° [−4,53, −0,42], ama üç ek temiz dönüş var. Sonradan incelenen ayar varsayılan yapılmadı. Top-1 ve farklı tohumlarda tekrarlanmazsa geometri bulgusu sınıflandırma iddiasına dönüşmeyecek. Colab ve resmî test kullanılmadı.
+
+## 26 Aralık 2026 08.57 UTC · XYZ eğitim bölümü
+
+[User report/Plan] [DGCNN altı koşul, süre ve geri dönüş](xyz_joint_classify_20261226.md). Ortak eğitim örnekleminde iki başlangıç ve üç PCA koşulu. L4 envanteri boş, çalışma henüz başlamadı.
+
+[User report/Run/Open, 09.10 UTC] L4 CLI HTTP 503 sonrası kullanıcı boş L4'ü XYZ'ye atadı. tta-xyz-joint-l4-20261226-r1, gpu-l4-s-ase1b1-2rlv6hym5led5, 2,73 CU/saat. Tek boş çekirdek, GPU 23.034 MiB, işlem veya eski depo yok. İlk hücre ayrı başladı. Yerel 85 nesne pilotu devam ediyor. [Kayıt](xyz_joint_classify_20261226.md).
+
+[Run/Inference, 09.19 UTC] [Yerel sınıf pilotu](xyz_joint_classify_20261226.md). 85 nesne × 3 koşul × 9 karar ve önceki geometriyle tüm hareketler eşlendi. Rotation sıfır başlangıçta F−D, ModelNet +5, Scan +2 doğru. Geniş ve yeniden onaylı aday Scan Rotation +2 ve temiz iki alanda −1 doğru. Tüm bozulma ve CUDA sonuçları bekleniyor.
+
+[Run/Open, 09.21 UTC] İlk üç hazırlık hücresi doğrulandı. 18 veri ve 1 kod parçası aktarıldı. Kullanıcı Drive izni ve makbuzu geçti. CUDA hazırlığı başladı. [Kayıt](xyz_joint_classify_20261226.md).
+
+[Run/Plan, 09.55 UTC] Tek L4 10/10 kurulum geçti. 20261226T095535Z_xyz_joint, [sabit kod ve deney](xyz_joint_classify_20261226.md). 2 × 120 × 16, sınıflandırma başlatılıyor.
+
+[Run/Open, 10.18 UTC] [XYZ DGCNN geliştirme](xyz_joint_classify_20261226.md). 16 ModelNet bloğu Drive üzerinde. Scan akışı devam ediyor. İlk blok ayrı indirilerek doğrulandı.
+
+[Run/Inference, 10.41 UTC] [L4, 32/32 blok, 34.560 karar](xyz_joint_classify_20261226.md). F−C ModelNet +0,39, Scan +8,83 puan. F−D +0,78 ve +0,22. F−E +2,56 ve +2,67. Tam gelişim panelinde F−kaynak +9,00 ve −1,17. Geniş onayı varsayılan yapma. Arşiv 1760c3d3 VM/Drive/yerel eşit.
+
+[Plan, 10.45 UTC] [Tek ortak Gauss örneğini 0,5 ile ölçekleme ve müdahale sayısını eşleme](xyz_joint_classify_20261226.md). 20261226T104509Z_xyz_half. Aynı L4, ek 20–30 dk.
+
+[Run/Inference/Open, 11.11 UTC] [XYZ DGCNN geliştirme ve yarım gürültü](xyz_joint_classify_20261226.md) tamamlandı. 20261226T095535Z_xyz_joint (1760c3d3) ve 20261226T104509Z_xyz_half (d428ce46) arşivleri VM, Drive ve yerelde doğrulandı. 64/64 blok, 49.920 karar, aynı 3.840 girdinin kaynak skorlarında azami mutlak fark 0. Onaylı PCA ile tam / yarım / sıfır gürültüde 15 tür ortalaması ModelNet %68,11 / %69,50 / %68,50 ve Scan %62,39 / %69,61 / %71,22. Sıfırda eşit sayıda rastgele müdahale beklentisine göre onay +0,37 ve +0,72 puan. Referans değişmedi. Ayrılmış doğrulama kullanılmadı. 11.11.18 UTC bakiye 631,38 CU, ilk farka göre 5,45 CU azalma. L4 tta-xyz-joint-l4-20261226-r1 korundu, 2,73 CU/saat.
+
+[User report/Plan, 11.32 UTC] [Üç alan ve CloudFixer](xyz_transfer_20261226.md). Eski L4 sunucudan düştü. Aynı donanımı yenileyip önceki arşivlerden ve ShapeNet-C paketinden devam et.
+
+[Run/Plan, 11.59 UTC] [XYZ aktarım protokolü](xyz_transfer_20261226.md). Kullanıcının atadığı T4 Standard ilk üç hücreyi geçti. Geliştirme güven denetiminde F üzerine −0,17 ve +3,17 puan, örtülme ve LiDAR geometrisinde son dönüşün tersi 415/480 nesneyi temiz veriye yaklaştırdı. Bozulma adını kullanan bu tanı ana yönteme katılmıyor. 13 yerel test.
+
+[Run, 12.36 UTC] Kurulum 12.33.05 UTC tamamlandı. [Üç alan](xyz_transfer_20261226.md) ShapeNet-C Drive ZIP 4.005.459.416 bayt, SHA-256 6b7dbd83, 26 üyede eşitlik. T4 üzerinde iki ağırlık yüklendi.
+
+[User report/Plan, 14.39 UTC] [Üç alanda gerilemeler ve SCD müdahaleleri](xyz_repair_20261226.md). Aynı T4 üzerinde küçük eğitim denemeleri. ShapeNet testini ayrı tut. Drive ham v2 klasörü ve SHREC ayrımı bulundu.
+
+### 2026-12-26 · ShapeNet-C ve XYZ
+
+[Run] [Point-MAE, 64 × 15, şiddet 5](xyz_transfer_20261226.md). XYZ − CF30 −1,56 puan [−5,94,+2,19]. Aynı yörünge kuralında onaylı PCA − kapalı +0,52 [−0,21,+1,15]. Toplam 5 ek doğru Rotation'dan. [Eğitim pilotu](xyz_repair_20261226.md) için 32 SHREC nesnesi ayrı doğrulandı.
+
+### 2026-12-26 · Üç veri kümesinde XYZ ve CF30
+
+[Run] [Aynı T4 ve sabit gradyanlı F](xyz_transfer_20261226.md) eksi standart CF30, 15 bozulma, iki geliştirme ve bir test alt kümesinde −1,17 / −0,44 / −1,56 puan. [Üç alandaki kayıplar](evidence/xyz_repair_20261226/losses.csv) içinde Background her üçünde de en az 5 puan. ShapeNet-C'de t50 yüzey onayında PM ile 574, son okuma ile 581 doğru. Önceki proksimal PM ile karıştırma.
+
+## 2026-12-27 · XYZ ön işlem, önsel aktarımı ve özgünlük
+
+[Run/Inference] [Rapor](xyz_karsilastirma_20261227.md) ve [plan, kimlikler, tam arşiv konumları](xyz_repair_20261226.md). research/xyz-contribution-audit-20261226, seçim dcd4825, aktarım 379e476, tek yön ba3a24b, dayanıklılık 6742bcb, DGCNN eşit filtre 21aac81. Aynı T4, şiddet 5, tohum 0, 120 + 120 geliştirme ve 64 test nesnesi × 15. Tek yönlü filtreli PM eksi aynı filtreli CF30 +0,11 / −0,17 / −1,56 puan. ShapeNet-C'de ModelNet40 önseliyle +1,35. Göreli kazanç değişimi +2,92 [−0,10, +6,56]. Eşli nesne bootstrap 10.000, 20261230. Alt küme ve yüksek belirsizlik nedeniyle iddia sınırlandı.
+
+[Run/Inference/Open] 40 + 45 + 32 eğitim nesnesi, şiddet 1–5 ve alternatif üretim. Koşullu ayıklama temiz kontrolü korudu ancak daha basit SOR2'ye her alanda kaybetti. İkinci yön veriye özel dönüşü içeriyor ve bilinmeyen pozda rastgele eşini aşamadı. İlk iki alanda seçim ve geliştirme örnekleri iç içe. 10 başarılı ölçüm arşivi ve 184 blok tekrar doğrulandı. Güncel ana tez referansı korunuyor. Doğrulama paneli açılmadı.
+
+## 2026-12-27 · XYZ ve LION için başlangıç gürültüsü, dönüş ve kaynak kalibrasyonu
+
+[User report/Paper/Code] Ortak başlangıç veya guidance üzerine makale ve CloudFixer tipi dönüş ile yüzey onaylı PCA'nın kıyası incelendi. [Kaynaklar ve deney önerisi](xyz_initialization_literature_20261227.md). Taban research/xyz-contribution-audit-20261226 ec77414, ortak dal fc76dd0. LION'ın kendi araştırma koluna müdahale yok.
+
+[Run] [Çevrimdışı analiz ve ham dizinler](evidence/xyz_noise_20261227/README.md). result/preparation/xyz_joint_classify_20261226/{20261226T095535Z_xyz_joint,20261226T104509Z_xyz_half}/. DGCNN, 120 + 120 eğitim nesnesi, 15 tür, şiddet 5, t80, 8 güncelleme, %95 gradyanlı SCD, t0, tek eşli çekim. Kaynak yüzey yüzdeliğiyle {0, 0,5, 1} genliği, t50 yüzey onayında sıfıra göre +0,56 [−0,44 … +1,56] / −0,83 [−2,39 … +0,61] puan. 10.000 nesne bootstrap, tohum 20261227, kalibrasyon ve çekim sabit. En iyi sabite göre tür başına en iyi ayar 19 / 5 ek doğru. Etiketli tanı hesabı örnek bazlı seçim için üst sınır değil.
+
+[Inference/Open] Basit yüzey kuralı elendi. Geometrik dağılımın yararı eş enerji, yön ve ilk güncelleme kontrollerinde kaybolursa başlangıca özgü üstünlük iddiasını bırak. 6B dönüşü ortak zaman ve hedefte ayrı kıyasla. Yeni GPU deneyi, model değişikliği veya kapatma işlemi yok. 08.57 UTC civarında Colab CLI sunucuda etkin oturum bildirmedi.
+
+## 2026-12-27 · Başlangıç planının kabulü ve ayırt edici zaman seçimi
+
+[User report] Kullanıcı [sırayı](plans/xyz_noise_initialization_20261227.md) onayladı. Sonuç ve literatürün thesis-integration dalına gönderilmesini, aynı araştırma dalı ve çalışma ağacında yeni oturum için devir istedi. Geometri ve yön önerilerinin yanında Discriminator-Guided Adaptive Diffusion'ın uyarlanmasını ekledi.
+
+[Paper/Code/Plan] Araştırma tabanı 436bcaa. Makale §3.2–4 ile yazarların 2782710 sürümü karşılaştırıldı. Eşik 0,5. Kodda ayrık tarama, eşik geçilmediğinde veya yüksek zamanlarda ilk zamana geri dönüş ve farklı çekim var. Eğitim yükleyicisi yayımlanan ağaçta bulunamadı. İlk kontrol sabit zamanlar ve seçilen zamanları nesneler arasında karıştırma. Aynı zaman dağılımında fark kaybolursa örnek bazlı fayda iddiasını bırak. Bu aşamada yeni GPU çalıştırması veya test verisi seçimi yok.
+
+[Code/Run] 27 Aralık 2026 · Ortak dal için seçki. Kaynak `research/xyz-contribution-audit-20261226@d55bf51d2bd058c9854ec569d800496785ece6d8`, hedef tabanı `b2348ec`. XYZ ölçümleri, olumsuz sonuçlar, eğitim bölmeleri, makbuzlar, tekrar ve analiz kodu, testler, literatür ve takip planı alındı. Aktarım yalnız knowledge kapsamındadır. Eski LION devir metninin yerini ortak daldaki güncel LION kaydı aldı. Geçici VM yükleme ve hazırlama sarmalayıcıları stage.py ile raw_phase.py araştırma dalında kaldı. Ham veri, ağırlık ve ZIP arşivleri eklenmedi. Birleşik ağaçta beş XYZ test modülü 28/28 geçti. 97 CSV'nin alan sayıları, 27 JSON, yeni yerel bağlantılar ve önceki ortak notların korunması doğrulandı. Eski Scan denetimi özgün arşiv ağacıyla aynı CSV'yi üretti.
