@@ -31,7 +31,7 @@ def previous(name):
     return json.loads((ROOT / "knowledge/evidence" / name).read_bytes())["ids"]
 
 
-def prepare(dataset, path, dest):
+def prepare(dataset, path, dest, *, n=80, extra_excluded=()):
     from scripts import prepare_scan_development as dev
     from knowledge.evidence.dgcnn_gate_20261220 import modelnet_train as mn
 
@@ -51,7 +51,7 @@ def prepare(dataset, path, dest):
         digest = dev.TRAIN
     else:
         raise ValueError(dataset)
-    ids = select(y, excluded)
+    ids = select(y, np.union1d(excluded, np.asarray(extra_excluded, dtype=int)), n)
     data = dict(dev.clouds(x, ids))
     deformation = dict(dev.clouds(x, ids, deformation=True))
     np.testing.assert_array_equal(data["original"], deformation.pop("original"))

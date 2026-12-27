@@ -387,3 +387,35 @@ def test_kaggle_factorial_and_timing_keep_clean_separate():
         ("clean", 3, 100),
     ]
     assert output[0]["repeat_sd"] == 1
+
+
+def test_pilot3_pm_windows_and_backward_events():
+    from knowledge.evidence.lion_paper_20261226.pilot3 import marks, score
+
+    v = np.zeros((16, 7, 2))
+    v[:, :3, 1] = 2
+    v[:, 3:, 0] = 50
+    grid = {arm: v[:, :4] for arm in score.SCORES}
+    z = dict(grid, cheap=v, src=v[:, 0])
+    y = score.decisions(z, 2)
+    assert (y["P8_PM"] == 1).all() and (y["early"] == 1).all()
+    assert (y["P8_end"] == 0).all() and (y["FPS4"] == 0).all()
+    v[0, 6, 0] = np.nan
+    with pytest.raises(AssertionError):
+        score.decisions(z, 2)
+
+    class Tick(int):
+        def elapsed_time(self, later):
+            return later - self
+
+    events = list(
+        zip(
+            ["prior", "end", "scd", "backward", "update", "end"],
+            map(Tick, [0, 10, 80, 82, 108, 109]),
+        )
+    )
+    assert marks.elapsed(events, 1, True).tolist() == [[10, 2, 26, 1]]
+    with pytest.raises(AssertionError):
+        marks.elapsed(events, 1, False)
+    del events[3]
+    assert marks.elapsed(events, 1, False).tolist() == [[10, 28, 0, 1]]
