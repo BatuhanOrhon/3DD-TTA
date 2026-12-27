@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · [Üç kümede SCD süresi ve pilot](lion_pilot3_20261227.md)
+
+[Run/Inference] T4 B1'de sekiz geri yayılım 873–878 ms, stil türevi kapalıyken 845–850 ms. İki tarafta da stil sabitken SCD bölümünde %98,68–98,74 süre azalması. Aynı N8 PM'de proksimal eksi düzeltmesiz ModelNet +1,35, Scan +3,02, ShapeNet +2,40 puan. Sabit katsayılı eşi karşısında −0,10, +0,73, −0,21 puan. Çokluk katsayısının ek doğruluk değerini ve geri yayılımsız hesaplamanın hızını ayrı ele al. Her kümede 64 nesne ve tek tekrar.
+
 ## 27 Aralık 2026 · [SCD'de denoiser geri yayılımını kaldırmak](lion_backprop_20261227.md)
 
 [User report/Run/Inference] Kullanıcının vurguladığı katkı benzer doğrulukla geri yayılımsız yönlendirme. Aynı N8 ve PM'de stil türevi zaten kapalıyken bile proksimal yolla T4 B1 süresi %48,80 ve %48,43 azaldı. Yalnız geri yayılımın milisaniyesi kaydedilmedi. Temiz latentte yeniden eşlenen SCD azalmasının alt sınırı 16 eski durumda sağlandı. Sabit adımın ham SCD'si 15'inde daha düşük.

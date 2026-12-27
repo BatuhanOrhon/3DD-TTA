@@ -1,0 +1,45 @@
+{
+  "log_sha256": "e64715768d0b8812be745ab7571c187de923833720c36d88172380b3b3bcc3e4",
+  "campaigns": [
+    "4f62af85910e65acf2be8dbcf2dcb3011566cf5a110ae0095c08abc9d18a7b81",
+    "2d4124ce5231694e168c4123c10a9105e25a2e0938722038ea370633d7b11338"
+  ],
+  "telemetry": {
+    "samples": 550,
+    "mean_utilization_pct": [
+      96.2690909090909,
+      92.91818181818182
+    ],
+    "both_active_pct": 96.18181818181817
+  },
+  "files": {
+    "parity": {
+      "rows": 102,
+      "sha256": "9d0d225453b741f2ab64c069907fa253e083e91052cc90f5ed7ab5be76ca7fa4"
+    },
+    "timing_blocks": {
+      "rows": 720,
+      "sha256": "25174eff7c1296df7118611c72e17de346ae3af2ef3263f57816204979fde758"
+    },
+    "trace_blocks": {
+      "rows": 450,
+      "sha256": "05894b3bf60103dfa69227764c259aa203ba9c216ba304f7a7239c601c3341dc"
+    },
+    "scores": {
+      "rows": 96,
+      "sha256": "d81203414ba68576924540fccd01622d13678f89b56e2be08ea03ef3a6d078af"
+    },
+    "effects": {
+      "rows": 120,
+      "sha256": "b026a597f2b4ce7ef688718fac8904dd90cb1b3176df95af0887785a6f1100ae"
+    },
+    "conditions": {
+      "rows": 48,
+      "sha256": "ebe79fce2ac2db6ab68672ed1c2729d31aa222884aa118e4dd624e601a7e7f6b"
+    },
+    "timing": {
+      "rows": 108,
+      "sha256": "1775bf6e89fbb39fd20c09287c12791f10bd632904c092708165585412d58dc2"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # LION'da geri yayılımsız SCD hangi maliyeti azaltıyor?
 
+**[Run] Güncelleme, 27 Aralık 2026 · [Doğrudan CUDA ölçümü tamamlandı](lion_pilot3_20261227.md).** Aşağıdaki önceki hesap, düzeltmesiz kontrolü çıkaran dolaylı tahmindir. Yeni üç küme pilotunda doğrudan G8 geri yayılımı 873–878 ms, proksimal yolun tüm SCD düzeltmesi 10,80–11,21 ms, eşit N8 ve PM'de uçtan uca süre azalması %48,36–48,81.
+
 27 Aralık 2026 · [Ön kayıt](lion_paper_protocol_20261226.md) · [Deney](lion_kaggle_results_20261227.md) · [Süreler](evidence/lion_paper_20261226/t4_20261227/timing.csv) · [Eşli doğruluk farkları](evidence/lion_paper_20261226/t4_20261227/effects.csv)
 
 **[User report/Inference] Araştırma sorusu, SCD ile yönlendirmeyi koruyup denoiser üzerinden geri yayılımı kaldırmanın değeri.** Önceki [yayın değerlendirmesindeki](lion_legacy_20261227.md) iki ayrı yenilik iddiasıyla bu soruyu ayırıyoruz. Ana karşılaştırma aynı adım ve okuma sayısında gradyanlı ve geri yayılımsız SCD. İkinci soru, bu aile içinde çokluğa duyarlı proksimal adımın sabit katsayıya ne eklediği. İlk sorunun yanıtı ikinci soruda doğruluk farkı çıkmasına bağlı değil. Bu yorum daha önce kaydedilen N5 birincil sonucu veya r2 eşiklerini değiştirmez.

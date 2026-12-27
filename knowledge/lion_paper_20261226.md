@@ -1,5 +1,7 @@
 # LION ile 3B test zamanı adaptasyonu
 
+**[Run/Inference] 27 Aralık 2026 · [Üç kümede pilot tamamlandı](lion_pilot3_20261227.md)** · N5 son kararına göre +0,83 / +3,85 / +1,77 puan. Üç kümenin ortalaması +2,15, önceden seçilen ayrı başarı ölçütünü yalnız Scan geçti. G8 PM'ye kıyasla geri yayılım sayısı 8 → 0, uçtan uca süre yaklaşık %48,5 azaldı. Stil sabitken de kazanç korunuyor. İlk doğrudan profil, erken çıkış, sabit katsayı ve yayın kararı eklendi.
+
 **[User report/Run/Inference] 27 Aralık 2026 · [Geri yayılımsız SCD](lion_backprop_20261227.md)** · Aynı N8, T4 ve B1'de Point-MAE süresi tek son kararda %57,66 ve %57,27, eşit PM ile %49,32 ve %49,11 azaldı. Son kararın doğruluk aralıkları geniş. Proksimal paydanın marjinal etkisi ayrı bir soru.
 
 **[Run/Inference] 27 Aralık 2026 · [Önceki yöntemlerin denetimi ve ICHORA](lion_legacy_20261227.md)** · Sabit adım ve proksimal düzeltme yakın. Eski entropi yöntemleri PM'ye genel üstünlük sağlamadı. 2/4/6 okumaları Point-MAE için keşif adayı. Birincil yöntem ve deney kaydı korunuyor.

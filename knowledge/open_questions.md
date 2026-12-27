@@ -1,7 +1,9 @@
 ## 27 Aralık 2026 · [Geri yayılımsız SCD maliyeti](lion_backprop_20261227.md)
 
 - [x] Aynı N8'de PM açık ve kapalı mutlak süre kazancını karşılaştır. B1'de fark iki kümede de 3 ms altında.
-- [ ] İleri geçiş, SCD eşleşme, geri yayılım ve DDIM düzeltmesini aynı durumlarda ayrı zamanla. Düzeltmesiz süreyi çıkarmak yaklaşık ek maliyet verir. İzole geri yayılım süresi hâlâ açık.
+- [x] [Üç kümede doğrudan CUDA süreleri](lion_pilot3_20261227.md) ile ileri geçiş, SCD, geri yayılım ve düzeltmeyi ayrı ölç. Tekrarda 90/90 B1 çiftinde P8 PM daha kısa sürdü.
+- [x] Şiddet 5, 15 tür ve tek çizelgede N5 karşısında proksimal N8 PM ile üç ayrı +2 puan hedefini sına. Sınırlı pilotta yalnız Scan geçti.
+- [ ] Kamera çerçevesi, örnekleme ve kaynak ağırlıklarını denetle. Üç kümede aynı ayarlarla ayrılmış nesnelerde çoklu tohum, N5 son, eşit N8 PM ve erken çıkış kontrolleri. Yeni yöntem için P8 PM üzerine her kümede en az +1 puan ara.
 
 ## 27 Aralık 2026 · [Onaylanan sıra ve ayırt edici model](plans/xyz_noise_initialization_20261227.md)
 
