@@ -1,0 +1,46 @@
+{
+  "files": {
+    "live_conditions": {
+      "rows": 48,
+      "sha256": "e4f6ce394dffb9fd9cad37260dab5b26f2161b91819bc6e96a6f89e82d17ea73"
+    },
+    "audit": {
+      "rows": 6,
+      "sha256": "6246be5ec480510e6329a30623ac90cf2b7821ef87723a58a2cdd37ba70b74b3"
+    },
+    "live_scores": {
+      "rows": 42,
+      "sha256": "cf0e8a6886f4e60a2052edffc065ae9b137732d3945c383244165a004cbc824e"
+    },
+    "live_effects": {
+      "rows": 36,
+      "sha256": "77913b5ce332ce9f9780d0fc47f6032109124c28c932e2febc6ea48195dc8d41"
+    }
+  },
+  "env": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "backend": {
+      "backend_determinism_guaranteed": false,
+      "cuda_matmul_allow_tf32": false,
+      "cudnn": 92700,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": false
+    }
+  },
+  "telemetry": {
+    "samples": 381,
+    "mean_utilization_pct": [
+      76.86614173228347,
+      80.61679790026247
+    ],
+    "both_active_pct": 95.53805774278216
+  },
+  "log": "13ad54f6f8281559bb77458bb9147093e8533eb59c6163aae2946435912a348d",
+  "campaigns": [
+    "157a4c641e4e98613f4d07173844c18705c4ad02c2e2088ccc359658224eea67",
+    "51b5affe645e5285a487cdeccf36e0d89521ceb56523fb970f52735625f46445"
+  ]
+}

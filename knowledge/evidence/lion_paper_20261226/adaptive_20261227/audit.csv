@@ -1,0 +1,7 @@
+dataset,group,n,unequal_shape,unequal_local,exit_drift,same_depth_disagreement,motion2_median,motion2_above_limit,geometry_later,geometry_sooner
+modelnet40_c,all15,480,3360,3360,2,0,0.014655,475,384,0
+modelnet40_c,clean,32,224,224,0,0,0.012543,29,28,0
+scanobjectnn_c,all15,480,3360,3360,1,0,0.015402,478,392,0
+scanobjectnn_c,clean,32,224,224,0,0,0.013785,31,26,0
+shapenet_c,all15,480,3360,3360,0,0,0.014831,474,421,0
+shapenet_c,clean,32,224,224,0,0,0.014158,31,30,0

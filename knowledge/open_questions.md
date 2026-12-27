@@ -1,3 +1,10 @@
+## 27 Aralık 2026 · [Seçici Chamfer ve adaptif çıkış](lion_adaptive_pm_20261227.md)
+
+- [x] [CD/SCD'yi gradyansız kullanan öncülleri](lion_gradient_free_prior_20261227.md) tara. Gradyansız arama ve noktasal çift yönlü çekim var. LION'daki kapalı düzeltme ve DDIM geçişinin birlikte kullanımı incelenenlerde yok.
+- [x] Aynı adaptif kuralı karşılaştırma yöntemlerinde yeniden say. ModelNet B128'de gradyanlı N8'e karşı −0,157 [−0,348, +0,030] puan.
+- [x] Yedi B1 kolunu üç kümede ölç. F6'ya göre süre hedefi geçti. −0,30 puan sınırının korunduğu gösterilemedi. %1 geometri kontrolünü ilerletme.
+- [ ] Sabit N8 PM, F6 ve erken çıkışlı gradyan/proksimal kolların hızını ve doğruluğunu aynı deneme koşullarında, çoklu tohum ve yeni kimliklerle doğrula. Özellikle ShapeNet’te ikinci adımda çıkışın ve temiz verideki kayıpların nedenlerini, Scan kaynak farkını ve p95 sürelerini açıkla.
+
 ## 27 Aralık 2026 · [Geri yayılımsız SCD maliyeti](lion_backprop_20261227.md)
 
 - [x] Aynı N8'de PM açık ve kapalı mutlak süre kazancını karşılaştır. B1'de fark iki kümede de 3 ms altında.

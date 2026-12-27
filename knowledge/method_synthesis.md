@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · [LION'da adaptif PM](lion_adaptive_pm_20261227.md) ve [Chamfer öncülleri](lion_gradient_free_prior_20261227.md)
+
+[Paper/Code/Run/Inference] Quach vd. 2020'de iki yönlü çekimle gradyansız nokta hareketi var. CloudFixer'da ağın geri yayılımı kalkıyor, dönüşüm gradyanı sürüyor. Katkı adayı sabit kırpılmış eşleşmelerin kapalı çözümünü LION'un temiz yerel latentinde uygulayıp DDIM'e taşımak. Entropi ve tutarlılık ile 2/4/6/8 adaptif çıkış, Point-MAE B1'de sabit altıncı adıma göre %43,00 / %42,45 / %48,86 ortalama süre tasarrufu ve 0,000 / +0,625 / −1,042 puan fark verdi. Geometri eşiği maliyeti geri getirdi. Tekrarlar ve farklı sınıflandırıcılar için doğruluğun korunduğu açık kalıyor.
+
 ## 27 Aralık 2026 · [Üç kümede SCD süresi ve pilot](lion_pilot3_20261227.md)
 
 [Run/Inference] T4 B1'de sekiz geri yayılım 873–878 ms, stil türevi kapalıyken 845–850 ms. İki tarafta da stil sabitken SCD bölümünde %98,68–98,74 süre azalması. Aynı N8 PM'de proksimal eksi düzeltmesiz ModelNet +1,35, Scan +3,02, ShapeNet +2,40 puan. Sabit katsayılı eşi karşısında −0,10, +0,73, −0,21 puan. Çokluk katsayısının ek doğruluk değerini ve geri yayılımsız hesaplamanın hızını ayrı ele al. Her kümede 64 nesne ve tek tekrar.
