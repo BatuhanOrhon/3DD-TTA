@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · [LION'da eski adayları ayırma](lion_legacy_20261227.md)
+
+[Run/Inference] T4 geliştirmede Point-MAE için yerel N5 son karara karşı proksimal N8 PM +3,08/+2,64, sabit katsayılı N8 PM +3,08/+2,47 ve düzeltmesiz N8 PM +2,44/+0,25 puan. Çokluğa göre ölçeklemeye özgü üstünlük belirsiz. Arşivde 2/4/6 kararı N8'in altıncı düzeltmesinden önce okunur. Bu öneri altı adımlı yeni bir çizelge veya ölçülmüş bir hız kazancı sayılmaz. Yeni karar kuralı seçilmedi.
+
 ## 26 Aralık 2026 · LION’da sabit adım ve okuma etkisi
 
 [Run/Inference] [Sabit bütçe incelemesi](lion_uniform_20261226.md). B128 tek N8 Point-MAE ModelNet40-C’de proksimal PM eksi ayarlanmış gradyanlı son karar +1,151 puan. Yalnız gradyanlı yola PM eklenince +1,164 puan. İkisi PM kullanınca −0,014 puan ve %27,67 süre azalması. [Yeni kontrol](../scripts/run_lion_paper.py) aynı örnekleyicide stil güncellemesini durdurmayı, stil türevini kapatmayı ve bütün geri yayılımdan vazgeçmeyi ayırır. Önceki geniş zaman önerisi r2’de yer almıyor.

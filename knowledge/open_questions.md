@@ -1,3 +1,8 @@
+## 27 Aralık 2026 · [LION'un eski adayları ve yayın kararı](lion_legacy_20261227.md)
+
+- [x] Eski entropi ve son iki okuma kurallarını aynı N8 yörüngesinde PM ile karşılaştır. Bütün mimarilerde iki kümeye taşınan fayda bulunmadı.
+- [ ] N8 başlangıcından altıncı temiz tahmine kadar ilerlemek, aynı 2/4/6 kararlarını yeni nesnelerde daha kısa sürede üretiyor mu? Keşif sonucu. Dört zamanlı PM, tek erken karar ve eşit maliyetteki basit kontrolleri koru. ShapeNet-C değerlendirmesinden önce yöntemleri ve veri örtüşmesi denetimini kaydet.
+
 ## 27 Aralık 2026 · [LION'da eşit bütçeyle hız](lion_kaggle_results_20261227.md)
 
 - [x] B1 ve B16'da şekil güncellemesi, stil türevi ve yerel geri yayılım farklarını ayır. N8'de ilk ikisi toplam sürenin %2'sinden azını açıklıyor. Sabit adım da hızlı.

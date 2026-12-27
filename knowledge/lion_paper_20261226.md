@@ -1,5 +1,7 @@
 # LION ile 3B test zamanı adaptasyonu
 
+**[Run/Inference] 27 Aralık 2026 · [Önceki yöntemlerin denetimi ve ICHORA](lion_legacy_20261227.md)** · Sabit adım ve proksimal düzeltme yakın. Eski entropi yöntemleri PM'ye genel üstünlük sağlamadı. 2/4/6 okumaları Point-MAE için keşif adayı. Birincil yöntem ve deney kaydı korunuyor.
+
 **[Run/Inference] 27 Aralık 2026 · [Geliştirme sonuçları ve makale kararı](lion_kaggle_results_20261227.md)** · İki kümede eşit N8 ve dört okumada proksimal yolun Point-MAE B1 süresi yaklaşık %49 azaldı. Yalnız stili sabitlemek bu kazancı açıklamıyor. Proksimal adımın sabit adıma göre ayrı doğruluk üstünlüğü belirsiz. N5 ortak doğruluk eşiği geçilmedi. Aşağıdaki çalışmalar arşiv, literatür ve deney öncesi öngörülerdir.
 
 **[User report/Run/Open] 26 Aralık LION kararı** · [15 türde sabit adım, N35 etkisi ve iki bütçede testler](lion_uniform_20261226.md). 5/35 arşivi tarihsel. İki kümede N5’e karşı N8 + PM ve eşit N’deki kıyaslar ayrı. [r2 ön kaydı](lion_paper_protocol_20261226.md) güncel kontrol listesidir.
