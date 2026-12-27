@@ -1,3 +1,7 @@
+## 27 Aralık 2026 · [SCD'de denoiser geri yayılımını kaldırmak](lion_backprop_20261227.md)
+
+[User report/Run/Inference] Kullanıcının vurguladığı katkı benzer doğrulukla geri yayılımsız yönlendirme. Aynı N8 ve PM'de stil türevi zaten kapalıyken bile proksimal yolla T4 B1 süresi %48,80 ve %48,43 azaldı. Yalnız geri yayılımın milisaniyesi kaydedilmedi. Temiz latentte yeniden eşlenen SCD azalmasının alt sınırı 16 eski durumda sağlandı. Sabit adımın ham SCD'si 15'inde daha düşük.
+
 ## 27 Aralık 2026 · Gürültü dağılımı ve zaman seçimi
 
 [Paper/Code/Plan] [Onaylanan sıra ve 3B uyarlama](plans/xyz_noise_initialization_20261227.md). Sabit zamanda ek Gauss katsayısı, bileşenler arası kovaryans ve ağın gördüğü zaman farklı değişkenler. Olivato ve arkadaşlarının zaman seçicisini, eğitimsiz başlangıç adaylarından ayrı değerlendir. Yazar kodundaki ilk indise dönüş, tavan ve yeniden çekim kayıtta. Aynı zaman dağılımını nesneler arasında karıştırma kontrolü ile örneğe özgü faydayı ayır.

@@ -1,3 +1,8 @@
+## 27 Aralık 2026 · [Geri yayılımsız SCD maliyeti](lion_backprop_20261227.md)
+
+- [x] Aynı N8'de PM açık ve kapalı mutlak süre kazancını karşılaştır. B1'de fark iki kümede de 3 ms altında.
+- [ ] İleri geçiş, SCD eşleşme, geri yayılım ve DDIM düzeltmesini aynı durumlarda ayrı zamanla. Düzeltmesiz süreyi çıkarmak yaklaşık ek maliyet verir. İzole geri yayılım süresi hâlâ açık.
+
 ## 27 Aralık 2026 · [Onaylanan sıra ve ayırt edici model](plans/xyz_noise_initialization_20261227.md)
 
 - [x] Makale ve yayımlanan kodun zaman seçimi, eğitim ve eşik farklarını kaydet. Yeni oturuma aktarılacak sıra belirlendi.
