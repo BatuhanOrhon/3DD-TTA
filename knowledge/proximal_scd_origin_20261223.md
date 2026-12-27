@@ -1,5 +1,7 @@
 # Proksimal SCD'nin kaynağı ve özgünlük sınırı
 
+**[Paper/Code, 27 Aralık 2026] [Gradyansız Chamfer kullanımları ve en yakın noktasal öncül](lion_gradient_free_prior_20261227.md)** · Saha ve Yue CD tabanlı türevsiz arama, I-Scene kırpılmış CD ile seçim, Quach vd. ise iki yönlü komşulardan tek tek noktaları güncelleme kullanıyor. Bu kaynaklar geniş öncelik iddiasını dışlıyor. Aşağıdaki köken incelemesinde önerilen dar kapsam korunuyor.
+
 [Inference, 23 Aralık 2026] **Tezde yöntem katkısı olarak sunardım.** Kaynakları doğrulanabilen katkı, her ters adımda temiz tahmin üzerinden seçilen iki yönlü kırpılmış komşulukları sabitlemek, tüm eşleşmelerin çokluğunu hesaba katarak nokta başına düzeltme yapmak ve düzeltilen tahmini sonraki difüzyon durumuna taşımaktır. SCD'nin kendisi, genel proksimal çözüm ve difüzyonda ölçüme bağlı düzeltme literatürde bulunuyor. İlk olma, yeni bir genel çözücü ve değişken eşleşmeli SCD'nin küresel proksimalini tam çözme iddialarının kanıtı yok.
 
 ## Tarihsel esin kaynağı
