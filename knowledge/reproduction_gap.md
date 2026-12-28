@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 28 Aralık 2026 · [Dondurulmuş Point-MAE ve veri üretimi](lion_source_20261228.md)
+
+[Run/Inference] BFTT3D `main_split` Scan %34,08 ve SMART-PC ShapeNet-C %56,55. 3DD-TTA yayın farkları −27,42 ve −2,75 puan. Tek bir sınıf eşlemesi her iki 15 tür toplamını da iyileştiremiyor. Son beş kararın etkisi sırasıyla −0,017 ve −0,001 puan. Scan'de iç içe seçilmiş daha fazla nokta ve şiddet 8 açığı kapatmıyor. MATE eğitim YAML'ı arka plansız Scan'i işaret ediyor. Önceki arka plansız Gaussian kontrolü %42,69. ShapeNet'te SMART-PC MATE-SO* ile 15/15 tür bir ondalıkta eşleşti. 3DD-TTA'nın tam dizi, bölüm, ağırlık ve hesap kayıtları eksik. Yerel N5 kıyasıyla yayın üstünlüğü çıkarılamaz.
+
 ## 28 Aralık 2026 · [Scan ve ShapeNet için fork öncesi değerlendirme](lion_fork_audit_20261228.md)
 
 [Code/Run/Open] `107305f` ile `6d94b40` karşılaştırıldı. 581 Scan etiketinin sırası ham H5 ile aynı. Eski okuyucuda etiket biçimi düzeltildikten sonra 8.715 Scan ve 153.915 ShapeNet girdisinde koordinat farkı çıkmadı. Ters dönüşümde aynı temsili çıktı kullanıldı. Scan'in yerel Gaussian girdisi 1.024 nokta, yazar kodunun üretim ayarı 2.048. Üreticinin şiddet 8 ve okuyucunun şiddet 5 kullanması da açık. Yazarların gerçek verisi ve ağırlıkları doğrulanmadan bu farkları doğruluk kaybının nedeni sayma. Sayısal denetim FPS öncesinde bitti.

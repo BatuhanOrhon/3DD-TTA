@@ -1,3 +1,5 @@
+**[Run/Inference, 28 Aralık 2026] [LION öncesi tam Point-MAE kaynağı](lion_source_20261228.md)** · ShapeNet-C %56,55 ile SMART-PC'nin 15 türü de tek ondalıkta eşleşti. Önceki %36,46 sınıf dengeli pilotla sınırlı. Scan %34,08, noktaları ikiye katlamak Gaussian farkını kapatmadı. Yerel N5 ve G8 kıyasları için üç yeni 128'lik panel ayrıldı.
+
 **[User report/Run/Plan, 28 Aralık 2026] [LION makalesi için yeni oturumun görev metni](plans/lion_handoff_20261228.md)** · Aynı `lion-paper-20261226` çalışma ağacında ve `research/lion-paper-20261226` dalında devam et. İlk deney uyarlamasız Point-MAE ile Scan nokta sayısı kontrolü ve ShapeNet-C tam kaynak ölçümü. Önceki tablolar, doğrulama kimlikleri, yerel arşivler ve GPU kapatma talimatı devir metninde.
 
 **[Code/Run, 28 Aralık 2026] [LION ve fork öncesi 3DD-TTA](lion_fork_audit_20261228.md)** · ScanObjectNN-C ve ShapeNet-C'de 15 bozulma, 162.630 nesne–bozulma çifti. Scan etiket biçimi uyarlandıktan sonra aynı dosyalarda LION girişleri ve temsili decoder çıktısından FPS öncesine dönüşler eşleşti. Yeni doğruluk ölçümü yok. Sonraki kontrol uyarlamasız Point-MAE ve veri üretimi.

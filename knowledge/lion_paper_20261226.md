@@ -1,5 +1,7 @@
 # LION ile 3B test zamanı adaptasyonu
 
+**[Run/Inference] 28 Aralık 2026 · [Uyarlamasız kaynak ve eşli deney kararı](lion_source_20261228.md)** · ShapeNet-C %56,55, ScanObjectNN-C %34,08. Eski pilotun ShapeNet ile farkının 19,50 puanı sınıf paylarından. Scan'de 2.048 − 1.024 Gaussian 5 farkı −1,32 [−2,58, −0,06]. Yayınla kaynak eşliği açık. 128'er yeni satır ve sabit yerel referanslar kullanılacak. Kaynak GPU işi kapandı.
+
 **[User report/Run/Plan] 28 Aralık 2026 · [Oturum devri ve deney sırası](plans/lion_handoff_20261228.md)** · Üç Kaggle çalışmasının 23 sonuç dosyası, dört model dosyası ve üç pilot paketi doğrulandı. [Önceki pilotlar](lion_pilot3_20261227.md) ile ShapeNet-C'de bilinen iki kontrol satırından toplam 130 farklı kimlik sonraki LION doğrulamasından ayrılacak. Tam uyarlamasız kaynak ölçümü 10.261 satırın tümünü kapsayacak. Yeni çıkarım yapılmadı.
 
 **[Code/Run/Open] 28 Aralık 2026 · [Fork öncesi veri akışı, toplu sonuçlar ve açık kontroller](lion_fork_audit_20261228.md)** · Aynı dizilerde eski ve yeni koordinat işlemleri iki CPU çalıştırmasında eşleşti. Scan'in kaynak açığı 27,42 puan. ShapeNet'te 10.261 nesne için geometri denetlendi, LION doğruluğu hâlâ 64 nesnelik pilotla sınırlı. Önce uyarlamasız sınıflandırıcı ve veri üretimini karşılaştır.

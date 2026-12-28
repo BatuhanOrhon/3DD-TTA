@@ -1,0 +1,22 @@
+{
+  "job": "batuhanorhon1/lion-source-20261228/1",
+  "run_id": "20261228-064745_lion-source-20261228",
+  "raw": {
+    "sha256": "d9d10fc2b2fdbcfaef0befe2a2fdf677304ac51d7a4ae9dc409ca362399bcead",
+    "size": 322206205,
+    "files": 216,
+    "manifest_sha256": "f15390cd0180282f62ead1b2ace48ffa8966ffb0a5154c60da6aff79c01a18d8"
+  },
+  "bundles": {
+    "result/shapenet_c/source_only/20261228-064745_lion-source-20261228.zip": {
+      "sha256": "78c8617fa5e36e280533bb02e22821497852247f76d8c062f63deec46ddd4e60",
+      "size": 19973,
+      "files": 7
+    },
+    "result/scanobjectnn_c/source_only/20261228-064745_lion-source-20261228.zip": {
+      "sha256": "f3fcbb258efbefd5096c5c8c2f0504e416185d14131e2640aa83a8c8ea4b1d85",
+      "size": 20222,
+      "files": 7
+    }
+  }
+}

@@ -2,6 +2,52 @@
 
 28 Aralık 2026 · [Görev](plans/lion_handoff_20261228.md) · [Önceki denetim](lion_fork_audit_20261228.md) · [Dosya ve sınıf sayımları](evidence/lion_paper_20261226/source_20261228/data.json) · [Koşu kaydı](evidence/lion_paper_20261226/source_20261228/registration.json)
 
+## Sonuç ve karar
+
+[Run/Inference] **ShapeNet'teki pilot farkının büyük bölümü sınıf dağılımından geliyor. Scan'de ortak noktaları koruyarak giriş sayısını artırmak Gaussian açığını kapatmadı.** Yeni eşli LION doğrulamasına, aşağıdaki yerel Point-MAE koşullarında geçilebilir. Ölçüm 3DD-TTA'nın tablolarını yeniden üretmiyor.
+
+| Dondurulmuş kaynak | Temiz | 15 bozulma, şiddet 5 | 3DD-TTA kaynağı | Yerel − yayın, puan |
+|---|---:|---:|---:|---:|
+| ScanObjectNN-C, BFTT3D `main_split` OBJ_BG | 408/581 · %70,22 | 2.970/8.715 · **%34,08** | [%61,5, Tablo 3](https://openaccess.thecvf.com/content/WACV2025/papers/Dastmalchi_Test-Time_Adaptation_of_3D_Point_Clouds_via_Denoising_Diffusion_Models_WACV_2025_paper.pdf#page=8) | −27,42 |
+| ShapeNet-C, SMART-PC hazır paketi | 8.893/10.261 · %86,67 | 87.034/153.915 · **%56,55** | [%59,3, Tablo 1](https://openaccess.thecvf.com/content/WACV2025/papers/Dastmalchi_Test-Time_Adaptation_of_3D_Point_Clouds_via_Denoising_Diffusion_Models_WACV_2025_paper.pdf#page=6) | −2,75 |
+
+[Run] [Yeni sonuçlar](evidence/lion_paper_20261226/source_20261228/per_corruption.csv) · [Eski Scan türleri](evidence/lion_scan_surface_pm_20261202/per_corruption.csv) · [Sayım denetimleri](evidence/lion_paper_20261226/source_20261228/report.json). Scan'in 15 türü daha önce saklanmış L4 tahminlerinden yeniden sayıldı. İki T4'te yeni çıkarım, Scan arşivinin temiz ve Gaussian girdileriyle 18 yeni kontrollü koşulu ve tüm ShapeNet'i kapsadı. Arşiv Gaussian 187/581 (%32,19), L4 ile T4'ün 581 kararı aynı. Tam kaynaklar tek giriş düzeninde uyarlamasız ölçüm. Üç tohum yalnız iç içe Scan kontrolünde kullanıldı. Temiz sonuçlar ortalamaya girmiyor.
+
+### Scan'de nokta sayısı ve şiddet
+
+[Run] [Eşli farklar](evidence/lion_paper_20261226/source_20261228/effects.csv). Her hücrede 581 nesne ve üç çekim. Aralıklar nesne düzeyinde, tek bir nesnenin üç kararı birlikte örneklendi. Düzelen ve bozulan sayıları nesne–çekim çiftlerini sayıyor.
+
+| Girdi | 1.024, % | 2.048, % | 2.048 − 1.024 puan [%95] | Düzelen / bozulan |
+|---|---:|---:|---:|---:|
+| Temiz | 70,45 | 71,14 | +0,69 [−0,40, +1,78] | 41 / 29 |
+| Gaussian 5 | 33,22 | 31,90 | −1,32 [−2,58, −0,06] | 40 / 63 |
+| Gaussian 8 | 21,06 | 18,70 | −2,35 [−3,56, −1,15] | 24 / 65 |
+
+[Inference] Gaussian 5 için üç fark 0,00, −1,72 ve −2,24. Eşli aralık sıfıra çok yakın, bir çekimde net fark yok. Daha fazla noktanın bu karşılaştırmada sağlayacağı büyük bir kazanç dışlandı. Genel bir zarar iddiası kurmuyoruz. Aynı gürültü çekiminde 5'ten 8'e geçiş 1.024 noktada −12,16 [−14,52, −9,98], 2.048 noktada −13,20 [−15,78, −10,67] puan. Arşivde ölçülen gürültü zaten şiddet 5 ile tutarlı. Bu bulgular diğer 14 türe genişletilemez.
+
+[Paper/Run] [SMART-PC, Tablo 7](https://raw.githubusercontent.com/mlresearch/v267/main/assets/bahri25a/bahri25a.pdf#page=16) MATE-SO* ortalaması %34,5 ile yerel %34,08 yakın. Ancak bir ondalıkta yalnız Uniform ve Gaussian hücreleri eşleşiyor. Background +18,11, Density −8,60, Cutout −7,75 puan. Ortalama yakınlığı tek başına protokol eşliği sağlamaz.
+
+### ShapeNet'te 64 satırdan tam kaynağa geçiş
+
+[Run] Önceki pilotun bütün kararları iki cihazda da yeniden üretildi. Tam koşu içindeki ortak satırlarda pilot sırasıyla FPS indeksleri ve sınıf kararları da eşleşti. İlk kartın pilotuyla karşılaştırılan en büyük mutlak logit farkı 0. [Sınıf sayımları](evidence/lion_paper_20261226/source_20261228/classes.csv) ile frekans etkisi ayrıldı.
+
+| Aynı 15 türe farklı örnek ağırlıkları | Doğruluk |
+|---|---:|
+| Eski 64 satır, 350/960 | %36,46 |
+| Bütün satırların sınıf içi oranları, eski pilotun sınıf payları | %37,05 |
+| Bütün satırlar, 55 sınıfa eşit pay | %37,17 |
+| Bütün satırlar, her nesneye eşit pay | %56,55 |
+
+[Inference] Pilot ile tam sonuç arasındaki 20,09 puanın 19,50'si, tam küme içindeki sınıf başarılarını sabit tutup yalnız sınıf paylarını değiştirince ortaya çıkıyor. Kalan 0,59 puan sınıf içindeki örnek farkı. Bu betimsel ayrım geçmiş pilotun LION başarısına uygulanamaz. Temizde 51/55 sınıfta en sık karar kendi sınıfı. Tek bir ortak sınıf permütasyonu altında en çok 8.934 temiz doğru ve bozuk veride yine 87.034 doğru elde edilebilir. Son beş satırı çıkarmak bozuk ortalamayı −0,001 puan değiştiriyor. Temizde varsayımsal B256 ile son 21'de 20 doğru, toplamda ağırlık kaydıyla uyumlu 8.907'den 14 eksik var. Satır düzeyinde CAD eşliği doğrulanmadı.
+
+[Paper/Run] En güçlü dış kontrol [SMART-PC Tablo 6, MATE-SO*](https://raw.githubusercontent.com/mlresearch/v267/main/assets/bahri25a/bahri25a.pdf#page=15). **15/15 tür ve ortalama**, her biri tek ondalığa yuvarlandığında eşleşiyor. Bu sonuç yayınlanan yeniden ölçümle tutarlı. SMART-PC'nin paylaştığı veri kullanıldığından bağımsız veri doğrulaması sayılamaz.
+
+[Paper/Inference] [3DD-TTA Tablo 1](https://openaccess.thecvf.com/content/WACV2025/papers/Dastmalchi_Test-Time_Adaptation_of_3D_Point_Clouds_via_Denoising_Diffusion_Models_WACV_2025_paper.pdf#page=6) hücre ortalaması %59,3267. Basılı başlıkla fark 2,75, hücre ortalamasıyla 2,78 puan. Yerel Background −12,93, Impulse −10,05, Density Increase −7,99. Bu üç fark ortalama açığın 2,06 puanını (%74) oluşturuyor. Yalnız Occlusion ve LiDAR yayımlanan hücrelerle değiştirilse 0,17 puan kazanılır. Bunlar aritmetik ayrıştırmalar. Bozulma üretimini tek başına neden olarak göstermiyor.
+
+### Deney kararı
+
+[Inference/Open] Yerel protokolde BFTT3D OBJ_BG ve SMART-PC ShapeNet-C kaynaklarını ayrı tut. Eşli pilotta ModelNet ve Scan için eğitimden üretilen doğrulama girişleri, ShapeNet için önceden ayrılan 128 test satırı kullanılır. **Başarı kıyası aynı girdide yerel N5 son ve G8 PM**. Yayın sonuçları eşli referans olarak kullanılamaz. Orijinal dizi ve satır listesi, eğitim/çıkarım ağırlık özeti, şiddet üretimi ve toplama yolu gelirse önce tam kaynakları tekrar karşılaştır. Ancak karşılık sağlanırsa FPS ve logits, ortak latent ve gürültü, ardından ilk DDIM adımıyla ayrışmayı izle. Bu kontrolde LION ağırlığı yüklenmedi.
+
 ## Çıkarım öncesi kayıt
 
 [User report/Code] Kullanıcının LION makalesi görevi. Aynı çalışma ağacı ve `research/lion-paper-20261226@ed2103d08d5316c377d85252824c0ed5b3a3e511`. İlk soru, aynı taramada FPS'den önceki nokta sayısının Scan'de yayımlanan Gaussian sonucuyla farkı açıklayıp açıklayamadığı. İkinci soru, ShapeNet'in önceki sınıf dengeli pilotu yerine tüm nesneler sayıldığında kaynak farkının ne kadar kaldığı. Yazarların [Tablo 1](https://openaccess.thecvf.com/content/WACV2025/papers/Dastmalchi_Test-Time_Adaptation_of_3D_Point_Clouds_via_Denoising_Diffusion_Models_WACV_2025_paper.pdf#page=6) ve [Tablo 3](https://openaccess.thecvf.com/content/WACV2025/papers/Dastmalchi_Test-Time_Adaptation_of_3D_Point_Clouds_via_Denoising_Diffusion_Models_WACV_2025_paper.pdf#page=8) kaynakları sırasıyla %59,3 ve %61,5. Scan Gaussian %59,0. Bu sayılar deney ayarı seçmez.
@@ -57,8 +103,43 @@
 
 ## Eski tam Scan kaynağının yeniden sayımı
 
-[Run] [İlk arşiv kaydı](evidence/lion_scan_surface_pm_20261202/verified.json#L146-L155) ile eşleşen `844858ba…` ZIP'in içindeki 2.190 Point-MAE bloğunun SHA-256, kimlik, etiket ve 15 tür sayımlarını doğruladık. A100, B4, tohum 0, arşiv `source_raw`. [Sayım](evidence/lion_paper_20261226/source_20261228/score.py) tüm türlerin karışıklık matrisinin satırları ve sütunları arasında en yüksek toplamı veren birebir atamayı hesapladı. Tek bir sınıf sırası değişikliğiyle ulaşılabilecek **üst sınır da 2.970/8.715**. Orijinal etiketler korundu. Son beşi her türden düşürünce 2.943/8.640 = %34,0625, fark −0,0167 puan. Aynı tahminlerin B64 parti ortalaması %34,2563. İki kamera türü birlikte sadece 93/1.162 doğru. Bu iki türdeki bütün yanlışlar düzeltilse bile diğerleri sabitken ulaşılabilecek en yüksek ortalama 4.039/8.715 = %46,35. Bu hesapların hiçbiri %61,5'i açıklamıyor.
+[Run] [İlk arşiv kaydı](evidence/lion_scan_surface_pm_20261202/verified.json#L146-L155) ile eşleşen `844858ba…` ZIP'in içindeki 2.190 Point-MAE bloğunun SHA-256, kimlik, etiket ve 15 tür sayımlarını doğruladık. NVIDIA L4, B4, tohum 0, arşiv `source_raw`. [Sayım](evidence/lion_paper_20261226/source_20261228/score.py) tüm türlerin karışıklık matrisinin satırları ve sütunları arasında en yüksek toplamı veren birebir atamayı hesapladı. Tek bir sınıf sırası değişikliğiyle ulaşılabilecek **üst sınır da 2.970/8.715**. Orijinal etiketler korundu. Son beşi her türden düşürünce 2.943/8.640 = %34,0625, fark −0,0167 puan. Aynı tahminlerin B64 parti ortalaması %34,2563. İki kamera türü birlikte sadece 93/1.162 doğru. Bu iki türdeki bütün yanlışlar düzeltilse bile diğerleri sabitken ulaşılabilecek en yüksek ortalama 4.039/8.715 = %46,35. Bu hesapların hiçbiri %61,5'i açıklamıyor.
 
 ## Doğrulama için ayrılan girişler
 
 [Run] [Hazırlama](evidence/lion_paper_20261226/validation_20261228/panels.py) ve [etiketsiz kayıt](evidence/lion_paper_20261226/validation_20261228/prepared.json). Kaynak işi kuyruktayken 48 dizi, toplam 6.144 girdi üretildi. Her sınıfı eşit sayıda temsil etme hedefi yok. 128 satırda ModelNet 33/40, Scan 14/15, ShapeNet 30/55 sınıf. Etiketler yalnız yerel JSON dosyalarında. Open3D, Scan eğitim satırı 1578'in yüzeyinde iki kök uyarısı verdi. Occlusion ve LiDAR sırasıyla 1.024 ve 408 farklı koordinat içeriyor. Ters eksenlerde kendi temiz örneğine ortalama uzaklık 0,096 ve 0,097. Bir sonraki satıra 0,232 ve 0,267. 768 kamera görünümünün her birinde sonlu koordinatlar ve merkezleme sonrası üç bağımsız eksen görüldü. Tekrarlı nokta var. Scan'in en seyrek LiDAR örneğinde yalnız 43 farklı nokta var. Satır değiştirilmedi. Paketlerin SHA-256 değerlerini koru. Yeniden yüzey çıkarımının dosya eşliği varsayılmamalı.
+
+## Çalıştırma ve çıktı
+
+[Run] Ön kayıt ve GPU kaynağı `23d61fd`, puanlayıcı ve ayrılmış girdiler `f111f1d`. Kaggle tek özel çevrimdışı betik `batuhanorhon1/lion-source-20261228/1` 06.47 UTC gönderim, 07.39 ilk RUNNING, 07.53 COMPLETE. İki işçi 809,4 saniyede çıktı. İki T4'ün 107 örnekte ortalama kullanımı %88,48 ve %87,95. Eşzamanlı etkinlik %85,98. Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, NumPy 2.1.3. TF32 kapalı. Backend bit eşliğini tüm platformlarda garanti etmiyor. Kaggle kalan kota 47,46 → 47,23 saat. Başka oturuma dokunulmadı.
+
+[Run] [Ham ve standart arşivlerin özetleri](evidence/lion_paper_20261226/source_20261228/accepted.json) · [Özet tablo](evidence/lion_paper_20261226/source_20261228/summary.csv) · [Bağımsız sayım](evidence/lion_paper_20261226/source_20261228/recount.py). CLI üzerinden okunan betik ve giriş tanımı, çevrimdışı ve özel çalışma, indirilen günlük ve hizmet günlüğünün JSON içeriği eşleşti. Yerel arşiv denetiminin ilk denemesi geri okunan betiği yerel adıyla aradı. Kaggle'ın bildirdiği dosya adı kullanılarak aynı SHA-256 denetiminden geçildi. Yeni çıkarım gerekmedi. 216 dosya, iki sıfır çıkış, 104 makbuz, 175.796 karar, 36 koşul ve 22 özet satırı doğrulandı. İki NumPy puanlaması bayt düzeyinde eşleşti. PyTorch ile ayrı makbuz taraması bütün doğru sayılarını doğruladı. CSV süreleri iki işçinin toplam saniyesi. Standart arşivler `result/{scanobjectnn_c,shapenet_c}/source_only/20261228-064745_lion-source-20261228/` ve kardeş ZIP'leri. Yerel ham arşiv `result/preparation/lion_source_20261228/raw1.zip`, dizin `raw1/`, SHA listesi `files1.json`. Git'e ham skor, veri, kullanıcıya özel yol veya ağırlık taşınmadı.
+
+### Tekrar
+
+[Code] Doğrulamada mevcut çıktıyı kullan. Hazırlama için yeni boş hedef dizin seç. `prepare.py` ile `pack.py` önceden kaydedilen kimlikleri, dosya ve model özetlerini kontrol eder. GPU betiğinin tamamlanmış sürümünü yeniden gönderme.
+
+```sh
+export PYTHONPATH=.
+R="$HOME/Desktop/projects/3DD-TTA-worktrees"
+U="$R/guidance-components/result/preparation/guidance_component_sensitivity_20261025/assets_v2/datasets/scanobjectnn_c"
+SH="$R/shapenet-flow-20261226/.cache/shapenet_c/data/shapenet_c"
+X="$R/scan-development-20261219/result/preparation/scan_development_20261219"
+H="$R/cloudfixer-scan-five-heads-20261128/result/scanobjectnn_c/cloudfixer_plain/20261128-153613_cloudfixer-scan-five-s5-seed0.zip"
+P=result/preparation/lion_paper_20261226
+T=result/preparation/lion_pilot3_20261227
+A=result/preparation/lion_source_20261228
+D=knowledge/evidence/lion_paper_20261226/source_20261228
+PY=$P/venv/bin/python
+# Hazırlama komutları. Bilimsel koşu 28 Aralık'ta bu paketle tamamlandı.
+# "$PY" "$D/prepare.py" "$A" "$U" "$SH" "$X/sources/test_objectdataset.h5"
+# "$PY" "$D/pack.py" "$A" "$T" "$P/kaggle"
+# kaggle kernels push -p "$A/science" --accelerator NvidiaTeslaT4 --timeout 5400
+OUT=$(mktemp -d "$A/verify.XXXXXX")
+"$PY" "$D/geometry.py" "$U" "$X/sources/test_objectdataset.h5" "$SH" "$OUT"
+"$PY" "$D/score.py" "$A/raw1" "$U" "$SH" "$H" "$OUT/check"
+"$PY" "$D/recount.py" "$A/raw1" "$U" "$SH" "$OUT/check"
+diff -rq "$A/analysis1" "$OUT/check"
+cmp "$D/camera.csv" "$OUT/camera.csv"
+cmp "$D/noise.csv" "$OUT/noise.csv"
+```
