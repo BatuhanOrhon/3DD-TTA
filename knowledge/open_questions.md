@@ -1,3 +1,8 @@
+## 28 Aralık 2026 · [Sonraki LION oturumuna devir](plans/lion_handoff_20261228.md)
+
+- [x] 64 XYZ, 64 LION ve 0 ile 5163 numaralı ShapeNet-C satırlarının birbirinden ayrı olduğunu doğrula. Adaptif pilot ilk LION pilotunun alt kümesi.
+- [ ] Yeni LION doğrulama örneklemini kaynak skorlarına bakmadan sabitle. Bilinen 130 satırı ve devirden sonra kullanılan ek kimlikleri dışla. Tam kaynak ölçümünde tüm satırları tut.
+
 ## 28 Aralık 2026 · [LION veri akışının özgün kodla karşılaştırması](lion_fork_audit_20261228.md)
 
 - [x] İki kümenin 15 türünde eski okuyucuyu, LION girişini ve temsili çıktıdan FPS öncesine dönüşü denetle. Scan etiketlerinin tek boyutlu saklanmasından doğan okuma hatasını ayır.
