@@ -1,0 +1,226 @@
+{
+  "inputs": {
+    "shape_uniform.bin": {
+      "size": 252174464,
+      "target": "shape_uniform.bin",
+      "sha256": "e8ccb053590e32961abd1f94fc0f3f37dcf5512d3d072176e843acba558974a8"
+    },
+    "shape_gaussian.bin": {
+      "size": 252174464,
+      "target": "shape_gaussian.bin",
+      "sha256": "bb9b01d67f7ac7f327835802c76f9f4184dc4f0fb656d0b3f5cc07284137e680"
+    },
+    "archive_gaussian.bin": {
+      "size": 7139456,
+      "target": "archive_gaussian.bin",
+      "sha256": "b0e7b41640454205ca8bf9cedcd1c1c63d8555b4959d5fa8fca35ad2fdce5943"
+    },
+    "shape_background.bin": {
+      "size": 264733928,
+      "target": "shape_background.bin",
+      "sha256": "af71a0b0d7671677c5d9b51dc28e7b9a34f17fe9a3236415bff887f0d80a0590"
+    },
+    "shape_impulse.bin": {
+      "size": 252174464,
+      "target": "shape_impulse.bin",
+      "sha256": "c6a6e962cbddc3fe9d33ce1e419978dc24ac3fd77fc8c08fbb9f52a321e4e3c4"
+    },
+    "shape_upsampling.bin": {
+      "size": 504348800,
+      "target": "shape_upsampling.bin",
+      "sha256": "fc0b391b1c355bd47fdfcb13ba705fee852970309cc7efbea8b0e4a4e9597ea0"
+    },
+    "shape_distortion_rbf.bin": {
+      "size": 252174464,
+      "target": "shape_distortion_rbf.bin",
+      "sha256": "229241b014518c3adc71fb5a3cdc797e75c5df9374813b46b9a877090de553e5"
+    },
+    "shape_distortion_rbf_inv.bin": {
+      "size": 252174464,
+      "target": "shape_distortion_rbf_inv.bin",
+      "sha256": "84cb9d785fbf042a8e2b82ca52414c7e890489f4f3a721d0a83adad04a06540a"
+    },
+    "shape_density.bin": {
+      "size": 205999964,
+      "target": "shape_density.bin",
+      "sha256": "dc48ab112a70281e958f3113252c39031b6cae214cc04f76ee2075b2bafd7b34"
+    },
+    "shape_density_inc.bin": {
+      "size": 126087296,
+      "target": "shape_density_inc.bin",
+      "sha256": "2276760daaad79bb6d8c6df34dbb324dc7ffe7a08d8c5aab96cf8093419a8e90"
+    },
+    "shape_shear.bin": {
+      "size": 252174464,
+      "target": "shape_shear.bin",
+      "sha256": "aaace6b93ffff120e498d3608873dfb919511d9eebf2094607bc4c8fbfe71fcc"
+    },
+    "shape_rotation.bin": {
+      "size": 252174464,
+      "target": "shape_rotation.bin",
+      "sha256": "c7b25b371098324ddd6d6418bbccc2ccd9821c06fdd2b2b6e91ae5a31f650f93"
+    },
+    "shape_cutout.bin": {
+      "size": 215234864,
+      "target": "shape_cutout.bin",
+      "sha256": "861e82faec8d24c1e7a08b70c635566424327c2df757e6419a4db957f03b6046"
+    },
+    "shape_distortion.bin": {
+      "size": 252174464,
+      "target": "shape_distortion.bin",
+      "sha256": "26f1ff9c6c0741918e618c477c6e9c672998714532b0ef10c9db2ac75b61423b"
+    },
+    "shape_occlusion.bin": {
+      "size": 252174464,
+      "target": "shape_occlusion.bin",
+      "sha256": "048753a59c6af2bf2762f3940dda8eb9f5dc3208802c7aea54bf76935fa152dc"
+    },
+    "shape_lidar.bin": {
+      "size": 189130880,
+      "target": "shape_lidar.bin",
+      "sha256": "add36d05d0e9f11819ceaafdd45f753affb76952121074f6bb8e458e13ed3949"
+    },
+    "shape_original.bin": {
+      "size": 252174464,
+      "target": "shape_original.bin",
+      "sha256": "1b46a4bcd15216398243a278a812e0570ecb9880877aa483e2e2ba9e3fe84a55"
+    },
+    "archive_original.bin": {
+      "size": 7139456,
+      "target": "archive_original.bin",
+      "sha256": "5b54ed22bbb5061f13109883202b6701555bdb7e2427548882a1cf8d68889fd0"
+    },
+    "s0_original.bin": {
+      "size": 14278784,
+      "target": "s0_original.bin",
+      "sha256": "e528644960acb5d573b7271a0b2f98671ec25b27b5aac0a392ba47d6563798d8"
+    },
+    "s0_gaussian5.bin": {
+      "size": 14278784,
+      "target": "s0_gaussian5.bin",
+      "sha256": "c337478cadfabb0210604820c87990ff64b3ec3b3a7a8b31fc4d817e6a3170ca"
+    },
+    "s0_gaussian8.bin": {
+      "size": 14278784,
+      "target": "s0_gaussian8.bin",
+      "sha256": "75260e1ab94bf58c955faa3729a6a27fb4244108a155c2f335cb29631bb8208d"
+    },
+    "s1_original.bin": {
+      "size": 14278784,
+      "target": "s1_original.bin",
+      "sha256": "dd541dbbf96929ab5746d0fed0ab4a4b33fb6e17336ba6c894601de38dce0604"
+    },
+    "s1_gaussian5.bin": {
+      "size": 14278784,
+      "target": "s1_gaussian5.bin",
+      "sha256": "9f495e1585ccc4c51b11ac57ef2241d21374b02d3e8c48940387bfe0d210353d"
+    },
+    "s1_gaussian8.bin": {
+      "size": 14278784,
+      "target": "s1_gaussian8.bin",
+      "sha256": "c170726ee26c2aa7bc896e256f86c0fecde5ce0a4e165226d8c4fadc20eafffd"
+    },
+    "s2_original.bin": {
+      "size": 14278784,
+      "target": "s2_original.bin",
+      "sha256": "7135a1c3a54a7ef8b956c5273dc2b90d6eb38906c59a9df8cc327838382fb348"
+    },
+    "s2_gaussian5.bin": {
+      "size": 14278784,
+      "target": "s2_gaussian5.bin",
+      "sha256": "aadbafb7cecc86084755212b81894f70903c3cdb82c258758a912734ba3e233a"
+    },
+    "s2_gaussian8.bin": {
+      "size": 14278784,
+      "target": "s2_gaussian8.bin",
+      "sha256": "1fbe7bec51ca1e419111339fdf59ebaa0ca7c189b29672d7cfeda4109e4bb816"
+    }
+  },
+  "labels": {
+    "scanobjectnn_c": {
+      "bytes": 4776,
+      "sha256": "e54a388693c681ddc7e668827719f8145ae6301d6179e8a504930667677bcbc3",
+      "counts": [
+        17,
+        40,
+        28,
+        75,
+        78,
+        30,
+        42,
+        42,
+        49,
+        54,
+        22,
+        21,
+        24,
+        42,
+        17
+      ]
+    },
+    "shapenet_c": {
+      "bytes": 82216,
+      "sha256": "2bf99bbbe4d736b8d5687f17cd884f5e64cc117e3a01283570b303c315b32a06",
+      "counts": [
+        808,
+        17,
+        23,
+        172,
+        43,
+        363,
+        96,
+        34,
+        186,
+        315,
+        61,
+        23,
+        12,
+        704,
+        1317,
+        131,
+        19,
+        219,
+        1679,
+        216,
+        22,
+        26,
+        78,
+        13,
+        15,
+        148,
+        60,
+        160,
+        33,
+        120,
+        85,
+        464,
+        87,
+        320,
+        19,
+        14,
+        30,
+        68,
+        43,
+        48,
+        20,
+        54,
+        121,
+        34,
+        14,
+        475,
+        17,
+        31,
+        631,
+        44,
+        388,
+        34,
+        1,
+        15,
+        91
+      ]
+    }
+  },
+  "h5": "4465e207202fe9375e3c58d2e13bf44bddc1baa1fcb6b123b82f99e55353e22e",
+  "generator": "e3b2d5154903775ab5f7fab01a52e72bb57e4be4bba9041ac6c771cfdc0986b3",
+  "numpy": "1.26.4"
+}

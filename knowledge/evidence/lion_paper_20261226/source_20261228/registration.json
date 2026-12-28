@@ -1,0 +1,294 @@
+{
+  "panel": {
+    "shapenet_c": {
+      "head": {
+        "backbone": "pointmae",
+        "input_layout": "bnc",
+        "num_classes": 55,
+        "pointmae_checkpoint": "pointnet_ckpts/shapenet_jt.pth",
+        "pointmae_config": "cfgs/tta_shapenet.yaml"
+      },
+      "groups": 64,
+      "assets": {
+        "cfgs/tta_shapenet.yaml": "714f24671c07473a7da9a360aaf71f8bef1be4bd326358a3049c2af227b51224",
+        "pointnet_ckpts/shapenet_jt.pth": "0e2a3ec91f747f70ca2fa9cbb8d6aef9f1902b193b303fbe7819880d0416b345"
+      },
+      "state": "80e1ae42100657d7ff0bcade42b6c146294a7eef99e9048155ed3322fb9fde5a",
+      "n": 10261,
+      "split": 5136,
+      "arrays": {
+        "shape_original": [
+          "shape_original.bin",
+          2048
+        ],
+        "shape_uniform": [
+          "shape_uniform.bin",
+          2048
+        ],
+        "shape_gaussian": [
+          "shape_gaussian.bin",
+          2048
+        ],
+        "shape_background": [
+          "shape_background.bin",
+          2150
+        ],
+        "shape_impulse": [
+          "shape_impulse.bin",
+          2048
+        ],
+        "shape_upsampling": [
+          "shape_upsampling.bin",
+          4096
+        ],
+        "shape_distortion_rbf": [
+          "shape_distortion_rbf.bin",
+          2048
+        ],
+        "shape_distortion_rbf_inv": [
+          "shape_distortion_rbf_inv.bin",
+          2048
+        ],
+        "shape_density": [
+          "shape_density.bin",
+          1673
+        ],
+        "shape_density_inc": [
+          "shape_density_inc.bin",
+          1024
+        ],
+        "shape_shear": [
+          "shape_shear.bin",
+          2048
+        ],
+        "shape_rotation": [
+          "shape_rotation.bin",
+          2048
+        ],
+        "shape_cutout": [
+          "shape_cutout.bin",
+          1748
+        ],
+        "shape_distortion": [
+          "shape_distortion.bin",
+          2048
+        ],
+        "shape_occlusion": [
+          "shape_occlusion.bin",
+          2048
+        ],
+        "shape_lidar": [
+          "shape_lidar.bin",
+          1536
+        ]
+      },
+      "pilot": {
+        "shape_original": "c3ebd6847033d3e6853f6b6849822c7f4ca02c5c189fed47a560942e67698859",
+        "shape_uniform": "ad0d9603f6dfa3839311909330de1075c10913159eeb1023f69369c0608a8516",
+        "shape_gaussian": "8df526c4af030b0676ea56118a2d9f286743b78adde838368e705a7d1d2c5b74",
+        "shape_background": "247c81839d9762d5cd5b48fe4c784810d52a950936d888a599b0c3aea0e2360b",
+        "shape_impulse": "6189ec06f454efb04b56b40bf7530a7da884c79725895e5e28758151fc587068",
+        "shape_upsampling": "22daa3cabd2fa012b0bb8f6a3ac1ecf39db51f2f465a27302e91b2a6a4519bf5",
+        "shape_distortion_rbf": "fd00327ac58c67c25b9f6e919627573f3ee477812dcd9f95f571e4e43634939e",
+        "shape_distortion_rbf_inv": "2d6ceaacb48ec80f7bc2afa8ab51cee936785d9e1d15749a589646df98a4da79",
+        "shape_density": "b5564835a1b030f6e58f2a6584a4f1396cf92762f1c21bd009b0cc9a1a4dd5d2",
+        "shape_density_inc": "8d57bbdf3b202af1f927002d02bf3384f45051c6524254d235e2f320f8eddbac",
+        "shape_shear": "df5bfe4638d33ab77a4d9d1b76d0909baeff1f5104bdf00b3b40483d3e5209ce",
+        "shape_rotation": "c14bb72a579533dfae04908efbead2f79837d07bacaa9928ffface1bb544285d",
+        "shape_cutout": "2ac941cbc05b119ff61ab260c69823477e805cf2266bd3a54a3d373441c07ca3",
+        "shape_distortion": "d652d37df17f33ccfd5115b391300aca827a0d5ea96a7e19991a3dbd6751fa33",
+        "shape_occlusion": "65b53cdc4117e7efe0a4ddd4a4457cf881b6c7243a61426a59afd72313a0409d",
+        "shape_lidar": "1c0444685731d05656d08565ecebcb3278f72c9c761de7f4b547385c738f45c3"
+      },
+      "pilot_ids": [
+        6051,
+        7495,
+        8332,
+        7918,
+        815,
+        4079,
+        5413,
+        8316,
+        1416,
+        4159,
+        3372,
+        4525,
+        2925,
+        8760,
+        8024,
+        8830,
+        9457,
+        4554,
+        1828,
+        9360,
+        9687,
+        1092,
+        2243,
+        10113,
+        2506,
+        7332,
+        4918,
+        5867,
+        7449,
+        1073,
+        4871,
+        3568,
+        4250,
+        7556,
+        1804,
+        6815,
+        7913,
+        1062,
+        1444,
+        6580,
+        5290,
+        2326,
+        4256,
+        6545,
+        7892,
+        7836,
+        6875,
+        6154,
+        2014,
+        8610,
+        4530,
+        2914,
+        5882,
+        7051,
+        8310,
+        4042,
+        157,
+        7777,
+        3288,
+        8263,
+        4584,
+        9261,
+        1619,
+        5566
+      ]
+    },
+    "scanobjectnn_c": {
+      "head": {
+        "backbone": "pointmae",
+        "input_layout": "bnc",
+        "num_classes": 15,
+        "pointmae_checkpoint": "pointnet_ckpts/scanobject_jt.pth",
+        "pointmae_config": "cfgs/tta_scanobj.yaml"
+      },
+      "groups": 128,
+      "assets": {
+        "cfgs/tta_scanobj.yaml": "bb0f6adecbf60b7ae5e81efe4303c2344bec2518d832580a1d82d9489cac92a4",
+        "pointnet_ckpts/scanobject_jt.pth": "53f6c2e46d3c982c9c144a9c822acf5852ef626e2e3124ec0d165c64b9535dac"
+      },
+      "state": "fa16d1ff6ce236cd346aca49ef651ed14ae3c27f53395d509fcf26ea8bd562e1",
+      "n": 581,
+      "split": 288,
+      "arrays": {
+        "archive_original": [
+          "archive_original.bin",
+          1024
+        ],
+        "archive_gaussian": [
+          "archive_gaussian.bin",
+          1024
+        ],
+        "s0_original_1024": [
+          "s0_original.bin",
+          1024
+        ],
+        "s0_original_2048": [
+          "s0_original.bin",
+          2048
+        ],
+        "s0_gaussian5_1024": [
+          "s0_gaussian5.bin",
+          1024
+        ],
+        "s0_gaussian5_2048": [
+          "s0_gaussian5.bin",
+          2048
+        ],
+        "s0_gaussian8_1024": [
+          "s0_gaussian8.bin",
+          1024
+        ],
+        "s0_gaussian8_2048": [
+          "s0_gaussian8.bin",
+          2048
+        ],
+        "s1_original_1024": [
+          "s1_original.bin",
+          1024
+        ],
+        "s1_original_2048": [
+          "s1_original.bin",
+          2048
+        ],
+        "s1_gaussian5_1024": [
+          "s1_gaussian5.bin",
+          1024
+        ],
+        "s1_gaussian5_2048": [
+          "s1_gaussian5.bin",
+          2048
+        ],
+        "s1_gaussian8_1024": [
+          "s1_gaussian8.bin",
+          1024
+        ],
+        "s1_gaussian8_2048": [
+          "s1_gaussian8.bin",
+          2048
+        ],
+        "s2_original_1024": [
+          "s2_original.bin",
+          1024
+        ],
+        "s2_original_2048": [
+          "s2_original.bin",
+          2048
+        ],
+        "s2_gaussian5_1024": [
+          "s2_gaussian5.bin",
+          1024
+        ],
+        "s2_gaussian5_2048": [
+          "s2_gaussian5.bin",
+          2048
+        ],
+        "s2_gaussian8_1024": [
+          "s2_gaussian8.bin",
+          1024
+        ],
+        "s2_gaussian8_2048": [
+          "s2_gaussian8.bin",
+          2048
+        ]
+      }
+    }
+  },
+  "source_zip": "1737cfc96f913b77b8c25ed9fb1e83831ec62c25380a5a210e233765841a160f",
+  "driver": "b160c9426688f2b9800955894bfa61ee3a7a0d4f59d1fd53135710948438b567",
+  "metadata": {
+    "id": "batuhanorhon1/lion-source-20261228",
+    "title": "Lion Source 20261228",
+    "code_file": "lion.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "dataset_sources": [
+      "batuhanorhon1/lion-dev-inputs-20261226",
+      "batuhanorhon1/lion-scd-input3-20261227",
+      "batuhanorhon1/lion-source-inputs-20261228"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "docker_image_pinning_type": "latest"
+  },
+  "reserved": "6fccbeb5516d32ad65a300889ea333c05e2ea9079f58c4350bd66c5d1a15952b",
+  "data": "d9d446fc9294bf9ff1d5f8e299c5b090f07a0271060242fb977c9fc3874034a9"
+}
