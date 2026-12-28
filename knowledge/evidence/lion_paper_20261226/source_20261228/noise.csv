@@ -1,0 +1,2 @@
+clean_intersection,verified_columns,interior_coordinates,mean,sd,clipped,n,rms_clipped_reference_min,rms_clipped_reference_max
+511,1024,1720849,1e-05,0.030005,20977,1784832,0.024792,0.031006

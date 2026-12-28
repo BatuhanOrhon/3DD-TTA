@@ -1,0 +1,7 @@
+dataset,condition,n,raw_median,inverse_median,closer
+scanobjectnn_c,uniform,581,0.047105,0.1714,0
+scanobjectnn_c,occlusion,581,0.16936,0.053402,580
+scanobjectnn_c,lidar,581,0.168825,0.068753,566
+shapenet_c,uniform,10261,0.02988,0.170791,1
+shapenet_c,occlusion,10261,0.14496,0.097957,7367
+shapenet_c,lidar,10261,0.160443,0.086098,8925
