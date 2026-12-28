@@ -1,0 +1,16 @@
+dataset,reference,lo,hi
+modelnet40_c,N5_end,1.493056,3.298611
+modelnet40_c,G8_PM,-0.295139,0.677083
+modelnet40_c,F8_PM,-0.138889,0.590278
+modelnet40_c,U8_PM,0.572917,1.892361
+modelnet40_c,src,7.447917,11.597222
+scanobjectnn_c,N5_end,1.979167,4.166667
+scanobjectnn_c,G8_PM,-0.399306,0.364583
+scanobjectnn_c,F8_PM,-0.520833,0.173611
+scanobjectnn_c,U8_PM,1.302083,3.402778
+scanobjectnn_c,src,3.767361,7.986111
+shapenet_c,N5_end,2.013889,3.923611
+shapenet_c,G8_PM,-0.295139,0.451389
+shapenet_c,F8_PM,-0.3125,0.347222
+shapenet_c,U8_PM,0.607639,1.927083
+shapenet_c,src,5.642361,9.652778

@@ -1,5 +1,7 @@
 # LION'da girdiye göre erken çıkış
 
+**[Run/Inference, 28 Aralık 2026] [Güncel ICHORA değerlendirmesi](lion_validation_20261228.md#yayın-değerlendirmesi)** · Sabit P8 PM üç yeni küçük panelde yerel N5 doğruluk hedefini geçti. G8 karşısındaki ortak kayıp sınırı ve temiz performans açık. Erken çıkış için yeni deney yok. Aşağıdaki sonuçlar 27 Aralık'taki adaptif deneye ait.
+
 ## Sonuç · 27 Aralık 2026, 17.31 UTC
 
 **[Run/Inference] Adaptive Early PM süre hedefini geçti. Sabit altı adıma göre doğruluğu koruma koşulu üç kümede de gösterilemedi.** Şimdilik F6'yı basit erken çıkış kontrolü, F8'i tam yörünge ve adaptif sürümü düşük ortalama gecikme seçeneği olarak ayrı tut. [SCD ve CD için özgünlük incelemesi](lion_gradient_free_prior_20261227.md) · [Geri yayılımın doğrudan profili](lion_pilot3_20261227.md). Hipotezler, takvim ve ek hakem kontrolleri aşağıda.

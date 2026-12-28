@@ -1,0 +1,27 @@
+{
+  "job": "batuhanorhon1/lion-validation-20261228/1",
+  "run_id": "20261228-080207_lion-validation-20261228",
+  "raw": {
+    "sha256": "c701da087aeeeeafa58dfe4697ac616f929a62978f45dfd39614a19eed1526a4",
+    "size": 94225970,
+    "files": 944,
+    "manifest_sha256": "45f1f833680a5bb4d519aafca7574fc52465bf6372a757b02b1dd415d6c3cdb1"
+  },
+  "bundles": {
+    "result/modelnet40_c/lion_paper/20261228-080207_lion-validation-20261228.zip": {
+      "sha256": "53ee7ce1d5bd09b38422832bfa644d48d610ab27b2e0777a80625b6dc911fa1e",
+      "size": 64086,
+      "files": 8
+    },
+    "result/scanobjectnn_c/lion_paper/20261228-080207_lion-validation-20261228.zip": {
+      "sha256": "a6638efbd0a975c99faf3ac1b1fe0e2eaa94af53a2e6a687dc1c988b0a22f706",
+      "size": 64082,
+      "files": 8
+    },
+    "result/shapenet_c/lion_paper/20261228-080207_lion-validation-20261228.zip": {
+      "sha256": "61aba81a5073a0ea2af737aaa6f8fc4b4d20ab56e869aa553aef2cb7ce3114e7",
+      "size": 64031,
+      "files": 8
+    }
+  }
+}

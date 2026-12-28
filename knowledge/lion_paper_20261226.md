@@ -1,5 +1,7 @@
 # LION ile 3B test zamanı adaptasyonu
 
+**[Run/Inference] 28 Aralık 2026 · [Üç tohum, aynı beş yörünge ve süreler](lion_validation_20261228.md)** · Ayrılmış 128'er nesnede yerel N5 son karara göre +2,38 / +3,04 / +2,95 puan. Önceki 64'lük pilotu tarihsel olarak koru. G8 PM'ye göre B1 süre azalması %48,6–48,9. Scan'de doğruluğun 0,30 puan içinde kaldığı gösterilemedi. P8 PM, U8 PM ve P8 son-bulut FPS4'ü üç kümede de geçti. F8 PM ile farklar belirsiz. Temiz kaynağa göre ModelNet −2,60 ve ShapeNet −3,65 puan. Ortak doğruluk savı yerel N5 karşılaştırmasına ait. Öncelik, daha büyük bir Scan örnekleminde G8 farkını sınamak.
+
 **[Run/Inference] 28 Aralık 2026 · [Uyarlamasız kaynak ve eşli deney kararı](lion_source_20261228.md)** · ShapeNet-C %56,55, ScanObjectNN-C %34,08. Eski pilotun ShapeNet ile farkının 19,50 puanı sınıf paylarından. Scan'de 2.048 − 1.024 Gaussian 5 farkı −1,32 [−2,58, −0,06]. Yayınla kaynak eşliği açık. 128'er yeni satır ve sabit yerel referanslar kullanılacak. Kaynak GPU işi kapandı.
 
 **[User report/Run/Plan] 28 Aralık 2026 · [Oturum devri ve deney sırası](plans/lion_handoff_20261228.md)** · Üç Kaggle çalışmasının 23 sonuç dosyası, dört model dosyası ve üç pilot paketi doğrulandı. [Önceki pilotlar](lion_pilot3_20261227.md) ile ShapeNet-C'de bilinen iki kontrol satırından toplam 130 farklı kimlik sonraki LION doğrulamasından ayrılacak. Tam uyarlamasız kaynak ölçümü 10.261 satırın tümünü kapsayacak. Yeni çıkarım yapılmadı.

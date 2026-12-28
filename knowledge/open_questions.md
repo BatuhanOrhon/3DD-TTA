@@ -1,3 +1,10 @@
+## 28 Aralık 2026 · [Eşli LION doğrulaması](lion_validation_20261228.md)
+
+- [x] Yeni 128'lik paneller, tohum 0/1/2, aynı girdide N5, G8, P8, F8, U8 son / PM / FPS4, B1 ve B16 profili. Üç kümede P8 PM − N5 son hedefi geçti.
+- [ ] Scan'de P8 PM − G8 PM alt sınırı −0,30 puanı aşıyor mu? Yeni panel alt sınırı −0,399. Daha büyük önceden ayrılmış bir panelde sabit ayarlarla doğrula.
+- [ ] Temiz kaybının ve Shear'daki ortak düşüşün kapsamını incele. İlk beş tür dışındaki keşif sonuçlarını yeni veride sınamadan genelleme.
+- [ ] Eşleşme sayısına bağlı paydanın sabit katsayıya üstünlüğü açık. Yeni yöntem için kilitli P8 üzerine üç kümede pozitif alt uç ve +1–2 puan hedefini koru.
+
 ## 28 Aralık 2026 · [Sonraki LION oturumuna devir](plans/lion_handoff_20261228.md)
 
 - [x] 64 XYZ, 64 LION ve 0 ile 5163 numaralı ShapeNet-C satırlarının birbirinden ayrı olduğunu doğrula. Adaptif pilot ilk LION pilotunun alt kümesi.
@@ -9,7 +16,8 @@
 - [x] Aynı Scan H5 satırlarında 1.024 ve 2.048 noktanın uyarlamasız Point-MAE'ye etkisini eşli ölç. Yazar dosyaları, ağırlıklar ve sınıf eşlemesi için kanıt ara.
 - [x] [ShapeNet-C tam kaynak doğruluğunu ölç](lion_source_20261228.md).
 - [ ] 3DD-TTA yazarlarının dosya, bölüm, şiddet ve ağırlık özetleriyle yayın tablolarını eşleştir.
-- [ ] Görülmüş pilot kimlikleri dışındaki LION doğrulamasını sabit ayarlarla yap. Kaynak uyuşursa gerçek FPS indeksleri, skorlar ve ilk DDIM adımını karşılaştır.
+- [x] Görülmüş pilot kimlikleri dışındaki LION doğrulamasını sabit ayarlarla yap.
+- [ ] Kaynak uyuşursa gerçek FPS indeksleri, skorlar ve ilk DDIM adımını karşılaştır.
 
 ## 27 Aralık 2026 · [Seçici Chamfer ve adaptif çıkış](lion_adaptive_pm_20261227.md)
 

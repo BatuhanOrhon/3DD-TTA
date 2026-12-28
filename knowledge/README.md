@@ -1,3 +1,5 @@
+**[Run/Inference, 28 Aralık 2026] [LION eşli doğrulama sonuçları](lion_validation_20261228.md)** · Her kümede 128 nesne ve üç tohum. ModelNet40 / ScanObjectNN / ShapeNet'te P8 PM eksi yerel N5 son +2,38 / +3,04 / +2,95 puan. Eşit G8 PM'ye göre B1 süresi %48,6–48,9 kısaldı. Scan'in doğruluk alt sınırı −0,399 puan, ortak −0,30 hedefi geçilmedi. Temiz kayıpları ve sabit katsayı kontrolünü ayrıca oku. İki Kaggle işi kapandı.
+
 **[Run/Inference, 28 Aralık 2026] [LION öncesi tam Point-MAE kaynağı](lion_source_20261228.md)** · ShapeNet-C %56,55 ile SMART-PC'nin 15 türü de tek ondalıkta eşleşti. Önceki %36,46 sınıf dengeli pilotla sınırlı. Scan %34,08, noktaları ikiye katlamak Gaussian farkını kapatmadı. Yerel N5 ve G8 kıyasları için üç yeni 128'lik panel ayrıldı.
 
 **[User report/Run/Plan, 28 Aralık 2026] [LION makalesi için yeni oturumun görev metni](plans/lion_handoff_20261228.md)** · Aynı `lion-paper-20261226` çalışma ağacında ve `research/lion-paper-20261226` dalında devam et. İlk deney uyarlamasız Point-MAE ile Scan nokta sayısı kontrolü ve ShapeNet-C tam kaynak ölçümü. Önceki tablolar, doğrulama kimlikleri, yerel arşivler ve GPU kapatma talimatı devir metninde.

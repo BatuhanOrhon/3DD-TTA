@@ -1,0 +1,62 @@
+{
+  "log_sha256": "c885bf3f0f9434e56c172e4aafd908d3a41e5dfd75239d141bfc1dbba364e29a",
+  "telemetry": {
+    "samples": 3375,
+    "mean_utilization_pct": [
+      91.02903703703704,
+      98.44770370370371
+    ],
+    "both_active_pct": 92.23703703703704
+  },
+  "campaigns": [
+    "177bf80ab52c8cc0e41521529a98eb8f67cda7d1885556ca4596cc0045db676f",
+    "c887bec4f672d344df54608ec99a711ed3caa2169223ed1ba304b5e73b4adbb7"
+  ],
+  "calibration": [
+    {
+      "remaining_estimate_s": 31627.441131537013,
+      "peak_mib": 7932.3984375,
+      "remaining_s": 39016.061351537704
+    },
+    {
+      "remaining_estimate_s": 34281.59702546502,
+      "peak_mib": 7932.3984375,
+      "remaining_s": 39006.58366250992
+    }
+  ],
+  "receipts": 468,
+  "domains": {
+    "modelnet40_c": {
+      "state_triples": 384,
+      "paired_worker_s": 18949.181236173004,
+      "peak_mib": 7932.380859375,
+      "pairs": 6144
+    },
+    "scanobjectnn_c": {
+      "state_triples": 384,
+      "paired_worker_s": 19524.582546991973,
+      "peak_mib": 7932.35205078125,
+      "pairs": 6144
+    },
+    "shapenet_c": {
+      "state_triples": 384,
+      "paired_worker_s": 18939.93734339599,
+      "peak_mib": 7932.7734375,
+      "pairs": 6144
+    }
+  },
+  "environment": {
+    "device": "Tesla T4",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "backend": {
+      "backend_determinism_guaranteed": false,
+      "cuda_matmul_allow_tf32": false,
+      "cudnn": 92700,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": false
+    }
+  }
+}

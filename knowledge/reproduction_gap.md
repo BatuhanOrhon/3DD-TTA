@@ -1,5 +1,9 @@
 # Reproduction Gap: Current Diagnosis
 
+## 28 Aralık 2026 · [Yalnız yerel eşli LION kıyası](lion_validation_20261228.md)
+
+[Run/Open] Yeni 128'lik panellerde P8 PM, yerel N5 son kararını üç kümede geçti. G8'e karşı Scan %95 aralığı [−0,399, +0,365] puan. ShapeNet'in 128 satırında yeni koşunun kaynak logitleriyle tam kaynak koşusu birebir eşleşti. ModelNet ve Scan'de eğitimden üretilen girişler kullanıldı. Bu sayıları 3DD-TTA tam test sonuçlarıyla veya eski pilotlarla doğrudan karşılaştırma.
+
 ## 28 Aralık 2026 · [Dondurulmuş Point-MAE ve veri üretimi](lion_source_20261228.md)
 
 [Run/Inference] BFTT3D `main_split` Scan %34,08 ve SMART-PC ShapeNet-C %56,55. 3DD-TTA yayın farkları −27,42 ve −2,75 puan. Tek bir sınıf eşlemesi her iki 15 tür toplamını da iyileştiremiyor. Son beş kararın etkisi sırasıyla −0,017 ve −0,001 puan. Scan'de iç içe seçilmiş daha fazla nokta ve şiddet 8 açığı kapatmıyor. MATE eğitim YAML'ı arka plansız Scan'i işaret ediyor. Önceki arka plansız Gaussian kontrolü %42,69. ShapeNet'te SMART-PC MATE-SO* ile 15/15 tür bir ondalıkta eşleşti. 3DD-TTA'nın tam dizi, bölüm, ağırlık ve hesap kayıtları eksik. Yerel N5 kıyasıyla yayın üstünlüğü çıkarılamaz.
