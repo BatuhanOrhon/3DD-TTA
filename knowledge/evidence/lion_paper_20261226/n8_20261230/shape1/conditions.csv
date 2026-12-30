@@ -1,0 +1,5 @@
+dataset,condition,n,N8_end,P8_end,P8_PM
+shapenet_c,uniform,10261,7764,7723,7952
+shapenet_c,gaussian,10261,7634,7602,7860
+shapenet_c,background,10261,1079,1464,1523
+shapenet_c,impulse,10261,7786,7985,8112

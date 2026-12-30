@@ -1,0 +1,53 @@
+{
+  "job": "batuhanorhon1/lion-n8-shape1-20261230/1",
+  "log_sha256": "69f5103c40d9c914803b198800d0e1848a26dcb9f1fe3f1766e3f932218ef04f",
+  "telemetry": {
+    "samples": 2891,
+    "mean_utilization_pct": [
+      99.26980283638879,
+      94.59633344863369
+    ],
+    "both_active_pct": 95.1919750951228
+  },
+  "receipts": 328,
+  "decisions": 41044,
+  "calibration": [
+    "CALIBRATION 0 shapenet_c 28643.60747059353 7603.5205078125 39069.161091804504",
+    "CALIBRATION 1 shapenet_c 27219.493034842544 7603.5205078125 39073.39197278023"
+  ],
+  "campaigns": [
+    "7733b50207a435238717d43aaad3a4be8a38d2641c9c9a15f6c06c66b8cca4e5",
+    "01b2f8ffad89a066863099bf36b99230ef2c4e528271f4ed888542a37b7c8749"
+  ],
+  "arms": {
+    "T8": {
+      "n": 41044.0,
+      "encode_s": 1766.372972030174,
+      "infer_s": 35386.601529960986,
+      "backward_ms": 21171322.31869507,
+      "peak_mib": 7603.5205078125
+    },
+    "cheap": {
+      "n": 41044.0,
+      "encode_s": 1766.372972030174,
+      "infer_s": 19532.99173907997,
+      "backward_ms": 0.0,
+      "peak_mib": 7603.5205078125
+    }
+  },
+  "mirrored": 328,
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "device": "Tesla T4",
+    "backend": {
+      "backend_determinism_guaranteed": false,
+      "cuda_matmul_allow_tf32": false,
+      "cudnn": 92700,
+      "cudnn_allow_tf32": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "deterministic_algorithms": false
+    }
+  }
+}

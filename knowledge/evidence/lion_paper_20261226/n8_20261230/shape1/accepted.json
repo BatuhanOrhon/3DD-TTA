@@ -1,0 +1,17 @@
+{
+  "run_id": "20261230-093238_lion-n8-shape1-20261230",
+  "job": "batuhanorhon1/lion-n8-shape1-20261230/1",
+  "bundles": {
+    "result/shapenet_c/lion_paper/20261230-093238_lion-n8-shape1-20261230.zip": {
+      "sha256": "08dace519273ae45cc01bdc0dea5d42750d3a195d1bf872ce02ed4818efc91a7",
+      "size": 118710,
+      "files": 8
+    }
+  },
+  "raw": {
+    "sha256": "7024a8b894995a887b77c5e9860642035363dee80abe4e0d5428895cc830ff02",
+    "size": 42971588,
+    "files": 664,
+    "manifest_sha256": "223b46eca2e693386866a3b4ae2b4f7641ccd02e130d1cb13f022744c2a012bc"
+  }
+}
