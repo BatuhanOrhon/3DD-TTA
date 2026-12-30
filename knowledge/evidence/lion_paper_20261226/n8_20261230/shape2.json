@@ -1,0 +1,106 @@
+{
+  "part": "shape2",
+  "panel": {
+    "shapenet_c": {
+      "heads": [
+        {
+          "backbone": "pointmae",
+          "input_layout": "bnc",
+          "num_classes": 55,
+          "pointmae_checkpoint": "pointnet_ckpts/shapenet_jt.pth",
+          "pointmae_config": "cfgs/tta_shapenet.yaml"
+        }
+      ],
+      "assets": {
+        "cfgs/tta_shapenet.yaml": "714f24671c07473a7da9a360aaf71f8bef1be4bd326358a3049c2af227b51224",
+        "lion_ckpts/epoch_10999_iters_2100999.pt": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+        "lion_ckpts/unconditional_all55_cfg.yml": "9d4a826f35fe9b3053210105eb4857811c8bfd53cd8c6a998f8ea7953e975816",
+        "pointnet_ckpts/shapenet_jt.pth": "0e2a3ec91f747f70ca2fa9cbb8d6aef9f1902b193b303fbe7819880d0416b345"
+      },
+      "states": [
+        "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+        "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e",
+        "80e1ae42100657d7ff0bcade42b6c146294a7eef99e9048155ed3322fb9fde5a"
+      ],
+      "n": 10261,
+      "kinds": [
+        "upsampling",
+        "distortion_rbf",
+        "distortion_rbf_inv",
+        "density"
+      ],
+      "severity": 5,
+      "arms": [
+        "T8",
+        "cheap"
+      ],
+      "files": {
+        "upsampling": "shape_upsampling.bin",
+        "distortion_rbf": "shape_distortion_rbf.bin",
+        "distortion_rbf_inv": "shape_distortion_rbf_inv.bin",
+        "density": "shape_density.bin"
+      }
+    }
+  },
+  "inputs": {
+    "lion.torch": {
+      "sha256": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+      "size": 1508051672,
+      "target": "lion_ckpts/epoch_10999_iters_2100999.pt"
+    },
+    "shapenet_jt.pth": {
+      "sha256": "0e2a3ec91f747f70ca2fa9cbb8d6aef9f1902b193b303fbe7819880d0416b345",
+      "size": 351649311,
+      "target": "pointnet_ckpts/shapenet_jt.pth"
+    },
+    "shape_upsampling.bin": {
+      "size": 504348800,
+      "target": "shape_upsampling.bin",
+      "sha256": "fc0b391b1c355bd47fdfcb13ba705fee852970309cc7efbea8b0e4a4e9597ea0"
+    },
+    "shape_distortion_rbf.bin": {
+      "size": 252174464,
+      "target": "shape_distortion_rbf.bin",
+      "sha256": "229241b014518c3adc71fb5a3cdc797e75c5df9374813b46b9a877090de553e5"
+    },
+    "shape_distortion_rbf_inv.bin": {
+      "size": 252174464,
+      "target": "shape_distortion_rbf_inv.bin",
+      "sha256": "84cb9d785fbf042a8e2b82ca52414c7e890489f4f3a721d0a83adad04a06540a"
+    },
+    "shape_density.bin": {
+      "size": 205999964,
+      "target": "shape_density.bin",
+      "sha256": "dc48ab112a70281e958f3113252c39031b6cae214cc04f76ee2075b2bafd7b34"
+    }
+  },
+  "metadata": {
+    "id": "batuhanorhon1/lion-n8-shape2-20261230",
+    "title": "Lion N8 shape2 20261230",
+    "code_file": "lion.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "dataset_sources": [
+      "batuhanorhon1/lion-dev-inputs-20261226",
+      "batuhanorhon1/lion-scd-input3-20261227",
+      "batuhanorhon1/lion-source-inputs-20261228"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "docker_image_pinning_type": "latest"
+  },
+  "source_zip": "baca42f47ec71ec2437b0214b4149d813355d5140b1536c6a88f9f322b998b74",
+  "driver": "97df6b279cca71a174f6ef8ea63c4c413c6a40262563ae412e16fbd527646f18",
+  "batch": 16,
+  "seed": 0,
+  "gamma": 0.01,
+  "eta": 0.01,
+  "p": 0.95,
+  "tau": 0.1,
+  "steps": 8
+}

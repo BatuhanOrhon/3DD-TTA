@@ -1,0 +1,106 @@
+{
+  "part": "shape1",
+  "panel": {
+    "shapenet_c": {
+      "heads": [
+        {
+          "backbone": "pointmae",
+          "input_layout": "bnc",
+          "num_classes": 55,
+          "pointmae_checkpoint": "pointnet_ckpts/shapenet_jt.pth",
+          "pointmae_config": "cfgs/tta_shapenet.yaml"
+        }
+      ],
+      "assets": {
+        "cfgs/tta_shapenet.yaml": "714f24671c07473a7da9a360aaf71f8bef1be4bd326358a3049c2af227b51224",
+        "lion_ckpts/epoch_10999_iters_2100999.pt": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+        "lion_ckpts/unconditional_all55_cfg.yml": "9d4a826f35fe9b3053210105eb4857811c8bfd53cd8c6a998f8ea7953e975816",
+        "pointnet_ckpts/shapenet_jt.pth": "0e2a3ec91f747f70ca2fa9cbb8d6aef9f1902b193b303fbe7819880d0416b345"
+      },
+      "states": [
+        "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+        "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e",
+        "80e1ae42100657d7ff0bcade42b6c146294a7eef99e9048155ed3322fb9fde5a"
+      ],
+      "n": 10261,
+      "kinds": [
+        "uniform",
+        "gaussian",
+        "background",
+        "impulse"
+      ],
+      "severity": 5,
+      "arms": [
+        "T8",
+        "cheap"
+      ],
+      "files": {
+        "uniform": "shape_uniform.bin",
+        "gaussian": "shape_gaussian.bin",
+        "background": "shape_background.bin",
+        "impulse": "shape_impulse.bin"
+      }
+    }
+  },
+  "inputs": {
+    "lion.torch": {
+      "sha256": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+      "size": 1508051672,
+      "target": "lion_ckpts/epoch_10999_iters_2100999.pt"
+    },
+    "shapenet_jt.pth": {
+      "sha256": "0e2a3ec91f747f70ca2fa9cbb8d6aef9f1902b193b303fbe7819880d0416b345",
+      "size": 351649311,
+      "target": "pointnet_ckpts/shapenet_jt.pth"
+    },
+    "shape_uniform.bin": {
+      "size": 252174464,
+      "target": "shape_uniform.bin",
+      "sha256": "e8ccb053590e32961abd1f94fc0f3f37dcf5512d3d072176e843acba558974a8"
+    },
+    "shape_gaussian.bin": {
+      "size": 252174464,
+      "target": "shape_gaussian.bin",
+      "sha256": "bb9b01d67f7ac7f327835802c76f9f4184dc4f0fb656d0b3f5cc07284137e680"
+    },
+    "shape_background.bin": {
+      "size": 264733928,
+      "target": "shape_background.bin",
+      "sha256": "af71a0b0d7671677c5d9b51dc28e7b9a34f17fe9a3236415bff887f0d80a0590"
+    },
+    "shape_impulse.bin": {
+      "size": 252174464,
+      "target": "shape_impulse.bin",
+      "sha256": "c6a6e962cbddc3fe9d33ce1e419978dc24ac3fd77fc8c08fbb9f52a321e4e3c4"
+    }
+  },
+  "metadata": {
+    "id": "batuhanorhon1/lion-n8-shape1-20261230",
+    "title": "Lion N8 shape1 20261230",
+    "code_file": "lion.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "dataset_sources": [
+      "batuhanorhon1/lion-dev-inputs-20261226",
+      "batuhanorhon1/lion-scd-input3-20261227",
+      "batuhanorhon1/lion-source-inputs-20261228"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "docker_image_pinning_type": "latest"
+  },
+  "source_zip": "3dc6b5af011a23fc63876eec933fa556b66b044bdbf49540e300c753bd319b28",
+  "driver": "dd80ac44cf09b3d2d49a70908a6e1b8b21bc35379fa30f378877237f523ec02e",
+  "batch": 16,
+  "seed": 0,
+  "gamma": 0.01,
+  "eta": 0.01,
+  "p": 0.95,
+  "tau": 0.1,
+  "steps": 8
+}
