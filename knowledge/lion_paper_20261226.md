@@ -1,4 +1,4 @@
-**[User report/Run/Open, 30 Aralık 2026] [LION N8 tam testinin durdurulması](lion_n8_20261230.md)** · ShapeNet-C ilk dört türde P8 PM %62,00, varsayılan katsayılı yerel 3DD-TTA N8 son %59,11. Dört türün sonuçları 15 türe genellenemez. Upsampling kısmi. Yeni tam işler gönderilmedi. İkinci işin kapanışını kontrol et. Eğitimden ayrılmış panelleri testten ayrı tut.
+**[User report/Run/Open, 30 Aralık 2026] [LION N8 tam testinin durdurulması](lion_n8_20261230.md)** · ShapeNet-C ilk dört türde P8 PM %62,00, varsayılan katsayılı yerel 3DD-TTA N8 son %59,11. Dört türün sonuçları 15 türe genellenemez. Upsampling kısmi. Yeni tam işler gönderilmedi. İkinci işin iptali doğrulandı. Upsampling'de 2.816 kısmi karar korundu. Eğitimden ayrılmış panelleri testten ayrı tut.
 
 # LION ile 3B test zamanı adaptasyonu
 

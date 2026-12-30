@@ -1,7 +1,7 @@
 ## 30 Aralık 2026 · [LION N8 ve ShapeNet-C kısmi testi](lion_n8_20261230.md)
 
 - [x] İlk dört tür için iki T4 ve 328 makbuz doğrulandı. Upsampling kararları ayrıca yedeklendi.
-- [ ] İkinci işin durdurulmasını CLI durumundan doğrula. Kullanıcının durdurduğu tam planı otomatik sürdürme.
+- [x] İkinci işin iptali CLI üzerinden doğrulandı. 22/22 kısmi kayıt ham skorlarla eşleşti. Tam tarama durduruldu.
 - [ ] Varsayılan N8 son ile P8 son ve PM'yi eğitimden ayrılan nesnelerde karşılaştır. ShapeNet-C test örneklerini eğitim verisi gibi kullanma.
 
 ## 28 Aralık 2026 · [Eşli LION doğrulaması](lion_validation_20261228.md)

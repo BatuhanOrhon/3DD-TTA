@@ -1,0 +1,27 @@
+{
+  "job": "batuhanorhon1/lion-n8-shape2-20261230/1",
+  "status": "CANCEL_ACKNOWLEDGED",
+  "checked_utc": "2026-12-30T18:55:11Z",
+  "remaining_quota_h": 28.83,
+  "condition": "upsampling",
+  "status_of_results": "partial",
+  "rows": 2816,
+  "receipts": 22,
+  "matched_checkpoints": 22,
+  "correct": {
+    "N8_end": 2206,
+    "P8_end": 2250,
+    "P8_PM": 2265
+  },
+  "raw": {
+    "sha256": "86af185bebf4a8d08686b1f8a872815baf49b3fe8f864eef2cd84fa523451a10",
+    "size": 3774706,
+    "files": 51,
+    "manifest_sha256": "70c58d8f18256f75ce15f0f19c52f15793696344717efd3050db7d47f88f54e9"
+  },
+  "checkpoint_copy": {
+    "sha256": "8f6447160fb83d21df17592e0c944e2682a5d6a29758de196b9d4a37031bd3db",
+    "size": 474543,
+    "files": 33
+  }
+}

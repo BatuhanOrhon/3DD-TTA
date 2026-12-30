@@ -1,0 +1,2 @@
+dataset,condition,n,N8_end_correct,N8_end_pct,P8_end_correct,P8_end_pct,P8_PM_correct,P8_PM_pct,P8_PM-N8_end_pp,P8_end-N8_end_pp,P8_PM-P8_end_pp,repair,harm
+shapenet_c,upsampling,2816,2206,78.338068,2250,79.900568,2265,80.433239,2.09517,1.5625,0.53267,80,21
