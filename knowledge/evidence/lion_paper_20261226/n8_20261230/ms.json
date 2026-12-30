@@ -1,0 +1,323 @@
+{
+  "part": "ms",
+  "panel": {
+    "scanobjectnn_c": {
+      "heads": [
+        {
+          "backbone": "pointmae",
+          "input_layout": "bnc",
+          "num_classes": 15,
+          "pointmae_checkpoint": "pointnet_ckpts/scanobject_jt.pth",
+          "pointmae_config": "cfgs/tta_scanobj.yaml"
+        }
+      ],
+      "assets": {
+        "cfgs/tta_scanobj.yaml": "bb0f6adecbf60b7ae5e81efe4303c2344bec2518d832580a1d82d9489cac92a4",
+        "lion_ckpts/epoch_10999_iters_2100999.pt": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+        "lion_ckpts/unconditional_all55_cfg.yml": "9d4a826f35fe9b3053210105eb4857811c8bfd53cd8c6a998f8ea7953e975816",
+        "pointnet_ckpts/scanobject_jt.pth": "53f6c2e46d3c982c9c144a9c822acf5852ef626e2e3124ec0d165c64b9535dac"
+      },
+      "states": [
+        "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+        "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e",
+        "fa16d1ff6ce236cd346aca49ef651ed14ae3c27f53395d509fcf26ea8bd562e1"
+      ],
+      "n": 581,
+      "kinds": [
+        "uniform",
+        "gaussian",
+        "background",
+        "impulse",
+        "upsampling",
+        "distortion_rbf",
+        "distortion_rbf_inv",
+        "density",
+        "density_inc",
+        "shear",
+        "rotation",
+        "cutout",
+        "distortion",
+        "occlusion",
+        "lidar"
+      ],
+      "severity": 5,
+      "arms": [
+        "T8"
+      ],
+      "files": {
+        "uniform": "scanobjectnn_c_uniform.bin",
+        "gaussian": "scanobjectnn_c_gaussian.bin",
+        "background": "scanobjectnn_c_background.bin",
+        "impulse": "scanobjectnn_c_impulse.bin",
+        "upsampling": "scanobjectnn_c_upsampling.bin",
+        "distortion_rbf": "scanobjectnn_c_distortion_rbf.bin",
+        "distortion_rbf_inv": "scanobjectnn_c_distortion_rbf_inv.bin",
+        "density": "scanobjectnn_c_density.bin",
+        "density_inc": "scanobjectnn_c_density_inc.bin",
+        "shear": "scanobjectnn_c_shear.bin",
+        "rotation": "scanobjectnn_c_rotation.bin",
+        "cutout": "scanobjectnn_c_cutout.bin",
+        "distortion": "scanobjectnn_c_distortion.bin",
+        "occlusion": "scanobjectnn_c_occlusion.bin",
+        "lidar": "scanobjectnn_c_lidar.bin"
+      }
+    },
+    "modelnet40_c": {
+      "heads": [
+        {
+          "backbone": "pointmae",
+          "input_layout": "bnc",
+          "num_classes": 40,
+          "pointmae_checkpoint": "pointnet_ckpts/modelnet_jt.pth",
+          "pointmae_config": "cfgs/tta_modelnet.yaml"
+        }
+      ],
+      "assets": {
+        "cfgs/tta_modelnet.yaml": "346f37e06fc73111ddbcd2a2c07ff85f057d180f27e3c664dda88c7f015dd3c6",
+        "lion_ckpts/epoch_10999_iters_2100999.pt": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+        "lion_ckpts/unconditional_all55_cfg.yml": "9d4a826f35fe9b3053210105eb4857811c8bfd53cd8c6a998f8ea7953e975816",
+        "pointnet_ckpts/modelnet_jt.pth": "507e0bbfc91b9293ef021b9078e86c0f333c04f408fa21e9c3320a83f53aec75"
+      },
+      "states": [
+        "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+        "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e",
+        "7b212d65e82d3b20dc2476bdb99df30f4ab5d25d69b8cac24d7c2cf1f80b875e"
+      ],
+      "n": 2468,
+      "kinds": [
+        "uniform",
+        "gaussian",
+        "background",
+        "impulse",
+        "upsampling",
+        "distortion_rbf",
+        "distortion_rbf_inv",
+        "density",
+        "density_inc",
+        "shear",
+        "rotation",
+        "cutout",
+        "distortion",
+        "occlusion",
+        "lidar"
+      ],
+      "severity": 5,
+      "arms": [
+        "T8"
+      ],
+      "files": {
+        "uniform": "modelnet40_c_uniform.bin",
+        "gaussian": "modelnet40_c_gaussian.bin",
+        "background": "modelnet40_c_background.bin",
+        "impulse": "modelnet40_c_impulse.bin",
+        "upsampling": "modelnet40_c_upsampling.bin",
+        "distortion_rbf": "modelnet40_c_distortion_rbf.bin",
+        "distortion_rbf_inv": "modelnet40_c_distortion_rbf_inv.bin",
+        "density": "modelnet40_c_density.bin",
+        "density_inc": "modelnet40_c_density_inc.bin",
+        "shear": "modelnet40_c_shear.bin",
+        "rotation": "modelnet40_c_rotation.bin",
+        "cutout": "modelnet40_c_cutout.bin",
+        "distortion": "modelnet40_c_distortion.bin",
+        "occlusion": "modelnet40_c_occlusion.bin",
+        "lidar": "modelnet40_c_lidar.bin"
+      }
+    }
+  },
+  "inputs": {
+    "lion.torch": {
+      "sha256": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+      "size": 1508051672,
+      "target": "lion_ckpts/epoch_10999_iters_2100999.pt"
+    },
+    "scanobject_jt.pth": {
+      "sha256": "53f6c2e46d3c982c9c144a9c822acf5852ef626e2e3124ec0d165c64b9535dac",
+      "size": 351525407,
+      "target": "pointnet_ckpts/scanobject_jt.pth"
+    },
+    "scanobjectnn_c_uniform.bin": {
+      "target": "scanobjectnn_c_uniform.bin",
+      "size": 7139456,
+      "sha256": "e471d4e63217946a4c73a73f0e51aad74ec3f4f5b7852c1a27c1c526fd98136c"
+    },
+    "scanobjectnn_c_gaussian.bin": {
+      "target": "scanobjectnn_c_gaussian.bin",
+      "size": 7139456,
+      "sha256": "b0e7b41640454205ca8bf9cedcd1c1c63d8555b4959d5fa8fca35ad2fdce5943"
+    },
+    "scanobjectnn_c_background.bin": {
+      "target": "scanobjectnn_c_background.bin",
+      "size": 7495028,
+      "sha256": "7ae596138cda587556767b02958f128e82de2190f72e6e743b669e8dda7b7b5c"
+    },
+    "scanobjectnn_c_impulse.bin": {
+      "target": "scanobjectnn_c_impulse.bin",
+      "size": 7139456,
+      "sha256": "6c6fa51ff515c3666f03747e6196cd5e0b3c5ea3f269c73b7d70d5eaee85df36"
+    },
+    "scanobjectnn_c_upsampling.bin": {
+      "target": "scanobjectnn_c_upsampling.bin",
+      "size": 14278784,
+      "sha256": "f02134970ed7e26283ae7fdeb8979fa5fd93a061001bc1404190d41e4dcde56e"
+    },
+    "scanobjectnn_c_distortion_rbf.bin": {
+      "target": "scanobjectnn_c_distortion_rbf.bin",
+      "size": 7139456,
+      "sha256": "93e2bb0b1ee63e21f58c1a18e25565736ca7fb2672e41db67e3972b3cd08ba53"
+    },
+    "scanobjectnn_c_distortion_rbf_inv.bin": {
+      "target": "scanobjectnn_c_distortion_rbf_inv.bin",
+      "size": 7139456,
+      "sha256": "ca2b0c89ae1cfe01c78ec800e8a57af0f7ecd3b2c397ab08d2cc5ed24f8ff8b2"
+    },
+    "scanobjectnn_c_density.bin": {
+      "target": "scanobjectnn_c_density.bin",
+      "size": 4524956,
+      "sha256": "ff6d4a92525c4213145847f002348e8d758f5d45d3920c431ff99ba46f9a024d"
+    },
+    "scanobjectnn_c_density_inc.bin": {
+      "target": "scanobjectnn_c_density_inc.bin",
+      "size": 7139456,
+      "sha256": "d4207379dc86180eeffe852b28a86ec41ad8ce190ffbd2ba8f175e3f4cc0ded7"
+    },
+    "scanobjectnn_c_shear.bin": {
+      "target": "scanobjectnn_c_shear.bin",
+      "size": 7139456,
+      "sha256": "11158fa4ae01a9cde8843cdbdf3e7c9b116a94b1f58ff2cd770471b1bae8b18c"
+    },
+    "scanobjectnn_c_rotation.bin": {
+      "target": "scanobjectnn_c_rotation.bin",
+      "size": 7139456,
+      "sha256": "2c212684aff40d6ce51b4e98195658dd839f04d72505b7a053ffbf4c4aec3115"
+    },
+    "scanobjectnn_c_cutout.bin": {
+      "target": "scanobjectnn_c_cutout.bin",
+      "size": 5047856,
+      "sha256": "2faae957c18a6358fc662ed88012d5714d21917e3e539dd48e81014032e6c0ff"
+    },
+    "scanobjectnn_c_distortion.bin": {
+      "target": "scanobjectnn_c_distortion.bin",
+      "size": 7139456,
+      "sha256": "dec17492d0c8911e7c45b7df9df825addde2a096f766984fd1afebe1ff7e0738"
+    },
+    "scanobjectnn_c_occlusion.bin": {
+      "target": "scanobjectnn_c_occlusion.bin",
+      "size": 7139456,
+      "sha256": "8432bbf2957a7f6eeead971bcf1d6f03814e51ad9b8d8224b9fa0d43914f03c6"
+    },
+    "scanobjectnn_c_lidar.bin": {
+      "target": "scanobjectnn_c_lidar.bin",
+      "size": 5354624,
+      "sha256": "f1062bb1d725a25a6df6e5a56ece87c1e0bf6c5893827a163d27f26609694584"
+    },
+    "pointMAE_modelnet40.pth": {
+      "sha256": "507e0bbfc91b9293ef021b9078e86c0f333c04f408fa21e9c3320a83f53aec75",
+      "size": 351656113,
+      "target": "pointnet_ckpts/modelnet_jt.pth"
+    },
+    "modelnet40_c_uniform.bin": {
+      "target": "modelnet40_c_uniform.bin",
+      "size": 30326912,
+      "sha256": "2cfbe01e02ae6745503eddf548db8f362656e92ec7efc6636281468547c73572"
+    },
+    "modelnet40_c_gaussian.bin": {
+      "target": "modelnet40_c_gaussian.bin",
+      "size": 30326912,
+      "sha256": "bf762a8f441a4234d0ca3e91da1f5101440acb7e5902c4854300041103f7171c"
+    },
+    "modelnet40_c_background.bin": {
+      "target": "modelnet40_c_background.bin",
+      "size": 31837328,
+      "sha256": "db05e75cffb4440323a064df9e23ebd526584daf027f9ad02e391a36b051a616"
+    },
+    "modelnet40_c_impulse.bin": {
+      "target": "modelnet40_c_impulse.bin",
+      "size": 30326912,
+      "sha256": "2174438eec71c4d98ebf23b48c5571805e280411a2a3a0ff51ee377462d50cfb"
+    },
+    "modelnet40_c_upsampling.bin": {
+      "target": "modelnet40_c_upsampling.bin",
+      "size": 60653696,
+      "sha256": "4984bfac96c7b559727fd0d967d115855eab30a315c3c3b2608cc43878fd782e"
+    },
+    "modelnet40_c_distortion_rbf.bin": {
+      "target": "modelnet40_c_distortion_rbf.bin",
+      "size": 30326912,
+      "sha256": "9cbcca3ee41e0f10e77b36aaa9b7021095aae860e81688009cbd8bab0055b596"
+    },
+    "modelnet40_c_distortion_rbf_inv.bin": {
+      "target": "modelnet40_c_distortion_rbf_inv.bin",
+      "size": 30326912,
+      "sha256": "604c6acaacc4111dcef1cc22dee936c938e00cfafff9c7bb569d4b78a2439cce"
+    },
+    "modelnet40_c_density.bin": {
+      "target": "modelnet40_c_density.bin",
+      "size": 19220912,
+      "sha256": "bdde461b92427a0eaafc125eb93c8af89d979c0141d6ca5ae8e2bd61d6be65ba"
+    },
+    "modelnet40_c_density_inc.bin": {
+      "target": "modelnet40_c_density_inc.bin",
+      "size": 30326912,
+      "sha256": "719fd79232fb6c6a72e83d4f5f219d499b253b2caadc55bd128110bb299ee86b"
+    },
+    "modelnet40_c_shear.bin": {
+      "target": "modelnet40_c_shear.bin",
+      "size": 30326912,
+      "sha256": "78df0043e5cea431d10c817ac6a13e85e6e246fc64765e32546ecdd1d6614069"
+    },
+    "modelnet40_c_rotation.bin": {
+      "target": "modelnet40_c_rotation.bin",
+      "size": 30326912,
+      "sha256": "b75c5c8c0cb0ed57038d4677750a5e4fdad3aaf82de96357f33fe7c3a3bc4958"
+    },
+    "modelnet40_c_cutout.bin": {
+      "target": "modelnet40_c_cutout.bin",
+      "size": 21442112,
+      "sha256": "b3ffb68ec412f54c89e02b5c128b3590eeaf16dd4ff08cc89f7039247a6c9c4b"
+    },
+    "modelnet40_c_distortion.bin": {
+      "target": "modelnet40_c_distortion.bin",
+      "size": 30326912,
+      "sha256": "43b5849e878ba73bbda781491b689db3af5cd958dc8d57c2fd6b4460a584e19e"
+    },
+    "modelnet40_c_occlusion.bin": {
+      "target": "modelnet40_c_occlusion.bin",
+      "size": 30326912,
+      "sha256": "5f37e9de373402007214fcb9fc90e00db4783f9801d0620f21bbeee6328cda2c"
+    },
+    "modelnet40_c_lidar.bin": {
+      "target": "modelnet40_c_lidar.bin",
+      "size": 22745216,
+      "sha256": "99ccaf1d62b5b308dd34d4fc1b09013cba8b73e9d1c8f0df1e94cfb812b9e91a"
+    }
+  },
+  "metadata": {
+    "id": "batuhanorhon1/lion-n8-ms-20261230",
+    "title": "Lion N8 ms 20261230",
+    "code_file": "lion.py",
+    "language": "python",
+    "kernel_type": "script",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": false,
+    "dataset_sources": [
+      "batuhanorhon1/lion-dev-inputs-20261226",
+      "batuhanorhon1/lion-scd-input3-20261227",
+      "batuhanorhon1/lion-n8-ms-inputs-20261230"
+    ],
+    "competition_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "docker_image_pinning_type": "latest"
+  },
+  "source_zip": "f6c344686adb1650bcf090708304a032d83cefa7d297de66e74d24079280ed64",
+  "driver": "08e1a0e19e26279f76b81624a8d0aec05422f4996fc33c21ba186ffe15fbcf18",
+  "batch": 16,
+  "seed": 0,
+  "gamma": 0.01,
+  "eta": 0.01,
+  "p": 0.95,
+  "tau": 0.1,
+  "steps": 8
+}
