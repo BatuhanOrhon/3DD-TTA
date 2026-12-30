@@ -11139,3 +11139,10 @@ birim varyans işleminin etkisi bu sabit koşuda ölçülmedi. t60 aday statüs�
 [Run] P8 PM − N5 son +2,38 [1,51, 3,30], +3,04 [1,96, 4,15], +2,95 [2,00, 3,92] puan. G8 PM karşısında B1 süre azalması %48,72 / %48,63 / %48,94. Alt uçlar −0,295 / −0,399 / −0,295. P8'in G8'e karşı üç kümede birden 0,30 puanlık kayıp sınırını sağladığı gösterilemedi. Düzeltmesiz ve son bulut FPS4 kollarına üstünlük var. Sabit katsayı farkları sıfırla uyumlu. Temiz kaynak farkı −2,60 / 0 / −3,65.
 
 [Inference/Open] Toplam yöntem farkını yalnız proksimal paydaya atfetme. İlk beş tür N5'e karşı net 434/482 ek doğruyu sağladı. Bu keşif bulgusunu yeni panelde sına. Öncelik Scan'de G8 doğruluk alt sınırı, ardından sabit tam karşılaştırma. Ortak hedef ve yayın değerlendirmesi daha büyük bir panelde değişebilir. Yeni yöntem seçilmedi.
+
+
+## 30 Aralık 2026 · LION N8, eksik ShapeNet-C taraması
+
+**[User report/Run/Open, 30 Aralık 2026] [LION N8 tam testinin durdurulması](lion_n8_20261230.md)** · ShapeNet-C ilk dört türde P8 PM %62,00, varsayılan katsayılı yerel 3DD-TTA N8 son %59,11. Dört türün sonuçları 15 türe genellenemez. Upsampling kısmi. Yeni tam işler gönderilmedi. İkinci işin kapanışını kontrol et. Eğitimden ayrılmış panelleri testten ayrı tut.
+
+[Code/Run] research/lion-paper-20261226, ef4c19c tabanı, 7364508 planı, bbb1323 sayımı, a21f7b8 arşivi. Şiddet 5, seed 0, her türde sabit N8, p=0,95. γ=η=0,01 son ile τ=0,1 P8 PM farkı ilk dört türde +2,88 [2,67, 3,11] puan. Önceden görülmüş test. Bu seçim gürültü türlerine yoğunlaştığı için genelleme açık. Üç kümenin tüm türlerinde pozitif alt sınır olmadan ortak üstünlük iddiası kurma. 41.044 çiftin ham dosyası result/preparation/lion_n8_20261230/shape1/raw1.zip, ayrı 2.048 ara karar result/preparation/lion_n8_20261230/snapshot3.zip. Eğitim paneli için mevcut P8 ve G8, varsayılan N8 gereksinimini karşılamıyor.

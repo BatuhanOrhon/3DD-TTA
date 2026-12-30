@@ -1,3 +1,5 @@
+**[User report/Run/Open, 30 Aralık 2026] [LION N8 tam testinin durdurulması](lion_n8_20261230.md)** · ShapeNet-C ilk dört türde P8 PM %62,00, varsayılan katsayılı yerel 3DD-TTA N8 son %59,11. Dört türün sonuçları 15 türe genellenemez. Upsampling kısmi. Yeni tam işler gönderilmedi. İkinci işin kapanışını kontrol et. Eğitimden ayrılmış panelleri testten ayrı tut.
+
 # LION ile 3B test zamanı adaptasyonu
 
 **[Run/Inference] 28 Aralık 2026 · [Üç tohum, aynı beş yörünge ve süreler](lion_validation_20261228.md)** · Ayrılmış 128'er nesnede yerel N5 son karara göre +2,38 / +3,04 / +2,95 puan. Önceki 64'lük pilotu tarihsel olarak koru. G8 PM'ye göre B1 süre azalması %48,6–48,9. Scan'de doğruluğun 0,30 puan içinde kaldığı gösterilemedi. P8 PM, U8 PM ve P8 son-bulut FPS4'ü üç kümede de geçti. F8 PM ile farklar belirsiz. Temiz kaynağa göre ModelNet −2,60 ve ShapeNet −3,65 puan. Ortak doğruluk savı yerel N5 karşılaştırmasına ait. Öncelik, daha büyük bir Scan örnekleminde G8 farkını sınamak.

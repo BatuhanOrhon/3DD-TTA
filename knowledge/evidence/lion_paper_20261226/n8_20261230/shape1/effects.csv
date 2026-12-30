@@ -1,0 +1,4 @@
+dataset,group,method,reference,delta_pp,lo,hi,repair,harm
+shapenet_c,first4,P8_PM,N8_end,2.884709,2.667869,3.106422,1618,434
+shapenet_c,first4,P8_end,N8_end,1.245005,1.025728,1.461846,1364,853
+shapenet_c,first4,P8_PM,P8_end,1.639704,1.437482,1.846799,1159,486

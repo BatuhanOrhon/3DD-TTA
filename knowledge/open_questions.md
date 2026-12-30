@@ -1,3 +1,9 @@
+## 30 Aralık 2026 · [LION N8 ve ShapeNet-C kısmi testi](lion_n8_20261230.md)
+
+- [x] İlk dört tür için iki T4 ve 328 makbuz doğrulandı. Upsampling kararları ayrıca yedeklendi.
+- [ ] İkinci işin durdurulmasını CLI durumundan doğrula. Kullanıcının durdurduğu tam planı otomatik sürdürme.
+- [ ] Varsayılan N8 son ile P8 son ve PM'yi eğitimden ayrılan nesnelerde karşılaştır. ShapeNet-C test örneklerini eğitim verisi gibi kullanma.
+
 ## 28 Aralık 2026 · [Eşli LION doğrulaması](lion_validation_20261228.md)
 
 - [x] Yeni 128'lik paneller, tohum 0/1/2, aynı girdide N5, G8, P8, F8, U8 son / PM / FPS4, B1 ve B16 profili. Üç kümede P8 PM − N5 son hedefi geçti.
