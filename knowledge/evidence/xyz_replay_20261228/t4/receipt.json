@@ -1,0 +1,173 @@
+{
+  "rid": "20261228T030721Z_xyz_replay",
+  "study": "xyz_replay_20261228",
+  "local_head": "b32a319b1828c1a48e8e30e1fedd8506ecc75037",
+  "source": "8d001c639db21028fd4f1d8aa51ef5c7c58b6c5c3b8f3bddc826aa0b0bcb65c2",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "setup": "8a9ec4187494b9a7a87a17bbb4cd12067d9a9bac89a6b33d0df1c0856c69eb88",
+  "cli": "0.8.1",
+  "boot": "878ac13e-cc0e-4010-941b-ec8f5888cb20",
+  "endpoint": "gpu-t4-hm-ass1a0-1itcorkjf8n4c",
+  "session": "tta-xyz-pairs-t4-20261227-r1",
+  "cutoff": 1798427961,
+  "datasets": [
+    "modelnet",
+    "scan"
+  ],
+  "archive": "20261228T030721Z_xyz_replay_complete.zip",
+  "sha256": "4dc966a165b7ca548418c6e5cb1f9f00cf29214445ab65bbb4c9b25e0009586f",
+  "bytes": 51799059,
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_replay_20261228/20261228T030721Z_xyz_replay/20261228T030721Z_xyz_replay_complete.zip",
+  "phase": "5f17aa87555d1a8e991cf2e4ca31708a0bd1fc06ee27f064162508772b6c486e",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "42b407e2e9c4907da1ddd591267d2198f286b02f2586c0f474e7e9e536fcc20c",
+  "started_utc": "2026-12-28T03:08:05.768479+00:00",
+  "finished_utc": "2026-12-28T03:18:37.765792+00:00",
+  "elapsed_seconds": 631.9973125457764,
+  "execution_status": "complete",
+  "methods": [
+    "zero",
+    "half",
+    "full",
+    "zero_no4",
+    "full_no4"
+  ],
+  "coverage": "same-seed training replay",
+  "study_config": {
+    "weights": "807f6732ad087a1ffdaeeaa456e32b4130c9a8a1708446cabc0059654a0a86c2",
+    "yaml": "9d4a826f35fe9b3053210105eb4857811c8bfd53cd8c6a998f8ea7953e975816",
+    "states": [
+      "d74f3c242e5130d5419335d8181ef81d25ee7c657830946092f69b44281a55c7",
+      "f1c654fdc907e9a7c47ea9fe755ed1c4a0b3e7b92cfdd88954eae7ac9a29229e"
+    ],
+    "heads": {
+      "scan": "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+      "modelnet": "8cbefb805cd7422d88f96c40d7fad45967810c2f2b2eeac9332dc0244314bfa1"
+    },
+    "ema": false,
+    "excluded": "4800173f03f34432900d87cc25b0205b83144097030b7f5a95622c54d44d4f63",
+    "times": [
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10,
+      0
+    ],
+    "readout": "terminal",
+    "scd": "cheap",
+    "retained": 0.95,
+    "tau": 0.1,
+    "style": "fixed",
+    "pm": false,
+    "scales": {
+      "zero": [
+        0.0,
+        1.0
+      ],
+      "half": [
+        0.5,
+        1.0
+      ],
+      "full": [
+        1.0,
+        1.0
+      ],
+      "zero_no4": [
+        0.0,
+        0.0
+      ],
+      "full_no4": [
+        1.0,
+        0.0
+      ]
+    },
+    "replay": "eb8121cb8d28b8c1b6e7bc7385ad93586b7cf4e7204e2ca00ba41c08a8a166ee"
+  },
+  "pilot": "34aeed92a2d319d1e723b1e6073ac0367bb2a795d5207b901e4f09903725e559",
+  "domains": {
+    "modelnet": {
+      "ids": [
+        189
+      ],
+      "blocks": 16,
+      "decisions": 80,
+      "B1_ms": [
+        527.1981803757626,
+        526.1626232490926,
+        528.1775244384335,
+        519.4953351879121,
+        519.6193019369275
+      ],
+      "peak_mib": [
+        640.24755859375,
+        640.27880859375,
+        640.27880859375,
+        640.27880859375,
+        640.27880859375
+      ],
+      "actual_prior_decoder_head": [
+        640,
+        80,
+        80
+      ],
+      "same_seed_decisions": 48,
+      "changed_top1": 1,
+      "csv": {
+        "summary.csv": "5ac94c2c9855892c99a6ed9a703ac18d0fe3fb73eac57eab175c5f9fd6238b77",
+        "per_corruption.csv": "d44af66b0fbef02a512e7261967b20826d9ebdb787de149f1986c7633876f755",
+        "paired.csv": "49980bbfdf7c6c79c1a9fbf0dd1742888821d82beef54209d1b9356800c21901"
+      }
+    },
+    "scan": {
+      "ids": [
+        44,
+        79,
+        274,
+        564,
+        842,
+        1017,
+        1119,
+        1215,
+        1376,
+        1653,
+        1745,
+        1870,
+        2029,
+        2224,
+        2293
+      ],
+      "blocks": 16,
+      "decisions": 1200,
+      "B1_ms": [
+        517.129936837955,
+        517.2800808043272,
+        517.598135429489,
+        517.0116608705333,
+        518.8076064670289
+      ],
+      "peak_mib": [
+        640.25927734375,
+        640.29052734375,
+        640.29052734375,
+        640.29052734375,
+        640.29052734375
+      ],
+      "actual_prior_decoder_head": [
+        9600,
+        1200,
+        1200
+      ],
+      "same_seed_decisions": 720,
+      "changed_top1": 9,
+      "csv": {
+        "summary.csv": "6e8e6948e54a31b28d40cc02e5bdd70c08c2b5befb6ab7ad0c051008efe1e254",
+        "per_corruption.csv": "71ebb2634722b392abd78f59db56e65fff321d6baf0e60cd8096da1c60623774",
+        "paired.csv": "a5b64ded63771f1bb172e5cb713f7198f1d6177a176daff40d2e75a11b5a9b2f"
+      }
+    }
+  },
+  "repeat": "cc3cbfbc81bc5153ed1b7561c55711076e517bd2967152b1564992dbfa022635"
+}

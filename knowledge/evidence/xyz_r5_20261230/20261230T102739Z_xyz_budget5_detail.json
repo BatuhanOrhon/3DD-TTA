@@ -1,0 +1,265 @@
+{
+  "rid": "20261230T102739Z_xyz_budget5",
+  "modelnet": {
+    "threshold": [
+      0.8221065998077393,
+      0.899692952632904
+    ],
+    "knots": [
+      [
+        0.07980905916827823,
+        0.20127969111408864,
+        0.19745770847805533
+      ],
+      [
+        0.08214642260110401,
+        0.1812112939513066,
+        0.19112109244849687
+      ]
+    ],
+    "all15": {
+      "time": {
+        "short": 0,
+        "t40": 513,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 515
+      },
+      "joint": {
+        "short": 0,
+        "t40": 513,
+        "half": 454
+      },
+      "adaptive": {
+        "short": 390,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "rotation": {
+      "time": {
+        "short": 0,
+        "t40": 35,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 35
+      },
+      "joint": {
+        "short": 0,
+        "t40": 35,
+        "half": 31
+      },
+      "adaptive": {
+        "short": 22,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "other14": {
+      "time": {
+        "short": 0,
+        "t40": 478,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 480
+      },
+      "joint": {
+        "short": 0,
+        "t40": 478,
+        "half": 423
+      },
+      "adaptive": {
+        "short": 368,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "clean": {
+      "time": {
+        "short": 0,
+        "t40": 35,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 35
+      },
+      "joint": {
+        "short": 0,
+        "t40": 35,
+        "half": 31
+      },
+      "adaptive": {
+        "short": 28,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "including_clean": {
+      "time": {
+        "short": 0,
+        "t40": 548,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 550
+      },
+      "joint": {
+        "short": 0,
+        "t40": 548,
+        "half": 485
+      },
+      "adaptive": {
+        "short": 418,
+        "t40": 0,
+        "half": 0
+      }
+    }
+  },
+  "scan": {
+    "threshold": [
+      0.8221065998077393,
+      0.899692952632904
+    ],
+    "knots": [
+      [
+        0.07980905916827823,
+        0.20127969111408864,
+        0.19745770847805533
+      ],
+      [
+        0.08214642260110401,
+        0.1812112939513066,
+        0.19112109244849687
+      ]
+    ],
+    "all15": {
+      "time": {
+        "short": 0,
+        "t40": 211,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 212
+      },
+      "joint": {
+        "short": 0,
+        "t40": 211,
+        "half": 201
+      },
+      "adaptive": {
+        "short": 135,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "rotation": {
+      "time": {
+        "short": 0,
+        "t40": 15,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 15
+      },
+      "joint": {
+        "short": 0,
+        "t40": 15,
+        "half": 15
+      },
+      "adaptive": {
+        "short": 13,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "other14": {
+      "time": {
+        "short": 0,
+        "t40": 196,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 197
+      },
+      "joint": {
+        "short": 0,
+        "t40": 196,
+        "half": 186
+      },
+      "adaptive": {
+        "short": 122,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "clean": {
+      "time": {
+        "short": 0,
+        "t40": 15,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 15
+      },
+      "joint": {
+        "short": 0,
+        "t40": 15,
+        "half": 15
+      },
+      "adaptive": {
+        "short": 10,
+        "t40": 0,
+        "half": 0
+      }
+    },
+    "including_clean": {
+      "time": {
+        "short": 0,
+        "t40": 226,
+        "half": 0
+      },
+      "amount": {
+        "short": 0,
+        "t40": 0,
+        "half": 227
+      },
+      "joint": {
+        "short": 0,
+        "t40": 226,
+        "half": 216
+      },
+      "adaptive": {
+        "short": 145,
+        "t40": 0,
+        "half": 0
+      }
+    }
+  },
+  "duration": 2166.8513922691345,
+  "gpu_samples": 432,
+  "avg_utilization": 79.67592592592592,
+  "median_utilization": 86.0,
+  "peak_mib": 902.0,
+  "min_free_mib": 21662.0
+}

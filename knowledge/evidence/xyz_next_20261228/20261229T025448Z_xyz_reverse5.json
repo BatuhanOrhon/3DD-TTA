@@ -1,0 +1,118 @@
+{
+  "rid": "20261229T025448Z_xyz_reverse5",
+  "study": "xyz_next_20261228",
+  "archive": "20261229T025448Z_xyz_reverse5_complete.zip",
+  "bytes": 46681688,
+  "sha256": "57787603111c1c59e63fca10c594ccf2d0733dfd71b5785ffe338a24b5844ab2",
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_next_20261228/20261229T025448Z_xyz_reverse5/20261229T025448Z_xyz_reverse5_complete.zip",
+  "phase": "6cfdb8e4295616df580e9ce000a5b161dbd9a01b080a2e5c320bab5a33f36056",
+  "source": "87f9f8e3ff79c3ad57f768fd4c1a4efa161cefb5d6a6b0165306adbc6144f721",
+  "local_head": "d791a2bb424506acd65645af66d7c79937d4dbe7",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "mode": "reverse",
+  "severity": 5,
+  "setup": "e46571c8da74af777643b1ee5be1801f767890acf2c8432009f689debac7968a",
+  "boot": "fca8d3a6-b169-491c-afd1-ef914b0cd93c",
+  "endpoint": "gpu-l4-s-ass1a1-27qcx1vn7839y",
+  "session": "tta-xyz-setup-l4-20261228-r2",
+  "cli": "0.8.1",
+  "cutoff": 1798524588,
+  "module": "sor",
+  "panel": "remaining",
+  "status": "complete",
+  "coverage": "training development",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "c05831fe97f93c7bea26600556317fb89313e1052379727b2caa66f20c1128fb",
+  "started": 1798512945.5515382,
+  "finished": 1798520857.489657,
+  "domains": {
+    "modelnet": {
+      "n": 1280,
+      "blocks": {
+        "original": "28f46da73481b544f068fe5a6204da00e0b9f0c5f4df31fde205d28f130f9b01",
+        "uniform": "a895de79ada1dbcf9ec3b5e9650927cc55bc63c03203cc17340d53c5ca110383",
+        "gaussian": "b29f891c9258a27fee70f9c7e655122d9ccf55def38d722de5ea97133dd09271",
+        "impulse": "40ee312a55a20890f3375d0e47dddd3ec3fdf17fdb12455e3441cc5f36d999ae",
+        "upsampling": "98012cd972885e89edd89a269636db565ad8336a6d2f26d84e9471cb7157d185",
+        "background": "c1820865f646998d01605a4f7466f78f017ae3b1e6b589ad478d220d06a89c36",
+        "rotation": "73b4faadf22f3a47b5fc8e7805a35140c3009a795ecfc9482a7a839d7095cfbd",
+        "shear": "3096f63dbbc4b1d776438f9ac7e2eb273e6fbe8490339d7193c458f39b973359",
+        "cutout": "5189d29a506989d684afbc23f94d3069e4002cace6aaf0d88e21522e2269fd21",
+        "density": "508bd4a17c36bd3a3dbb54f724d9d10ad42a5c6b0bdf84d3f5e3c25a5f761360",
+        "density_inc": "f2ffc00bd86e12a302eff9fd1975b7c58700798fbb66072912973812fb4150be",
+        "distortion": "dfa22c60e97831ef05d9b8c3df576e11be3c8e29fdf9781667ebe2623a0defd2",
+        "distortion_rbf": "84954743d53e5a0a4902d33ab602b48babe1bc1957849a1745ec1060ef208643",
+        "distortion_rbf_inv": "086bb61faaaca16040e16bcfb007bb3b228ac66fde93b11de763c8b63343a2ac",
+        "occlusion": "f6b16dd78b08ed8ddd716278ac39380db743a6c99c5d02dce57c9a1b4f5228f3",
+        "lidar": "2fc3cd41ff6bc88d1801d6505ad22c552a5fb490eafe67948c74201cb833b663"
+      },
+      "costs": {
+        "cf2_sor2": {
+          "seconds": 1120.0003834769159,
+          "mean_ms": 875.0002995913405,
+          "p95_ms": 1827.2701876005158,
+          "calls": 38400,
+          "peak_mib": 524.30908203125
+        },
+        "cf2_gate8": {
+          "seconds": 1130.8166634900444,
+          "mean_ms": 883.4505183515972,
+          "p95_ms": 1985.9020068010068,
+          "calls": 38400,
+          "peak_mib": 543.15283203125
+        },
+        "cf2_plain": {
+          "seconds": 1130.514773573941,
+          "mean_ms": 883.2146668546415,
+          "p95_ms": 1983.2412581006793,
+          "calls": 38400,
+          "peak_mib": 543.8232421875
+        }
+      }
+    },
+    "scan": {
+      "n": 1680,
+      "blocks": {
+        "original": "6b01b2e1ab14ce66de59e50f628b631268c13bf3887e3e3c1f463468b47e53d4",
+        "uniform": "a788f8759235551702b34cf51555e7c726090f5f4aee540f245d8113d5fd019b",
+        "gaussian": "fae4cf7f76059442bc6bf057d8320da4920addcf63bd1e87ac2a7ad14e6eb670",
+        "impulse": "e8f5a29c174fbaa14d3837b6179489e77e52c8a609aa356efb73aa4f8c802189",
+        "upsampling": "2aa003bec9f8ac2ff2cad2af6dfdb4ec03a953f7583e549c2028c10d5f09fd5f",
+        "background": "2110c37ce8a694b660b6bb90707b0da2ccfd626750541b065a700a91f86336de",
+        "rotation": "81408e44cbc64f71525a6ccb4d698704052909e0d98c0be592d511c82bf39ef1",
+        "shear": "34904e00b72855dc642daecbeef3d1f60a383db0be482d32b1edbabc2eee75c8",
+        "cutout": "27e65bed65a69350c1023b9a8931f29cde9a3db4bf7755e830218056b2b814de",
+        "density": "11892d4def056f5595eb46ac2347f781d759c7576583e7ace2ae64dc7ab52dbf",
+        "density_inc": "d5cff99603417553decaf0c1f271f3a08d4f6fccc04638d1eb2fdea139b5a640",
+        "distortion": "79303b02f1d2846cc323050fc7614cfc4953420f0d7aded36d9806db6c9bbf65",
+        "distortion_rbf": "8c02bd11f31633139be0e7092456b4f2abfcb44019f8007ccfbbc83db849579d",
+        "distortion_rbf_inv": "f97b35f572abe86dc2433cc45fca4399e2a3735e03864b55bc4e9b54c6777a62",
+        "occlusion": "01cf84311d5d53f73357b155fe0873525ca35a2baecc92dd907be03737867989",
+        "lidar": "51b9bcef98871d5ccf5ef6ee26dc990863a3cb5ae4b873d866f31e37d0bb1028"
+      },
+      "costs": {
+        "cf2_sor2": {
+          "seconds": 1476.8406030760016,
+          "mean_ms": 879.0717875452391,
+          "p95_ms": 1818.0880902986246,
+          "calls": 50400,
+          "peak_mib": 533.40478515625
+        },
+        "cf2_gate8": {
+          "seconds": 1486.5923088648815,
+          "mean_ms": 884.8763743243342,
+          "p95_ms": 1978.266872950735,
+          "calls": 50400,
+          "peak_mib": 546.52734375
+        },
+        "cf2_plain": {
+          "seconds": 1484.1628563839367,
+          "mean_ms": 883.4302716571052,
+          "p95_ms": 1985.0648378995174,
+          "calls": 50400,
+          "peak_mib": 547.19775390625
+        }
+      }
+    }
+  }
+}

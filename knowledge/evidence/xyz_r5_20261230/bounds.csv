@@ -1,0 +1,11 @@
+dataset,policy,n,left,right,left_correct,right_correct,right_only,left_only,routed,oracle,main
+modelnet,projected,600,surface,incremental,435,433,16,18,439,451,429
+modelnet,T,600,t40,t60,418,429,22,11,421,440,429
+modelnet,N,600,t60n7,t60n9,431,427,11,15,428,442,429
+modelnet,TN,600,t40n7,t60n9,416,427,19,8,416,435,429
+modelnet,amplitude,600,t60,half,429,419,14,24,422,443,429
+scan,projected,225,surface,incremental,180,184,9,5,184,189,179
+scan,T,225,t40,t60,177,179,8,6,176,185,179
+scan,N,225,t60n7,t60n9,178,180,5,3,177,183,179
+scan,TN,225,t40n7,t60n9,180,180,6,6,178,186,179
+scan,amplitude,225,t60,half,179,171,8,16,170,187,179

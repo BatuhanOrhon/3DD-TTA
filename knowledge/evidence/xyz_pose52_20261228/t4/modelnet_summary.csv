@@ -1,0 +1,7 @@
+run_id,dataset,group,n,status,method,correct,accuracy_pct
+20261228T023515Z_xyz_pose52,modelnet,original,120,partial,surface52,113,94.16666666666667
+20261228T023515Z_xyz_pose52,modelnet,original,120,partial,off60,113,94.16666666666667
+20261228T023515Z_xyz_pose52,modelnet,all15,1800,partial,surface52,1250,69.44444444444444
+20261228T023515Z_xyz_pose52,modelnet,all15,1800,partial,off60,1231,68.38888888888889
+20261228T023515Z_xyz_pose52,modelnet,other14,1680,partial,surface52,1158,68.92857142857143
+20261228T023515Z_xyz_pose52,modelnet,other14,1680,partial,off60,1157,68.86904761904762

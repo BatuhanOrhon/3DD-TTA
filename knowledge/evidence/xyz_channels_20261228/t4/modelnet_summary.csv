@@ -1,0 +1,16 @@
+run_id,dataset,group,n,status,method,correct,accuracy_pct
+20261228T004033Z_xyz_channels,modelnet,original,80,partial,zero,69,86.25
+20261228T004033Z_xyz_channels,modelnet,original,80,partial,half,73,91.25
+20261228T004033Z_xyz_channels,modelnet,original,80,partial,full,72,90.0
+20261228T004033Z_xyz_channels,modelnet,original,80,partial,zero_no4,70,87.5
+20261228T004033Z_xyz_channels,modelnet,original,80,partial,full_no4,73,91.25
+20261228T004033Z_xyz_channels,modelnet,all15,1200,partial,zero,699,58.25
+20261228T004033Z_xyz_channels,modelnet,all15,1200,partial,half,712,59.333333333333336
+20261228T004033Z_xyz_channels,modelnet,all15,1200,partial,full,717,59.75
+20261228T004033Z_xyz_channels,modelnet,all15,1200,partial,zero_no4,698,58.166666666666664
+20261228T004033Z_xyz_channels,modelnet,all15,1200,partial,full_no4,708,59.0
+20261228T004033Z_xyz_channels,modelnet,other14,1120,partial,zero,661,59.017857142857146
+20261228T004033Z_xyz_channels,modelnet,other14,1120,partial,half,671,59.910714285714285
+20261228T004033Z_xyz_channels,modelnet,other14,1120,partial,full,676,60.357142857142854
+20261228T004033Z_xyz_channels,modelnet,other14,1120,partial,zero_no4,657,58.66071428571429
+20261228T004033Z_xyz_channels,modelnet,other14,1120,partial,full_no4,665,59.375

@@ -1,5 +1,7 @@
 # 3B test zamanı uyarlamasında başlangıç gürültüsünü nasıl seçelim?
 
+[Güncelleme, 28 Aralık 2026] [Yöntem sınamaları](xyz_session_20261227.md#oturum-kararı) ve [sabit genlik, şiddet, poz ve LION sonuçları](xyz_l4_20261228.md). Aşağıdaki araştırma önerilerinden komşu çiftleri ve önsel yönü iki alandaki basit sabitleri birlikte geçemedi. Bu sonuç yalnız projede sınanan uygulamalar için geçerli.
+
 27 Aralık 2026 · ModelNet40, ScanObjectNN ve ShapeNet-C · XYZ ve LION için araştırma kararı
 
 **Önerim, makalenin ana sorusunu başlangıç durumunun seçimi üzerine kurmak.** Bozulmuş bir nokta bulutunda hangi geometrik bilgiyi koruyup hangisine ne kadar rastgelelik eklemeliyiz? Hedef, sınıfı ve bozulma türünü bilmeden aynı kuralı hem doğrudan XYZ’de hem LION’ın yerel gizil uzayında çalıştırmak. SCD’yi sabit tutup başlangıçta kullandığımız bilginin ilk düzeltmede kullanıldığında da aynı yararı sağlayıp sağlamadığını sınayabiliriz. Yüzey onaylı PCA için ayrı bir gereklilik deneyi öneriyorum.

@@ -1,0 +1,115 @@
+{
+  "rid": "20261228T100422Z_xyz_shape_noise5",
+  "study": "xyz_l4_20261228",
+  "archive": "20261228T100422Z_xyz_shape_noise5_complete.zip",
+  "bytes": 51851569,
+  "sha256": "59642a6e4d6437a0a6215b0295055ac0f68636a0733683d9b88da61f0e795dd9",
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_l4_20261228/20261228T100422Z_xyz_shape_noise5/20261228T100422Z_xyz_shape_noise5_complete.zip",
+  "phase": "b352f3a20ff669525d4d333b13ef1f171b47bb122a6e28bfaab05b6194b40eda",
+  "source": "01aaafd7e3fdb44d4968bd8fb6653bb857cfe4cdc951dbca8a2f980b6113ecc1",
+  "local_head": "9c32e771ac46a98bf00f7f3500a9bd57997d8d11",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "mode": "shape_noise",
+  "severity": 5,
+  "setup": "b7b6744e15dabe0700f534345b7fe60d36106a5dcfe8ea115a0682a1aa44fd08",
+  "boot": "462de78b-c3a4-4b5f-b648-d34a9cb000a1",
+  "endpoint": "gpu-l4-s-usw4c0-1meszhfcr99xp",
+  "session": "tta-xyz-setup-l4-20261228-r1",
+  "cli": "0.8.1",
+  "cutoff": 1798455562,
+  "extra": {
+    "shapenet": {
+      "sha": "4638eb736f5ffd913366067df47eac51ad4135a9d42c23a4d8a44ef44973241c",
+      "parts": [
+        [
+          "xyz28_4638eb736f5ffd913366067d.part",
+          "4638eb736f5ffd913366067df47eac51ad4135a9d42c23a4d8a44ef44973241c"
+        ]
+      ],
+      "name": "shapenet_5.npz"
+    }
+  },
+  "status": "complete",
+  "coverage": "training development",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "4761455e2a7a45ed21db7075278412b0a714d599531fa2d7d04f93c03bc0f90a",
+  "started": 1798452291.3991618,
+  "finished": 1798453309.709846,
+  "domains": {
+    "shapenet": {
+      "hashes": {
+        "original": "ccc4e805f2368b752966227b72233a789a2288011e1ac027a430a4b50a91be14",
+        "uniform": "2235d7c1c54248ca7bf819a423755b674f176cc50c352d780dff1175ec86f7c9",
+        "gaussian": "60c9b319086587b2727cc08f992ba996e02abba3d47225dd9dd47b14c01dd3e9",
+        "impulse": "765560c8fc9af6da4d225e86cabc3915f963bd0a03bd96f49c09c98576189956",
+        "upsampling": "f6cf5aad60246ad302a9baa596df396d11bb19a8da245f260546ecfb190032d5",
+        "background": "34bda76dbe0e4c1458ef28de9496ccec0d7a3d60188e1552c4332fc69c25596c",
+        "rotation": "69e654b9abd263204b37b5ae65bfdac6c050e6467a0a7e29c3e7407af17a250a",
+        "shear": "eeb71769448825368b0d966abafbf06eefe45e996784ad1bf36b10853282da98",
+        "cutout": "94900e4d8d67848374eadddaab7f72eaad54da627459a657aa665b8d01c1ae92",
+        "density": "c2e02aba74ed04fd1521ec8a014c4b2e2c9ace6346db178eef57e09c6cdecfeb",
+        "density_inc": "7a6026f9b0e8cf21e37362ad43b33cdc46626d690d76b6939b9e9b1c0ade5286",
+        "distortion": "5c62266a1bcf10487bc14657260f686f7e53c0fd6000f0c466bf94aec176ac94",
+        "distortion_rbf": "80d80ba51a5e8b22ed03cd779fa9f9db00d913845cda3ba1bb27f5de002c0a88",
+        "distortion_rbf_inv": "eb4f392c4a58d9710cc14c092171c044348acbf7b77a9f1f8bee04eacec372ab",
+        "occlusion": "3838c0cf84f9fd725b2b774a03635d28fe04f17ac49c537ae450991f7cdddf8a",
+        "lidar": "bcc285272ec88b62340e2c51d70aaba3cf38fcfc96de33d2d92d10aeb745b0a9"
+      },
+      "n": 512,
+      "methods": [
+        "zero_60",
+        "half_60",
+        "full_60"
+      ],
+      "filter_seconds": 0.0,
+      "changed": 0,
+      "warmup": {
+        "batch": 1,
+        "id": 10925,
+        "free": 21866086400,
+        "total": 23659151360,
+        "peak_mib": 1374.80126953125,
+        "seconds": [
+          2.06203339700005,
+          1.6875245119990723,
+          1.700560832001429
+        ],
+        "calls": [
+          9,
+          9,
+          9
+        ]
+      },
+      "loaded_memory": [
+        23155834880,
+        23659151360
+      ],
+      "costs": {
+        "zero_60": {
+          "calls": 4608,
+          "physical": 512,
+          "seconds": 313.3388427650225,
+          "peak_mib": 1382.33984375,
+          "ms": 611.9899272754345,
+          "p95_ms": 1791.2352734002525
+        },
+        "half_60": {
+          "calls": 4608,
+          "physical": 512,
+          "seconds": 315.0537968020035,
+          "peak_mib": 1381.4560546875,
+          "ms": 615.3394468789131,
+          "p95_ms": 1795.609934699678
+        },
+        "full_60": {
+          "calls": 4608,
+          "physical": 512,
+          "seconds": 314.38965109501805,
+          "peak_mib": 1381.89794921875,
+          "ms": 614.0422872949571,
+          "p95_ms": 1797.6011918502081
+        }
+      }
+    }
+  }
+}

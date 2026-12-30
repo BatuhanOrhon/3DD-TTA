@@ -1,5 +1,23 @@
 # Reproduction Gap: Current Diagnosis
 
+## 29 Aralık 2026 · İki CF30 sırası
+
+[Run/Inference] [Dört filtre paketi](xyz_next_20261228.md). Temiz ve 15 bozulma dahil 240 × 16 × 3 = 11.520 CF30 eşlemesinde hazırlanmış girdi, geçerlilik, indis, t ve ε özetleri eşit. 748 argmax değişti. Bunlar 748 bağımsız nesne değildir. Aynı karşılaştırmalarda 11.470 satırda en büyük mutlak logit farkı 1e−4'ü aştı. İlk ayrışma yalnız 26 sabit örneğin ayrıntılı izlerinde sınandı. Tekrarlarda aynı kaynak, sıra, girdi ve çekim kaydı korunmalı. İki sonuç ayrı raporlandı.
+
+## 28 Aralık 2026 · r2 üzerinde ilk ayrışma
+
+[Run/Inference] [Aynı sıra ve iki farklı sıranın 26 satırı](xyz_next_20261228.md) ilk Chamfer geri yayılımına işaret ediyor. Çekim ve eşleşmeler aynı. 78 izli karşılaştırmada 77 ilk adım, 1 ikinci adım. [Ters katkıların toplam sırası](evidence/xyz_next_20261228/20261228T215946Z_xyz_trace5_collisions.csv) ilk adım farklarındaki 2.804 bileşenin tümünü yeniden üretebiliyor. Donanımın gerçek ekleme sırası doğrudan gözlenmedi. İzli ve izsiz çıktılar da farklı. Önceki 236 kararın her biri üzerinde iz kaydı yok. CF30 kontrolü değiştirilmeden yeni kollarla birlikte iki sıra halinde raporlanacak.
+
+## 28 Aralık 2026 · Sabit CF30 satırları
+
+[Run/Open] [Denetim](xyz_next_20261228.md) seçilen 12 + 14 anahtarı ve giriş maskelerini eşledi. [İki eski sıra](evidence/xyz_l4_20261228/20261228T065208Z_xyz_full5_20261228T105251Z_xyz_cross5.csv) arasında yalnız bir argmax farklı olmasına karşın 26/26 CF30 logit vektörünün azami mutlak farkı 1e−4 üstünde. Eski kontroller yeniden kullanılamaz. İlk sapmanın yeri bilinmiyor.
+
+## 28 Aralık 2026 · Aynı L4'te CF30 karar sapması
+
+[Code/Run] [İlk eşleme ve tekrar](xyz_l4_20261228.md) · [3.840 ortak girdinin satırları](evidence/xyz_l4_20261228/20261228T065208Z_xyz_full5_20261228T105251Z_xyz_cross5.csv). Aynı açılış, ağırlıklar, başlıklar, B1, maske, satır anahtarı ve tekrar atanan tohumlarla t52 skorları birebir. Filtreli CF30’da 104/1.920 ModelNet ve 132/1.920 Scan kararı farklı. 103 ve 131'i bozuk girdilerde. Çağrı sırası ve işçi kolları farklıydı. ModelNet'te CF30'un 14 net bozuk doğru kaybı ilk B farkı olan 10'dan büyük. Doğru sayıları değişen bir temel yönteme karşı tek tohumla küçük farkın kanıt gücü sınırlı. T4/L4 değişimi tek açıklama olamaz.
+
+[Open] İlk sayısal ayrışmayı tekrarlı adım kaydıyla saptamadan rastgele çekim, gradyan, normalizasyon, uygulama sırası ya da tek bir CUDA işlemine atıf yapma. Varyansı küçültmek için farklı bir CF30 türevi kullanılırsa kayıtlı yazar uygulamasının sonuçları da korunmalı.
+
 ## 28 Aralık 2026 · [Yalnız yerel eşli LION kıyası](lion_validation_20261228.md)
 
 [Run/Open] Yeni 128'lik panellerde P8 PM, yerel N5 son kararını üç kümede geçti. G8'e karşı Scan %95 aralığı [−0,399, +0,365] puan. ShapeNet'in 128 satırında yeni koşunun kaynak logitleriyle tam kaynak koşusu birebir eşleşti. ModelNet ve Scan'de eğitimden üretilen girişler kullanıldı. Bu sayıları 3DD-TTA tam test sonuçlarıyla veya eski pilotlarla doğrudan karşılaştırma.

@@ -1,3 +1,15 @@
+## 30 Aralık 2026 · Önceden bağlanmış Drive ve L4
+
+[Run] [On hücrenin kurulum günlüğü](xyz_r5_20261230.md#30-aralık--yeni-l4-için-drive). CLI 0.8.1, boot b90e746f, tek L4. Kullanıcı önceden Drive onayı verdi. Hücre 3 yine etkileşimli istek bekledi. Yalnız bu istek kesildi ve aynı hücre kullanıcının Terminal'inde CLI Drive işleyicisiyle tamamlandı. Yeni bir hesap onayı gerekmedi. Çıkarım için on hücre de doğrulandı. Hücre 2'de yalnız fastrlock ertelendi. Hücre 10'da 24 varlık ve beş CUDA kontrolü geçti, doğrulayıcı çıktısı 90e7b3ae, 8.991 bayt. Aynı VM, Drive ve yerel imza eşleşti. Kurulum yaklaşık 49 dk.
+
+## 28 Aralık 2026 · İkinci kullanıcı L4 ataması
+
+[Run] [r2 kurulumu ve kayıtlar](xyz_next_20261228.md). Tek L4, aynı makine, ilk hücreden sonra yeniden bağlantı ve sıralı 2–10 geçti. Saat 21.59 UTC, yaklaşık 55 dk, 2,51 CU. 4 sonrasında CLI ağ kesintisi yaşandı. Uç nokta, çekirdek ve makbuzlardan sonra yalnız 5–10 gönderildi. CUDA 12.1, beş GPU kontrolü, önceki 24 varlığın tümü ve Drive kopyası doğrulandı. Tek ertelenen hata fastrlock. Bu doğrulama ayrı ScanObjectNN hazırlığı yerine geçmez.
+
+## 28 Aralık 2026 · On hücrenin L4 üzerinde doğrulanması
+
+[Run] [Mevcut L4'te kurulum](xyz_setup_20261228.md) · [Devam eden araştırmanın sonuçları](xyz_l4_20261228.md). CLI 0.8.1, Python 3.8.20, CUDA 12.1. Aynı VM'de 1–10 sırasıyla tamamlandı. Sekizinci adımda yerel gözetmenin kaybolmasından sonra uzak bitiş işareti ve yerel derlemeler ayrıca doğrulandı. Yalnız 9 ve 10 gönderildi. 24 varlık ve GPU sınamaları geçti. Bu koşu kesintiden dönüşü de içeriyor. Eski kurulumların tarihli durumları aşağıda.
+
 ## 26 Aralık 2026 · Sabit adımlı LION r2
 
 [Run/Open] 11.13 UTC’de [A100 tek isteği](evidence/lion_paper_20261226/uniform_allocation.json) önkoşul hatasıyla reddedildi. Önceki 11 ret ayrı. LION VM’si, giriş izni istemi, çalışan süreç, kurulum ve aktarım yok. [Güncel kapsam ve kurtarma](lion_paper_protocol_20261226.md). Hazır r2 paketi yerelde doğrulandı. On hücre bu istekle yeniden sınanmadı.

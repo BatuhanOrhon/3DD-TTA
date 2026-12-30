@@ -1,0 +1,16 @@
+run_id,dataset,group,n,status,method,correct,accuracy_pct
+20261227T193430Z_xyz_reverse,scan,original,105,partial,away10,105,100.0
+20261227T193430Z_xyz_reverse,scan,original,105,partial,random10,104,99.04761904761905
+20261227T193430Z_xyz_reverse,scan,original,105,partial,zero10,103,98.09523809523809
+20261227T193430Z_xyz_reverse,scan,original,105,partial,half10,102,97.14285714285714
+20261227T193430Z_xyz_reverse,scan,original,105,partial,damped10,105,100.0
+20261227T193430Z_xyz_reverse,scan,all15,1575,partial,away10,1149,72.95238095238096
+20261227T193430Z_xyz_reverse,scan,all15,1575,partial,random10,1109,70.41269841269842
+20261227T193430Z_xyz_reverse,scan,all15,1575,partial,zero10,1132,71.87301587301587
+20261227T193430Z_xyz_reverse,scan,all15,1575,partial,half10,1101,69.9047619047619
+20261227T193430Z_xyz_reverse,scan,all15,1575,partial,damped10,1150,73.01587301587301
+20261227T193430Z_xyz_reverse,scan,other14,1470,partial,away10,1063,72.31292517006803
+20261227T193430Z_xyz_reverse,scan,other14,1470,partial,random10,1031,70.1360544217687
+20261227T193430Z_xyz_reverse,scan,other14,1470,partial,zero10,1051,71.49659863945578
+20261227T193430Z_xyz_reverse,scan,other14,1470,partial,half10,1024,69.65986394557822
+20261227T193430Z_xyz_reverse,scan,other14,1470,partial,damped10,1063,72.31292517006803

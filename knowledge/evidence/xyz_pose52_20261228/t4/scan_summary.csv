@@ -1,0 +1,7 @@
+run_id,dataset,group,n,status,method,correct,accuracy_pct
+20261228T023515Z_xyz_pose52,scan,original,120,partial,surface52,119,99.16666666666667
+20261228T023515Z_xyz_pose52,scan,original,120,partial,off60,120,100.0
+20261228T023515Z_xyz_pose52,scan,all15,1800,partial,surface52,1316,73.11111111111111
+20261228T023515Z_xyz_pose52,scan,all15,1800,partial,off60,1318,73.22222222222223
+20261228T023515Z_xyz_pose52,scan,other14,1680,partial,surface52,1218,72.5
+20261228T023515Z_xyz_pose52,scan,other14,1680,partial,off60,1221,72.67857142857143

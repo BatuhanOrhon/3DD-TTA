@@ -1,0 +1,125 @@
+{
+  "rid": "20261228T215946Z_xyz_trace5",
+  "study": "xyz_next_20261228",
+  "archive": "20261228T215946Z_xyz_trace5_complete.zip",
+  "bytes": 418583847,
+  "sha256": "bc2125b94911689eb01387dee6e2e33079516e416e120db814c263f322c70b59",
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_next_20261228/20261228T215946Z_xyz_trace5/20261228T215946Z_xyz_trace5_complete.zip",
+  "phase": "4cae41ff226575889b961da9e48dc7d289218dc37907e978787d1a2ac81fddc9",
+  "source": "ac8d287afd131221b4f74be7e8443ec94e9b67e658ac749da115990abe4014f6",
+  "local_head": "d29ac121eec3e45307dc627b86d13f6d87714318",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "mode": "trace",
+  "severity": 5,
+  "setup": "e46571c8da74af777643b1ee5be1801f767890acf2c8432009f689debac7968a",
+  "boot": "fca8d3a6-b169-491c-afd1-ef914b0cd93c",
+  "endpoint": "gpu-l4-s-ass1a1-27qcx1vn7839y",
+  "session": "tta-xyz-setup-l4-20261228-r2",
+  "cli": "0.8.1",
+  "cutoff": 1798496686,
+  "module": "diagnostic",
+  "panel": "parity",
+  "status": "complete",
+  "coverage": "training development",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "c05831fe97f93c7bea26600556317fb89313e1052379727b2caa66f20c1128fb",
+  "started": 1798495214.1412816,
+  "finished": 1798495464.102657,
+  "domains": {
+    "modelnet": {
+      "n": 12,
+      "blocks": {
+        "original": "ec076495aa23ca37bbac90af6ed6a8f35150552276148f93500f33c3f6d41521",
+        "impulse": "52b0ca4d2223eb8bfd3d55cdb55cd55f3721e2a23f871d09ebbff98e273f142a",
+        "upsampling": "1267e2eecba43054be3e857157e7d8b60cc063556ddc663c719467652f3e85a3",
+        "background": "ea39b5e77eacc5a708dcd6a1f5acdb0026f55fd9d18fbedc9c9ebd908461f6c1",
+        "rotation": "5728fd8cdc4e6bc2f921b3ac651129deb8f9b5f42f084cdfd915681024fdd485"
+      },
+      "costs": {
+        "plain": {
+          "seconds": 12.152938557001107,
+          "mean_ms": 1012.7448797500922,
+          "p95_ms": 1892.5237318497238,
+          "calls": 360,
+          "peak_mib": 515.98681640625
+        },
+        "first": {
+          "seconds": 14.297161747002974,
+          "mean_ms": 1191.4301455835812,
+          "p95_ms": 2043.0151958498302,
+          "calls": 360,
+          "peak_mib": 515.99658203125
+        },
+        "second": {
+          "seconds": 14.182139500999256,
+          "mean_ms": 1181.8449584166046,
+          "p95_ms": 2042.6596248501937,
+          "calls": 360,
+          "peak_mib": 516.74560546875
+        },
+        "full": {
+          "seconds": 22.816610989001674,
+          "mean_ms": 1901.384249083473,
+          "p95_ms": 2620.627291300252,
+          "calls": 624,
+          "peak_mib": 517.49462890625
+        },
+        "cross": {
+          "seconds": 28.392964059000406,
+          "mean_ms": 2366.080338250034,
+          "p95_ms": 4371.368605849511,
+          "calls": 792,
+          "peak_mib": 518.6171875
+        }
+      }
+    },
+    "scan": {
+      "n": 14,
+      "blocks": {
+        "original": "e1d8ca5c48e592f88900a357661171adb8f7cf94c01509327850bb22471c2a07",
+        "impulse": "569a2c67c2fd88ec6236bbbc5759d2c626810da051d0f8b7a2324a655789aa24",
+        "upsampling": "15355222a2615726e4a96c169cb8b7bde2e0b984fbab343da29057e795f21582",
+        "background": "5b8e3cea442828b4ff9e60cf907e9393516e3564604e05591826a50a8b6bbe57",
+        "rotation": "429923df2913a9a082f08d76cecccc7e1fdc0a38fc072ceb7ee99b45bb5a0677",
+        "occlusion": "932d9e7a81a0bc52a85a544111696d97602d033513e79354f967a10d9ba92441"
+      },
+      "costs": {
+        "plain": {
+          "seconds": 14.20169067400002,
+          "mean_ms": 1014.4064767142871,
+          "p95_ms": 1967.2080251997613,
+          "calls": 420,
+          "peak_mib": 518.0439453125
+        },
+        "first": {
+          "seconds": 16.45777792499939,
+          "mean_ms": 1175.555566071385,
+          "p95_ms": 2083.8021491998006,
+          "calls": 420,
+          "peak_mib": 518.0537109375
+        },
+        "second": {
+          "seconds": 16.397807243999523,
+          "mean_ms": 1171.271945999966,
+          "p95_ms": 2081.4555316499536,
+          "calls": 420,
+          "peak_mib": 518.802734375
+        },
+        "full": {
+          "seconds": 28.0090850100014,
+          "mean_ms": 2000.6489292858141,
+          "p95_ms": 2733.4703813495253,
+          "calls": 780,
+          "peak_mib": 519.12890625
+        },
+        "cross": {
+          "seconds": 32.30844025800161,
+          "mean_ms": 2307.7457327144007,
+          "p95_ms": 4521.044391649912,
+          "calls": 924,
+          "peak_mib": 519.92529296875
+        }
+      }
+    }
+  }
+}

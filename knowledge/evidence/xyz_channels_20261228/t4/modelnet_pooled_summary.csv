@@ -1,0 +1,10 @@
+run_id,dataset,group,n,status,method,correct,accuracy_pct
+pooled_lion_development,modelnet,original,120,partial,zero,102,85.0
+pooled_lion_development,modelnet,original,120,partial,half,107,89.16666666666667
+pooled_lion_development,modelnet,original,120,partial,full,109,90.83333333333333
+pooled_lion_development,modelnet,all15,1800,partial,zero,1048,58.22222222222222
+pooled_lion_development,modelnet,all15,1800,partial,half,1072,59.55555555555555
+pooled_lion_development,modelnet,all15,1800,partial,full,1075,59.72222222222222
+pooled_lion_development,modelnet,other14,1680,partial,zero,988,58.80952380952381
+pooled_lion_development,modelnet,other14,1680,partial,half,1009,60.05952380952381
+pooled_lion_development,modelnet,other14,1680,partial,full,1010,60.11904761904761

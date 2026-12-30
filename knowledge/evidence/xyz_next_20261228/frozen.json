@@ -1,0 +1,16 @@
+{
+  "run": "20261228T105251Z_xyz_cross5",
+  "decision_sha256": "d402093093ed79f21c20dc0aff2b268f6ce2a172522fbe3f082fa662c3372a86",
+  "script_sha256": "6dfd4274e00220caf8ec271818bfa9a22735dbaff2cb5e1f4b77267ac668cdcb",
+  "clean": {
+    "modelnet": 40,
+    "scan": 15
+  },
+  "threshold": 1.3859504097245856,
+  "fallback": 0,
+  "half": 1512,
+  "rows": 3840,
+  "rule": "H > threshold",
+  "seed": 20261227,
+  "repetitions": 10000
+}

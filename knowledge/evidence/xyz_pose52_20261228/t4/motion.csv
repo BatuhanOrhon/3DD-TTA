@@ -1,0 +1,9 @@
+dataset,group,n,accepted,mean_angle_accepted,changed_top1,rejected_top1_mismatch,max_rejected_logit_delta
+modelnet,original,120,1,20.500914347343397,0,0,0.0
+modelnet,all15,1800,92,22.00342487314699,30,0,0.0
+modelnet,rotation,120,44,24.60731658189444,21,0,0.0
+modelnet,other14,1680,48,19.61652414012849,9,0,0.0
+scan,original,120,15,18.335783347186634,1,0,0.0
+scan,all15,1800,182,19.992037727387945,38,0,0.0
+scan,rotation,120,30,24.151473912713424,5,0,0.0
+scan,other14,1680,152,19.171096375021072,33,0,0.0

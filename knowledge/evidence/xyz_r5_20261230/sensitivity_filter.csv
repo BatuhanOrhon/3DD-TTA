@@ -1,0 +1,7 @@
+dataset,group,n,changed,gain,loss,pp,low,high
+modelnet,all15,600,30,21,0,3.5000000000000004,2.5,4.5
+modelnet,background,40,30,21,0,52.5,37.5,67.5
+modelnet,no_background,560,0,0,0,0.0,0.0,0.0
+scan,all15,225,14,10,0,4.444444444444445,2.666666666666667,5.777777777777779
+scan,background,15,13,10,0,66.66666666666666,40.0,86.66666666666667
+scan,no_background,210,1,0,0,0.0,0.0,0.0

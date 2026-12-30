@@ -1,0 +1,268 @@
+{
+  "rid": "20261228T064735Z_xyz_parity5",
+  "study": "xyz_l4_20261228",
+  "archive": "20261228T064735Z_xyz_parity5_complete.zip",
+  "bytes": 51549367,
+  "sha256": "17c758c394f9057cede21bd6f4cec452da39bc5a204a7bc35715428edd176c0f",
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_l4_20261228/20261228T064735Z_xyz_parity5/20261228T064735Z_xyz_parity5_complete.zip",
+  "phase": "04a74f4fb39ff2baaafad6165f181a2584eb6fe4d9b1664a8ef182ab8f9a925a",
+  "source": "cc638f476b021615f62568b6c4298826b5726bef3c17bdf375d4932a9b1cc252",
+  "local_head": "a1ca470f1096f0e0348d759fb99d0b6db49e65eb",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "mode": "parity",
+  "severity": 5,
+  "setup": "b7b6744e15dabe0700f534345b7fe60d36106a5dcfe8ea115a0682a1aa44fd08",
+  "boot": "462de78b-c3a4-4b5f-b648-d34a9cb000a1",
+  "endpoint": "gpu-l4-s-usw4c0-1meszhfcr99xp",
+  "session": "tta-xyz-setup-l4-20261228-r1",
+  "cli": "0.8.1",
+  "cutoff": 1798441655,
+  "extra": {},
+  "status": "complete",
+  "coverage": "training development",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "4761455e2a7a45ed21db7075278412b0a714d599531fa2d7d04f93c03bc0f90a",
+  "started": 1798440487.5260265,
+  "finished": 1798440578.3997638,
+  "domains": {
+    "modelnet": {
+      "hashes": {
+        "original": "b064c11d6f0a5cbe08ba3a10370630b246bfe794c6b6a19347e33133e451135b",
+        "impulse": "e4c0129e4df845e10aa7b30096d9520a8f90faf73261fb4c7c5be0eec35ead06",
+        "upsampling": "a7a7f4e410cbfdef733ae198fe362d4d99cdbd0903b607f9fccb1d0ea5bd91d8",
+        "background": "b68e99500c2a80fb87c0cd7b738f788b3e12baf2c8c3f31a060a86b623d734ae",
+        "rotation": "86df1ba49e10421c2a0cd27ccc4a8fbf2b0451767e8420bc4c50b4326a0d04a2"
+      },
+      "n": 12,
+      "methods": [
+        "surface52",
+        "CF30",
+        "cf_filtered",
+        "aligned",
+        "source_filtered",
+        "zero_60",
+        "half_60",
+        "full_60"
+      ],
+      "filter_seconds": 2.0922146910002084,
+      "changed": 4,
+      "warmup": {
+        "batch": 1,
+        "peak_mib": 515.91748046875,
+        "seconds": [
+          1.6457215180003004,
+          2.201604550999946,
+          0.0,
+          0.01447903899997982,
+          0.0,
+          0.5382682899999054,
+          0.5405001259996425,
+          0.5391434640000625
+        ],
+        "calls": [
+          9,
+          30,
+          0,
+          0,
+          0,
+          9,
+          9,
+          9
+        ],
+        "free": 22627352576,
+        "total": 23659151360,
+        "id": 50
+      },
+      "loaded_memory": [
+        23271178240,
+        23659151360
+      ],
+      "costs": {
+        "surface52": {
+          "calls": 108,
+          "physical": 12,
+          "seconds": 3.2665052299994386,
+          "peak_mib": 517.92919921875,
+          "ms": 272.2087691666199,
+          "p95_ms": 542.6872543000172
+        },
+        "CF30": {
+          "calls": 360,
+          "physical": 12,
+          "seconds": 10.713842994999595,
+          "peak_mib": 518.50244140625,
+          "ms": 892.8202495832996,
+          "p95_ms": 1776.1584719001576
+        },
+        "cf_filtered": {
+          "calls": 120,
+          "physical": 4,
+          "seconds": 2.859177235000516,
+          "peak_mib": 315.388671875,
+          "ms": 714.794308750129,
+          "p95_ms": 718.5156266500599
+        },
+        "aligned": {
+          "calls": 0,
+          "physical": 12,
+          "seconds": 0.12543188700010433,
+          "peak_mib": 310.79931640625,
+          "ms": 10.452657250008693,
+          "p95_ms": 15.920282350202795
+        },
+        "source_filtered": {
+          "calls": 0,
+          "physical": 4,
+          "seconds": 0.034779850999711925,
+          "peak_mib": 310.15234375,
+          "ms": 8.694962749927981,
+          "p95_ms": 9.129259949941115
+        },
+        "zero_60": {
+          "calls": 108,
+          "physical": 12,
+          "seconds": 3.1755874060004317,
+          "peak_mib": 518.66259765625,
+          "ms": 264.6322838333693,
+          "p95_ms": 535.2952723499357
+        },
+        "half_60": {
+          "calls": 108,
+          "physical": 12,
+          "seconds": 3.1985245120004038,
+          "peak_mib": 518.8857421875,
+          "ms": 266.54370933336696,
+          "p95_ms": 537.8837728002281
+        },
+        "full_60": {
+          "calls": 108,
+          "physical": 12,
+          "seconds": 3.1987929270003406,
+          "peak_mib": 518.66259765625,
+          "ms": 266.5660772500284,
+          "p95_ms": 538.0001472998856
+        }
+      }
+    },
+    "scan": {
+      "hashes": {
+        "original": "e2e8488df98d6378e9c3a756878a21c5a8d04319f26d6b0aee1355c0edec22b4",
+        "impulse": "946c503105d6f653d3c353e2a7f0543f9c74ca8559cd84ba4929368bf4d0bb58",
+        "upsampling": "c4e79246454742c3f4c8e5e35a9508dea89aa3150b0f9272ea4a1fa37473dd19",
+        "background": "f56250f00a351081751fd3114f0830ef0794ddb3a3a9f35ad041dd80f181142d",
+        "rotation": "0668a86d8d6bfbab417c398d1a7f5dc46f98d4cebb2f9e6b17da38487a89d6b1",
+        "occlusion": "9c890fbd85d2983e94a6a405e95f6ef38f15324b98c250596f3fe7c2a45fb3c7"
+      },
+      "n": 14,
+      "methods": [
+        "surface52",
+        "CF30",
+        "cf_filtered",
+        "aligned",
+        "source_filtered",
+        "zero_60",
+        "half_60",
+        "full_60"
+      ],
+      "filter_seconds": 2.380141172999629,
+      "changed": 6,
+      "warmup": {
+        "batch": 1,
+        "peak_mib": 519.4990234375,
+        "seconds": [
+          0.591934632000175,
+          1.776365018999968,
+          0.0,
+          0.015507205000176327,
+          0.0,
+          0.5460010530000545,
+          0.5454999409998891,
+          0.5408988049998698
+        ],
+        "calls": [
+          9,
+          30,
+          0,
+          0,
+          0,
+          9,
+          9,
+          9
+        ],
+        "free": 22623158272,
+        "total": 23659151360,
+        "id": 0
+      },
+      "loaded_memory": [
+        23271178240,
+        23659151360
+      ],
+      "costs": {
+        "surface52": {
+          "calls": 126,
+          "physical": 14,
+          "seconds": 3.68304410599967,
+          "peak_mib": 519.97314453125,
+          "ms": 263.07457899997644,
+          "p95_ms": 553.1370829999787
+        },
+        "CF30": {
+          "calls": 420,
+          "physical": 14,
+          "seconds": 12.419918120000148,
+          "peak_mib": 520.54638671875,
+          "ms": 887.1370085714391,
+          "p95_ms": 1802.2579643498375
+        },
+        "cf_filtered": {
+          "calls": 180,
+          "physical": 6,
+          "seconds": 4.572364480999113,
+          "peak_mib": 313.97607421875,
+          "ms": 762.0607468331855,
+          "p95_ms": 819.1988212497563
+        },
+        "aligned": {
+          "calls": 0,
+          "physical": 14,
+          "seconds": 0.12057429600054093,
+          "peak_mib": 382.40966796875,
+          "ms": 8.612449714324352,
+          "p95_ms": 15.474077699946065
+        },
+        "source_filtered": {
+          "calls": 0,
+          "physical": 6,
+          "seconds": 0.0409736040005555,
+          "peak_mib": 309.71533203125,
+          "ms": 6.828934000092583,
+          "p95_ms": 7.123074500213988
+        },
+        "zero_60": {
+          "calls": 126,
+          "physical": 14,
+          "seconds": 3.5946540689997164,
+          "peak_mib": 520.70654296875,
+          "ms": 256.7610049285512,
+          "p95_ms": 543.6882017998869
+        },
+        "half_60": {
+          "calls": 126,
+          "physical": 14,
+          "seconds": 3.6418425570009276,
+          "peak_mib": 520.9296875,
+          "ms": 260.13161121435195,
+          "p95_ms": 546.0514886999817
+        },
+        "full_60": {
+          "calls": 126,
+          "physical": 14,
+          "seconds": 3.646753831999831,
+          "peak_mib": 520.70654296875,
+          "ms": 260.48241657141654,
+          "p95_ms": 546.2126473497619
+        }
+      }
+    }
+  }
+}

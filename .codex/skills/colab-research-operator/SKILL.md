@@ -60,6 +60,32 @@ Drive mounting and environment changes may proceed within the task; interactive
 account consent remains user-operated. Runtime teardown still requires the
 separate completion-and-close authorization below.
 
+## Choose hardware for the full workload
+
+Before allocating or extending a phase, check available compute and remaining
+quota (`colab sessions` and `colab usage` on Colab). Respect any user-assigned
+runtime. Estimate each viable option using expected experiment counts, setup,
+warm-up, transfers, execution and billed idle time. Record the rate, expected
+hours, total cost, remaining balance and uncertainty. Use current rates or
+label historical estimates. Account for concurrent jobs and reserve enough
+quota to finish the phase and save evidence.
+
+Use CPU for lightweight checks when sufficient. Prefer an existing authorized
+runtime or an economical GPU for small jobs. For long sweeps or multiple
+experiments sharing one setup, a faster GPU such as A100 can be worth a
+modest extra cost when expected time savings and remaining quota justify it.
+Compare useful samples per unit of time and cost at matched settings. Use
+prior timings or a representative warm-up on the assigned hardware. Avoid
+allocating an expensive device just to benchmark it.
+
+Check compute utilization, peak and free memory, throughput and input stalls
+after warm-up. Optimize useful work within the protocol, retaining memory
+headroom and fixed batch sizes where required. Reuse compatible weights and
+staged inputs across experiments, prepare CPU work before allocation when
+possible and refresh cost and time estimates if utilization is poor. Record
+the decision and actual usage. This does not authorize changing a user-selected
+GPU, starting extra sessions or closing a runtime.
+
 ## Choose the batch size on the assigned GPU
 
 After loading the model, check free and total GPU memory in the active Colab

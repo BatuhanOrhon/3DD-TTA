@@ -1,3 +1,7 @@
+## 29 Aralık 2026 · XYZ için geliştirme sınırı
+
+[Run/Decision] [SOR2, dönüş, örnekleme ve SCD](xyz_next_20261228.md) aynı iki DGCNN eğitim panelinde araştırıldı. Tekil ilerleme şartları sağlanmadığı için yeni tez yöntemi dondurulmadı. Dokuz sorgulu t60/t52 burada geliştirme kontrolü. Sonuçlar tek şiddette, yeniden kullanılan nesnelerde ve ortak bozulma üreticisinde. Üç alan, başka sınıflandırıcılar ve resmî test için üstünlük çıkarımı yapılamaz. Ayrılmış 120 + 120 nesne kapalı.
+
 ## 26 Aralık 2026 · Flow Matching araştırmasının kapsamı
 
 [User report/Decision] [Sıfır XYZ PM](current_baseline.md) tez referansı olarak kalıyor. [Flow Matching çalışmasında](experiment_protocol.md#26-aralık-2026--flow-matching-kararları) kaynak verisiyle çevrimdışı ince ayar planlıyoruz. Testte hız ağı, sınıflandırıcı ve normalizasyon istatistikleri sabit kalacak. Uyarlama tek nesnenin koordinatları üzerinde yapılacak. Ek eğitim maliyetini ve sentetik bozuk–temiz çiftlerden alınan gözetimi ayrıca raporlayacağız.

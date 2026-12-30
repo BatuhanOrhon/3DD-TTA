@@ -1,0 +1,16 @@
+run_id,dataset,group,n,status,method,correct,accuracy_pct
+20261228T004033Z_xyz_channels,scan,original,105,partial,zero,82,78.0952380952381
+20261228T004033Z_xyz_channels,scan,original,105,partial,half,83,79.04761904761905
+20261228T004033Z_xyz_channels,scan,original,105,partial,full,84,80.0
+20261228T004033Z_xyz_channels,scan,original,105,partial,zero_no4,82,78.0952380952381
+20261228T004033Z_xyz_channels,scan,original,105,partial,full_no4,85,80.95238095238095
+20261228T004033Z_xyz_channels,scan,all15,1575,partial,zero,1029,65.33333333333333
+20261228T004033Z_xyz_channels,scan,all15,1575,partial,half,1011,64.19047619047619
+20261228T004033Z_xyz_channels,scan,all15,1575,partial,full,971,61.65079365079366
+20261228T004033Z_xyz_channels,scan,all15,1575,partial,zero_no4,1019,64.6984126984127
+20261228T004033Z_xyz_channels,scan,all15,1575,partial,full_no4,962,61.079365079365076
+20261228T004033Z_xyz_channels,scan,other14,1470,partial,zero,945,64.28571428571429
+20261228T004033Z_xyz_channels,scan,other14,1470,partial,half,936,63.6734693877551
+20261228T004033Z_xyz_channels,scan,other14,1470,partial,full,900,61.224489795918366
+20261228T004033Z_xyz_channels,scan,other14,1470,partial,zero_no4,937,63.74149659863946
+20261228T004033Z_xyz_channels,scan,other14,1470,partial,full_no4,895,60.8843537414966

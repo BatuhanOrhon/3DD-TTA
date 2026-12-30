@@ -1,0 +1,36 @@
+{
+  "run_id": "20261227T094702Z_pairs_cpu",
+  "base": "bdc1aaf48b16414855dc376f8607b85c963205ee",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "reference": "ab0d17bd02913c165973b51db9a96570fdfe2a96971e7de154e404b83f93aba3",
+  "source": "a3e9240aec35f20eb074b8a72c32a64921175f5db525ab96f1c13c7a020073a0",
+  "device": "cpu",
+  "archive": "20261227T094702Z_pairs_cpu_complete.zip",
+  "sha256": "7e9a879102421c0d0641d2fec63b27b5d8917d189e300c773eb494ca4563d5d0",
+  "bytes": 368916,
+  "completed": "2026-12-27T10:19:00.813648+00:00",
+  "datasets": {
+    "modelnet": {
+      "ids": [
+        1808,
+        8257,
+        9697
+      ],
+      "blocks": 16,
+      "calls": 3024,
+      "decisions": 336,
+      "seconds": 996.2265681261197
+    },
+    "scan": {
+      "ids": [
+        89,
+        1227,
+        1385
+      ],
+      "blocks": 16,
+      "calls": 3024,
+      "decisions": 336,
+      "seconds": 916.2312314156443
+    }
+  }
+}

@@ -1,0 +1,10 @@
+run_id,dataset,group,n,status,method,correct,accuracy_pct
+pooled_lion_development,scan,original,120,partial,zero,93,77.5
+pooled_lion_development,scan,original,120,partial,half,94,78.33333333333333
+pooled_lion_development,scan,original,120,partial,full,95,79.16666666666666
+pooled_lion_development,scan,all15,1800,partial,zero,1188,66.0
+pooled_lion_development,scan,all15,1800,partial,half,1159,64.38888888888889
+pooled_lion_development,scan,all15,1800,partial,full,1105,61.38888888888889
+pooled_lion_development,scan,other14,1680,partial,zero,1092,65.0
+pooled_lion_development,scan,other14,1680,partial,half,1073,63.86904761904761
+pooled_lion_development,scan,other14,1680,partial,full,1026,61.07142857142858

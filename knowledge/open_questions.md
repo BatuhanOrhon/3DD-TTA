@@ -1,3 +1,86 @@
+## 30 Aralık 2026 · [Hibrit ×2 filtresi ve dönüş eksenleri](xyz_r5_sensitivity_20261230.md)
+
+- [x] Koşullu k=8 filtresinin CPU farkı +3,50 / +4,44 puan. Background dışında iki alanda sıfır.
+- [x] Aynı geometrinin farklı koordinat gösteriminde yüzey kararı değişiyor. 30° son tavanı tek adayı kırptı, o aday her iki durumda reddedildi.
+- [ ] Farklı açı ve eksen dağılımında yüzey eşiklerine dayanmayan kontrol aynı sınıf kazancını ve temiz veriyi korur mu? Aynı pilotta yeni eşik seçilmedi.
+
+## 30 Aralık 2026 · [Canlı L4 sonuçları](xyz_r5_l4_20261230.md)
+
+- [x] 880 girdide ilk yön seçimi ve sabit yollar eş. Onaylı ×2 kalan açıyı azalttı, ModelNet temiz doğruluk ve Scan temiz hareket koşulları sağlanmadı. Her iki adımda normal kontrolü hiçbir adımı kabul etmedi. Tam matris paylaşımı beş sınıf kararını değiştirdi.
+- [x] Girdiyle T ve a seçimi, aynı başlangıçtan N seçimi ve sabit 7 çağrı ölçüldü. Mevcut kararlar sabit kontrolleri geçmedi. Kısa sabit için temiz ModelNet ve doğruluk alt sınırı yetersiz.
+- [x] 30 güncellemede ε yenileme ile t çeşitliliği ayrıldı. Taze ε avantajı üç kuralda da aynı işarette. Aynı çekimli CF30 tekrarında 55/880 sınıf değişti. İki ölçüm ayrı saklandı.
+- [ ] [Tam veri senaryoları](xyz_r5_l4_20261230.md#30-aralık--tam-veri-için-koşullu-tahmin) için temel belirsizlik, pilotun dışında hibritin onaylı PCA üzerine kaç doğru ekleyeceği. Dört PCA ölçümü aynı nesnelere ait. Yeni bağımsız kanıt yok.
+- [ ] İki bağımsız alt örnekte tutarlı yön ve açı onayı, temiz hareketi artırmadan Rotation kazancını koruyabilir mi? Ayrı bir plan, temiz kalibrasyon ve dondurulmuş kontroller gerekir. 274 numaralı Scan eğitim nesnesinde CPU ve CUDA arasındaki ilk fark hâlâ açık. Ayrılmış nesne ve resmî test kapsam dışı.
+
+## 30 Aralık 2026 · [R5 ve başlangıç düzeyi](xyz_r5_20261230.md)
+
+- [x] Kayıtlı R5 farkı, CPU eşleme maliyeti, yüzey kararı, PCA çıkarma ve son açıyı artırma denetlendi. Diğer 14 türde PCA'ya göre ModelNet bir doğru geride. Scan'de genel R5 eşitliği var. Pilot genişletilmedi.
+- [x] 16 komşulu yerel düzlem ile T, N, T+N ve a seçimi denendi. Dört karar da iki alanda sabit kontrolü aşamadı.
+- [x] [İlk öneriler](xyz_r5_20261230.md#sıradaki-deneyler) [aynı gün L4’te sınandı](xyz_r5_l4_20261230.md). Önceki soruların güncel durumu yukarıda. Tek tam uzaklık matrisinden iki ayrı kayıp sayısal eşliği korur mu? İlk yön onayını zincir içinde yenilemek gereksiz hareketi azaltır mı? Yoğunluk etkisinden arındırılmış başlangıç ve çevrimiçi adım seçimi eş maliyetli sabitleri geçer mi? Canlı L4 gecikmesi ölçüldü. CPU ile L4 arasındaki bir sınıf farkının kaynağı ve bağımsız genelleme açık.
+
+## 29 Aralık 2026 · [Deneylerin kapanışı](xyz_next_20261228.md)
+
+- [x] CPU, iki sıralı filtre, dönüş, gürültü ve SCD çalışmaları tamamlandı. Ortak geçiş yok. Aşama 5'te yeni aday dondurulmadı. L4 r2 kapandı.
+- [ ] Kademeli dönüşün Rotation'da sağladığı ek doğrular ModelNet'in diğer 14 türündeki kayıp olmadan korunabilir mi? Yeni bir geometri kuralı ancak önceden kaydedilecek ayrı bir geliştirme deneyiyle sınanabilir. Ayrılmış nesneler kapalı.
+
+## 28 Aralık 2026 · [XYZ yerel denetimi](xyz_next_20261228.md)
+
+- [x] 12 arşiv, 291 blok, 12 + 14 sabit kimlik doğrulandı. 26/26 CF30 skor farkı sınırı aştı. [L4 r2 tanısında](xyz_next_20261228.md) ilk ayrışma Chamfer gradyanında. İki sıra [ayrı raporlandı](evidence/xyz_next_20261228/20261229T025448Z_xyz_reverse5_filters.csv).
+- [x] SOR2 maskeleri, indisler ve 48 satır eşleşti. Türden bağımsız tekrar kontrolünde Scan'in 54 bulutu farklı. [Altı kolda](xyz_next_20261228.md) SOR2 ham XYZ'ye göre Background dışında ve temiz veride iki alanda da kaybetti. Çalışma referansı koşullu k=8.
+- [x] H ile sıfır/yarım seçimi Scan'in kalanlarında sıfırı geçmedi. Birleşime alınmıyor.
+- [x] V üç seviyeyi sıraladı, kesik yüzey ve dönüş de etki etti. [T ve N](xyz_next_20261228.md) doğruluk ve süre koşullarını geçmedi.
+
+## 28 Aralık 2026 · [Yeni ajana devir](plans/xyz_next_handoff_20261228.md) · [Deney sırası](plans/xyz_next_experiments_20261228.md)
+
+- [x] [SOR2'nin kayıtlı kaynağını](xyz_sor_rotation_noise_sources_20261228.md) denetle. PCL ve DUP-Net ilk uygulama kaydında. Belirli bir TTA çalışmasından doğrudan alıntı doğrulanmadı.
+- [x] [CF30 dönüşü ve R0–R5](xyz_next_20261228.md). R aktarılabiliyor, 39 çağrı. Kademeli R5'te 30° medyanı azaldı. Onaylı PCA'ya göre 15 türde −0,33 / +1,78 puan. İki alanda koşulu geçen dokuz çağrılı kol yok.
+- [x] [Girdiye bağlı genlik](xyz_next_20261228.md). H kalan panelde, sürekli V genliği pilotta elendi. V ve tek nesne permütasyonu 417 / 175 doğru ile eşit. Bileşim yok.
+
+- [x] [SOR2 ve eş filtreli farklar](xyz_next_20261228.md). İki sırada da 15 tür ortalamasında XYZ, SOR2'li CF30'un üzerinde. Pilot dışında 14 türde ve temiz girdide kendi filtresiz kontrolünün gerisinde. SOR2 genişletilmedi.
+- [x] [SCD müdahaleleri](xyz_next_20261228.md). Kalıcı gözlem −2,83 / −13,78 puan. Ağ türevi +0,33 / 0 ve yaklaşık 2,5 kat süre. Referansla sınırlı SOR2 ham kontrole eşit sayıda doğru.
+- [x] [İki alanda hangi başlangıç artı verdi?](xyz_session_20261227.md#ortak-artış-hangi-karşılaştırmada-var) XYZ t60 sabitken tam Gauss'a karşı sıfır genlik iki alanda artı. T4 filtresiz CF30 farkı birleşik 120 + 120'de iki alanda birden artı olmadı.
+- [x] [Aynı sabit filtre ile t60 sıfır + t52](xyz_l4_20261228.md) L4 şiddet 5 geliştirme ortalamasında CF30’u +0,56 ve +2,28 puan geçiyor. İlk 40/15 dışında −0,92 ve +2,48. Doğrulama kararı yok.
+- [x] [Şiddet 1 ve 3'te sabit genlikler](xyz_l4_20261228.md). XYZ sıfır eksi tam iki DGCNN alanında ortalama olarak artı, ModelNet belirsiz. LION yarım eksi tam iki alanda artı, temiz −1,67'şer. SHREC eğitiminde sıfır eksi tam −0,42 ve −1,04.
+- [x] İki L4 ölçümünde eş filtreli t52 sıfır skorları birebir. CF30'un 236 sınıf kararı değişti. Yarım + t52 de kalan gruplarda kayıtlı ilerleme kuralını karşılamadı.
+- [x] [CF30'daki ilk sapma](reproduction_gap.md) 78 izli çiftte Chamfer geri yayılımında. Çoklu eşleşmelerin float32 toplama sırası her iki değeri de açıklayabiliyor. Çekimler aynı.
+- [ ] T52'nin dönüş katkısını koruyarak ModelNet'teki kısmi örnekleme kaybını iki alanın basit sabitlerine ve eş filtreli CF30'a karşı azaltmak mümkün mü? Önce geliştirme nesneleri ve temiz kontrol. [Ayrılmış 120'şer nesne](xyz_session_20261227.md#tamamlayıcı-karşılaştırmadan-önce-karar-kuralı) kapalı.
+
+## 28 Aralık 2026 · [L4 kurulumu](xyz_setup_20261228.md)
+
+- [x] [Aynı L4’te on kurulum hücresinin doğrulaması](xyz_setup_20261228.md) tamamlandı. Sekizinci hücre bağlantı kesintisinden sonra uzaktaki işaretlerden doğrulandı.
+
+## 28 Aralık 2026 · [Oturum kararı](xyz_session_20261227.md#oturum-kararı)
+
+- [x] Aynı T4'te geometri, yön, guidance, ayırt edici, poz, LION, tamamlayıcı ölçümler ve aynı tohum denetimi tamamlandı. CF30 hedefi ve doğrulama geçişi karşılanmadı.
+- [ ] Scan'de gürültüyü azaltmanın faydası hangi şiddetlerde ve hangi ortak koşullarda temiz kaybı olmadan korunur? İlk adayın ModelNet'i geriletmemesi de gerekiyor. Aday kilitlenmeden ayrılmış satırlarda yeni yöntem arama.
+
+## 28 Aralık 2026 · [LION](xyz_lion_20261227.md)
+
+- [x] N, stil, PM, VAE ve dördüncü kanalı eşle. Çift ve yön iki alanda ortak kontrolleri geçmedi.
+- [x] [Tamamlayıcı 105 Scan nesnesinde](xyz_channels_20261228.md) dördüncü kanal tam ve sıfır ek gürültüdeyken ilk üç kanalda sıfır eksi tam +3,68 / +3,62 puan. Temiz kayıp ve ModelNet'e aktarım açık sorun.
+
+## 27 Aralık 2026 · [Poz](xyz_pose_20261227.md)
+
+- [x] t50 hedefi sabitken 6B güncelleme ve yüzey onayını PCA ve kapalıyla karşılaştır. İki alanda da üstünlük ya da ±1 puanlık eşdeğerlik gösterilmedi. Bilinen 165 dönüş ayrıca ölçüldü.
+
+## 27 Aralık 2026 · [Sabit zaman ve ayırt edici](xyz_time_20261227.md)
+
+- [x] Üretilmiş kaynak, temiz hedef kontrolü, görülmemiş dört tür, zaman histogramı ve sabit kontrolleri ayır. Ana seçim kapıyı geçmedi.
+- [x] [Sıfır t60](xyz_short_20261227.md) tekrarında sıfır t80 iki alanda da geçildi. ModelNet'te yarım t80 önde kaldı. Beş çift uyuşmazlığı aynı B1 başlıkta iki oranla üretildi.
+
+## 27 Aralık 2026 · [Yön ve guidance](xyz_direction_20261227.md)
+
+- [x] Ön kayıtlı ilk tahmine yaklaşma ile ilk guidance'ı 9 ve 10 çağrıda ayır. İki bütçede de iyi sabitler önde.
+- [x] [Ters işaret](xyz_reverse_20261227.md) ilk 55 nesne dışındaki 80 + 105 satırda Scan için artı, ModelNet için eksi. Ortak kontrol ölçütü geçilmedi.
+- [x] [Aynı T4'teki ek araştırma](xyz_extension_20261227.md) sonuçlandı. Zaman, poz, LION ve ek kontroller tamamlandı. Aday seçilemediği için kilitli doğrulama başlamadı.
+
+## 27 Aralık 2026 · [Çiftlere göre başlangıç pilotu](xyz_pairs_20261227.md)
+
+- [x] Önceki eğitim panelleri, ayrılmış nesneler ve kalibrasyonu kimlik bazında ayır. Eşit katsayı, sıfır norm, tekillik, permütasyon, maske, kapsam ve kırpılmayı doğrula.
+- [x] [CPU ön pilotu](xyz_pairs_20261227.md#yerel-ön-pilotun-sonucu). İki alanda üçer nesne, temiz ve 15 bozulma. Dokuz çağrı bütçesi doğrulandı. Eş normlu kontrole karşı 0 ve −2 net doğru.
+- [x] Kullanıcının bu iş için açtığı [T4 oturumunda](xyz_pairs_20261227.md#kullanıcının-bu-çalışmaya-atadığı-t4-high-ram) 120 + 120 geliştirme nesnesinde yedi kolu eşle. Ön kayıtlı eşik geçilmedi, çift yaklaşımı yükseltilmedi.
+- [x] Önsel yönü, sabit referanslı ilk guidance ve çağrı kontrollerine ilk aşama kararı kaydedildikten sonra geçildi.
+
 ## 30 Aralık 2026 · [LION N8 ve ShapeNet-C kısmi testi](lion_n8_20261230.md)
 
 - [x] İlk dört tür için iki T4 ve 328 makbuz doğrulandı. Upsampling kararları ayrıca yedeklendi.
@@ -42,7 +125,7 @@
 ## 27 Aralık 2026 · [Onaylanan sıra ve ayırt edici model](plans/xyz_noise_initialization_20261227.md)
 
 - [x] Makale ve yayımlanan kodun zaman seçimi, eğitim ve eşik farklarını kaydet. Yeni oturuma aktarılacak sıra belirlendi.
-- [ ] Veri ayrımını ve öğrenme maliyetini kayıt altına alıp ayırt edici zaman seçimini sabit ve karıştırılmış zamanlarla karşılaştır. Yeni başlangıcın etkisini aynı zaman kararlarında yeniden ölç.
+- [x] Veri ayrımını ve öğrenme maliyetini kayıt altına alıp ayırt edici zaman seçimini sabit ve karıştırılmış zamanlarla karşılaştır. Yeni başlangıcın etkisini aynı zaman kararlarında yeniden ölç.
 - [ ] Görülmemiş bozulma ve ikinci diffusion ailesinde fayda korunuyor mu? Hücre başına aynı ön işleme sahip en güçlü sabit kontrolü ve CF30 farkını ayrı raporla.
 
 ## 27 Aralık 2026 · [Başlangıç ve guidance araştırma kararı](xyz_initialization_literature_20261227.md)

@@ -1,0 +1,29 @@
+{
+  "rid": "20261230T110424Z_xyz_factors5",
+  "modelnet": {
+    "fixed": 37,
+    "rms": 0.10650907456874847,
+    "repeat_flips": 37,
+    "all15": {},
+    "rotation": {},
+    "other14": {},
+    "clean": {},
+    "including_clean": {}
+  },
+  "scan": {
+    "fixed": 37,
+    "rms": 0.10650907456874847,
+    "repeat_flips": 18,
+    "all15": {},
+    "rotation": {},
+    "other14": {},
+    "clean": {},
+    "including_clean": {}
+  },
+  "duration": 4902.3614501953125,
+  "gpu_samples": 980,
+  "avg_utilization": 79.78775510204082,
+  "median_utilization": 88.0,
+  "peak_mib": 1020.0,
+  "min_free_mib": 21544.0
+}

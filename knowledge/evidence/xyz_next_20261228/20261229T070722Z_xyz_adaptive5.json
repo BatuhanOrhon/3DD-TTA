@@ -1,0 +1,216 @@
+{
+  "rid": "20261229T070722Z_xyz_adaptive5",
+  "study": "xyz_next_20261228",
+  "archive": "20261229T070722Z_xyz_adaptive5_complete.zip",
+  "bytes": 44132759,
+  "sha256": "2c830a9b25263235df400f315dff23750d83f93168ed88320ba99caa574740e4",
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_next_20261228/20261229T070722Z_xyz_adaptive5/20261229T070722Z_xyz_adaptive5_complete.zip",
+  "phase": "4f4ca011f772656495274dc601fdb901f7330d02aa3396b52cd1ecb9200ce5e3",
+  "source": "2b4087e4c7c9d7c6a16693fcc4fbc08f87effce4ead1a470c066e0b57ca2996b",
+  "local_head": "2a9a84d29aaaad554dff9f642305bf1c21fd2a51",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "mode": "adaptive",
+  "severity": 5,
+  "setup": "e46571c8da74af777643b1ee5be1801f767890acf2c8432009f689debac7968a",
+  "boot": "fca8d3a6-b169-491c-afd1-ef914b0cd93c",
+  "endpoint": "gpu-l4-s-ass1a1-27qcx1vn7839y",
+  "session": "tta-xyz-setup-l4-20261228-r2",
+  "cli": "0.8.1",
+  "cutoff": 1798534642,
+  "module": "adaptive",
+  "panel": "pilot",
+  "status": "complete",
+  "coverage": "training development",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "c05831fe97f93c7bea26600556317fb89313e1052379727b2caa66f20c1128fb",
+  "started": 1798528090.109784,
+  "finished": 1798531595.984203,
+  "domains": {
+    "modelnet": {
+      "n": 640,
+      "blocks": {
+        "original": "d13c041a524325d7fb791ab5f04820db6886e979e56f4a80f9bbdef11c3cbe21",
+        "uniform": "d0ca072a8786ac574b42aed4236d46e58d44821d38bed6e3cd39b815880e0bbf",
+        "gaussian": "5dae5545b09dffcb382802faa852f18114f97c2e615b57a5371858d79a7c35c3",
+        "impulse": "3e1feb7491bd224af65c72e5e7d4cbe569551e872d72192cc34bf9bb4120febf",
+        "upsampling": "15334e72d803f74e2c9e568c596a0992d12fd04f5c318e84efdfeb5d862fa2c3",
+        "background": "88103244a7af622687a5061cd70eb2e20296ac052f51eaf7db2513279ed13c20",
+        "rotation": "9da16a86a98cf339cbeca7c121ab4532607c7168242f178ab080f006728e7b06",
+        "shear": "79096a2fbd724a19ae3f5ad11e1006c8bf811df03e4caaf16fce5ff95462fcbd",
+        "cutout": "31906de6221724b79561cceca3b58248e7697aface0e96269cd446fc3135e7f4",
+        "density": "558ea22651ab7c61ef975f94d55f69010df6be7859fb520d4591520fafd27904",
+        "density_inc": "d695cc054134070a9a73418f72302a727d826e0a88f8d76edf5fe8bf2023b4b3",
+        "distortion": "f1503bba927f297b6455f92e06b28483702e0f5bb71f551252295cf799a33827",
+        "distortion_rbf": "a4e8189176f89a85fe3240f89d7fddcdec199bdb377e9de4b148bfeaec6ccfa6",
+        "distortion_rbf_inv": "7eec27b4fe168d32d5484f5a05a10c78f7377a9481286ac19cedb0bc346b3c7a",
+        "occlusion": "945296fa2f5a543a0190925e6a781285072cd10a0b2f622b6d0c2084dc79e2ae",
+        "lidar": "7de21e50d89e2be255df55f95e9e5b454847d05a6e10832bd545d94538062ad0"
+      },
+      "costs": {
+        "t60": {
+          "seconds": 165.74811386903457,
+          "mean_ms": 258.9814279203665,
+          "p95_ms": 595.7732813098119,
+          "calls": 5760,
+          "peak_mib": 522.919921875
+        },
+        "half": {
+          "seconds": 166.23011288408452,
+          "mean_ms": 259.73455138138206,
+          "p95_ms": 606.4620094992277,
+          "calls": 5760,
+          "peak_mib": 523.189453125
+        },
+        "full": {
+          "seconds": 166.25553709409724,
+          "mean_ms": 259.77427670952693,
+          "p95_ms": 601.5956446448399,
+          "calls": 5760,
+          "peak_mib": 523.1494140625
+        },
+        "t40": {
+          "seconds": 166.19738382707146,
+          "mean_ms": 259.68341222979916,
+          "p95_ms": 605.9415729454486,
+          "calls": 5760,
+          "peak_mib": 523.21337890625
+        },
+        "n4": {
+          "seconds": 99.87354653609509,
+          "mean_ms": 156.05241646264858,
+          "p95_ms": 341.4706886469503,
+          "calls": 3200,
+          "peak_mib": 523.31689453125
+        },
+        "merged": {
+          "seconds": 100.49153215898696,
+          "mean_ms": 157.01801899841712,
+          "p95_ms": 337.9506047000177,
+          "calls": 3200,
+          "peak_mib": 523.23046875
+        },
+        "t40n7": {
+          "seconds": 149.72743142604304,
+          "mean_ms": 233.94911160319225,
+          "p95_ms": 539.0782084978127,
+          "calls": 5120,
+          "peak_mib": 523.29296875
+        },
+        "t60n7": {
+          "seconds": 149.6870760010861,
+          "mean_ms": 233.88605625169703,
+          "p95_ms": 540.9382767531497,
+          "calls": 5120,
+          "peak_mib": 523.4921875
+        },
+        "t40n9": {
+          "seconds": 182.99587164414697,
+          "mean_ms": 285.93104944397965,
+          "p95_ms": 671.1324646978028,
+          "calls": 6400,
+          "peak_mib": 523.40576171875
+        },
+        "t60n9": {
+          "seconds": 182.77891837906645,
+          "mean_ms": 285.59205996729133,
+          "p95_ms": 669.4638838038372,
+          "calls": 6400,
+          "peak_mib": 523.587890625
+        }
+      }
+    },
+    "scan": {
+      "n": 240,
+      "blocks": {
+        "original": "bedcd3239ca5721cc43aea4bfa47149dfcbaec5e6c5b36372990c44aa2be6d02",
+        "uniform": "14900b5468a29980bcb1c8c0c3bf755f1f4a327dff31102f4670224c81a81206",
+        "gaussian": "f97dc6cb58e72f6d20578e9cd0b3f77cd6a2bc7a783eb43c00f450473f55b4bc",
+        "impulse": "a476afad6eedc0d55c91bc6e1739fe5c8556b76daaa283cea5051e255ad4cfa5",
+        "upsampling": "5361ec92b0a3683a59299453c918168bbc177b5f4857ceb34ba69ac61c34b2f2",
+        "background": "4f8013d274bf8975d930435db6c40d22366488afdedb8ea22bd98b0de1aaab29",
+        "rotation": "d098925b854baf1752054c78684b6e51efb18f4db51ffab9558f6b034e0019b1",
+        "shear": "54df1248f8cc415888cc9e80d5d76e4ffda1f4b90821935193b2e7e2bc2a327f",
+        "cutout": "ea42b56be7d96ee2d17cff54896f8462e3232a7a0c7de1619009a434bd134a51",
+        "density": "ba44d92fb17da15f7200d49aba97c82aaacf91bb31d1739400f6c8d2c8b00b1e",
+        "density_inc": "24cc7f0b2bb2f07842ec491c827cf97df2737cbc59a080a98295a2b898b18c84",
+        "distortion": "2f1f4cb90df819201ec8b48e4933e08b9383d56b7081f21f0318d3285e09faa6",
+        "distortion_rbf": "b870925e71015b44f6aeed3b0c0cfbca5788ba77c13e3b0ff27d56feabf1f65d",
+        "distortion_rbf_inv": "275c5c0061dc06bf8bac71e52b826c4f3643bc08c699d4edd3ae5682a9f082e7",
+        "occlusion": "1e29bc87041bd5dbc59f74cb5cae7bb32b81c901b21f402fbf89a82e59f1b4f4",
+        "lidar": "d1f48233c62b2cf6c5e06b4b0120d26b11afe1fb0178c3c36f5a6e1836c88326"
+      },
+      "costs": {
+        "t60": {
+          "seconds": 61.87097567708406,
+          "mean_ms": 257.7957319878503,
+          "p95_ms": 594.0182864451344,
+          "calls": 2160,
+          "peak_mib": 523.7255859375
+        },
+        "half": {
+          "seconds": 61.852414538116136,
+          "mean_ms": 257.71839390881723,
+          "p95_ms": 606.8792860536632,
+          "calls": 2160,
+          "peak_mib": 524.01904296875
+        },
+        "full": {
+          "seconds": 61.81283148206421,
+          "mean_ms": 257.5534645086009,
+          "p95_ms": 600.7528258516686,
+          "calls": 2160,
+          "peak_mib": 522.9990234375
+        },
+        "t40": {
+          "seconds": 61.82840204797685,
+          "mean_ms": 257.61834186657023,
+          "p95_ms": 607.5731332464784,
+          "calls": 2160,
+          "peak_mib": 523.11083984375
+        },
+        "n4": {
+          "seconds": 37.01984968408942,
+          "mean_ms": 154.24937368370593,
+          "p95_ms": 343.2098427510937,
+          "calls": 1200,
+          "peak_mib": 523.11865234375
+        },
+        "merged": {
+          "seconds": 37.32457761499245,
+          "mean_ms": 155.51907339580188,
+          "p95_ms": 342.4923642454814,
+          "calls": 1200,
+          "peak_mib": 523.0322265625
+        },
+        "t40n7": {
+          "seconds": 55.71887207108375,
+          "mean_ms": 232.16196696284896,
+          "p95_ms": 539.4993719506601,
+          "calls": 1920,
+          "peak_mib": 523.11865234375
+        },
+        "t60n7": {
+          "seconds": 55.6921744599822,
+          "mean_ms": 232.05072691659248,
+          "p95_ms": 539.6724040507252,
+          "calls": 1920,
+          "peak_mib": 523.2939453125
+        },
+        "t40n9": {
+          "seconds": 68.06035812293703,
+          "mean_ms": 283.5848255122376,
+          "p95_ms": 671.5381879897905,
+          "calls": 2400,
+          "peak_mib": 523.31787109375
+        },
+        "t60n9": {
+          "seconds": 68.07053319497936,
+          "mean_ms": 283.62722164574734,
+          "p95_ms": 672.9245012025785,
+          "calls": 2400,
+          "peak_mib": 523.4853515625
+        }
+      }
+    }
+  }
+}

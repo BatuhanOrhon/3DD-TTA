@@ -1,0 +1,7 @@
+dataset,panel,n,zero,half,recovered,lost,oracle
+modelnet,pilot,600,435,424,13,24,448
+scan,pilot,225,180,171,8,17,188
+modelnet,remainder,1200,871,874,31,28,902
+scan,remainder,1575,1217,1200,36,53,1253
+modelnet,development,1800,1306,1298,44,52,1350
+scan,development,1800,1397,1371,44,70,1441

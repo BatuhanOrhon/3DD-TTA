@@ -5,6 +5,14 @@
 For thesis work, read `.agents/skills/iterative-thesis-researcher/SKILL.md` and
 start from `knowledge/README.md`; reconcile dated notes with the actual checkout.
 
+For Colab and other metered platforms, choose compute for the whole planned
+workload. Check remaining quota, hourly rate, expected runtime including setup,
+memory headroom and measured throughput. Prefer CPU or a smaller GPU for small
+jobs. A faster GPU such as A100 can justify a modest premium for long or
+repeated experiments that reuse one setup and fit the remaining budget.
+Respect assigned hardware and experimental controls. Record the trade-off
+and recheck utilization, cost and quota after warm-up.
+
 For Colab work, read `.codex/skills/colab-research-operator/SKILL.md`.
 Use Colab CLI. Do not ask for separate GPU-run approval within the user's
 requested research scope, regardless of duration. Prepare and record the whole

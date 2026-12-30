@@ -1,3 +1,77 @@
+## 30 Aralık 2026 · Filtrenin payı ve yüzey onayının eksen varsayımı
+
+[Run/Inference] [Hibrit ×2 duyarlılık deneyi](xyz_r5_sensitivity_20261230.md). Eşli CPU ölçümünde +21/600 ve +10/225 net doğru tamamen Background kaynaklı. Dönüş onayındaki yüzey puanı koordinat eksenlerine bağlı. Aynı fiziksel öneri sekiz rastgele çerçevede sınanınca ilk kararların %33,82'si ve son büyütme kararlarının %39,22'si değişti. Pilot açılarının büyüklüğünü koruyup eksenleri değiştirince son büyütme 12 kabulün ikisinde açı hatasını artırdı. Çarpan doğrulanmış bir optimum sayılmıyor.
+
+## 30 Aralık 2026 · Dönüş güveni, başlangıç ve CloudFixer rastgeleliği
+
+[Run/Inference] [Tek L4, üç çalışma](xyz_r5_l4_20261230.md). Aynı eğitim pilotunda yüzey onaylı son açıyı iki katına kadar büyütmek Rotation ortalama artığını 17,57° / 20,48°'den 16,19° / 17,88°'ye düşürdü. Doğru sayısına ek katkısı 0 / 1, temiz Scan hareketi arttı. PCA yedek yolu iki alanda da katkı sağladı. SCD'nin tam matrisini paylaşmak R5'i yaklaşık %8 hızlandırdı, beş kararı değiştirdi. T60 ve a=0 başlangıcından SCD ağırlıklarını birleştirerek yedi çağrı kullanmak süreyi %21,51 / %22,02 düşürdü. Hareket ve SCD eşleşme kararlılığıyla bu bütçeyi seçmek iki alanda da sabit kısa yola göre daha yavaş ve birer doğru geride.
+
+[Run/Inference] [CF30 faktörleri](xyz_r5_l4_20261230.md#cloudfixer-zaman-ve-gürültü-deneyi). Bağımsız zamanlı, sabit t37 ve tabakalı 30 güncellemede her adımda yeni ε en yüksek ortak etkiyi verdi. Aynı ε ile fark ortalama +4,00 [1,28, 7,06] / +7,26 [4,89, 9,63] puan. Taze ε ile bağımsız ve sabit t arasında belirgin fark yok. CF30'un optimize edilen aynı örneği farklı gürültülerle sorgulaması, XYZ'nin tek ters zincirinin başlangıcına ne kadar gürültü ekleneceği sorusunu çözmüyor. Yeni yöntem iddiası için ayrı geliştirme verisi ve tohumlar gerekir.
+
+## 30 Aralık 2026 · İlk yön kararı ve son açı
+
+[Code/Run/Inference] [R5 ile onaylı PCA](xyz_r5_20261230.md). R5, CF30'un rijit dönüş için kullandığı 6B temsili ve tam Chamfer hedefini sekiz ters geçişte güncelliyor. Her geçişte SCD'nin yanında ikinci bir eşleme var. L4'te PCA'ya göre +50,64 / +50,13 ms. R₁⁸ yalnız ilk yönün değerlendirilmesinde kullanıldığında 15 türde 439/600 ve 184/225 doğru. Aynı kararda PCA çıkarılınca 436 ve 183. Yüzey onaylı son açı büyütme, açı hatası ile sınıflandırmanın ayrışabildiğini gösterdi. Kalibrasyonda Gauss düzeylerini sıralayan yerel düzlem artığı seyrekliğe duyarlı. [T, a ve N](xyz_r5_20261230.md#başlangıç-ve-adım-sayısı) ayrı sınanmalı. Kontrol değişmedi.
+
+## 29 Aralık 2026 · XYZ geliştirme karşılaştırması
+
+[Run/Decision] [İki sıra, 120 + 120 eğitim nesnesi](xyz_next_20261228.md). Şiddet 5'te koşullu k=8, sıfır t60, onaylı t52 ve t0 tek okuma kontrol olarak korundu. Pilot dışında SOR2 kullanımı ModelNet'te iki sistemi de geriletirken eş filtreli farkın işaretini değiştirdi. Kademeli dönüş, bilinen 30° bozulmada kalan açıyı azalttı ama onaylı PCA'ya göre 15 türde −0,33 / +1,78 puan getirdi. İlk tahminin artık varyansı Gauss düzeylerini sıraladı. Adım seçiminin eşli doğruluk alt sınırları −3,33 ve −2,22 puan. Kalıcı gözlem güncellemesi ve yalnız SCD referansında SOR2 ortak kazanç getirmedi. Yeni bileşim ve doğrulama yok. İleri çalışmada karşılaştırma hem aynı filtreli CF30'u hem XYZ'nin kendi değişmeyen kontrolünü içermeli.
+
+## 28 Aralık 2026 · Örnekleme düzensizliği ile genlik seçimi
+
+[Code/Run/Inference] [Tek eşikli H kontrolü](xyz_next_20261228.md#karar--h-birleşime-girmiyor). Koşullu filtre sonrası farklı konumlarda sekizinci komşu uzaklığının %90 yüzdeliği / medyanı, 55 temiz pilotla kalibre edildi. Sıfır ve yarım arasında seçim iki kalan panelde birlikte iyi sabiti geçmedi. Nesne profillerini karıştırmaya karşı iki aralık da sıfırı içeriyor. H elendi. SOR2'nin nokta eşliği sınıflandırma yararını göstermiyor.
+
+## 28 Aralık 2026 · Sonraki yöntem karşılaştırmaları
+
+[Paper/Code/Plan] [Kaynaklar](xyz_sor_rotation_noise_sources_20261228.md) · [Ayrı deneyler](plans/xyz_next_experiments_20261228.md). SOR2 standart SOR'un k=8, iki standart sapmalı kontrolü. Tam CloudFixer'da ağ hedef verir, her örneğin 6B dönüşü ve nokta kaymaları birlikte optimize edilir. Önceki sabit t50 denemesi bu döngüyü içermiyordu. Yeni plan son dönüşü ayrı aktaracak, ardından tek zincirde yenilenen hedefleri ölçecek. Gürültü düzeyi, ilk zaman ve ters geçiş sayısı ayrı faktörler. Bu plan şu anki yöntemi veya temel sonuçları değiştirmiyor.
+
+## 28 Aralık 2026 · Eş filtre ve sabit genlikler
+
+[Code] [L4'te SCD](xyz_l4_20261228.md#scd-hangi-koordinatları-güncelliyor) her adımdaki temiz tahminin koordinatlarına sabit gradyan uyguluyor. Sonraki ağ girdisi düzeltilmiş tahminden kuruluyor. Ön işlemdeki [SOR2 kontrolü](xyz_l4_20261228.md#sor2-ortak-ön-işlem-olarak-kullanılabilir-mi) ayrı bir değişken. Mevcut doğruluk sonuçları koşullu k=8 filtresine ait.
+
+[Run/Inference] [L4 sistem kıyası ve ayrıştırma](xyz_l4_20261228.md). Birincil ölçümde sıfır t60 + yüzey onaylı t52, aynı filtreli CF30’a göre iki DGCNN geliştirme panelinde de daha yüksek ortalama verdi. Ham k=8 kuralı, son t0, sabit 9 çağrı, CF30'da aynı maske. Filtre etkileri arasındaki fark +0,89 / +0,72 puan. Üçüncü eğitim panelinde filtre öncesi 345'er, sonra 368 ve 363 doğru. ModelNet ilk seçim sonrası ters işaret ve aynı anahtarda CF30 karar farkı varken bağımsız üstünlük iddiası yok. Yarım + t52 de toplamda artı verdi, kalan iki grup için kayıtlı koşulu karşılamadı.
+
+[Run/Inference] [Gürültü karşılaştırmaları](evidence/xyz_l4_20261228/comparison.csv) ayrı bir soruyu yanıtlıyor. Düşük ve orta şiddette yarım genlik XYZ ve LION'da tamdan iki alanda daha yüksek ortalama verdi. XYZ'de yarımın ModelNet aralıkları sıfırı içeriyor. LION'da dört nominal aralık da pozitif olsa da temiz skorlar iki alanda −1,67 puan düştü ve şiddet 5'te ModelNet −0,17. Yarım sabit gelecek yöntemlerde güçlü kontrol. Tek başına gürültü düzeyinin seçilmesi, yeni bir mekanizmanın iki ailede genelleştiğini göstermez.
+
+## 28 Aralık 2026 · Oturum kararı ve yeniden üretim
+
+[Run/Decision] [Aynı 185 eğitim nesnesi](xyz_session_20261227.md#aynı-nesnelerde-ek-gürültü-etkisi). İlk üç yerel kanalda ek gürültüyü azaltma Scan'de iki ailede de yararlı. Sıfır eksi tam aralıkları XYZ t80'de [+5,08, +11,87], t60'ta [+3,17, +8,19], LION N8'de [+1,59, +5,78]. ModelNet'te aralıkların üçü de sıfırı içeriyor. [Aynı tohumla LION](xyz_replay_20261228.md) 768 sabit kararın 10'unu değiştirdi. Her kolu aynı kodlanmış örnek üzerinde karşılaştır, farklı koşuların skorlarını tek bir değişkene bağlama.
+
+## 28 Aralık 2026 · t60 çizelgesinde t52 onayı
+
+[Run/Inference] [T52 kontrolü](xyz_pose52_20261228.md#karar--kısa-zaman-ve-yüzey-onayı). T60 kapalıya göre ModelNet'te 19 net kazanımın 18'i Rotation. Scan'de diğer 14 türde 152 kabul, 10 düzelen ve 13 bozulan var. Zayıf halka, yüzey kontrolünün Scan'de çok sayıda dönüşe izin verirken sınıflandırmaya aynı oranda yardım etmemesi. Sabit ve ucuz bir başlangıçla dokuz sorguda CF9'u geçme bulgusu ayrı, CF30 farkı ve yeni örnekleme aktarımı ayrı.
+
+## 28 Aralık 2026 · Hangi kanal etkili?
+
+[Run/Inference] [LION tekrarı](xyz_channels_20261228.md#karar--dördüncü-kanalı-ayıran-tekrar). Scan'de ilk üç kanaldaki gürültüyü azaltma bulgusu ilk 15 dışındaki 105 nesnede de var. Sıfır eksi tam, dördüncüye gürültü eklenirken +3,68 ve eklenmezken +3,62. Farkların farkı +0,06 [−1,59, +1,78]. ModelNet ve temiz sonuçları tek bir genel ayarı desteklemiyor.
+
+## 28 Aralık 2026 · Sabit adım sayısıyla başlangıç zamanını kısaltma
+
+[Run/Inference] [Zaman tekrarı](xyz_short_20261227.md#karar--kısa-zaman-tekrarı). Sıfırda t80'den t60'a geçiş Scan'de +1,90 puan, t40'a geçiş +3,05 puan. ModelNet'te +0,50 ve −0,33 puan. Aynı dokuz çağrıda zamanları kısaltma Scan'e daha çok yaradı. ModelNet'teki t60 ile CF30 farkının yarısından fazlası Rotation. Yüzey onaylı PCA'yı daha önceki t50 kuralına en yakın t52'de sınamak iki etkiyi ayırabilir.
+
+## 28 Aralık 2026 · LION'da N8 sabitken genlik
+
+[Run/Inference] [LION pilotu](xyz_lion_20261227.md#karar--lion-aktarımı). İlk üç kanaldaki ek gürültüyü sıfırlamak Scan'de Rotation dışındaki 14 türde de +10 puan verdi. ModelNet'te aynı değişiklik temiz 40 nesnede dört doğru kaybettirdi. Yönler ek sorgu gerektiriyor, basit sabitleri birlikte geçmiyor. LION ve XYZ işlem zincirleri farklı olduğundan ailelerin mutlak skorları yerine kendi kontrollerine göre farklarını kıyasla.
+
+## 28 Aralık 2026 · Ters yönün tamamlayıcı satırlarda tekrarı
+
+[Run/Inference] [İşaret ve adım sayısı](xyz_reverse_20261227.md#karar--ters-işaretin-tekrarı). İlk tahmine uzak yönde başlamak ModelNet'te hem aynı toplam maliyette hem de aynı ters çizelgede kaybetti. Scan'de dokuz çağrılı sıfıra göre +2,03 puan, on çağrılı sıfıra göre +1,08 puan. İlk temiz tahmini doğrudan gözleme yaklaştıran kontrol iki alanda da yaklaşık aynı doğruluğu veriyor. Tek başına ek yön sorgusunun gerekli olduğu gösterilmedi.
+
+## 27 Aralık 2026 · Sabit bir hedefe dönüş
+
+[Run/Inference] [Poz pilotu](xyz_pose_20261227.md#karar--poz-ve-yüzey-onayı). Bilinen 30°'de onaylı PCA'nın medyan artık açısı yine 30°. Az sayıda büyük düzeltme ortalamayı düşürüyor. Bir Adamax adımı yaklaşık 2°, sekiz adım ortalama yarım derecenin altında. Yüzey kontrolü bir adımın 825 önerisinden 6'sını, sekiz adımın 2'sini aldı. ModelNet'te PCA'yı onaylamak diğer 14 türde onaysız PCA'nın yol açtığı 11 kaybı önledi. Bu gözlem t50'deki sabit hedefle ve bu pilotla sınırlı.
+
+## 27 Aralık 2026 · Gürültü seviyesini nesneye göre seçme
+
+[Run/Inference] [İlk 3B DGAD uyarlaması](xyz_time_20261227.md). Scan'de üretilmiş ve gerçek temiz veriyi ayırt etmek, üretilmiş ile bozuğu ayırt etmek kadar kolay görünüyor. Bozuk girdilerin %81,33'ünde eşik geçilmedi. Geçişsizlerde ilk zamana dönmek t80'e göre 25 ek doğru getiriyor. Diğer 42 gözlemde seçim t80'den beş karar düşük. Sabit t40 tam Gauss her iki geri dönüşü de geçti. Birincil seçici iki alanda aynı zaman histogramına karşı ortak yarar göstermedi. T60 sıfır tarama sonucudur ve başka kimliklerde doğrulanmadan yeni varsayılan sayılmaz.
+
+## 27 Aralık 2026 · İlk tahmine yaklaşmak ve ters yön
+
+[Run/Inference] [Dondurulmuş önselin yönü](xyz_direction_20261227.md). Sıfırdaki tahmin q ile gözlem y arasındaki farkı yarım katsayıyla ileri taşımak, sabit referansta −0,5ε eklemekle cebirsel olarak aynı. Float32 sıralaması 825 bozuk karardan sekizini değiştirdi. Bu iki yazım bağımsız yöntem kanıtı sağlamıyor. İlk q'ya aynı işaretli müdahale de iyi sabitlerin altında. +0,5ε kontrolü on çağrıda iki alanda önde göründü. Aynı zamanda ters güncelleme sayısı sabit on çağrılı kontrollerden bir eksik. Eş norm, aynı çizelge ve bağımsız eğitim satırlarıyla kontrol gerekiyor. Sabitleri aşan bir kazanan henüz yok.
+
+## 27 Aralık 2026 · Karşılıklı en yakın komşularda başlangıç
+
+[Code/Run] [Geometri denetimi](xyz_pairs_20261227.md). Her alanda ayrı 120 temiz eğitim nesnesi ve eşit nokta sayısı. Yalnız bozuk girdilerde çift kapsamı ModelNet %58,65, Scan %60,72. Eşleşmeyenler yarım çekim. Birim standart sapma, tüm buluta ait moment kuralını çoğu girdide tam Gauss’a yaklaştırıyor. Çiftlerin ortak bileşeni daha fazla değişiyor. Üçer nesnelik CPU kontrolünde eş normlu izotropiğe karşı ModelNet’te bir düzelen ve bir bozulan, Scan’de iki bozulan ve hiç düzelmeyen karar var. İki [T4 panelinde](xyz_pairs_20261227.md#karar--eş-bütçeli-t4-geliştirme-pilotu) eş normun +0,33 ve +0,17 puan üstünde, karıştırmanın 0,17 ve 0,83 puan altında. Dört aralık da sıfırı içeriyor. Scan’de sıfır başlangıca karşı −4,78 puan. Yakın komşu yapısına özgü yarar gösterilemedi.
+
 ## 27 Aralık 2026 · [LION'da adaptif PM](lion_adaptive_pm_20261227.md) ve [Chamfer öncülleri](lion_gradient_free_prior_20261227.md)
 
 [Paper/Code/Run/Inference] Quach vd. 2020'de iki yönlü çekimle gradyansız nokta hareketi var. CloudFixer'da ağın geri yayılımı kalkıyor, dönüşüm gradyanı sürüyor. Katkı adayı sabit kırpılmış eşleşmelerin kapalı çözümünü LION'un temiz yerel latentinde uygulayıp DDIM'e taşımak. Entropi ve tutarlılık ile 2/4/6/8 adaptif çıkış, Point-MAE B1'de sabit altıncı adıma göre %43,00 / %42,45 / %48,86 ortalama süre tasarrufu ve 0,000 / +0,625 / −1,042 puan fark verdi. Geometri eşiği maliyeti geri getirdi. Tekrarlar ve farklı sınıflandırıcılar için doğruluğun korunduğu açık kalıyor.

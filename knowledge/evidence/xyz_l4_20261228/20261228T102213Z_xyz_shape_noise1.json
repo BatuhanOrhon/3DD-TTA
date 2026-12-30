@@ -1,0 +1,114 @@
+{
+  "rid": "20261228T102213Z_xyz_shape_noise1",
+  "study": "xyz_l4_20261228",
+  "archive": "20261228T102213Z_xyz_shape_noise1_complete.zip",
+  "bytes": 51826332,
+  "sha256": "22c48a823aab67de8cdc4039659f9702426b75b8b0032c1e18de5019fea432ba",
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_l4_20261228/20261228T102213Z_xyz_shape_noise1/20261228T102213Z_xyz_shape_noise1_complete.zip",
+  "phase": "e70cde8e759c63ed2555c03a03f6da7a54b88f604dd7daa879d16391b6d33589",
+  "source": "01aaafd7e3fdb44d4968bd8fb6653bb857cfe4cdc951dbca8a2f980b6113ecc1",
+  "local_head": "9c32e771ac46a98bf00f7f3500a9bd57997d8d11",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "mode": "shape_noise",
+  "severity": 1,
+  "setup": "b7b6744e15dabe0700f534345b7fe60d36106a5dcfe8ea115a0682a1aa44fd08",
+  "boot": "462de78b-c3a4-4b5f-b648-d34a9cb000a1",
+  "endpoint": "gpu-l4-s-usw4c0-1meszhfcr99xp",
+  "session": "tta-xyz-setup-l4-20261228-r1",
+  "cli": "0.8.1",
+  "cutoff": 1798456633,
+  "extra": {
+    "shapenet": {
+      "sha": "782680b6438e6a7e02f36d266c9c145d7dcd5bc2f343925fe79c46ef1abc19cf",
+      "parts": [
+        [
+          "xyz28_782680b6438e6a7e02f36d26.part",
+          "782680b6438e6a7e02f36d266c9c145d7dcd5bc2f343925fe79c46ef1abc19cf"
+        ]
+      ],
+      "name": "shapenet_1.npz"
+    }
+  },
+  "status": "complete",
+  "coverage": "training development",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "4761455e2a7a45ed21db7075278412b0a714d599531fa2d7d04f93c03bc0f90a",
+  "started": 1798453358.115982,
+  "finished": 1798454232.2310963,
+  "domains": {
+    "shapenet": {
+      "hashes": {
+        "uniform": "01696c002039d5dfa48f5e6bbba1b63b7076911f09b8c35c877fd684b67d54e1",
+        "gaussian": "51cacf60b06861267f5e5f89ee6fef967040db2a97e4c2325352f7ac9cd42be8",
+        "impulse": "9db6501fb09cbee52c3184850a506f6f5222db7b1c4cd10b78b0d06d3a11e833",
+        "upsampling": "c50af4eb36f46c8f915e2b10de6377b69f0ba0c87db2c66ff08b219886128803",
+        "background": "751c7797f9c216dacb33fd4fb27b2d292808b8e058bb8659c0c81fdd574da1bb",
+        "rotation": "f621d03914ef9b300a6d4873adfb773b6e08c1cc36b7c5077a5d12c492ff095f",
+        "shear": "f76ecf6aeef20ba3871aaf0c7200547279653090d26495cb9ff4e8f7c94f0d57",
+        "cutout": "de794e91e9019714f13f35393629e90ccb5f2ecc4f080deca0d702d004415114",
+        "density": "8aae8d7acb221863159be48cd90634a2af58dc173946584e63594d7003d77214",
+        "density_inc": "2f8fcc2a249a29eacf12224e2f36c430ed742366b5c69ec06cb1ec5d2b435a48",
+        "distortion": "91b68149ca9f13f7d04b1127ca1e0b9d612dde70828e81d7f550b91bc48c59d7",
+        "distortion_rbf": "36dd43d6a7788945c618d397b604ad7b9bec9016a9052d6230085b2321d6de4b",
+        "distortion_rbf_inv": "419e1531dfe5d8106d18774980d74b6af581b625b01ec5a7fa9ac41569b9a9d2",
+        "occlusion": "bb8dab47ba10d5218578a1bc173fb2d7bfefc5b63cbb06f1c582a8776ba37219",
+        "lidar": "a4297b0c2cfeb4b08f3719b13a52ebeedb62092bb7228669b64f9fca7daf8278"
+      },
+      "n": 480,
+      "methods": [
+        "zero_60",
+        "half_60",
+        "full_60"
+      ],
+      "filter_seconds": 0.0,
+      "changed": 0,
+      "warmup": {
+        "batch": 1,
+        "id": 10925,
+        "free": 22581215232,
+        "total": 23659151360,
+        "peak_mib": 700.0009765625,
+        "seconds": [
+          1.0918021839988796,
+          0.7262905489988043,
+          0.7336087290004798
+        ],
+        "calls": [
+          9,
+          9,
+          9
+        ]
+      },
+      "loaded_memory": [
+        23155834880,
+        23659151360
+      ],
+      "costs": {
+        "zero_60": {
+          "calls": 4320,
+          "physical": 480,
+          "seconds": 267.4040754769503,
+          "peak_mib": 705.23779296875,
+          "ms": 557.0918239103132,
+          "p95_ms": 751.9946919004724
+        },
+        "half_60": {
+          "calls": 4320,
+          "physical": 480,
+          "seconds": 269.159225581001,
+          "peak_mib": 704.69970703125,
+          "ms": 560.7483866270854,
+          "p95_ms": 764.9262677508887
+        },
+        "full_60": {
+          "calls": 4320,
+          "physical": 480,
+          "seconds": 268.5022602610061,
+          "peak_mib": 704.96875,
+          "ms": 559.3797088770959,
+          "p95_ms": 763.5266991002027
+        }
+      }
+    }
+  }
+}

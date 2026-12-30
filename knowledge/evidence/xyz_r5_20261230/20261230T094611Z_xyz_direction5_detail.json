@@ -1,0 +1,1001 @@
+{
+  "rid": "20261230T094611Z_xyz_direction5",
+  "modelnet": {
+    "profile": [
+      {
+        "ds": "modelnet",
+        "kind": "original",
+        "key": 189,
+        "n": 1024,
+        "extra_calls": 9,
+        "index_changes": 1,
+        "max_gradient": 3.158673644065857e-05,
+        "local6_gradient": 4.435042501427233e-05,
+        "full_ms": [
+          24.29019300006985,
+          23.76664899975367,
+          25.094249000176205,
+          24.500389999957406,
+          24.76989299975685,
+          24.42431800000122,
+          24.5522099999107
+        ],
+        "reused_ms": [
+          5.7113890002256085,
+          7.776973000090948,
+          6.23118399971645,
+          5.8752260001710965,
+          5.986522000057448,
+          5.910043000312726,
+          5.636781999783125
+        ]
+      },
+      {
+        "ds": "modelnet",
+        "kind": "rotation",
+        "key": 59229,
+        "n": 1024,
+        "extra_calls": 9,
+        "index_changes": 1,
+        "max_gradient": 6.0721300542354584e-05,
+        "local6_gradient": 0.00010226538870483637,
+        "full_ms": [
+          25.071439999919676,
+          24.643670999921596,
+          25.018123999871023,
+          24.40250100016783,
+          24.272121000194602,
+          24.42568999958894,
+          24.305864999860205
+        ],
+        "reused_ms": [
+          5.613386000277387,
+          5.659341999944445,
+          5.703308000192919,
+          5.663989999902697,
+          6.068832999972074,
+          6.107079999765119,
+          5.775751999863132
+        ]
+      },
+      {
+        "ds": "modelnet",
+        "kind": "lidar",
+        "key": 147789,
+        "n": 768,
+        "extra_calls": 9,
+        "index_changes": 3,
+        "max_gradient": 9.110523387789726e-05,
+        "local6_gradient": 0.00012663370580412447,
+        "full_ms": [
+          13.812014999984967,
+          13.81245199991099,
+          14.044026000192389,
+          13.893535000079282,
+          13.817042000027868,
+          13.733744000091974,
+          13.71408800014251
+        ],
+        "reused_ms": [
+          5.521106999822223,
+          5.667710000125226,
+          5.646161999720789,
+          5.647733000387234,
+          5.60951399984333,
+          5.622035000214964,
+          5.944904999978462
+        ]
+      },
+      {
+        "ds": "modelnet",
+        "kind": "upsampling",
+        "key": 39549,
+        "n": 2048,
+        "extra_calls": 9,
+        "index_changes": 0,
+        "max_gradient": 0.0,
+        "local6_gradient": 0.0,
+        "full_ms": [
+          99.93627199992261,
+          101.18776199988133,
+          102.6332920000641,
+          100.13197099988247,
+          102.4213470000177,
+          103.51689400022224,
+          103.76907199997731
+        ],
+        "reused_ms": [
+          6.059121999896888,
+          6.509410000035132,
+          6.338475999655202,
+          5.95701000020199,
+          6.280649000018457,
+          6.397535999894899,
+          5.670602999998664
+        ]
+      }
+    ],
+    "all15": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 1.0804390914519206,
+        "active": 31,
+        "accepted": 0.051666666666666666,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 6.6969643151373335,
+        "active": 600,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 1.4032917831403866,
+        "active": 68,
+        "accepted": 0.7433333333333333,
+        "extended": 0,
+        "r5": 54
+      },
+      "shared": {
+        "mean_degrees": 6.701192123656981,
+        "active": 600,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 173,
+        "max_abs": [
+          0.19159230589866638,
+          0.05753350257873535,
+          4.434043884277344
+        ],
+        "class_diff": 1
+      },
+      "axis": {
+        "mean_degrees": 0.1757102890860651,
+        "active": 67,
+        "accepted": 0.17666666666666667,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.2724550803556277,
+        "active": 67,
+        "accepted": 0.12833333333333333,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 1.508197711405231,
+        "active": 68,
+        "accepted": 0.7616666666666667,
+        "extended": 11
+      },
+      "gate20": {
+        "mean_degrees": 1.770976456686156,
+        "active": 68,
+        "accepted": 0.7783333333333333,
+        "extended": 21
+      }
+    },
+    "rotation": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0,
+        "mean_residual": 25.798565169704432,
+        "median_residual": 25.66542566313032,
+        "worse": 0
+      },
+      "surface": {
+        "mean_degrees": 8.408239286523088,
+        "active": 14,
+        "accepted": 0.35,
+        "extended": 0,
+        "mean_residual": 18.890797642446863,
+        "median_residual": 24.907257114513598,
+        "worse": 0
+      },
+      "incremental": {
+        "mean_degrees": 11.989259650732933,
+        "active": 40,
+        "accepted": 8.0,
+        "extended": 0,
+        "mean_residual": 19.748028728839984,
+        "median_residual": 20.002913053802672,
+        "worse": 7
+      },
+      "hybrid": {
+        "mean_degrees": 10.939692227011728,
+        "active": 29,
+        "accepted": 4.575,
+        "extended": 0,
+        "mean_residual": 17.57054529883924,
+        "median_residual": 16.939670717589443,
+        "worse": 2,
+        "r5": 22
+      },
+      "shared": {
+        "mean_degrees": 11.989152842384026,
+        "active": 40,
+        "accepted": 8.0,
+        "extended": 0,
+        "mean_residual": 19.74801535512379,
+        "median_residual": 20.00265130363366,
+        "worse": 7,
+        "changed": 7,
+        "max_abs": [
+          0.019549310207366943,
+          0.001514822244644165,
+          1.910501480102539
+        ],
+        "class_diff": 0
+      },
+      "axis": {
+        "mean_degrees": 1.4416824530724477,
+        "active": 31,
+        "accepted": 1.475,
+        "extended": 0,
+        "mean_residual": 24.697696568780835,
+        "median_residual": 24.78452524435329,
+        "worse": 1
+      },
+      "axis_fast": {
+        "mean_degrees": 2.14603132969835,
+        "active": 31,
+        "accepted": 1.025,
+        "extended": 0,
+        "mean_residual": 24.194478739120065,
+        "median_residual": 24.37549958037114,
+        "worse": 1
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0,
+        "mean_residual": 25.798565169704432,
+        "median_residual": 25.66542566313032,
+        "worse": 0
+      },
+      "gate15": {
+        "mean_degrees": 11.61006746104444,
+        "active": 29,
+        "accepted": 4.675,
+        "extended": 4,
+        "mean_residual": 16.975480723756412,
+        "median_residual": 16.856265692131515,
+        "worse": 2
+      },
+      "gate20": {
+        "mean_degrees": 13.390042624594036,
+        "active": 29,
+        "accepted": 4.775,
+        "extended": 8,
+        "mean_residual": 16.186236857369853,
+        "median_residual": 15.603213264146817,
+        "worse": 2
+      }
+    },
+    "other14": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 0.5570247918039801,
+        "active": 17,
+        "accepted": 0.030357142857142857,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 6.3189432197376485,
+        "active": 560,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 0.7221203228638621,
+        "active": 39,
+        "accepted": 0.46964285714285714,
+        "extended": 0,
+        "r5": 32
+      },
+      "shared": {
+        "mean_degrees": 6.323480643747907,
+        "active": 560,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 166,
+        "max_abs": [
+          0.19159230589866638,
+          0.05753350257873535,
+          4.434043884277344
+        ],
+        "class_diff": 1
+      },
+      "axis": {
+        "mean_degrees": 0.08528370594418061,
+        "active": 36,
+        "accepted": 0.08392857142857142,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.1386282054025761,
+        "active": 36,
+        "accepted": 0.06428571428571428,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 0.7866355864310017,
+        "active": 39,
+        "accepted": 0.48214285714285715,
+        "extended": 7
+      },
+      "gate20": {
+        "mean_degrees": 0.9410431589784505,
+        "active": 39,
+        "accepted": 0.4928571428571429,
+        "extended": 13
+      }
+    },
+    "clean": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 4.469610472763225,
+        "active": 40,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 0.12078491244318008,
+        "active": 2,
+        "accepted": 0.4,
+        "extended": 0,
+        "r5": 2
+      },
+      "shared": {
+        "mean_degrees": 4.3906982030025095,
+        "active": 40,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 4,
+        "max_abs": [
+          0.11393129825592041,
+          0.05431845784187317,
+          2.9966421127319336
+        ],
+        "class_diff": 0
+      },
+      "axis": {
+        "mean_degrees": 0.024629298974072796,
+        "active": 1,
+        "accepted": 0.025,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.04738203034397368,
+        "active": 1,
+        "accepted": 0.025,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 0.12078491244318008,
+        "active": 2,
+        "accepted": 0.4,
+        "extended": 0
+      },
+      "gate20": {
+        "mean_degrees": 0.12078491244318008,
+        "active": 2,
+        "accepted": 0.4,
+        "extended": 0
+      }
+    },
+    "including_clean": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 1.0129116482361755,
+        "active": 31,
+        "accepted": 0.0484375,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 6.557754699988952,
+        "active": 640,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 1.323135103721811,
+        "active": 70,
+        "accepted": 0.721875,
+        "extended": 0,
+        "r5": 56
+      },
+      "shared": {
+        "mean_degrees": 6.556786253616076,
+        "active": 640,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 177,
+        "max_abs": [
+          0.19159230589866638,
+          0.05753350257873535,
+          4.434043884277344
+        ],
+        "class_diff": 1
+      },
+      "axis": {
+        "mean_degrees": 0.16626772720406557,
+        "active": 68,
+        "accepted": 0.1671875,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.2583880147298993,
+        "active": 68,
+        "accepted": 0.121875,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 1.4214844114701028,
+        "active": 70,
+        "accepted": 0.7390625,
+        "extended": 11
+      },
+      "gate20": {
+        "mean_degrees": 1.6678394851709701,
+        "active": 70,
+        "accepted": 0.7546875,
+        "extended": 21
+      }
+    }
+  },
+  "scan": {
+    "profile": [
+      {
+        "ds": "scan",
+        "kind": "original",
+        "key": 44,
+        "n": 1024,
+        "extra_calls": 9,
+        "index_changes": 0,
+        "max_gradient": 0.0,
+        "local6_gradient": 0.0,
+        "full_ms": [
+          24.69613599987497,
+          24.752156999966246,
+          24.431962000107887,
+          24.22112099975493,
+          24.530636000235972,
+          25.5886179998015,
+          24.18919799993091
+        ],
+        "reused_ms": [
+          5.620425999950385,
+          5.9103260000483715,
+          6.030615999861766,
+          5.735492999974667,
+          5.8411830000295595,
+          6.010900000092079,
+          5.655995999859442
+        ]
+      },
+      {
+        "ds": "scan",
+        "kind": "rotation",
+        "key": 13898,
+        "n": 1024,
+        "extra_calls": 9,
+        "index_changes": 0,
+        "max_gradient": 0.0,
+        "local6_gradient": 0.0,
+        "full_ms": [
+          24.5102950002547,
+          24.731830999826343,
+          25.400040000022273,
+          25.358517999848118,
+          25.464628000008815,
+          25.259700999868073,
+          24.28501599979427
+        ],
+        "reused_ms": [
+          5.574358999638207,
+          5.6685770000513,
+          5.714715000067372,
+          5.541873999845848,
+          5.760103999818966,
+          5.637682999804383,
+          5.6323979997614515
+        ]
+      },
+      {
+        "ds": "scan",
+        "kind": "lidar",
+        "key": 34679,
+        "n": 768,
+        "extra_calls": 9,
+        "index_changes": 4,
+        "max_gradient": 0.0005601769080385566,
+        "local6_gradient": 0.0014008000725880265,
+        "full_ms": [
+          13.89615900006902,
+          13.733618000060233,
+          13.883527999951184,
+          14.098365999871021,
+          14.044936999653146,
+          14.034779000212438,
+          13.81351200006975
+        ],
+        "reused_ms": [
+          5.6019410003500525,
+          5.640278000100807,
+          5.75910500037935,
+          5.485333000251558,
+          5.561652999858779,
+          5.608088999906613,
+          5.4831389998071245
+        ]
+      },
+      {
+        "ds": "scan",
+        "kind": "upsampling",
+        "key": 9280,
+        "n": 2048,
+        "extra_calls": 9,
+        "index_changes": 0,
+        "max_gradient": 0.0,
+        "local6_gradient": 0.0,
+        "full_ms": [
+          100.47403999988092,
+          102.26010499991389,
+          102.80622699974629,
+          100.09233900018444,
+          103.56891499986887,
+          103.4221299996716,
+          103.95896099998936
+        ],
+        "reused_ms": [
+          5.739712999911717,
+          6.502186000034271,
+          6.704942999931518,
+          5.841574999976729,
+          6.25808099994174,
+          6.374694999976782,
+          5.762547999893286
+        ]
+      }
+    ],
+    "all15": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 0.6164908843892747,
+        "active": 7,
+        "accepted": 0.03111111111111111,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 7.996665992664732,
+        "active": 225,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 1.399980736195764,
+        "active": 29,
+        "accepted": 0.9377777777777778,
+        "extended": 0,
+        "r5": 26
+      },
+      "shared": {
+        "mean_degrees": 7.997698187469493,
+        "active": 225,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 88,
+        "max_abs": [
+          0.10696202516555786,
+          0.0023162923753261566,
+          0.36551666259765625
+        ],
+        "class_diff": 4
+      },
+      "axis": {
+        "mean_degrees": 0.22726701809123534,
+        "active": 38,
+        "accepted": 0.19555555555555557,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.3635413699816836,
+        "active": 37,
+        "accepted": 0.16444444444444445,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 1.4940017221819106,
+        "active": 29,
+        "accepted": 0.9555555555555556,
+        "extended": 4
+      },
+      "gate20": {
+        "mean_degrees": 1.8236190592048802,
+        "active": 29,
+        "accepted": 0.9777777777777777,
+        "extended": 9
+      }
+    },
+    "rotation": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0,
+        "mean_residual": 26.302710164301075,
+        "median_residual": 26.264047555514736,
+        "worse": 0
+      },
+      "surface": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0,
+        "mean_residual": 26.302710164301075,
+        "median_residual": 26.264047555514736,
+        "worse": 0
+      },
+      "incremental": {
+        "mean_degrees": 11.669293039987107,
+        "active": 15,
+        "accepted": 8.0,
+        "extended": 0,
+        "mean_residual": 18.778286828366404,
+        "median_residual": 18.410271450171166,
+        "worse": 0
+      },
+      "hybrid": {
+        "mean_degrees": 6.268341783136149,
+        "active": 8,
+        "accepted": 4.266666666666667,
+        "extended": 0,
+        "mean_residual": 20.480970169778338,
+        "median_residual": 19.71682603397952,
+        "worse": 0,
+        "r5": 8
+      },
+      "shared": {
+        "mean_degrees": 11.66965069735947,
+        "active": 15,
+        "accepted": 8.0,
+        "extended": 0,
+        "mean_residual": 18.77715156333914,
+        "median_residual": 18.410271450171166,
+        "worse": 0,
+        "changed": 6,
+        "max_abs": [
+          0.009911060333251953,
+          0.0002967454493045807,
+          0.11797314882278442
+        ],
+        "class_diff": 0
+      },
+      "axis": {
+        "mean_degrees": 1.0468464493702376,
+        "active": 10,
+        "accepted": 1.0666666666666667,
+        "extended": 0,
+        "mean_residual": 25.353253716560502,
+        "median_residual": 25.313721817467066,
+        "worse": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 1.4652234887658897,
+        "active": 10,
+        "accepted": 0.6666666666666666,
+        "extended": 0,
+        "mean_residual": 24.942233468892773,
+        "median_residual": 25.1677890017641,
+        "worse": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0,
+        "mean_residual": 26.302710164301075,
+        "median_residual": 26.264047555514736,
+        "worse": 0
+      },
+      "gate15": {
+        "mean_degrees": 7.678656572928351,
+        "active": 8,
+        "accepted": 4.533333333333333,
+        "extended": 4,
+        "mean_residual": 19.36052505956577,
+        "median_residual": 16.516219408229,
+        "worse": 0
+      },
+      "gate20": {
+        "mean_degrees": 10.061560294509565,
+        "active": 8,
+        "accepted": 4.6,
+        "extended": 5,
+        "mean_residual": 17.877651953535704,
+        "median_residual": 16.120769929293402,
+        "worse": 0
+      }
+    },
+    "other14": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 0.6605259475599373,
+        "active": 7,
+        "accepted": 0.03333333333333333,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 7.734335489284563,
+        "active": 210,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 1.0522406614143078,
+        "active": 21,
+        "accepted": 0.7,
+        "extended": 0,
+        "r5": 18
+      },
+      "shared": {
+        "mean_degrees": 7.735415865334495,
+        "active": 210,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 82,
+        "max_abs": [
+          0.10696202516555786,
+          0.0023162923753261566,
+          0.36551666259765625
+        ],
+        "class_diff": 4
+      },
+      "axis": {
+        "mean_degrees": 0.16872563014273517,
+        "active": 28,
+        "accepted": 0.13333333333333333,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.2848497900685261,
+        "active": 27,
+        "accepted": 0.12857142857142856,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 1.0522406614143078,
+        "active": 21,
+        "accepted": 0.7,
+        "extended": 0
+      },
+      "gate20": {
+        "mean_degrees": 1.2351946852545455,
+        "active": 21,
+        "accepted": 0.719047619047619,
+        "extended": 4
+      }
+    },
+    "clean": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 1.01012477697897,
+        "active": 1,
+        "accepted": 0.06666666666666667,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 6.943516206895449,
+        "active": 15,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 2.6348301563477756,
+        "active": 4,
+        "accepted": 1.6666666666666667,
+        "extended": 0,
+        "r5": 3
+      },
+      "shared": {
+        "mean_degrees": 6.943380566935004,
+        "active": 15,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 2,
+        "max_abs": [
+          0.009659528732299805,
+          0.00022993981838226318,
+          0.07347643375396729
+        ],
+        "class_diff": 0
+      },
+      "axis": {
+        "mean_degrees": 0.23648456626984882,
+        "active": 3,
+        "accepted": 0.2,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.426246325419725,
+        "active": 3,
+        "accepted": 0.2,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 2.6348301563477756,
+        "active": 4,
+        "accepted": 1.6666666666666667,
+        "extended": 0
+      },
+      "gate20": {
+        "mean_degrees": 3.1434725491360043,
+        "active": 4,
+        "accepted": 1.7333333333333334,
+        "extended": 1
+      }
+    },
+    "including_clean": {
+      "off": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "surface": {
+        "mean_degrees": 0.6410930026761307,
+        "active": 8,
+        "accepted": 0.03333333333333333,
+        "extended": 0
+      },
+      "incremental": {
+        "mean_degrees": 7.930844131054152,
+        "active": 240,
+        "accepted": 8.0,
+        "extended": 0
+      },
+      "hybrid": {
+        "mean_degrees": 1.4771588249552645,
+        "active": 33,
+        "accepted": 0.9833333333333333,
+        "extended": 0,
+        "r5": 29
+      },
+      "shared": {
+        "mean_degrees": 7.931803336186088,
+        "active": 240,
+        "accepted": 8.0,
+        "extended": 0,
+        "changed": 90,
+        "max_abs": [
+          0.10696202516555786,
+          0.0023162923753261566,
+          0.36551666259765625
+        ],
+        "class_diff": 4
+      },
+      "axis": {
+        "mean_degrees": 0.2278431148523987,
+        "active": 41,
+        "accepted": 0.19583333333333333,
+        "extended": 0
+      },
+      "axis_fast": {
+        "mean_degrees": 0.36746042969656123,
+        "active": 40,
+        "accepted": 0.16666666666666666,
+        "extended": 0
+      },
+      "normal": {
+        "mean_degrees": 0.0,
+        "active": 0,
+        "accepted": 0.0,
+        "extended": 0
+      },
+      "gate15": {
+        "mean_degrees": 1.5653034993172772,
+        "active": 33,
+        "accepted": 1.0,
+        "extended": 4
+      },
+      "gate20": {
+        "mean_degrees": 1.9061099023255754,
+        "active": 33,
+        "accepted": 1.025,
+        "extended": 10
+      }
+    }
+  },
+  "duration": 2411.5830025672913,
+  "gpu_samples": 481,
+  "avg_utilization": 73.6881496881497,
+  "median_utilization": 79.0,
+  "peak_mib": 1216.0,
+  "min_free_mib": 21348.0
+}

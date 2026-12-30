@@ -1,0 +1,206 @@
+{
+  "rid": "20261228T085623Z_xyz_low3",
+  "study": "xyz_l4_20261228",
+  "archive": "20261228T085623Z_xyz_low3_complete.zip",
+  "bytes": 52825093,
+  "sha256": "0290b0ff3149fd3245657a9fe2e32a23917eafa39ddade509aa9a54dc560f66e",
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_l4_20261228/20261228T085623Z_xyz_low3/20261228T085623Z_xyz_low3_complete.zip",
+  "phase": "94a60346ee74c6c8959090ed5ee3cbadb100fdf867afd7a3a8a25b1b4539ece4",
+  "source": "c4daa602c545c8c9841676badb421c4a825b71a391d9b232ebb73ef92f1fa88f",
+  "local_head": "2291e8da4d4fbd28538d45bf4492bb78dd8e0444",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "mode": "low",
+  "severity": 3,
+  "setup": "b7b6744e15dabe0700f534345b7fe60d36106a5dcfe8ea115a0682a1aa44fd08",
+  "boot": "462de78b-c3a4-4b5f-b648-d34a9cb000a1",
+  "endpoint": "gpu-l4-s-usw4c0-1meszhfcr99xp",
+  "session": "tta-xyz-setup-l4-20261228-r1",
+  "cli": "0.8.1",
+  "cutoff": 1798455683,
+  "extra": {
+    "modelnet": {
+      "sha": "d40dd7cf65a021f9a7f4c1da95fff5e9c5182486b1c373962b03435de874d0ef",
+      "parts": [
+        [
+          "xyz28_ce9ca04c526a2c6e0c656040.part",
+          "ce9ca04c526a2c6e0c6560407f4fa5955931a3a7b9f5062a793cb0246b47255a"
+        ],
+        [
+          "xyz28_8aae95efe74cb62186e49180.part",
+          "8aae95efe74cb62186e49180e73a74496f5a2a73fc6f3c3a7dcd7a4c66626e2e"
+        ]
+      ],
+      "name": "modelnet_3.npz"
+    },
+    "scan": {
+      "sha": "c3d6fcf81f072b84ff15741fe4f87a34f70de61f89ccaffcc4e8c3bf1051e21e",
+      "parts": [
+        [
+          "xyz28_46c2f66759cef398745a8c75.part",
+          "46c2f66759cef398745a8c7587001bdface683a2bcfc1590aeaf226e431db69d"
+        ],
+        [
+          "xyz28_715807707a1282e05534904f.part",
+          "715807707a1282e05534904f75e3fa59908e39584bf6b98d8715e69318557b46"
+        ]
+      ],
+      "name": "scan_3.npz"
+    }
+  },
+  "status": "complete",
+  "coverage": "training development",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "4761455e2a7a45ed21db7075278412b0a714d599531fa2d7d04f93c03bc0f90a",
+  "started": 1798448206.4253688,
+  "finished": 1798450607.4374595,
+  "domains": {
+    "modelnet": {
+      "hashes": {
+        "uniform": "e3f4e4843064b465c3036f7b64bff20690ba564c2ddf3a42139cb2c9fffdbf62",
+        "gaussian": "dcdd44c6c92fe3b438da9ac572a7491ffd8d8cfdf24ae01699e611d24977057a",
+        "impulse": "935bfa7bd3d2ea9c45c066b61eec33fe759805c0a9c83fb6d329c9643d86f9b3",
+        "upsampling": "280343b0422739b08f73380b2387b0ef77cca054b69a900384bbaebbf8f725c1",
+        "background": "0d71db95732dbb176e095f6525c1bee7e41f72dcd3ba25b5bd283befd6d46167",
+        "rotation": "2a114edf1046b1d774f748d1fd638d7b20c39f4a433c7b2c40d21df41a6b954c",
+        "shear": "1613413db95cf0c33eba90d7be8e685cd52fcf3230dc8f88b1659e6b975e2f1a",
+        "cutout": "6a4e84903296c13d7fc81d0ef3b772b7aba1d0f8598a6b49f9c9731c8e4d2902",
+        "density": "1d63c5f6b843d6ed9fb93d486ff31c328bc6515c4e7b598cb129415bffbae322",
+        "density_inc": "4f42feb0df17fc6ca69900f07d01a7166dfc163b0c51cf0b84492cb2124a92e8",
+        "distortion": "c361606a23b6f483e716f2cbd26149416b64ecd9d20f4c781bb78561a5fcbefc",
+        "distortion_rbf": "deb000a89f90d97d77e2a3f0f9e9dbf57f0624ea99c5cc0ae8ca9b433f0f1399",
+        "distortion_rbf_inv": "9f8c8317ad261b7fc5355c0bb75fb6ef48957284583650fddba95c1179217a15",
+        "occlusion": "8947bc7acf301ffe8655615eec47874b8a87071586a0a4159c8e104061089489",
+        "lidar": "8f7e0f665c671d45315c593e39925d0c91112f76923082f9b14b0522a548f638"
+      },
+      "n": 1800,
+      "methods": [
+        "zero_60",
+        "half_60",
+        "full_60"
+      ],
+      "filter_seconds": 0.0,
+      "changed": 0,
+      "warmup": {
+        "batch": 1,
+        "peak_mib": 332.48095703125,
+        "seconds": [
+          0.7508666670000821,
+          0.28952485999980127,
+          0.29673966500013194
+        ],
+        "calls": [
+          9,
+          9,
+          9
+        ],
+        "free": 22964994048,
+        "total": 23659151360,
+        "id": 50
+      },
+      "loaded_memory": [
+        23271178240,
+        23659151360
+      ],
+      "costs": {
+        "zero_60": {
+          "calls": 16200,
+          "physical": 1800,
+          "seconds": 386.1370996019705,
+          "peak_mib": 338.75146484375,
+          "ms": 214.5206108899836,
+          "p95_ms": 302.8486393003732
+        },
+        "half_60": {
+          "calls": 16200,
+          "physical": 1800,
+          "seconds": 387.4615941830107,
+          "peak_mib": 338.90185546875,
+          "ms": 215.2564412127837,
+          "p95_ms": 303.6382392487212
+        },
+        "full_60": {
+          "calls": 16200,
+          "physical": 1800,
+          "seconds": 387.81448324904704,
+          "peak_mib": 338.60107421875,
+          "ms": 215.45249069391502,
+          "p95_ms": 304.2288865500268
+        }
+      }
+    },
+    "scan": {
+      "hashes": {
+        "uniform": "6a18fd78d50a1945951bd954fbc58c9bf0327b0275f74158ce23aa6a51aaca5c",
+        "gaussian": "e6ee8017679d90189ebb317c8ad237b4620e496eefc0310080758b17368b30f3",
+        "impulse": "47b089ec94df8a6f68b42bb732f808eed1db3249f9872eba0b322ce4d0af1fec",
+        "upsampling": "d23604c09905373752a42159e43888c21262320648ccbd848557200131c0fb34",
+        "background": "fa4b3a3d6ab988b9101a9741c301c7ea9935cbbebef7235c626e639aad8d6a01",
+        "rotation": "d469a0145e30f2cd9233882ad8ff43c275b7539a2d1e018972af7a8e27b7fffe",
+        "shear": "5e6f90653905abbf8c750d4c4f6e7c0066b3dad9eafb75c3d5222df5baee4c28",
+        "cutout": "17af3e9c8accd6774cb50e6f86400804cc6667fd5f26fee45a01908a818958c5",
+        "density": "2fc90d0693cb80fc94a15aee97cf61a55626f2e4ab8dffc4bffcb54ba4e36139",
+        "density_inc": "52236d6dfedc4728120a781431abcb8a23723448603eabd458b83ba54054bf66",
+        "distortion": "038e0b55a4b77779968ba1d0ee99880eeb0abcdac8124903652050d0cf8163c0",
+        "distortion_rbf": "3a83e18ea8275216cb6348adc5cb5f0485f2c3523613280d7507e8a21e9c8587",
+        "distortion_rbf_inv": "a787d52864fe974a291aab0e6a8bae30727ed3094487b17bca32fefa2088c44f",
+        "occlusion": "dd501174b3b1771b8fb17eb604d49d09afd589a39107f5d686f44c3bcc0fb6a2",
+        "lidar": "b92e4749443ee748d56d1736bb2893901b2d37a90249d410a23a6f7a394c8b2e"
+      },
+      "n": 1800,
+      "methods": [
+        "zero_60",
+        "half_60",
+        "full_60"
+      ],
+      "filter_seconds": 0.0,
+      "changed": 0,
+      "warmup": {
+        "batch": 1,
+        "peak_mib": 337.2177734375,
+        "seconds": [
+          0.3151686769997468,
+          0.29794567600038135,
+          0.302096380999501
+        ],
+        "calls": [
+          9,
+          9,
+          9
+        ],
+        "free": 22952411136,
+        "total": 23659151360,
+        "id": 0
+      },
+      "loaded_memory": [
+        23271178240,
+        23659151360
+      ],
+      "costs": {
+        "zero_60": {
+          "calls": 16200,
+          "physical": 1800,
+          "seconds": 384.8096738219683,
+          "peak_mib": 343.142578125,
+          "ms": 213.78315212331572,
+          "p95_ms": 303.5119599497193
+        },
+        "half_60": {
+          "calls": 16200,
+          "physical": 1800,
+          "seconds": 386.34613679701215,
+          "peak_mib": 343.29296875,
+          "ms": 214.63674266500675,
+          "p95_ms": 303.75184829981663
+        },
+        "full_60": {
+          "calls": 16200,
+          "physical": 1800,
+          "seconds": 386.7044859739872,
+          "peak_mib": 342.9921875,
+          "ms": 214.835825541104,
+          "p95_ms": 304.298494151044
+        }
+      }
+    }
+  }
+}

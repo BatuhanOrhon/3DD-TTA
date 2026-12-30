@@ -1,0 +1,6 @@
+dataset,id,key,archive_route,cpu_route,arm,calls,pose_steps,pca,bit_equal
+modelnet,189,59229,off,off,surface,9,1,False,1
+modelnet,220,59260,r5,r5,incremental,9,8,False,1
+modelnet,2467,61507,pca,pca,surface,9,1,True,1
+scan,44,13898,off,off,surface,9,1,False,1
+scan,274,14128,r5,r5,incremental,9,8,False,1

@@ -1,0 +1,383 @@
+{
+  "rid": "20261227T184038Z_xyz_pose2",
+  "study": "xyz_pose_20261227",
+  "local_head": "1c784e28b76deaf0c1363f1b58fe3c759cdd4f0f",
+  "source": "b081bc45297f83365afcda07b9bc02dee64ba5a41765ac40c1ee589a88daa490",
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "setup": "8a9ec4187494b9a7a87a17bbb4cd12067d9a9bac89a6b33d0df1c0856c69eb88",
+  "cli": "0.8.1",
+  "boot": "878ac13e-cc0e-4010-941b-ec8f5888cb20",
+  "endpoint": "gpu-t4-hm-ass1a0-1itcorkjf8n4c",
+  "session": "tta-xyz-pairs-t4-20261227-r1",
+  "cutoff": 1798401338,
+  "datasets": [
+    "modelnet",
+    "scan"
+  ],
+  "archive": "20261227T184038Z_xyz_pose2_complete.zip",
+  "sha256": "15a0a900fe88d9628648bc39e51fc1558272385ce439179663a46507ba3643de",
+  "bytes": 52183115,
+  "drive": "/content/drive/MyDrive/thesis/result/xyz_pose_20261227/20261227T184038Z_xyz_pose2/20261227T184038Z_xyz_pose2_complete.zip",
+  "phase": "806528c4b4cd536a8ba79124007c9a166b532d4b6a333ed0881ab46672256698",
+  "remote_commit": "a458cd46bba1288a3f41302548bc777700cbc7d4",
+  "patch": "42b407e2e9c4907da1ddd591267d2198f286b02f2586c0f474e7e9e536fcc20c",
+  "started_utc": "2026-12-27T18:41:21.216640+00:00",
+  "finished_utc": "2026-12-27T19:33:39.431911+00:00",
+  "elapsed_seconds": 3138.2152709960938,
+  "execution_status": "complete",
+  "coverage": "training development",
+  "methods": [
+    "off",
+    "pca",
+    "surface",
+    "r1",
+    "r1_surface",
+    "r8",
+    "r8_surface"
+  ],
+  "domains": {
+    "modelnet": {
+      "blocks": 16,
+      "decisions": 4480,
+      "calls": 40320,
+      "ids": [
+        189,
+        220,
+        260,
+        506,
+        529,
+        721,
+        807,
+        1060,
+        1194,
+        1329,
+        1584,
+        1929,
+        2026,
+        2467,
+        2628,
+        2926,
+        3250,
+        3413,
+        3995,
+        4335,
+        4787,
+        5040,
+        5048,
+        5134,
+        5616,
+        5964,
+        6370,
+        7384,
+        7412,
+        7799,
+        8257,
+        8402,
+        8638,
+        8801,
+        9227,
+        9319,
+        9362,
+        9697,
+        9812,
+        9835
+      ],
+      "seed": 20261226,
+      "geometry_batch": 1,
+      "head_batch": 1,
+      "prior": "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+      "head": "8cbefb805cd7422d88f96c40d7fad45967810c2f2b2eeac9332dc0244314bfa1",
+      "study": {
+        "ids": "eb8121cb8d28b8c1b6e7bc7385ad93586b7cf4e7204e2ca00ba41c08a8a166ee",
+        "policy": {
+          "steps": 8,
+          "start": 80,
+          "tau": 0.1,
+          "retained": 0.95,
+          "probe_indices": [
+            20,
+            10,
+            0
+          ]
+        },
+        "noise": 0,
+        "pose": 50,
+        "rotation_steps": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          8,
+          8
+        ],
+        "lr": 0.02,
+        "optimizer": "Adamax",
+        "warmup": 0,
+        "angles": [
+          10,
+          20,
+          30
+        ],
+        "seed_rotation": 20261229
+      },
+      "calibration": [
+        {
+          "batch": 1,
+          "rate": 147.96222812937674,
+          "free": 14929428480,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 389590016
+        },
+        {
+          "batch": 2,
+          "rate": 158.6959761211043,
+          "free": 14927331328,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 378579968
+        },
+        {
+          "batch": 4,
+          "rate": 161.29950299496795,
+          "free": 14843445248,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 510832128
+        },
+        {
+          "batch": 8,
+          "rate": 161.48619947912468,
+          "free": 14256242688,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 809283072
+        },
+        {
+          "batch": 16,
+          "rate": 162.52154782222485,
+          "free": 13081837568,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 1406184960
+        },
+        {
+          "batch": 32,
+          "rate": 164.2843485264368,
+          "free": 10733027328,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 2599988736
+        }
+      ],
+      "free_total_bytes": [
+        15342567424,
+        15637086208
+      ],
+      "B1_mean_ms": [
+        452.9860924156992,
+        455.98944501699634,
+        459.0093438421036,
+        466.59422174839165,
+        476.62060956869254,
+        535.9232927437688,
+        550.3671284608231
+      ],
+      "B1_median_ms": [
+        437.23953700464335,
+        440.2803454977402,
+        442.4166709977726,
+        449.0255069977138,
+        459.63050850332365,
+        514.0509760021814,
+        528.2707955011574
+      ],
+      "peak_allocated_mib": [
+        524.56396484375,
+        524.4775390625,
+        523.94189453125,
+        524.21240234375,
+        524.43505859375,
+        524.259765625,
+        524.48291015625
+      ],
+      "csv": {
+        "summary.csv": "adcd0bd30e473044bf80d8d1500e761c4ef404233afc11286f739190012300f1",
+        "per_corruption.csv": "d915ff0b81cec6fc3ed4675f3e37bb450c83c78f64566a57d4f1e2ac1928ba47",
+        "paired.csv": "57f8b0d8f2aafe43e294c74b9293c90831708eb1a9b16fd99c10a87812a8187d",
+        "modelnet_external_summary.csv": "406d3824f0699f28009955845fc7290e6e9504437747b6698208e97b74203a97",
+        "modelnet_external_paired.csv": "35884ffcfecc91847990856eb5f81d83454d4fb12d8bf1a6d4c4a6c0ea73b7a6",
+        "modelnet_external_per_corruption.csv": "d213396aad09e36a50e56a5c0f0e98cdbe1a791bcd814e3c282890d50678aeec"
+      },
+      "external_disagreements_off_surface": [
+        0,
+        0
+      ],
+      "extra_denoiser_calls_known_angles": 1080
+    },
+    "scan": {
+      "blocks": 16,
+      "decisions": 1680,
+      "calls": 15120,
+      "ids": [
+        44,
+        79,
+        274,
+        564,
+        842,
+        1017,
+        1119,
+        1215,
+        1376,
+        1653,
+        1745,
+        1870,
+        2029,
+        2224,
+        2293
+      ],
+      "seed": 20261226,
+      "geometry_batch": 1,
+      "head_batch": 1,
+      "prior": "b06cec8f25456e182c469304d9bfac98ea673db693fe3f92e7a3ed2251aa5574",
+      "head": "322179e9d655b0b55b1b2897056d5643836d7f92dd7ef9b384b64a1199d2afd2",
+      "study": {
+        "ids": "eb8121cb8d28b8c1b6e7bc7385ad93586b7cf4e7204e2ca00ba41c08a8a166ee",
+        "policy": {
+          "steps": 8,
+          "start": 80,
+          "tau": 0.1,
+          "retained": 0.95,
+          "probe_indices": [
+            20,
+            10,
+            0
+          ]
+        },
+        "noise": 0,
+        "pose": 50,
+        "rotation_steps": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          8,
+          8
+        ],
+        "lr": 0.02,
+        "optimizer": "Adamax",
+        "warmup": 0,
+        "angles": [
+          10,
+          20,
+          30
+        ],
+        "seed_rotation": 20261229
+      },
+      "calibration": [
+        {
+          "batch": 1,
+          "rate": 48.80714186144782,
+          "free": 10733027328,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 432999424
+        },
+        {
+          "batch": 2,
+          "rate": 49.10901702200247,
+          "free": 10730930176,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 511274496
+        },
+        {
+          "batch": 4,
+          "rate": 49.57845231489207,
+          "free": 10730930176,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 809774592
+        },
+        {
+          "batch": 8,
+          "rate": 49.256287625199526,
+          "free": 10730930176,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 1406774784
+        },
+        {
+          "batch": 16,
+          "rate": 49.21002985335025,
+          "free": 10730930176,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 2600775168
+        },
+        {
+          "batch": 32,
+          "rate": 48.69536029800569,
+          "free": 5496438784,
+          "total": 15637086208,
+          "ok": true,
+          "peak": 4988775936
+        }
+      ],
+      "free_total_bytes": [
+        15342567424,
+        15637086208
+      ],
+      "B1_mean_ms": [
+        451.90404876687654,
+        455.0094444127353,
+        458.5531247957988,
+        465.17726591285583,
+        476.069655737471,
+        535.3024452626717,
+        550.0745240749893
+      ],
+      "B1_median_ms": [
+        435.8128024978214,
+        438.53402299646405,
+        441.0537565017876,
+        447.55779200568213,
+        458.20133850429556,
+        512.196217001474,
+        527.4427779950202
+      ],
+      "peak_allocated_mib": [
+        524.787109375,
+        525.0576171875,
+        524.83447265625,
+        525.10498046875,
+        525.328125,
+        524.92919921875,
+        524.7060546875
+      ],
+      "csv": {
+        "summary.csv": "c064ea5829a770dc29b3a23ea8535027ebc14dfc4756d6a53e832c029a83a89f",
+        "per_corruption.csv": "9cd9afa3eb1081c5f4dc03fc78463f404750204afc7d97d994e22c49b2734790",
+        "paired.csv": "90de069592762df71820da0429f5b87039b2d17fafecd9e34f1f3ebf48d93e5f",
+        "scan_external_summary.csv": "84b12f9d26e711c82249c6799bbd480a58fe9e68420ace5e614e10b5b59794c9",
+        "scan_external_paired.csv": "ebb47f200942dbdb877205a8fddbcd72a74fe5ea22da481357ccde4c05b0c76f",
+        "scan_external_per_corruption.csv": "5ba69aac3ec2974428957c8b26b6673f1a66766b8f112196e2d8d0460d848934"
+      },
+      "external_disagreements_off_surface": [
+        0,
+        0
+      ],
+      "extra_denoiser_calls_known_angles": 405
+    }
+  },
+  "external": "3592870f2f119715a1238036e37903870a448ef91648ac0dd343d9c1c4d3b0a4",
+  "external_methods": [
+    "aligned",
+    "CF9",
+    "CF30"
+  ],
+  "movement": "d5c94f75ae133f0c8653179803e3686d52833975ee77eaa7f5f40ae94fd8d4e4",
+  "recovery": "ba755026e351115946d9b2905942bc6f9cf9919dbbeec7c29be48cfcbc0a41af"
+}
