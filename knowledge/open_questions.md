@@ -1,3 +1,9 @@
+## 1 Ocak 2027 · [XYZ gürültüsü ve DRN-PnP değerlendirmesi](drn_review_20270101.md)
+
+- [x] [CPU izlerinde](evidence/drn_review_20270101/trace.csv) ilk ters SCD sonrası ayrışma görüldü. 120 zincirde toplam eşleşme derecesi 12'yi aşmadı. Bu sınama tüm çizelgelere genellenemez.
+- [ ] Ek satır sayısı ve başlık okuması sabitken ileri SCD sayısını gözleme göre sınırlamak hem saklı yüzey kapsamasını hem üretilen noktaların doğruluğunu koruyabiliyor mu? Önceki 2M sonucunu ve temiz kontrolü birlikte değerlendir.
+- [ ] Ad kullanmayan maske, tekil ölçekleme ve k=8 filtresinin paylarını iki eş sistemde ayır. Erken gürültüyü t52 kararından ayrı sına. DRN-PnP için yeni doğruluk ölçümü yok.
+
 ## 30 Aralık 2026 · [Hibrit ×2 filtresi ve dönüş eksenleri](xyz_r5_sensitivity_20261230.md)
 
 - [x] Koşullu k=8 filtresinin CPU farkı +3,50 / +4,44 puan. Background dışında iki alanda sıfır.

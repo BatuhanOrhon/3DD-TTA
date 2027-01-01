@@ -1,3 +1,7 @@
+## 1 Ocak 2027 · XYZ başlangıcında kopyalar ve ters eşleşme
+
+[Code/Run/Inference] [DRN-PnP denetimi](drn_review_20270101.md). İlk ağ tahmininde özdeş kalan satırlara ters SCD farklı katkı verebilir. CPU'da t60 ve onaylı t52 ile 55 LiDAR girdisinin tamamında ilk SCD'den sonra ayrışma görüldü. 55 Cutout girdisinde başlangıç kopyası yoktu. Sıfır başlangıcı sekiz adım boyunca zorunlu simetri kilidi yaratmıyor. Ek kapasite, gözleme bağlanma ve başlık örneklemesi ayrı sınanmalı. Tez referansı değişmedi.
+
 ## 30 Aralık 2026 · Filtrenin payı ve yüzey onayının eksen varsayımı
 
 [Run/Inference] [Hibrit ×2 duyarlılık deneyi](xyz_r5_sensitivity_20261230.md). Eşli CPU ölçümünde +21/600 ve +10/225 net doğru tamamen Background kaynaklı. Dönüş onayındaki yüzey puanı koordinat eksenlerine bağlı. Aynı fiziksel öneri sekiz rastgele çerçevede sınanınca ilk kararların %33,82'si ve son büyütme kararlarının %39,22'si değişti. Pilot açılarının büyüklüğünü koruyup eksenleri değiştirince son büyütme 12 kabulün ikisinde açı hatasını artırdı. Çarpan doğrulanmış bir optimum sayılmıyor.
