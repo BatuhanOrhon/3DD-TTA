@@ -1,0 +1,11 @@
+ds,phase,arm,different_votes
+modelnet,transport,base,0
+modelnet,transport,surface,0
+modelnet,cross,surface_vs_mask,0
+modelnet,cross,off_vs_base,0
+modelnet,impact,surface_vs_measure,0
+scan,transport,base,0
+scan,transport,surface,0
+scan,cross,surface_vs_mask,0
+scan,cross,off_vs_base,0
+scan,impact,surface_vs_measure,0

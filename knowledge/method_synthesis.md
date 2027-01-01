@@ -1,3 +1,7 @@
+## 1–2 Ocak 2027 · XYZ'de kopyalar, ek noktalar ve merkez aşımı
+
+[Run/Inference] [Beş Kaggle işi](drn_kaggle_20270101.md). 880 girdide 68 satır-adım merkezi aştı. Yalnız bu satırlarda merkezi geçmeyi önlemek veya proksimale dönmek hiçbir doğru/yanlış kararını değiştirmedi. Dar CPU örnekleminden daha geniş bir sonuç. Kopya kilidi hipotezi desteklenmedi. İleri eş sayısını gözleme bağlamak kilitli yönlü kesimde H'yi %0,395 azaltırken F'yi 117/117 nesnede büyüttü. Poz kapalı ModelNet40'ta ilave yerel satır ve sınırlı K ile net +16, aynı satırlar gürültüsüzken +14 doğru. Scan'de kayıp var. Taze ξ, aynı ξ tekrarını geçti ancak deterministik XYZ'yi geçmedi. Yalnız kör maske uyarlaması 880/880 kararı korudu. A1–A3 ortak alan koşulunu geçmedi. A4 test edilmedi. Mevcut yöntem değişmedi.
+
 ## 1 Ocak 2027 · XYZ başlangıcında kopyalar ve ters eşleşme
 
 [Code/Run/Inference] [DRN-PnP denetimi](drn_review_20270101.md). İlk ağ tahmininde özdeş kalan satırlara ters SCD farklı katkı verebilir. CPU'da t60 ve onaylı t52 ile 55 LiDAR girdisinin tamamında ilk SCD'den sonra ayrışma görüldü. 55 Cutout girdisinde başlangıç kopyası yoktu. Sıfır başlangıcı sekiz adım boyunca zorunlu simetri kilidi yaratmıyor. Ek kapasite, gözleme bağlanma ve başlık örneklemesi ayrı sınanmalı. Tez referansı değişmedi.

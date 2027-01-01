@@ -1,0 +1,19 @@
+{
+  "phase": "geometry",
+  "timeout": 10800,
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "source": "4db38395909d5e3796d95619f715ae5c2b7bc7067e29db586a9ab1ea458c389f",
+  "commit": "45318b169d543f6c7d215640f1152d3096c53e9e",
+  "kernel": "batuhanorhon1/drn-geometry-20270101",
+  "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "script": "3279dd3e693ff462384856eb7a6f14d984a70ee87f413eac853865e65eb4ba74",
+  "elapsed": 2383.265750646591,
+  "manifest": "d2c923cc678644399bd65db6781a2cd8746029c79b059cb2fb38db8961840021",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "cuda": "13.0",
+  "source_blocks": 64,
+  "rows": 17600,
+  "scores": "d4daeab7819da432235839a334087b46d8b1c7e2236400e13bc18f25c5c98e05"
+}

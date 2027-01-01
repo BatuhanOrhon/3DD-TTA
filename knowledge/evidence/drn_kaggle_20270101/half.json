@@ -1,0 +1,19 @@
+{
+  "phase": "half",
+  "timeout": 4800,
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "source": "57dd5ef58e0ee84feccca16d33040f7edf22f16b2ac3b4e472cbc994739623a9",
+  "commit": "19df3506747eb7968532ac19a82a0be7ffa807a8",
+  "kernel": "batuhanorhon1/drn-half-20270101",
+  "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "script": "7e4bcd86da5397565459462c85612b4fcaf592eb93aed6265973defe2553a7bb",
+  "elapsed": 665.1278431415558,
+  "manifest": "f22f9702f72747c391e334da36d100d69847cd1ad58ad743dd96caddbecb9402",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "cuda": "13.0",
+  "source_blocks": 6,
+  "rows": 1606,
+  "scores": "b98b46b3d2331196aeb06fbd245f7359af93a44fec62de414627e8135925b949"
+}

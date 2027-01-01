@@ -1,5 +1,7 @@
 # XYZ başlangıç gürültüsü ve DRN-PnP denetimi · 1 Ocak 2027
 
+**[Run, devam]** [Kaggle deneyleri](drn_kaggle_20270101.md) 120 CPU yörüngesinden sonra 880 girdide 17 yüksek dereceli örnek buldu. Yalnız bu durumları düzelten iki kontrolün doğruluk farkı sıfır. Aşağıdaki karar ilk CPU çalışmasının kapsamını koruyor.
+
 **Karar.** [Code/Run/Inference] Altı başlıkta doğrulanmış uygulama ayrıntıları var. Bunların deneylerdeki kayıplara yol açtığı gösterilmemiş. En güçlü iki iddia doğrudan sınanabildi. Sıfır başlangıcında kopyalar ilk SCD adımında ayrışıyor. İncelenen geliştirme pilotunda açık adımın eşleşme merkezini aşacağı derece hiç görülmedi. Protokol düzeltmesi olarak bozulma adından bağımsız bir okuyucu yerinde. Yöntem sorusu olarak ek noktaların gözleme ne ölçüde bağlanması gerektiği açık.
 
 [Code] Raporun tabanı `research/antigravity-20270101` ve `origin/thesis-integration` aynı `c360e89c957b587d37ef37d96017bfd807f22607` sürümündeydi. Denetim dalı `research/drn-review-20270101`. 31 Aralık ve 1 Ocak tarihli iki pilotu aşağıda kendi sürümleriyle ele aldım. [30 Aralık kontrolü](xyz_session_20261230.md) koşullu k=8, T60, sıfır ek gürültü, sekiz ters geçiş, %95 SCD, t52 yüzey onaylı PCA ve tek t0 kararı. [Tez referansı](current_baseline.md) ayrı. Yöntem, ağırlıklar ve kabul ölçütleri değişmedi.

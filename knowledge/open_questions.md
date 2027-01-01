@@ -1,8 +1,9 @@
 ## 1 Ocak 2027 · [XYZ gürültüsü ve DRN-PnP değerlendirmesi](drn_review_20270101.md)
 
 - [x] [CPU izlerinde](evidence/drn_review_20270101/trace.csv) ilk ters SCD sonrası ayrışma görüldü. 120 zincirde toplam eşleşme derecesi 12'yi aşmadı. Bu sınama tüm çizelgelere genellenemez.
-- [ ] Ek satır sayısı ve başlık okuması sabitken ileri SCD sayısını gözleme göre sınırlamak hem saklı yüzey kapsamasını hem üretilen noktaların doğruluğunu koruyabiliyor mu? Önceki 2M sonucunu ve temiz kontrolü birlikte değerlendir.
-- [ ] Ad kullanmayan maske, tekil ölçekleme ve k=8 filtresinin paylarını iki eş sistemde ayır. Erken gürültüyü t52 kararından ayrı sına. DRN-PnP için yeni doğruluk ölçümü yok.
+- [x] [Kaggle yarı kesimi](drn_kaggle_20270101.md). Aynı 2M satır ve aynı başlıkta ileri eş sayısını sınırlamak, kilitli kolda kapsama hedefini geçmedi. Üretilen noktaların yüzeye uzaklığı 117/117 nesnede arttı. Açık adımın merkezi aştığı 17/880 girdiye özel iki düzeltmeden net kazanç yok.
+- [x] Kör maske, tekil ölçek, k=8 kontrollü XYZ, aynı filtreli CF9 ve iki CF30 ile karşılaştırıldı. Taze gürültü poz kapalı ve açık sınandı. [A1–A3 koşullarının hiçbiri geçilmedi](evidence/drn_kaggle_20270101/gates.csv). Birleşik DRN-PnP için skor yok.
+- [ ] [Open] Ek satırların Cutout ve Density'deki etkisi ModelNet40 ile Scan'de neden ayrılıyor? Aynı sayıda fiziksel satır, aynı sınıflandırıcı örneklemesi ve aynı gerçek gözlemlerle ayrıştırılmadan bir genelleme yapılmamalı.
 
 ## 30 Aralık 2026 · [Hibrit ×2 filtresi ve dönüş eksenleri](xyz_r5_sensitivity_20261230.md)
 

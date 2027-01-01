@@ -1,0 +1,19 @@
+{
+  "phase": "transport",
+  "timeout": 10800,
+  "inputs": "60c5f4bd501a5be026a3d20e81eab8aaf4a32506cd88d3872c42d44a6221cb44",
+  "source": "4db38395909d5e3796d95619f715ae5c2b7bc7067e29db586a9ab1ea458c389f",
+  "commit": "45318b169d543f6c7d215640f1152d3096c53e9e",
+  "kernel": "batuhanorhon1/drn-transport-20270101",
+  "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "script": "624fc9803e5ca80ed675a00238a584ca855bfe00e648a2e33a9e61f0ed3c7bc3",
+  "elapsed": 3217.2990975379944,
+  "manifest": "bb9f144564c7218206923cf34f0e54d38c48ba7ed6bc4c0e4565a3cf888ef888",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "cuda": "13.0",
+  "source_blocks": 64,
+  "rows": 14080,
+  "scores": "5b7cb864bbe7ac7fa76e0d8e0ea9eb26837b2acaea5793d4600d81c65639581f"
+}

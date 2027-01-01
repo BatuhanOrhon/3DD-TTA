@@ -1,0 +1,13 @@
+ds,arm,n,net,different,H_mae,F_mae
+modelnet,locked_all_zero,40,0.0,0,1e-06,2.6e-05
+modelnet,locked_all_g,40,0.0,0,3e-06,1.4e-05
+modelnet,free_all_zero,40,0.0,0,2.3e-05,9.8e-05
+modelnet,free_all_g,40,0.0,0,2.6e-05,1.7e-05
+scan,locked_all_zero,45,0.0,0,3e-06,2.5e-05
+scan,locked_all_g,45,0.0,0,6e-06,1e-05
+scan,free_all_zero,45,0.0,0,0.002616,0.000162
+scan,free_all_g,45,0.0,0,0.000154,3e-05
+shapenet,locked_all_zero,32,0.0,0,2e-06,2.6e-05
+shapenet,locked_all_g,32,0.0,0,4.4e-05,9e-06
+shapenet,free_all_zero,32,0.0,0,0.000746,6.8e-05
+shapenet,free_all_g,32,0.0,0,0.000187,1.6e-05
