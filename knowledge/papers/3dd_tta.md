@@ -1,5 +1,9 @@
 # Paper Note: 3DD-TTA
 
+## 2 Ocak 2027 · Kırpma ile gürültü seçimi
+
+[Paper/Inference] [3DD-TTA, Eş. 11](https://arxiv.org/html/2411.14495v1) iki yöndeki küçük minimumları topluyor. [Ek B, Şekil 6](https://openaccess.thecvf.com/content/WACV2025/supplemental/Dastmalchi_Test-Time_Adaptation_of_WACV_2025_supplemental.pdf#page=2) tutulan oranla doğruluğun değiştiğini gösteriyor. Büyük uzaklığı olan noktaya gürültü ekleme veya bu uzaklığın model belirsizliğini ölçtüğü iddiası ayrıca sınanmalı. [Yerel XYZ ölçümü](../scd_noise_20270102.md) ve [diğer öncüller](../scd_noise_literature_20270102.md).
+
 ## 26 Aralık 2026 · SCD ve yerel 5/35
 
 [Paper/Code/Run] [Denklem 11 ve Algoritma 1](https://arxiv.org/html/2411.14495v1) ile [LION uygulama karşılaştırması](../lion_paper_20261226.md). Kırpma ve ölçekleme farklılıkları karşılaştırmayı etkiliyor. Yerel p=0,95 ve normalize edilmemiş toplam, makalede p=0,96 ve yön başına payda. SCD öncül yöntem. Tek N5, tarihsel 5/35 ve ayarlanmış N8 + PM ayrı referanslar. [Eylül kayıtları](../evidence/lion_paper_20261226/september.csv) üç tohumlu toplu sayımlar.

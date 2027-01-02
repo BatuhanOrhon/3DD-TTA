@@ -1,3 +1,7 @@
+## 2 Ocak 2027 · SCD uzaklıkları ve yerel gürültü
+
+[Run/Inference] [Ters ve ileri uzaklık karşılaştırması](scd_noise_20270102.md). Gözlemden tahmine mesafe, Impulse üreticisinin dokunduğu satırları belirlemede ileri mesafeyi geçti. Satır eşliği varsa ters mesafe aynı indeksli yer değiştirme ile üstten sınırlı. Sıfır başlangıçta ikinci puan önselin öngördüğü gürültü normunun karesiyle orantılı. İkisi çoğu kez aynı satırları seçiyor. 16 Impulse eğitim girdisinde en yüksek 52/1.024 ters mesafeye tek ara adımda veya ilk tahminden sonra yeniden başlatmada gürültü vermek iki alanda ortak kazanç sağlamadı. [Önceki yöntemler ve adaylar](scd_noise_literature_20270102.md). SCD eş seçimi, yön küçültme, taze gürültü ve ek kapasite ayrı etkiler olarak sınanacak.
+
 ## 1–2 Ocak 2027 · XYZ'de kopyalar, ek noktalar ve merkez aşımı
 
 [Run/Inference] [Beş Kaggle işi](drn_kaggle_20270101.md). 880 girdide 68 satır-adım merkezi aştı. Yalnız bu satırlarda merkezi geçmeyi önlemek veya proksimale dönmek hiçbir doğru/yanlış kararını değiştirmedi. Dar CPU örnekleminden daha geniş bir sonuç. Kopya kilidi hipotezi desteklenmedi. İleri eş sayısını gözleme bağlamak kilitli yönlü kesimde H'yi %0,395 azaltırken F'yi 117/117 nesnede büyüttü. Poz kapalı ModelNet40'ta ilave yerel satır ve sınırlı K ile net +16, aynı satırlar gürültüsüzken +14 doğru. Scan'de kayıp var. Taze ξ, aynı ξ tekrarını geçti ancak deterministik XYZ'yi geçmedi. Yalnız kör maske uyarlaması 880/880 kararı korudu. A1–A3 ortak alan koşulunu geçmedi. A4 test edilmedi. Mevcut yöntem değişmedi.

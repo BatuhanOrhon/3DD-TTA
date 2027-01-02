@@ -1,3 +1,10 @@
+## 2 Ocak 2027 · [Chamfer değerleriyle seçici gürültü](scd_noise_20270102.md)
+
+- [x] 31 Aralık'taki altı geçişli ileri maske yeniden sayıldı. Sabit nokta sayılı sekiz türde üç alanda da net artış yok.
+- [x] 96 ham eğitim bulutunda F, R, D, L ölçüldü. Impulse için 8 + 8 nesnede t52→45 ve ayrı t60 yeniden başlatma sınandı. Yüksek R iki alanda birden sıfır ve rastgele konum kontrolünü geçmedi.
+- [ ] [Bir sonraki karşılaştırma](plans/scd_noise_20270102.md) aynı satıra aynı vektörle t60→52. Hangi uzaklık dilimi etkili? Yalnız yönü küçültmek yeterli mi? R'nin D'den ayrıldığı noktalarda ek bilgi var mı?
+- [ ] Yerel normal, eş belirsizliği, çokluk ve ardışık kararlılık ayrı sınanmalı. İkinci üreticiye ve SHREC'e geçiş için iki ana alanda ve temiz girdide karar ölçütleri sağlanmalı.
+
 ## 1 Ocak 2027 · [XYZ gürültüsü ve DRN-PnP değerlendirmesi](drn_review_20270101.md)
 
 - [x] [CPU izlerinde](evidence/drn_review_20270101/trace.csv) ilk ters SCD sonrası ayrışma görüldü. 120 zincirde toplam eşleşme derecesi 12'yi aşmadı. Bu sınama tüm çizelgelere genellenemez.

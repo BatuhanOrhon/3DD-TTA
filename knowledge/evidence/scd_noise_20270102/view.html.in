@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chamfer hangi noktaları seçiyor?</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;margin:0;color:#14292d;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:3vw 3vw 2vw}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+small{color:#41615d;font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(26px,3.9vw,48px);letter-spacing:-.042em;line-height:1.05;margin:15px 0 8px}
+p{margin:9px 0}label{font-size:13px;font-weight:650;display:grid;gap:5px}select,button{background:#fff;color:#14292d;font:15px system-ui,sans-serif;border:1px solid #b6c5c0;border-radius:8px;padding:9px}
+button{cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:15px;align-items:end;margin:20px 0 14px}
+input{accent-color:#137268;width:180px;margin:10px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article{background:#0b202a;color:white;min-width:0;border-radius:16px;padding:15px 18px}
+article>div{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+article select{background:#14323c;color:#e3f1f3;border-color:#40626b;max-width:100%}
+b{color:#83ead1;font-size:23px;font-variant-numeric:tabular-nums}canvas{display:block;width:100%;height:clamp(250px,31vw,407px);cursor:grab;touch-action:none}
+output{font-size:14px;color:#d2e2ea}aside{display:flex;gap:5px 18px;align-items:center;flex-wrap:wrap;margin:13px 0;font-size:14px}
+aside i{display:inline-block;width:12px;height:12px;background:#869baa;border-radius:50%;vertical-align:middle;margin-right:5px}
+footer{font-size:14px;color:#365457;border-top:1px solid #bfcec5;padding-top:8px}strong{font-weight:700}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding:18px}nav{gap:9px}article{padding:12px}article select{font-size:14px}canvas{height:245px}}
+</style>
+<main>
+<header><small>XYZ &nbsp; / &nbsp; Nokta seçimi &nbsp; · &nbsp; 2 Ocak 2027</small><small id="uid"></small></header>
+<h1>Chamfer hangi noktaları seçiyor?</h1>
+<p>İki panelde de aynı bozuk girdi var. Her iki yöntemin en yüksek puan verdiği noktaları karşılaştırın. Bulutu döndürmek için sürükleyin.</p>
+<nav>
+<label>Veri kümesi<select id="ds"><option value="modelnet">ModelNet40</option><option value="scan">ScanObjectNN</option><option value="shapenet">SHREC</option></select></label>
+<label>Bozulma<select id="kind"><option value="impulse">Impulse</option><option value="background">Background</option><option value="gaussian">Gaussian</option><option value="uniform">Uniform</option></select></label>
+<label>Zaman<select id="step"><option>52</option><option>60</option></select></label>
+<label><span id="amount">Seçilen oran</span><input type="range" min="1" max="30" value="5" id="ratio"></label>
+<button id="reset">Görünümü sıfırla</button>
+</nav>
+<section>
+<article><div><select aria-label="Sol puan" id="left"></select><b id="s0"></b></div><canvas aria-label="Soldaki ölçünün seçtiği noktalar"></canvas><output id="c0"></output></article>
+<article><div><select aria-label="Sağ puan" id="right"></select><b id="s1"></b></div><canvas aria-label="Sağdaki ölçünün seçtiği noktalar"></canvas><output id="c1"></output></article>
+</section>
+<aside><span><i style="background:#16ba99"></i>Hedef ve seçildi</span><span><i style="background:#f5768f"></i>Hedef dışı seçim</span><span><i style="background:#f7b453"></i>Hedef ama seçilmedi</span><span><i></i>Diğer</span></aside>
+<p id="fact" aria-live="polite"></p>
+<footer>
+<p id="meaning"></p>
+<p><strong>F</strong> tahminden gözleme en yakın uzaklığı, <strong>R</strong> gözlemden tahmine en yakın uzaklığı, <strong>D</strong> aynı satırdaki kaymayı, <strong>L</strong> gözlemin kendisi dışındaki en yakın komşuyu ölçer. Tüm seçimler girişteki satırın konumunda gösterilir. Puan eşitliğinde önceki sıra seçilir.</p>
+<p>Her alandan ilk eğitim nesnesi, şiddet 5. k=8 kapalı. Üstteki yüzdeler seçim isabetidir. Sınıflandırma sonucu ölçülmüyor. Dosya yerel eğitim koordinatlarını içerir ve çevrimdışı çalışır.</p>
+</footer></main>
+<script>
+const data=EXAMPLE_DATA;
+const byId=id=>document.getElementById(id), panels=[byId('left'),byId('right')], canvases=[...document.querySelectorAll('canvas')];
+for(const panel of panels)for(const [k,v] of Object.entries({F:'F · Tahmin → gözlem',R:'R · Gözlem → tahmin',D:'D · Aynı satırdaki kayma',L:'L · En yakın komşu'}))panel.add(new Option(v,k));
+panels[1].value='R';
+const pct=x=>'%'+(100*x).toFixed(1).replace('.',',');
+let yaw=-.93,pitch=-.91,last=null;
+function show(){
+ const v=data.find(z=>z.ds===byId('ds').value&&z.kind===byId('kind').value),truth=new Set(v.truth);
+ const n=v.points.length, p=Number(byId('ratio').value), k=Math.ceil(n*p/100);
+ byId('uid').textContent='TRAIN  /  '+v.id+'   ·   '+n+' nokta';
+ byId('amount').textContent='Seçilen oran  %'+p;
+ byId('meaning').textContent=({impulse:'Hedef, Impulse üreticisinin koordinatlarını değiştirdiği satırlardır.',background:'Hedef, Background üreticisinin eklediği satırlardır.',uniform:'Bütün noktalar gürültülüdür. Hedef, yeniden ölçekleme öncesinde çekilen gürültüsü en büyük yaklaşık %5’tir.',gaussian:'Bütün noktalar gürültülüdür. Hedef, kırpma öncesinde çekilen gürültüsü en büyük yaklaşık %5’tir.'})[v.kind];
+ const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch);
+ const dots=v.points.map(([x,y,z],i)=>[x*a-z*b,y*c-(x*b+z*a)*d,y*d+(x*b+z*a)*c,i]);
+ const bound=Math.max(...dots.map(([x,y])=>Math.max(Math.abs(x),Math.abs(y))),.001);
+ dots.sort((p,q)=>p[2]-q[2]);
+ const sets=panels.map((u,j)=>{
+   const selected=new Set(v.order[u.value+(u.value==='L'?'':byId('step').value)].slice(0,k));
+   const hit=[...selected].filter(i=>truth.has(i)).length;
+   byId('s'+j).textContent=pct(hit/k);
+   byId('c'+j).textContent=k+' seçimde '+hit+' isabet  ·  '+(k-hit)+' yanlış seçim  ·  '+(truth.size-hit)+' kaçan hedef';
+   const canvas=canvases[j], w=canvas.clientWidth,h=canvas.clientHeight,scale=Math.min(w,h)*.46/bound;
+   const pixel=Math.min(2,devicePixelRatio||1);canvas.width=w*pixel;canvas.height=h*pixel;
+   const ctx=canvas.getContext('2d');ctx.scale(pixel,pixel);
+   const colors=['#91adbb93','#ffc561','#ff829a','#63f0ca'];
+   for(let l=0;l<4;l++){
+     ctx.fillStyle=colors[l];
+     for(const [x,y,z,i] of dots){
+       if(Number(selected.has(i))*2+Number(truth.has(i))!==l)continue;
+       ctx.beginPath();ctx.arc(w/2+x*scale,h/2-y*scale,(l>1?3.7:l?2.9:1.75)*Math.min(1,w/410),0,2*Math.PI);ctx.fill();
+     }
+   }return selected;
+ });
+ const same=[...sets[0]].filter(i=>sets[1].has(i)).length;
+ byId('fact').textContent='Ortak seçim sayısı '+same+'/'+k+'. Bu bulutta '+truth.size+' hedef var. Rastgele seçimin beklenen isabeti '+pct(truth.size/n)+'.';
+}
+for(const el of document.querySelectorAll('select,input'))el.oninput=show;
+for(const canvas of canvases){
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+ canvas.onpointermove=e=>{if(!last)return;yaw+=(e.clientX-last[0])*.009;pitch-=(e.clientY-last[1])*.009;last=[e.clientX,e.clientY];show()};
+ canvas.onlostpointercapture=()=>last=null;
+}
+byId('reset').onclick=()=>{yaw=-.93;pitch=-.91;show()};
+window.onresize=show;show();
+</script></html>

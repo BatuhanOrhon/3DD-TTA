@@ -100,14 +100,20 @@ def diagnostic(src,out):
     write(out/'ranking.csv','domain kind score auc lo_auc hi_auc precision lo_p hi_p prevalence',summary)
 
 
-def intervention(src,out):
+def intervention(src,out,initial=False):
     rows=read(src/'intervention.csv')
+    arms=['R','F','D','random']
+    if initial:
+        baseline={(r['domain'],r['uid']):(r['zero'],r['label'],r['rot']) for r in rows}
+        rows=read(src/'start_modelnet.csv')+read(src/'start_scan.csv')
+        arms.append('L')
+        assert all((r['zero'],r['label'],r['rot'])==baseline[r['domain'],r['uid']] for r in rows)
     keys={(r['domain'],int(r['uid']),int(r['draw']),r['arm']):r for r in rows}
-    assert len(keys)==len(rows)==192
+    assert len(keys)==len(rows)==48*len(arms)
     table=[]
     for d,ds in enumerate(('modelnet','scan')):
         scores, votes, jumps, overlap = {},{}, {}, {}
-        for arm in ('R','F','D','random'):
+        for arm in arms:
             arr=[keys[ds,i,j,arm] for i in IDS[ds] for j in range(3)]
             for r in arr:
                 ref=keys[ds,int(r['uid']),int(r['draw']),'R']
@@ -122,11 +128,11 @@ def intervention(src,out):
             jumps[arm]=column('change').mean()
             overlap[arm]=column('shared_R').mean()/52
         assert not np.ptp(votes['zero'],axis=1).any()
-        for a,b in [('R','zero'),('F','zero'),('D','zero'),('random','zero'),('R','random'),('R','D'),('R','F')]:
+        for a,b in [(m,'zero') for m in arms]+[('R',m) for m in reversed(arms[1:])]:
             u,v=scores[a],scores[b]
             table.append([ds,a,b,100*u.mean(),100*v.mean(),*stats(100*(u-v).mean(1)),int((u>v).sum()),
                           int((u<v).sum()),int((votes[a]!=votes[b]).sum()),overlap[a],jumps[a]])
-    write(out/'effect.csv','domain arm ref acc_pct ref_pct delta_pp lo hi fixed broken changes overlap_R energy',table)
+    write(out/('start_effect.csv' if initial else 'effect.csv'),'domain arm ref acc_pct ref_pct delta_pp lo hi fixed broken changes overlap_R energy',table)
 
 
 if __name__=='__main__':
@@ -137,3 +143,5 @@ if __name__=='__main__':
         archive(Path(sys.argv[3]),out)
     if (src/'intervention.csv').exists():
         intervention(src,out)
+    if (src/'start_modelnet.csv').exists():
+        intervention(src,out,True)
